@@ -1,0 +1,334 @@
+// ตัวรันคำสั่ง SQL ในหน้าบทเรียน (แบบ W3Schools "Try it Yourself")
+// ใช้ PGlite = PostgreSQL ตัวจริงที่คอมไพล์เป็น WebAssembly ทำงานในเบราว์เซอร์ ไม่ต้องมีเซิร์ฟเวอร์
+// - กล่องโค้ดที่มี data-run-sql จะมีปุ่ม "▶ Run SQL" และแก้ไขโค้ดได้
+// - ฐานข้อมูลตัวอย่างใช้ร่วมกันทั้งหน้า (สร้าง View ในกล่องหนึ่ง แล้วใช้ในกล่องอื่นได้)
+// - ข้อมูลตั้งต้นอ่านจาก <script type="text/plain" id="sql-seed">
+(function () {
+  const windows = Array.from(document.querySelectorAll(".code-window[data-run-sql]"));
+  const panel = document.getElementById("sql-db-panel");
+  if (windows.length === 0 && !panel) return;
+
+  const PGLITE_URL = "https://cdn.jsdelivr.net/npm/@electric-sql/pglite@0.5.15/dist/index.js";
+  const MAX_ROWS = 200;
+  const seedEl = document.getElementById("sql-seed");
+  const SEED = seedEl ? seedEl.textContent : "";
+
+  const style = document.createElement("style");
+  style.textContent = `
+.sql-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; justify-content: flex-end; }
+.sql-run-btn { background: #16a34a; color: #fff; border: 0; border-radius: 6px; padding: 5px 14px; font-size: 0.8rem; font-weight: 700; cursor: pointer; font-family: inherit; }
+.sql-run-btn:hover { background: #15803d; }
+.sql-run-btn:disabled { opacity: 0.6; cursor: wait; }
+.sql-reset-btn { background: transparent; color: #a3a3a3; border: 1px solid #404040; border-radius: 6px; padding: 4px 10px; font-size: 0.75rem; cursor: pointer; font-family: inherit; }
+.sql-reset-btn:hover { color: #fff; border-color: #737373; }
+.code-window[data-run-sql] pre[contenteditable]:focus { outline: 2px solid #22c55e; outline-offset: -2px; }
+.sql-output { background: #f8fafc; border-top: 3px solid #16a34a; padding: 12px 14px; font-size: 0.88rem; color: #0f172a; }
+.sql-output .sql-head { font-size: 0.75rem; font-weight: 700; color: #15803d; margin-bottom: 6px; display: block; }
+.sql-msg { font-family: Consolas, "Courier New", monospace; font-size: 0.82rem; margin: 4px 0; white-space: pre-wrap; word-break: break-word; }
+.sql-msg.ok { color: #15803d; }
+.sql-msg.err { color: #b91c1c; background: #fef2f2; border-left: 4px solid #dc2626; padding: 6px 10px; border-radius: 4px; }
+.sql-msg.muted { color: #64748b; font-style: italic; }
+.sql-msg.stmt { color: #475569; }
+.sql-table-wrap { overflow-x: auto; margin: 6px 0 12px; max-height: 420px; overflow-y: auto; border: 1px solid #cbd5e1; border-radius: 6px; background: #fff; }
+.sql-table { border-collapse: collapse; width: 100%; font-size: 0.85rem; }
+.sql-table th { background: #e2e8f0; position: sticky; top: 0; text-align: left; padding: 6px 10px; border-bottom: 1px solid #cbd5e1; white-space: nowrap; }
+.sql-table td { padding: 5px 10px; border-bottom: 1px solid #f1f5f9; white-space: nowrap; }
+.sql-table tr:nth-child(even) td { background: #f8fafc; }
+.sql-null { color: #94a3b8; font-style: italic; }
+#sql-db-panel .sql-db-list { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0; }
+#sql-db-panel .sql-db-item { background: #fff; border: 1px solid #cbd5e1; border-radius: 6px; padding: 4px 10px; font-size: 0.85rem; font-family: Consolas, monospace; }
+#sql-db-panel .sql-db-item.view { border-color: #16a34a; color: #15803d; }
+#sql-db-panel .sql-db-item.mview { border-color: #7c3aed; color: #6d28d9; }
+#sql-db-panel button { background: #0f172a; color: #fff; border: 0; border-radius: 6px; padding: 6px 12px; font-family: inherit; font-size: 0.85rem; cursor: pointer; margin-right: 6px; }
+`;
+  document.head.appendChild(style);
+
+  let dbPromise = null;
+
+  async function createDb() {
+    const { PGlite } = await import(PGLITE_URL);
+    const db = new PGlite();
+    if (SEED) await db.exec(SEED);
+    return db;
+  }
+
+  function getDb() {
+    if (!dbPromise) {
+      dbPromise = createDb();
+      dbPromise.catch(() => (dbPromise = null));
+    }
+    return dbPromise;
+  }
+
+  // แยกคำสั่ง SQL ทีละคำสั่งด้วย ; โดยไม่ตัดภายใน '...', "...", $$...$$ และคอมเมนต์
+  function splitSql(sql) {
+    const out = [];
+    let cur = "";
+    let i = 0;
+    while (i < sql.length) {
+      const c = sql[i];
+      const two = sql.slice(i, i + 2);
+      if (two === "--") {
+        const end = sql.indexOf("\n", i);
+        const stop = end === -1 ? sql.length : end;
+        cur += sql.slice(i, stop);
+        i = stop;
+      } else if (two === "/*") {
+        const end = sql.indexOf("*/", i + 2);
+        const stop = end === -1 ? sql.length : end + 2;
+        cur += sql.slice(i, stop);
+        i = stop;
+      } else if (c === "'" || c === '"') {
+        let j = i + 1;
+        while (j < sql.length) {
+          if (sql[j] === c && sql[j + 1] === c) j += 2;
+          else if (sql[j] === c) break;
+          else j++;
+        }
+        cur += sql.slice(i, j + 1);
+        i = j + 1;
+      } else if (c === "$") {
+        const m = sql.slice(i).match(/^\$[A-Za-z_]*\$/);
+        if (m) {
+          const tag = m[0];
+          const end = sql.indexOf(tag, i + tag.length);
+          const stop = end === -1 ? sql.length : end + tag.length;
+          cur += sql.slice(i, stop);
+          i = stop;
+        } else {
+          cur += c;
+          i++;
+        }
+      } else if (c === ";") {
+        out.push(cur);
+        cur = "";
+        i++;
+      } else {
+        cur += c;
+        i++;
+      }
+    }
+    out.push(cur);
+    // ตัดคำสั่งที่มีแต่คอมเมนต์หรือช่องว่างออก
+    return out.filter((s) => s.replace(/--[^\n]*/g, "").replace(/\/\*[\s\S]*?\*\//g, "").trim() !== "");
+  }
+
+  function firstWords(stmt) {
+    const clean = stmt.replace(/--[^\n]*/g, "").replace(/\/\*[\s\S]*?\*\//g, "").trim();
+    const words = clean.split(/\s+/).slice(0, 4).join(" ").toUpperCase();
+    return { clean, words };
+  }
+
+  function describe(stmt, res) {
+    const { words } = firstWords(stmt);
+    const n = res.affectedRows || 0;
+    if (/^INSERT/.test(words)) return `INSERT สำเร็จ ${n} แถว`;
+    if (/^UPDATE/.test(words)) return `UPDATE สำเร็จ ${n} แถว`;
+    if (/^DELETE/.test(words)) return `DELETE สำเร็จ ${n} แถว`;
+    const obj = words.match(/^(CREATE OR REPLACE|CREATE|ALTER|DROP|REFRESH)( MATERIALIZED)? (VIEW|TABLE|ROLE|INDEX|SCHEMA|EXTENSION|POLICY|FUNCTION|TRIGGER)\b/);
+    if (obj) return `${obj[1]}${obj[2] || ""} ${obj[3]} สำเร็จ`;
+    const verb = words.match(/^(GRANT|REVOKE)\b/);
+    if (verb) return `${verb[1]} สำเร็จ`;
+    return words.split(" ").slice(0, 2).join(" ") + " สำเร็จ";
+  }
+
+  function cell(v) {
+    const td = document.createElement("td");
+    if (v === null || v === undefined) {
+      td.innerHTML = '<span class="sql-null">NULL</span>';
+    } else if (v instanceof Date) {
+      td.textContent = v.toISOString().replace("T", " ").replace(/\.000Z$/, "");
+    } else if (typeof v === "object") {
+      td.textContent = JSON.stringify(v);
+    } else {
+      td.textContent = String(v);
+    }
+    return td;
+  }
+
+  function renderTable(container, res) {
+    const wrap = document.createElement("div");
+    wrap.className = "sql-table-wrap";
+    const table = document.createElement("table");
+    table.className = "sql-table";
+    const head = table.createTHead().insertRow();
+    res.fields.forEach((f) => {
+      const th = document.createElement("th");
+      th.textContent = f.name;
+      head.appendChild(th);
+    });
+    const body = table.createTBody();
+    res.rows.slice(0, MAX_ROWS).forEach((row) => {
+      const tr = body.insertRow();
+      row.forEach((v) => tr.appendChild(cell(v)));
+    });
+    wrap.appendChild(table);
+    container.appendChild(wrap);
+    const info = document.createElement("div");
+    info.className = "sql-msg muted";
+    info.textContent = `จำนวน ${res.rows.length} แถว` + (res.rows.length > MAX_ROWS ? ` (แสดง ${MAX_ROWS} แถวแรก)` : "");
+    container.insertBefore(info, wrap);
+  }
+
+  function msg(container, kind, text) {
+    const el = document.createElement("div");
+    el.className = "sql-msg " + kind;
+    el.textContent = text;
+    container.appendChild(el);
+  }
+
+  async function runSql(sql, output) {
+    output.textContent = "";
+    const head = document.createElement("span");
+    head.className = "sql-head";
+    head.textContent = "ผลลัพธ์ (PostgreSQL ในเบราว์เซอร์)";
+    output.appendChild(head);
+    const statements = splitSql(sql);
+    if (statements.length === 0) {
+      msg(output, "muted", "(ไม่มีคำสั่ง SQL ให้รัน)");
+      return;
+    }
+    const db = await getDb();
+    await db.query("RESET ROLE"); // เริ่มทุกครั้งด้วยผู้ดูแลระบบ (postgres)
+    const multi = statements.length > 1;
+    for (let k = 0; k < statements.length; k++) {
+      const stmt = statements[k];
+      const label = multi ? `คำสั่งที่ ${k + 1}: ` : "";
+      try {
+        const res = await db.query(stmt, [], { rowMode: "array" });
+        if (res.fields && res.fields.length > 0) {
+          if (multi) {
+            const line = firstWords(stmt).clean.replace(/\s+/g, " ");
+            msg(output, "stmt", label + (line.length > 70 ? line.slice(0, 70) + " ..." : line));
+          }
+          renderTable(output, res);
+        } else {
+          msg(output, "ok", "✔ " + label + describe(stmt, res));
+        }
+      } catch (e) {
+        let text = "✖ " + label + "ERROR: " + e.message + (e.code ? `  (SQLSTATE ${e.code})` : "");
+        if (e.detail) text += "\nรายละเอียด: " + e.detail;
+        if (e.hint) text += "\nคำแนะนำ: " + e.hint;
+        msg(output, "err", text);
+        if (k < statements.length - 1) {
+          const rest = k + 2 === statements.length ? `คำสั่งที่ ${k + 2}` : `คำสั่งที่ ${k + 2} ถึง ${statements.length}`;
+          msg(output, "muted", `หยุดทำงานที่คำสั่งนี้ — ${rest} ยังไม่ถูกรัน`);
+        }
+        break;
+      }
+    }
+    const who = await db.query("SELECT current_user AS u");
+    if (who.rows[0].u !== "postgres") msg(output, "muted", `ผู้ใช้ปัจจุบันขณะจบการทำงาน: ${who.rows[0].u} (กด Run ครั้งถัดไปจะกลับเป็น postgres อัตโนมัติ)`);
+    refreshPanel();
+  }
+
+  async function refreshPanel() {
+    if (!panel || !dbPromise) return;
+    const list = panel.querySelector(".sql-db-list");
+    if (!list) return;
+    try {
+      const db = await dbPromise;
+      const res = await db.query(
+        `SELECT c.relname, c.relkind FROM pg_class c JOIN pg_namespace n ON n.oid = c.relnamespace
+         WHERE n.nspname = 'public' AND c.relkind IN ('r','v','m') ORDER BY c.relkind, c.relname`
+      );
+      list.textContent = "";
+      for (const r of res.rows) {
+        const item = document.createElement("span");
+        item.className = "sql-db-item" + (r.relkind === "v" ? " view" : r.relkind === "m" ? " mview" : "");
+        item.textContent = (r.relkind === "v" ? "👁 " : r.relkind === "m" ? "📦 " : "▦ ") + r.relname;
+        item.title = r.relkind === "v" ? "View" : r.relkind === "m" ? "Materialized View" : "ตาราง (Table)";
+        list.appendChild(item);
+      }
+    } catch (e) {
+      /* ไม่ต้องทำอะไร */
+    }
+  }
+
+  windows.forEach((win) => {
+    const pre = win.querySelector("pre");
+    const header = win.querySelector(".code-header");
+    const copyBtn = header.querySelector(".copy-icon-btn");
+    const original = pre.textContent;
+    pre.setAttribute("contenteditable", "true");
+    pre.setAttribute("spellcheck", "false");
+
+    const actions = document.createElement("div");
+    actions.className = "sql-actions";
+    const resetBtn = document.createElement("button");
+    resetBtn.type = "button";
+    resetBtn.className = "sql-reset-btn";
+    resetBtn.textContent = "↺ คืนค่าเดิม";
+    const runBtn = document.createElement("button");
+    runBtn.type = "button";
+    runBtn.className = "sql-run-btn";
+    runBtn.textContent = "▶ Run SQL";
+    header.appendChild(actions);
+    actions.append(resetBtn, runBtn);
+    if (copyBtn) actions.appendChild(copyBtn);
+
+    const output = document.createElement("div");
+    output.className = "sql-output";
+    output.hidden = true;
+    win.appendChild(output);
+
+    runBtn.addEventListener("click", async () => {
+      output.hidden = false;
+      runBtn.disabled = true;
+      if (!dbPromise) {
+        output.textContent = "";
+        msg(output, "muted", "⏳ กำลังเปิดฐานข้อมูล PostgreSQL ในเบราว์เซอร์ (ครั้งแรกเท่านั้น ดาวน์โหลดประมาณ 5 MB)...");
+      }
+      try {
+        await runSql(pre.innerText, output);
+      } catch (e) {
+        output.textContent = "";
+        msg(output, "err", "✖ เปิดฐานข้อมูลไม่สำเร็จ: " + e.message + " (ตรวจการเชื่อมต่ออินเทอร์เน็ต แล้วลองใหม่)");
+      } finally {
+        runBtn.disabled = false;
+      }
+    });
+
+    resetBtn.addEventListener("click", () => {
+      pre.textContent = original;
+      output.hidden = true;
+      output.textContent = "";
+    });
+  });
+
+  if (panel) {
+    const resetDb = panel.querySelector("[data-sql-reset]");
+    const openDb = panel.querySelector("[data-sql-open]");
+    const status = panel.querySelector(".sql-db-status");
+    const setStatus = (t) => status && (status.textContent = t);
+    if (openDb) {
+      openDb.addEventListener("click", async () => {
+        setStatus("⏳ กำลังเปิดฐานข้อมูล...");
+        try {
+          await getDb();
+          setStatus("✔ พร้อมใช้งาน");
+          refreshPanel();
+        } catch (e) {
+          setStatus("✖ เปิดไม่สำเร็จ: " + e.message);
+        }
+      });
+    }
+    if (resetDb) {
+      resetDb.addEventListener("click", async () => {
+        setStatus("⏳ กำลังสร้างฐานข้อมูลตัวอย่างใหม่...");
+        try {
+          if (dbPromise) {
+            const old = await dbPromise;
+            dbPromise = null;
+            old.close();
+          }
+          await getDb();
+          setStatus("✔ คืนค่าฐานข้อมูลตัวอย่างเรียบร้อย (View ที่สร้างไว้ถูกลบหมด)");
+          refreshPanel();
+        } catch (e) {
+          setStatus("✖ " + e.message);
+        }
+      });
+    }
+  }
+})();

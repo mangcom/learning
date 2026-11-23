@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="440" viewBox="0 0 860 440" font-family="Tahoma, 'Leelawadee UI', 'Noto Sans Thai', Sarabun, sans-serif">
+  <defs>
+    <marker id="g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#16a34a"/></marker>
+    <marker id="r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#dc2626"/></marker>
+  </defs>
+  <rect width="860" height="440" rx="12" fill="#ffffff"/>
+  <text x="430" y="32" text-anchor="middle" font-size="18" font-weight="bold" fill="#0f172a">ใช้ View เป็น "หน้าต่าง" ควบคุมสิทธิ์: ให้สิทธิ์ View แต่ไม่ให้สิทธิ์ตารางจริง</text>
+
+  <!-- users -->
+  <g font-size="12.5">
+    <rect x="24" y="70" width="170" height="70" rx="10" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+    <text x="109" y="98" text-anchor="middle" font-weight="bold" fill="#78350f">👩‍💼 registrar</text>
+    <text x="109" y="120" text-anchor="middle" fill="#78350f">เจ้าหน้าที่ทะเบียน</text>
+    <rect x="24" y="180" width="170" height="70" rx="10" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+    <text x="109" y="208" text-anchor="middle" font-weight="bold" fill="#78350f">🌐 web_portal</text>
+    <text x="109" y="230" text-anchor="middle" fill="#78350f">เว็บประกาศผลการเรียน</text>
+    <rect x="24" y="290" width="170" height="70" rx="10" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+    <text x="109" y="318" text-anchor="middle" font-weight="bold" fill="#78350f">👨‍🏫 teacher</text>
+    <text x="109" y="340" text-anchor="middle" fill="#78350f">ครูผู้สอน</text>
+  </g>
+
+  <!-- views -->
+  <g font-size="12">
+    <rect x="290" y="62" width="250" height="86" rx="10" fill="#f0fdf4" stroke="#16a34a" stroke-width="2"/>
+    <text x="304" y="84" font-weight="bold" fill="#14532d">👁 v_student_contact</text>
+    <text x="304" y="104" fill="#166534">เฉพาะนักศึกษาที่กำลังศึกษา (กรองแถว)</text>
+    <text x="304" y="122" fill="#166534">เลขบัตร XXXXXXXXX0011 (ปิดบังข้อมูล)</text>
+    <text x="304" y="140" fill="#166534">ไม่มี gpa (ซ่อนคอลัมน์)</text>
+    <rect x="290" y="172" width="250" height="86" rx="10" fill="#f0fdf4" stroke="#16a34a" stroke-width="2"/>
+    <text x="304" y="194" font-weight="bold" fill="#14532d">👁 v_grade_report</text>
+    <text x="304" y="214" fill="#166534">รหัส ชื่อ วิชา เกรด เท่านั้น</text>
+    <text x="304" y="232" fill="#166534">ไม่มีเบอร์โทร / เลขบัตร</text>
+    <text x="304" y="250" fill="#166534">อ่านอย่างเดียว</text>
+    <rect x="290" y="282" width="250" height="86" rx="10" fill="#f0fdf4" stroke="#16a34a" stroke-width="2"/>
+    <text x="304" y="304" font-weight="bold" fill="#14532d">👁 v_it_students</text>
+    <text x="304" y="324" fill="#166534">เฉพาะแผนกของตนเอง (dept_id = 1)</text>
+    <text x="304" y="342" fill="#166534">แก้ไขได้ แต่ WITH CHECK OPTION</text>
+    <text x="304" y="360" fill="#166534">กันการย้ายข้อมูลออกนอกขอบเขต</text>
+  </g>
+  <g stroke="#16a34a" stroke-width="2.5">
+    <line x1="196" y1="105" x2="286" y2="105" marker-end="url(#g)"/>
+    <line x1="196" y1="215" x2="286" y2="215" marker-end="url(#g)"/>
+    <line x1="196" y1="325" x2="286" y2="325" marker-end="url(#g)"/>
+  </g>
+  <text x="241" y="124" text-anchor="middle" font-size="11" fill="#15803d">GRANT</text>
+
+  <!-- base tables -->
+  <rect x="640" y="110" width="196" height="200" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+  <text x="738" y="136" text-anchor="middle" font-size="14" font-weight="bold" fill="#1e3a8a">🔒 ตารางจริง</text>
+  <g font-size="12" fill="#1e3a8a">
+    <text x="656" y="164">▦ students</text>
+    <text x="656" y="186">▦ enrollments</text>
+    <text x="656" y="208">▦ teachers (salary)</text>
+  </g>
+  <text x="738" y="244" text-anchor="middle" font-size="11.5" fill="#334155">View เข้าถึงด้วยสิทธิ์</text>
+  <text x="738" y="262" text-anchor="middle" font-size="11.5" fill="#334155">ของผู้สร้าง (DEFINER)</text>
+  <text x="738" y="290" text-anchor="middle" font-size="11.5" fill="#334155">ผู้ใช้ไม่ต้องมีสิทธิ์ตารางนี้</text>
+  <g stroke="#475569" stroke-width="1.5" stroke-dasharray="4 3" fill="none">
+    <path d="M542,105 L636,150"/><path d="M542,215 L636,210"/><path d="M542,325 L636,270"/>
+  </g>
+  <!-- denied -->
+  <path d="M196,74 C400,66 620,64 700,104" stroke="#dc2626" stroke-width="2.5" fill="none" stroke-dasharray="7 4" marker-end="url(#r)"/>
+  <text x="448" y="57" text-anchor="middle" font-size="12" font-weight="bold" fill="#dc2626">✖ SELECT * FROM students → permission denied (ไม่ได้ GRANT ตารางจริง)</text>
+
+  <rect x="24" y="384" width="812" height="44" rx="8" fill="#0f172a"/>
+  <text x="430" y="411" text-anchor="middle" font-size="13" fill="#e2e8f0">หลักการ <tspan fill="#fde68a" font-weight="bold">Least Privilege</tspan>: ให้สิทธิ์น้อยที่สุดเท่าที่จำเป็นต่อหน้าที่ — ซ่อนคอลัมน์ กรองแถว ปิดบังข้อมูล และจำกัดการแก้ไขด้วย View</text>
+</svg>

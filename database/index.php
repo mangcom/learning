@@ -80,7 +80,7 @@ $active_nav = "database"; // เปิดสถานะเมนูที่ว
                             <span class="unit-badge" style="background:#f1f5f9; padding:3px 10px; border-radius:15px; font-size:0.8rem; font-weight:700;">หน่วยที่ 3</span>
                             <span style="font-size:0.8rem; color:#64748b; margin-left:10px; font-weight:600;">สัปดาห์ที่ 4 (5 ชม.)</span>
                             <h4 style="margin:8px 0 5px 0; color:#0f172a;">การจัดการมุมมองข้อมูลด้วย View</h4>
-                            <p style="font-size:0.85rem; color:#475569; margin:0;">การสร้าง การแก้ไข และการประยุกต์ใช้ View เพื่อความมั่นคงปลอดภัยและความสะดวกในการเข้าถึงข้อมูล</p>
+                            <p style="font-size:0.85rem; color:#475569; margin:0;">ความหมาย ไวยากรณ์ การสร้าง แก้ไข ลบ Updatable View, WITH CHECK OPTION, Materialized View และการใช้ View กับ GRANT เพื่อความมั่นคงปลอดภัย พร้อม Run SQL ในหน้าเรียน 20 ตัวอย่าง เปรียบเทียบ 9 ระบบฐานข้อมูล และ Lab ผู้ใช้จริงด้วย Docker</p>
                         </div>
                         <a href="unit3.php" class="btn-enter-unit" style="width:auto; white-space:nowrap; margin-left:20px;">ดูเนื้อหา ➔</a>
                     </div>
