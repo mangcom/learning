@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="640" viewBox="0 0 860 640" font-family="Tahoma, 'Leelawadee UI', 'Noto Sans Thai', Sarabun, sans-serif">
+  <rect width="860" height="640" rx="12" fill="#ffffff"/>
+  <text x="430" y="32" text-anchor="middle" font-size="18" font-weight="bold" fill="#0f172a">วิวัฒนาการของ Storage Engine: จากอดีต ปัจจุบัน สู่อนาคต</text>
+  <line x1="150" y1="56" x2="150" y2="620" stroke="#cbd5e1" stroke-width="4"/>
+
+  <!-- era 1 -->
+  <circle cx="150" cy="78" r="9" fill="#94a3b8"/>
+  <text x="130" y="76" text-anchor="end" font-size="13" font-weight="bold" fill="#475569">1960–1990</text>
+  <text x="130" y="94" text-anchor="end" font-size="11.5" fill="#64748b">ยุคบุกเบิก</text>
+  <rect x="172" y="58" width="668" height="78" rx="8" fill="#f8fafc" stroke="#e2e8f0"/>
+  <g font-size="12.5" fill="#334155">
+    <text x="186" y="80">• IBM พัฒนา ISAM (เข้าถึงไฟล์แบบมีดัชนี) ต้นแบบของ MyISAM ในเวลาต่อมา</text>
+    <text x="186" y="101">• 1970–72: E.F. Codd เสนอ Relational Model และ Bayer &amp; McCreight เสนอโครงสร้าง B-Tree</text>
+    <text x="186" y="122">• 1986: โครงการ POSTGRES (มหาวิทยาลัย UC Berkeley) ต้นกำเนิด PostgreSQL และแนวคิด MVCC</text>
+  </g>
+
+  <!-- era 2 -->
+  <circle cx="150" cy="170" r="9" fill="#64748b"/>
+  <text x="130" y="168" text-anchor="end" font-size="13" font-weight="bold" fill="#475569">1995–2008</text>
+  <text x="130" y="186" text-anchor="end" font-size="11.5" fill="#64748b">ยุค Open Source</text>
+  <rect x="172" y="150" width="668" height="100" rx="8" fill="#f8fafc" stroke="#e2e8f0"/>
+  <g font-size="12.5" fill="#334155">
+    <text x="186" y="172">• 1995–2000: MySQL ใช้ ISAM แล้วเปลี่ยนเป็น MyISAM เร็วแต่ไม่มี Transaction (เว็บยุคแรกนิยมมาก)</text>
+    <text x="186" y="193">• Innobase พัฒนา InnoDB ที่รองรับ Transaction และ Row Lock ให้ MySQL (Oracle ซื้อกิจการปี 2005)</text>
+    <text x="186" y="214">• 1996: PostgreSQL เปิดเป็น Open Source  •  2000: SQLite ฐานข้อมูลไฟล์เดียวที่อยู่ในมือถือทุกเครื่อง</text>
+    <text x="186" y="235">• 2005–2006: งานวิจัย C-Store (Columnar) และ Google Bigtable (LSM-Tree) วางรากฐานยุคถัดไป</text>
+  </g>
+
+  <!-- era 3 -->
+  <circle cx="150" cy="284" r="9" fill="#2563eb"/>
+  <text x="130" y="282" text-anchor="end" font-size="13" font-weight="bold" fill="#1e3a8a">2009–2016</text>
+  <text x="130" y="300" text-anchor="end" font-size="11.5" fill="#2563eb">ยุค NoSQL / Big Data</text>
+  <rect x="172" y="264" width="668" height="120" rx="8" fill="#eff6ff" stroke="#bfdbfe"/>
+  <g font-size="12.5" fill="#1e293b">
+    <text x="186" y="286">• 2009: เกิด MongoDB (เริ่มด้วย MMAPv1) และ Redis (In-Memory)  •  MariaDB แยกจาก MySQL พร้อม Aria</text>
+    <text x="186" y="307">• 2010: MySQL 5.5 เปลี่ยน Engine เริ่มต้นเป็น InnoDB — MyISAM เริ่มกลายเป็นเทคโนโลยีเก่า</text>
+    <text x="186" y="328">• 2012–2014: Firebase, RocksDB (Facebook), SQL Server Columnstore และ In-Memory OLTP</text>
+    <text x="186" y="349">• 2015: MongoDB ใช้ WiredTiger เป็นค่าเริ่มต้น (บีบอัดข้อมูล + Document Lock)</text>
+    <text x="186" y="370">• 2016: ClickHouse เปิดเป็น Open Source และ MyRocks นำ LSM-Tree มาใช้กับ MySQL</text>
+  </g>
+
+  <!-- era 4 -->
+  <circle cx="150" cy="418" r="9" fill="#16a34a"/>
+  <text x="130" y="416" text-anchor="end" font-size="13" font-weight="bold" fill="#14532d">2017–2026</text>
+  <text x="130" y="434" text-anchor="end" font-size="11.5" fill="#16a34a">ยุคคลาวด์ (ปัจจุบัน)</text>
+  <rect x="172" y="398" width="668" height="120" rx="8" fill="#f0fdf4" stroke="#bbf7d0"/>
+  <g font-size="12.5" fill="#1e293b">
+    <text x="186" y="420">• Cloud Firestore (บนโครงสร้าง Spanner ของ Google), Amazon Aurora, Neon แยก Compute ออกจาก Storage</text>
+    <text x="186" y="441">• 2019: PostgreSQL 12 เปิดให้เสียบ Table Access Method ใหม่ได้  •  MongoDB 4.2 ยกเลิก MMAPv1</text>
+    <text x="186" y="462">• 2024: Redis เปลี่ยนสัญญาอนุญาต ชุมชนแยกโครงการเป็น Valkey  •  MySQL 8.4 LTS</text>
+    <text x="186" y="483">• 2025: PostgreSQL 18 อ่านดิสก์แบบ Asynchronous I/O  •  SQL Server 2025 รองรับ Vector</text>
+    <text x="186" y="504">• ทุกค่ายเพิ่มการค้นหาแบบ Vector สำหรับงาน AI เช่น pgvector, MongoDB Vector Search</text>
+  </g>
+
+  <!-- era 5 -->
+  <circle cx="150" cy="552" r="9" fill="#7c3aed"/>
+  <text x="130" y="550" text-anchor="end" font-size="13" font-weight="bold" fill="#5b21b6">อนาคต</text>
+  <text x="130" y="568" text-anchor="end" font-size="11.5" fill="#7c3aed">แนวโน้มที่กำลังมา</text>
+  <rect x="172" y="532" width="668" height="92" rx="8" fill="#f5f3ff" stroke="#ddd6fe" stroke-dasharray="6 4"/>
+  <g font-size="12.5" fill="#1e293b">
+    <text x="186" y="554">• Storage บน Object Storage (S3) + ตารางแบบเปิด Apache Iceberg / Parquet ใช้ร่วมกันได้หลายเครื่องมือ</text>
+    <text x="186" y="575">• ฐานข้อมูล Serverless ที่ขยาย/ย่อตัวอัตโนมัติ และ HTAP (ทำธุรกรรม + วิเคราะห์ในระบบเดียว)</text>
+    <text x="186" y="596">• หน่วยความจำแบบใหม่ (CXL, NVMe เร็วขึ้น) และ AI ช่วยปรับแต่ง/เลือกดัชนีให้อัตโนมัติ</text>
+    <text x="186" y="615" font-size="11" fill="#6d28d9">(เป็นแนวโน้มจากงานวิจัยและผลิตภัณฑ์ที่เริ่มมีแล้ว ยังไม่ใช่มาตรฐานของทุกระบบ)</text>
+  </g>
+</svg>

@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="562" viewBox="0 0 860 562" font-family="Tahoma, 'Leelawadee UI', 'Noto Sans Thai', Sarabun, sans-serif">
+  <rect width="860" height="562" rx="12" fill="#ffffff"/>
+  <text x="430" y="32" text-anchor="middle" font-size="18" font-weight="bold" fill="#0f172a">ผลจากห้องปฏิบัติการ: ข้อมูลชุดเดียวกัน 200,000 แถว ใช้พื้นที่ต่างกันเท่าไร</text>
+  <text x="430" y="54" text-anchor="middle" font-size="12" fill="#64748b">ขนาดข้อมูล (ไม่รวมดัชนี) หน่วย MB ที่ฐานข้อมูลรายงาน — วัดจริงด้วย Docker เมื่อพฤศจิกายน 2569</text>
+  <text x="238" y="96" text-anchor="end" font-size="13" fill="#1e293b">MySQL MEMORY (อยู่ใน RAM)</text>
+  <rect x="250" y="81" width="506.7" height="22" rx="4" fill="#dc2626"/>
+  <text x="764.7" y="97" font-size="12.5" font-weight="bold" fill="#0f172a">87.70 MB</text>
+  <text x="238" y="130" text-anchor="end" font-size="13" fill="#1e293b">MongoDB ไม่บีบอัด (none)</text>
+  <rect x="250" y="115" width="184.3" height="22" rx="4" fill="#15803d"/>
+  <text x="442.3" y="131" font-size="12.5" font-weight="bold" fill="#0f172a">31.89 MB</text>
+  <text x="238" y="164" text-anchor="end" font-size="13" fill="#1e293b">PostgreSQL heap</text>
+  <rect x="250" y="149" width="156.0" height="22" rx="4" fill="#0891b2"/>
+  <text x="414.0" y="165" font-size="12.5" font-weight="bold" fill="#0f172a">27.00 MB</text>
+  <text x="238" y="198" text-anchor="end" font-size="13" fill="#1e293b">MySQL InnoDB</text>
+  <rect x="250" y="183" width="153.4" height="22" rx="4" fill="#2563eb"/>
+  <text x="411.4" y="199" font-size="12.5" font-weight="bold" fill="#0f172a">26.55 MB</text>
+  <text x="238" y="232" text-anchor="end" font-size="13" fill="#1e293b">MariaDB Aria</text>
+  <rect x="250" y="217" width="139.0" height="22" rx="4" fill="#64748b"/>
+  <text x="397.0" y="233" font-size="12.5" font-weight="bold" fill="#0f172a">24.05 MB</text>
+  <text x="238" y="266" text-anchor="end" font-size="13" fill="#1e293b">MySQL CSV (ไฟล์ข้อความ)</text>
+  <rect x="250" y="251" width="127.1" height="22" rx="4" fill="#64748b"/>
+  <text x="385.1" y="267" font-size="12.5" font-weight="bold" fill="#0f172a">22.00 MB</text>
+  <text x="238" y="300" text-anchor="end" font-size="13" fill="#1e293b">MySQL MyISAM</text>
+  <rect x="250" y="285" width="123.4" height="22" rx="4" fill="#64748b"/>
+  <text x="381.4" y="301" font-size="12.5" font-weight="bold" fill="#0f172a">21.35 MB</text>
+  <text x="238" y="334" text-anchor="end" font-size="13" fill="#1e293b">MongoDB snappy (ค่าเริ่มต้น)</text>
+  <rect x="250" y="319" width="31.8" height="22" rx="4" fill="#15803d"/>
+  <text x="289.8" y="335" font-size="12.5" font-weight="bold" fill="#0f172a">5.50 MB</text>
+  <text x="238" y="368" text-anchor="end" font-size="13" fill="#1e293b">MariaDB MyRocks</text>
+  <rect x="250" y="353" width="28.9" height="22" rx="4" fill="#7c3aed"/>
+  <text x="286.9" y="369" font-size="12.5" font-weight="bold" fill="#0f172a">5.01 MB</text>
+  <text x="238" y="402" text-anchor="end" font-size="13" fill="#1e293b">MongoDB zstd</text>
+  <rect x="250" y="387" width="12.8" height="22" rx="4" fill="#15803d"/>
+  <text x="270.8" y="403" font-size="12.5" font-weight="bold" fill="#0f172a">2.22 MB</text>
+  <text x="238" y="436" text-anchor="end" font-size="13" fill="#1e293b">MySQL ARCHIVE</text>
+  <rect x="250" y="421" width="10.5" height="22" rx="4" fill="#ca8a04"/>
+  <text x="268.5" y="437" font-size="12.5" font-weight="bold" fill="#0f172a">1.82 MB</text>
+  <rect x="30" y="472" width="14" height="14" rx="3" fill="#2563eb"/><text x="50" y="484" font-size="11.5" fill="#334155">B+Tree แบบ Clustered (InnoDB)</text>
+  <rect x="305" y="472" width="14" height="14" rx="3" fill="#0891b2"/><text x="325" y="484" font-size="11.5" fill="#334155">Heap + MVCC (PostgreSQL)</text>
+  <rect x="580" y="472" width="14" height="14" rx="3" fill="#64748b"/><text x="600" y="484" font-size="11.5" fill="#334155">ไม่มี Transaction (MyISAM, Aria, CSV)</text>
+  <rect x="30" y="492" width="14" height="14" rx="3" fill="#7c3aed"/><text x="50" y="504" font-size="11.5" fill="#334155">LSM-Tree (MyRocks)</text>
+  <rect x="305" y="492" width="14" height="14" rx="3" fill="#15803d"/><text x="325" y="504" font-size="11.5" fill="#334155">WiredTiger (MongoDB)</text>
+  <rect x="580" y="492" width="14" height="14" rx="3" fill="#ca8a04"/><text x="600" y="504" font-size="11.5" fill="#334155">บีบอัด zlib (ARCHIVE)</text>
+  <rect x="30" y="512" width="14" height="14" rx="3" fill="#dc2626"/><text x="50" y="524" font-size="11.5" fill="#334155">In-Memory (MEMORY)</text>
+  <text x="30" y="550" font-size="11.5" fill="#64748b">ข้อสังเกต: Engine ที่บีบอัดข้อมูล (MyRocks, WiredTiger, ARCHIVE) เล็กกว่าแบบไม่บีบอัด 5–15 เท่า ส่วน MEMORY ใหญ่ที่สุดเพราะเก็บ VARCHAR เต็มความยาว</text>
+</svg>
