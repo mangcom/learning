@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="520" viewBox="0 0 860 520" font-family="Tahoma, 'Leelawadee UI', 'Noto Sans Thai', Sarabun, sans-serif">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker>
+    <marker id="g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#16a34a"/></marker>
+    <marker id="r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#dc2626"/></marker>
+    <marker id="b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#2563eb"/></marker>
+    <marker id="o" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#ea580c"/></marker>
+  </defs>
+  <rect width="860" height="520" rx="12" fill="#ffffff"/>
+  <text x="430" y="32" text-anchor="middle" font-size="18" font-weight="bold" fill="#0f172a">Vector Search, Hybrid Search และ RAG</text>
+  <rect x="20" y="50" width="400" height="250" rx="10" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5"/>
+  <text x="36" y="74" font-size="12.5" font-weight="bold" fill="#0f172a">Embedding: ข้อความที่ความหมายใกล้กัน อยู่ใกล้กัน</text>
+  <line x1="50" y1="280" x2="400" y2="280" stroke="#94a3b8" stroke-width="1"/><line x1="50" y1="280" x2="50" y2="90" stroke="#94a3b8" stroke-width="1"/>
+  <circle cx="154" cy="130" r="5" fill="#2563eb"/>
+  <text x="162.0" y="134.0" font-size="10.5" fill="#2563eb">ค่าธรรมเนียม</text>
+  <circle cx="100" cy="148" r="5" fill="#2563eb"/>
+  <text x="107.99096201331824" y="151.786920884031" font-size="10.5" fill="#2563eb">ทุนการศึกษา</text>
+  <circle cx="110" cy="109" r="5" fill="#2563eb"/>
+  <text x="117.55068242073374" y="113.06475437443065" font-size="10.5" fill="#2563eb">พักการเรียน</text>
+  <circle cx="334" cy="140" r="5" fill="#16a34a"/>
+  <text x="342.0" y="144.0" font-size="10.5" fill="#16a34a">การสอบ</text>
+  <circle cx="280" cy="158" r="5" fill="#16a34a"/>
+  <text x="287.99096201331827" y="161.786920884031" font-size="10.5" fill="#16a34a">ลาป่วย</text>
+  <circle cx="184" cy="240" r="5" fill="#ea580c"/>
+  <text x="192.0" y="244.0" font-size="10.5" fill="#ea580c">Wi-Fi</text>
+  <circle cx="130" cy="258" r="5" fill="#ea580c"/>
+  <text x="137.99096201331824" y="261.78692088403096" font-size="10.5" fill="#ea580c">รหัสผ่าน</text>
+  <circle cx="354" cy="238" r="5" fill="#9333ea"/>
+  <text x="362.0" y="242.0" font-size="10.5" fill="#9333ea">ห้องสมุด</text>
+  <circle cx="262" cy="118" r="7" fill="#fff" stroke="#dc2626" stroke-width="3"/>
+  <text x="190" y="104" font-size="11" font-weight="bold" fill="#dc2626">คำถาม: "ไม่สบายวันสอบ"</text>
+  <line x1="268" y1="124" x2="294" y2="138" stroke="#dc2626" stroke-width="1.5" stroke-dasharray="3 2"/>
+  <rect x="440" y="50" width="400" height="250" rx="10" fill="#fff" stroke="#e2e8f0" stroke-width="1.5"/>
+  <text x="456" y="74" font-size="12.5" font-weight="bold" fill="#0f172a">ข้อความ → โมเดล → เวกเตอร์ 384 มิติ</text>
+  <rect x="456" y="90" width="368" height="34" rx="6" fill="#fdf2f8" stroke="#db2777" stroke-width="1.5"/>
+  <text x="640" y="112" text-anchor="middle" font-size="11" font-family="Consolas, 'Courier New', monospace" fill="#831843">"การสอบและการขาดสอบ ..." → [0.18, -0.05, 0.31, ...]</text>
+  <text x="456" y="150" font-size="12" font-weight="bold" fill="#0f172a">วัดความใกล้ (pgvector)</text>
+  <text x="466" y="174" font-size="12" font-weight="bold" font-family="Consolas, 'Courier New', monospace" fill="#db2777">&lt;=&gt;</text>
+  <text x="506" y="174" font-size="11" fill="#334155">Cosine Distance: ทิศทางต่างกันแค่ไหน (นิยมใช้กับข้อความ)</text>
+  <text x="466" y="196" font-size="12" font-weight="bold" font-family="Consolas, 'Courier New', monospace" fill="#db2777">&lt;-&gt;</text>
+  <text x="506" y="196" font-size="11" fill="#334155">Euclidean (L2): ระยะทางตรง</text>
+  <text x="466" y="218" font-size="12" font-weight="bold" font-family="Consolas, 'Courier New', monospace" fill="#db2777">&lt;#&gt;</text>
+  <text x="506" y="218" font-size="11" fill="#334155">Inner Product (ติดลบ): ผลคูณภายใน</text>
+  <text x="456" y="252" font-size="11.5" font-weight="bold" fill="#0f172a">Index แบบ HNSW / IVFFlat ค้นหาโดยประมาณ (ANN)</text>
+  <text x="456" y="272" font-size="11" fill="#475569">เร็วมากกับข้อมูลหลายล้านแถว แต่อาจพลาดบางผลลัพธ์</text>
+  <rect x="20" y="318" width="820" height="186" rx="10" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5"/>
+  <text x="36" y="342" font-size="12.5" font-weight="bold" fill="#0f172a">Hybrid Search + RAG (Retrieval-Augmented Generation)</text>
+  <rect x="36" y="360" width="120" height="64" rx="8" fill="#fff" stroke="#475569" stroke-width="1.5"/>
+  <text x="96.0" y="384" text-anchor="middle" font-size="13" font-weight="bold" fill="#0f172a">คำถาม</text>
+  <text x="96.0" y="406" text-anchor="middle" font-size="11" fill="#0f172a">ภาษาธรรมชาติ</text>
+  <rect x="196" y="352" width="190" height="40" rx="8" fill="#fefce8" stroke="#ca8a04" stroke-width="1.5"/>
+  <text x="291.0" y="376" text-anchor="middle" font-size="13" font-weight="bold" fill="#713f12">Keyword: ตัดคำ → Full-Text</text>
+  <rect x="196" y="400" width="190" height="40" rx="8" fill="#fdf2f8" stroke="#db2777" stroke-width="1.5"/>
+  <text x="291.0" y="424" text-anchor="middle" font-size="13" font-weight="bold" fill="#831843">Vector: Embed → HNSW</text>
+  <rect x="426" y="360" width="130" height="64" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="491.0" y="384" text-anchor="middle" font-size="13" font-weight="bold" fill="#1e3a8a">รวมอันดับ (RRF)</text>
+  <text x="491.0" y="406" text-anchor="middle" font-size="11" fill="#1e3a8a">1/(60+rank)</text>
+  <rect x="596" y="360" width="110" height="64" rx="8" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.5"/>
+  <text x="651.0" y="384" text-anchor="middle" font-size="13" font-weight="bold" fill="#14532d">Prompt</text>
+  <text x="651.0" y="406" text-anchor="middle" font-size="11" fill="#14532d">คำถาม + เอกสาร</text>
+  <rect x="736" y="360" width="90" height="64" rx="8" fill="#faf5ff" stroke="#9333ea" stroke-width="1.5"/>
+  <text x="781.0" y="384" text-anchor="middle" font-size="13" font-weight="bold" fill="#581c87">LLM</text>
+  <text x="781.0" y="406" text-anchor="middle" font-size="10.5" fill="#581c87">ตอบพร้อมอ้างอิง</text>
+  <line x1="158" y1="380" x2="192" y2="372" stroke="#475569" stroke-width="2" marker-end="url(#a)"/>
+  <line x1="158" y1="404" x2="192" y2="420" stroke="#475569" stroke-width="2" marker-end="url(#a)"/>
+  <line x1="388" y1="372" x2="422" y2="384" stroke="#475569" stroke-width="2" marker-end="url(#a)"/>
+  <line x1="388" y1="420" x2="422" y2="404" stroke="#475569" stroke-width="2" marker-end="url(#a)"/>
+  <line x1="558" y1="392" x2="592" y2="392" stroke="#475569" stroke-width="2" marker-end="url(#a)"/>
+  <line x1="708" y1="392" x2="732" y2="392" stroke="#475569" stroke-width="2" marker-end="url(#a)"/>
+  <text x="36" y="460" font-size="11.5" fill="#334155">Keyword แม่นกับรหัสและชื่อเฉพาะ (DB301) · Vector เข้าใจคำต่างแต่ความหมายเดียวกัน (ไม่สบาย = ป่วย)</text>
+  <text x="36" y="482" font-size="11.5" fill="#334155">Hybrid รวมจุดแข็งทั้งสอง · RAG ให้ LLM ตอบจากข้อมูลของเราเอง ลดการแต่งคำตอบ (Hallucination)</text>
+</svg>

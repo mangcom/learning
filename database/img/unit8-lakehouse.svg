@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="540" viewBox="0 0 860 540" font-family="Tahoma, 'Leelawadee UI', 'Noto Sans Thai', Sarabun, sans-serif">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker>
+    <marker id="g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#16a34a"/></marker>
+    <marker id="r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#dc2626"/></marker>
+    <marker id="b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#2563eb"/></marker>
+    <marker id="o" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#ea580c"/></marker>
+  </defs>
+  <rect width="860" height="540" rx="12" fill="#ffffff"/>
+  <text x="430" y="32" text-anchor="middle" font-size="18" font-weight="bold" fill="#0f172a">OLTP, Data Warehouse, Data Lake, Lakehouse และ HTAP</text>
+  <rect x="20" y="50" width="200" height="196" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="120" y="74" text-anchor="middle" font-size="13" font-weight="bold" fill="#1e3a8a">OLTP (Row Store)</text>
+  <rect x="40" y="90" width="36" height="20" rx="3" fill="#bfdbfe" stroke="#fff" stroke-width="1"/>
+  <rect x="80" y="90" width="36" height="20" rx="3" fill="#bbf7d0" stroke="#fff" stroke-width="1"/>
+  <rect x="120" y="90" width="36" height="20" rx="3" fill="#fde68a" stroke="#fff" stroke-width="1"/>
+  <rect x="160" y="90" width="36" height="20" rx="3" fill="#fbcfe8" stroke="#fff" stroke-width="1"/>
+  <rect x="40" y="116" width="36" height="20" rx="3" fill="#bfdbfe" stroke="#fff" stroke-width="1"/>
+  <rect x="80" y="116" width="36" height="20" rx="3" fill="#bbf7d0" stroke="#fff" stroke-width="1"/>
+  <rect x="120" y="116" width="36" height="20" rx="3" fill="#fde68a" stroke="#fff" stroke-width="1"/>
+  <rect x="160" y="116" width="36" height="20" rx="3" fill="#fbcfe8" stroke="#fff" stroke-width="1"/>
+  <rect x="40" y="142" width="36" height="20" rx="3" fill="#bfdbfe" stroke="#fff" stroke-width="1"/>
+  <rect x="80" y="142" width="36" height="20" rx="3" fill="#bbf7d0" stroke="#fff" stroke-width="1"/>
+  <rect x="120" y="142" width="36" height="20" rx="3" fill="#fde68a" stroke="#fff" stroke-width="1"/>
+  <rect x="160" y="142" width="36" height="20" rx="3" fill="#fbcfe8" stroke="#fff" stroke-width="1"/>
+  <rect x="40" y="168" width="36" height="20" rx="3" fill="#bfdbfe" stroke="#fff" stroke-width="1"/>
+  <rect x="80" y="168" width="36" height="20" rx="3" fill="#bbf7d0" stroke="#fff" stroke-width="1"/>
+  <rect x="120" y="168" width="36" height="20" rx="3" fill="#fde68a" stroke="#fff" stroke-width="1"/>
+  <rect x="160" y="168" width="36" height="20" rx="3" fill="#fbcfe8" stroke="#fff" stroke-width="1"/>
+  <text x="120" y="210" text-anchor="middle" font-size="11" fill="#1e3a8a">เก็บทีละแถว: อ่าน/เขียน 1 แถวเร็ว</text>
+  <text x="120" y="230" text-anchor="middle" font-size="11" font-weight="bold" fill="#1e3a8a">PostgreSQL, MySQL</text>
+  <rect x="240" y="50" width="200" height="196" rx="10" fill="#fff7ed" stroke="#ea580c" stroke-width="1.5"/>
+  <text x="340" y="74" text-anchor="middle" font-size="13" font-weight="bold" fill="#9a3412">OLAP (Column Store)</text>
+  <rect x="260" y="90" width="36" height="20" rx="3" fill="#bfdbfe" stroke="#fff" stroke-width="1"/>
+  <rect x="260" y="116" width="36" height="20" rx="3" fill="#bfdbfe" stroke="#fff" stroke-width="1"/>
+  <rect x="260" y="142" width="36" height="20" rx="3" fill="#bfdbfe" stroke="#fff" stroke-width="1"/>
+  <rect x="260" y="168" width="36" height="20" rx="3" fill="#bfdbfe" stroke="#fff" stroke-width="1"/>
+  <rect x="258" y="88" width="40" height="104" rx="4" fill="none" stroke="#ea580c" stroke-width="1.5"/>
+  <rect x="300" y="90" width="36" height="20" rx="3" fill="#bbf7d0" stroke="#fff" stroke-width="1"/>
+  <rect x="300" y="116" width="36" height="20" rx="3" fill="#bbf7d0" stroke="#fff" stroke-width="1"/>
+  <rect x="300" y="142" width="36" height="20" rx="3" fill="#bbf7d0" stroke="#fff" stroke-width="1"/>
+  <rect x="300" y="168" width="36" height="20" rx="3" fill="#bbf7d0" stroke="#fff" stroke-width="1"/>
+  <rect x="298" y="88" width="40" height="104" rx="4" fill="none" stroke="#ea580c" stroke-width="1.5"/>
+  <rect x="340" y="90" width="36" height="20" rx="3" fill="#fde68a" stroke="#fff" stroke-width="1"/>
+  <rect x="340" y="116" width="36" height="20" rx="3" fill="#fde68a" stroke="#fff" stroke-width="1"/>
+  <rect x="340" y="142" width="36" height="20" rx="3" fill="#fde68a" stroke="#fff" stroke-width="1"/>
+  <rect x="340" y="168" width="36" height="20" rx="3" fill="#fde68a" stroke="#fff" stroke-width="1"/>
+  <rect x="338" y="88" width="40" height="104" rx="4" fill="none" stroke="#ea580c" stroke-width="1.5"/>
+  <rect x="380" y="90" width="36" height="20" rx="3" fill="#fbcfe8" stroke="#fff" stroke-width="1"/>
+  <rect x="380" y="116" width="36" height="20" rx="3" fill="#fbcfe8" stroke="#fff" stroke-width="1"/>
+  <rect x="380" y="142" width="36" height="20" rx="3" fill="#fbcfe8" stroke="#fff" stroke-width="1"/>
+  <rect x="380" y="168" width="36" height="20" rx="3" fill="#fbcfe8" stroke="#fff" stroke-width="1"/>
+  <rect x="378" y="88" width="40" height="104" rx="4" fill="none" stroke="#ea580c" stroke-width="1.5"/>
+  <text x="340" y="210" text-anchor="middle" font-size="11" fill="#9a3412">เก็บทีละคอลัมน์ + บีบอัด</text>
+  <text x="340" y="230" text-anchor="middle" font-size="11" font-weight="bold" fill="#9a3412">สรุปผลหลายล้านแถวเร็ว</text>
+  <rect x="460" y="50" width="380" height="196" rx="10" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5"/>
+  <text x="476" y="74" font-size="12.5" font-weight="bold" fill="#0f172a">ผลจริงจากปฏิบัติการ (access_log 500,000 แถว)</text>
+  <text x="476" y="96" font-size="11.5" font-weight="bold" fill="#0f172a">CSV (ทีละแถว)</text>
+  <rect x="476" y="104" width="300.3" height="18" rx="4" fill="#2563eb" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="784.3" y="118" font-size="11" font-weight="bold" font-family="Consolas, 'Courier New', monospace" fill="#2563eb">23.1 MiB</text>
+  <text x="476" y="142" font-size="11.5" font-weight="bold" fill="#0f172a">Parquet (ทีละคอลัมน์)</text>
+  <rect x="476" y="150" width="68.89999999999999" height="18" rx="4" fill="#ea580c" stroke="#ea580c" stroke-width="1.5"/>
+  <text x="552.9" y="164" font-size="11" font-weight="bold" font-family="Consolas, 'Courier New', monospace" fill="#ea580c">5.3 MiB</text>
+  <text x="476" y="206" font-size="11.5" fill="#334155">นับ /payment: CSV 274 ms · Parquet 16 ms</text>
+  <text x="476" y="228" font-size="11.5" fill="#334155">กรองเดือนเดียว: อ่าน 1 จาก 6 ไฟล์ (Partition Pruning)</text>
+  <rect x="20" y="266" width="196" height="196" rx="8" fill="#faf5ff" stroke="#9333ea" stroke-width="1.5"/>
+  <text x="118" y="290" text-anchor="middle" font-size="13" font-weight="bold" fill="#581c87">Data Warehouse</text>
+  <text x="118" y="316" text-anchor="middle" font-size="11.5" fill="#581c87">ข้อมูลผ่าน ETL แล้ว</text>
+  <text x="118" y="336" text-anchor="middle" font-size="11.5" fill="#581c87">Schema-on-Write</text>
+  <text x="118" y="356" text-anchor="middle" font-size="11.5" fill="#581c87">SQL เร็ว ราคาสูง</text>
+  <text x="118" y="418" text-anchor="middle" font-size="11" font-weight="bold" fill="#0f172a">Snowflake BigQuery</text>
+  <text x="118" y="438" text-anchor="middle" font-size="11" font-weight="bold" fill="#0f172a">Redshift</text>
+  <rect x="228" y="266" width="196" height="196" rx="8" fill="#f0f9ff" stroke="#0284c7" stroke-width="1.5"/>
+  <text x="326" y="290" text-anchor="middle" font-size="13" font-weight="bold" fill="#0c4a6e">Data Lake</text>
+  <text x="326" y="316" text-anchor="middle" font-size="11.5" fill="#0c4a6e">ไฟล์ดิบทุกรูปแบบ</text>
+  <text x="326" y="336" text-anchor="middle" font-size="11.5" fill="#0c4a6e">Schema-on-Read</text>
+  <text x="326" y="356" text-anchor="middle" font-size="11.5" fill="#0c4a6e">ถูกแต่ไม่มี Transaction</text>
+  <text x="326" y="418" text-anchor="middle" font-size="11" font-weight="bold" fill="#0f172a">S3 + CSV/JSON/Parquet</text>
+  <text x="326" y="438" text-anchor="middle" font-size="11" font-weight="bold" fill="#0f172a"></text>
+  <rect x="436" y="266" width="196" height="196" rx="8" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.5"/>
+  <text x="534" y="290" text-anchor="middle" font-size="13" font-weight="bold" fill="#14532d">Lakehouse</text>
+  <text x="534" y="316" text-anchor="middle" font-size="11.5" fill="#14532d">Object Storage +</text>
+  <text x="534" y="336" text-anchor="middle" font-size="11.5" fill="#14532d">Open Table Format</text>
+  <text x="534" y="356" text-anchor="middle" font-size="11.5" fill="#14532d">ACID, Time Travel</text>
+  <text x="534" y="418" text-anchor="middle" font-size="11" font-weight="bold" fill="#0f172a">Iceberg Delta Hudi</text>
+  <text x="534" y="438" text-anchor="middle" font-size="11" font-weight="bold" fill="#0f172a">DuckLake</text>
+  <rect x="644" y="266" width="196" height="196" rx="8" fill="#fef2f2" stroke="#dc2626" stroke-width="1.5"/>
+  <text x="742" y="290" text-anchor="middle" font-size="13" font-weight="bold" fill="#991b1b">HTAP</text>
+  <text x="742" y="316" text-anchor="middle" font-size="11.5" fill="#991b1b">OLTP + OLAP</text>
+  <text x="742" y="336" text-anchor="middle" font-size="11.5" fill="#991b1b">ในระบบเดียว</text>
+  <text x="742" y="356" text-anchor="middle" font-size="11.5" fill="#991b1b">ข้อมูลสดไม่ต้องรอ ETL</text>
+  <text x="742" y="418" text-anchor="middle" font-size="11" font-weight="bold" fill="#0f172a">TiDB SingleStore</text>
+  <text x="742" y="438" text-anchor="middle" font-size="11" font-weight="bold" fill="#0f172a">AlloyDB</text>
+  <text x="430" y="490" text-anchor="middle" font-size="11.5" fill="#334155">Open Table Format = ไฟล์ Parquet + Metadata (รายชื่อไฟล์, Schema, Snapshot) ทำให้หลายเครื่องมืออ่าน/เขียนตารางเดียวกันได้</text>
+  <text x="430" y="512" text-anchor="middle" font-size="11.5" fill="#334155">เช่น Spark เขียน, Trino / DuckDB / Snowflake อ่าน โดยไม่ต้องคัดลอกข้อมูล และไม่ผูกติดกับผู้ให้บริการรายเดียว</text>
+</svg>

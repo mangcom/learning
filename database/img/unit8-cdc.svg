@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="520" viewBox="0 0 860 520" font-family="Tahoma, 'Leelawadee UI', 'Noto Sans Thai', Sarabun, sans-serif">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker>
+    <marker id="g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#16a34a"/></marker>
+    <marker id="r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#dc2626"/></marker>
+    <marker id="b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#2563eb"/></marker>
+    <marker id="o" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#ea580c"/></marker>
+  </defs>
+  <rect width="860" height="520" rx="12" fill="#ffffff"/>
+  <text x="430" y="32" text-anchor="middle" font-size="18" font-weight="bold" fill="#0f172a">ปัญหา Dual Write และวิธีแก้ด้วย Outbox / CDC + Kafka</text>
+  <rect x="20" y="50" width="260" height="196" rx="10" fill="#fef2f2" stroke="#dc2626" stroke-width="1.5"/>
+  <text x="150" y="74" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#991b1b">✖ Dual Write: โปรแกรมเขียน 2 ที่</text>
+  <text x="36" y="102" font-size="11.5" fill="#7f1d1d">1. INSERT ลงฐานข้อมูล ✔</text>
+  <text x="36" y="124" font-size="11.5" fill="#7f1d1d">2. ส่งเหตุการณ์ไป Kafka</text>
+  <text x="36" y="146" font-size="11.5" fill="#7f1d1d">   → เครือข่ายขาด / โปรแกรมล่ม ✖</text>
+  <text x="36" y="168" font-size="11.5" fill="#7f1d1d"></text>
+  <text x="36" y="190" font-size="11.5" fill="#7f1d1d">ฐานข้อมูลมีข้อมูล แต่ระบบอื่นไม่รู้</text>
+  <text x="36" y="212" font-size="11.5" fill="#7f1d1d">(หรือกลับกัน) ข้อมูลไม่ตรงกันถาวร</text>
+  <rect x="300" y="50" width="260" height="196" rx="10" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.5"/>
+  <text x="430" y="74" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#14532d">✔ Outbox Pattern</text>
+  <text x="316" y="102" font-size="11" font-family="Consolas, 'Courier New', monospace" fill="#14532d">BEGIN;</text>
+  <text x="316" y="124" font-size="11" font-family="Consolas, 'Courier New', monospace" fill="#14532d">  INSERT INTO enrollments ...;</text>
+  <text x="316" y="146" font-size="11" font-family="Consolas, 'Courier New', monospace" fill="#14532d">  INSERT INTO outbox ...;</text>
+  <text x="316" y="168" font-size="11" font-family="Consolas, 'Courier New', monospace" fill="#14532d">COMMIT;  -- สำเร็จหรือล้มเหลวพร้อมกัน</text>
+  <text x="316" y="190" font-size="11" fill="#14532d"></text>
+  <text x="316" y="212" font-size="11" fill="#14532d">ตัวส่งอ่าน outbox แล้วส่งเข้า Kafka</text>
+  <rect x="580" y="50" width="260" height="196" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="710" y="74" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#1e3a8a">✔ CDC (Change Data Capture)</text>
+  <text x="596" y="102" font-size="11.5" fill="#1e3a8a">อ่านการเปลี่ยนแปลงจาก WAL / Binlog</text>
+  <text x="596" y="124" font-size="11.5" fill="#1e3a8a">โดยตรง (Debezium)</text>
+  <text x="596" y="146" font-size="11.5" fill="#1e3a8a"></text>
+  <text x="596" y="168" font-size="11.5" fill="#1e3a8a">โปรแกรมไม่ต้องแก้โค้ด</text>
+  <text x="596" y="190" font-size="11.5" fill="#1e3a8a">ได้ทุก INSERT UPDATE DELETE</text>
+  <text x="596" y="212" font-size="11.5" fill="#1e3a8a">ตามลำดับเดียวกับฐานข้อมูล</text>
+  <rect x="20" y="262" width="820" height="242" rx="10" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5"/>
+  <text x="36" y="286" font-size="12.5" font-weight="bold" fill="#0f172a">Kafka Topic: enrollment-events (3 Partition) — key เดียวกันอยู่ Partition เดียวกันเสมอ จึงรักษาลำดับได้</text>
+  <rect x="36" y="300" width="120" height="60" rx="8" fill="#fff" stroke="#475569" stroke-width="1.5"/>
+  <text x="96" y="326" text-anchor="middle" font-size="12" font-weight="bold" fill="#0f172a">Producer</text>
+  <text x="96" y="346" text-anchor="middle" font-size="10.5" font-family="Consolas, 'Courier New', monospace" fill="#475569">hash(key) % 3</text>
+  <text x="196" y="326" font-size="12" font-weight="bold" font-family="Consolas, 'Courier New', monospace" fill="#0f172a">P0</text>
+  <rect x="224" y="308" width="54" height="28" rx="4" fill="#dbeafe" stroke="#94a3b8" stroke-width="1.5"/>
+  <text x="251" y="320" text-anchor="middle" font-size="9" font-family="Consolas, 'Courier New', monospace" fill="#475569">off 0</text>
+  <text x="251" y="332" text-anchor="middle" font-size="10" font-weight="bold" font-family="Consolas, 'Courier New', monospace" fill="#1e3a8a">6703</text>
+  <rect x="282" y="308" width="54" height="28" rx="4" fill="#dbeafe" stroke="#94a3b8" stroke-width="1.5"/>
+  <text x="309" y="320" text-anchor="middle" font-size="9" font-family="Consolas, 'Courier New', monospace" fill="#475569">off 1</text>
+  <text x="309" y="332" text-anchor="middle" font-size="10" font-weight="bold" font-family="Consolas, 'Courier New', monospace" fill="#1e3a8a">6704</text>
+  <rect x="340" y="308" width="54" height="28" rx="4" fill="#dbeafe" stroke="#94a3b8" stroke-width="1.5"/>
+  <text x="367" y="320" text-anchor="middle" font-size="9" font-family="Consolas, 'Courier New', monospace" fill="#475569">off 2</text>
+  <text x="367" y="332" text-anchor="middle" font-size="10" font-weight="bold" font-family="Consolas, 'Courier New', monospace" fill="#1e3a8a">6704</text>
+  <rect x="398" y="308" width="54" height="28" rx="4" fill="#fff" stroke="#94a3b8" stroke-width="1.5"/>
+  <rect x="456" y="308" width="54" height="28" rx="4" fill="#fff" stroke="#94a3b8" stroke-width="1.5"/>
+  <rect x="514" y="308" width="54" height="28" rx="4" fill="#fff" stroke="#94a3b8" stroke-width="1.5"/>
+  <line x1="158" y1="330" x2="220" y2="322" stroke="#475569" stroke-width="1.2" marker-end="url(#a)"/>
+  <text x="196" y="372" font-size="12" font-weight="bold" font-family="Consolas, 'Courier New', monospace" fill="#0f172a">P1</text>
+  <rect x="224" y="354" width="54" height="28" rx="4" fill="#dbeafe" stroke="#94a3b8" stroke-width="1.5"/>
+  <text x="251" y="366" text-anchor="middle" font-size="9" font-family="Consolas, 'Courier New', monospace" fill="#475569">off 0</text>
+  <text x="251" y="378" text-anchor="middle" font-size="10" font-weight="bold" font-family="Consolas, 'Courier New', monospace" fill="#1e3a8a">6701</text>
+  <rect x="282" y="354" width="54" height="28" rx="4" fill="#dbeafe" stroke="#94a3b8" stroke-width="1.5"/>
+  <text x="309" y="366" text-anchor="middle" font-size="9" font-family="Consolas, 'Courier New', monospace" fill="#475569">off 1</text>
+  <text x="309" y="378" text-anchor="middle" font-size="10" font-weight="bold" font-family="Consolas, 'Courier New', monospace" fill="#1e3a8a">6702</text>
+  <rect x="340" y="354" width="54" height="28" rx="4" fill="#dbeafe" stroke="#94a3b8" stroke-width="1.5"/>
+  <text x="367" y="366" text-anchor="middle" font-size="9" font-family="Consolas, 'Courier New', monospace" fill="#475569">off 2</text>
+  <text x="367" y="378" text-anchor="middle" font-size="10" font-weight="bold" font-family="Consolas, 'Courier New', monospace" fill="#1e3a8a">6701</text>
+  <rect x="398" y="354" width="54" height="28" rx="4" fill="#dbeafe" stroke="#94a3b8" stroke-width="1.5"/>
+  <text x="425" y="366" text-anchor="middle" font-size="9" font-family="Consolas, 'Courier New', monospace" fill="#475569">off 3</text>
+  <text x="425" y="378" text-anchor="middle" font-size="10" font-weight="bold" font-family="Consolas, 'Courier New', monospace" fill="#1e3a8a">6702</text>
+  <rect x="456" y="354" width="54" height="28" rx="4" fill="#dbeafe" stroke="#94a3b8" stroke-width="1.5"/>
+  <text x="483" y="366" text-anchor="middle" font-size="9" font-family="Consolas, 'Courier New', monospace" fill="#475569">off 4</text>
+  <text x="483" y="378" text-anchor="middle" font-size="10" font-weight="bold" font-family="Consolas, 'Courier New', monospace" fill="#1e3a8a">6701</text>
+  <rect x="514" y="354" width="54" height="28" rx="4" fill="#fff" stroke="#94a3b8" stroke-width="1.5"/>
+  <line x1="158" y1="330" x2="220" y2="368" stroke="#475569" stroke-width="1.2" marker-end="url(#a)"/>
+  <text x="196" y="418" font-size="12" font-weight="bold" font-family="Consolas, 'Courier New', monospace" fill="#0f172a">P2</text>
+  <rect x="224" y="400" width="54" height="28" rx="4" fill="#fff" stroke="#94a3b8" stroke-width="1.5"/>
+  <rect x="282" y="400" width="54" height="28" rx="4" fill="#fff" stroke="#94a3b8" stroke-width="1.5"/>
+  <rect x="340" y="400" width="54" height="28" rx="4" fill="#fff" stroke="#94a3b8" stroke-width="1.5"/>
+  <rect x="398" y="400" width="54" height="28" rx="4" fill="#fff" stroke="#94a3b8" stroke-width="1.5"/>
+  <rect x="456" y="400" width="54" height="28" rx="4" fill="#fff" stroke="#94a3b8" stroke-width="1.5"/>
+  <rect x="514" y="400" width="54" height="28" rx="4" fill="#fff" stroke="#94a3b8" stroke-width="1.5"/>
+  <line x1="158" y1="330" x2="220" y2="414" stroke="#475569" stroke-width="1.2" marker-end="url(#a)"/>
+  <line x1="602" y1="300" x2="602" y2="440" stroke="#16a34a" stroke-width="2" stroke-dasharray="4 3"/>
+  <text x="610" y="316" font-size="11" font-weight="bold" fill="#15803d">grade-service อ่านถึงตรงนี้</text>
+  <text x="610" y="334" font-size="10.5" fill="#15803d">(Committed Offset)</text>
+  <text x="610" y="376" font-size="11" font-weight="bold" fill="#9333ea">notification-service</text>
+  <text x="610" y="394" font-size="10.5" fill="#9333ea">เป็นกลุ่มแยก มี Offset ของตัวเอง</text>
+  <text x="36" y="466" font-size="11.5" fill="#334155">LAG = Offset ล่าสุดของ Partition − Offset ที่กลุ่มอ่านถึง  ·  Consumer ล่มแล้วกลับมาอ่านต่อจากเดิมได้  ·  ย้อน Offset เพื่อเล่นซ้ำ (Replay) ได้</text>
+  <text x="36" y="488" font-size="11.5" fill="#334155">ข้อมูลใน Topic เก็บตามเวลาที่กำหนด (Retention เช่น 7 วัน) ไม่ได้ลบทันทีที่อ่าน ต่างจาก Message Queue ทั่วไป</text>
+</svg>

@@ -130,7 +130,7 @@ $active_nav = "database"; // เปิดสถานะเมนูที่ว
                             <span class="unit-badge" style="background:#f1f5f9; padding:3px 10px; border-radius:15px; font-size:0.8rem; font-weight:700;">หน่วยที่ 8</span>
                             <span style="font-size:0.8rem; color:#64748b; margin-left:10px; font-weight:600;">สัปดาห์ที่ 13-15 (15 ชม.)</span>
                             <h4 style="margin:8px 0 5px 0; color:#0f172a;">เทคโนโลยีฐานข้อมูลสมัยใหม่และการจัดเก็บข้อมูลแบบผสมผสาน</h4>
-                            <p style="font-size:0.85rem; color:#475569; margin:0;">การติดตั้ง In-memory Database การประยุกต์ใช้ฐานข้อมูล NoSQL เชิงลึก และสถาปัตยกรรม Polyglot Persistence</p>
+                            <p style="font-size:0.85rem; color:#475569; margin:0;">Polyglot Persistence, Redis Cache, MongoDB / JSONB, Vector Database + Hybrid Search + RAG, Kafka + CDC, OLTP / OLAP / Lakehouse / HTAP, NewSQL และเกณฑ์เลือกฐานข้อมูลพร้อมต้นทุน ทดลองได้ในหน้าเว็บด้วย Run SQL + pgvector และ Embedding จริง พร้อมตัวจำลอง Cache, Kafka และตัวช่วยตัดสินใจ และ Lab Docker 7 เครื่อง: Redis, MongoDB, pgvector, Kafka, Debezium, Object Storage (S3) และ DuckDB / DuckLake</p>
                         </div>
                         <a href="unit8.php" class="btn-enter-unit" style="width:auto; white-space:nowrap; margin-left:20px;">ดูเนื้อหา ➔</a>
                     </div>

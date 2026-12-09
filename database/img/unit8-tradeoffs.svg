@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="520" viewBox="0 0 860 520" font-family="Tahoma, 'Leelawadee UI', 'Noto Sans Thai', Sarabun, sans-serif">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker>
+    <marker id="g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#16a34a"/></marker>
+    <marker id="r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#dc2626"/></marker>
+    <marker id="b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#2563eb"/></marker>
+    <marker id="o" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#ea580c"/></marker>
+  </defs>
+  <rect width="860" height="520" rx="12" fill="#ffffff"/>
+  <text x="430" y="32" text-anchor="middle" font-size="18" font-weight="bold" fill="#0f172a">เกณฑ์การตัดสินใจ: เริ่มจากโจทย์ ไม่ใช่เริ่มจากเครื่องมือ</text>
+  <rect x="20" y="52" width="340" height="40" rx="8" fill="#fff" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="34" y="77" font-size="11.5" font-weight="bold" fill="#0f172a">ข้อมูลต้องถูกต้องแบบ ACID? (เงิน ทะเบียน)</text>
+  <line x1="362" y1="72" x2="388" y2="72" stroke="#475569" stroke-width="2" marker-end="url(#a)"/>
+  <rect x="392" y="52" width="448" height="40" rx="8" fill="#f8fafc" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="406" y="77" font-size="11.5" font-weight="bold" fill="#2563eb">ใช่ → Relational (PostgreSQL / MySQL) เป็นแหล่งข้อมูลจริง</text>
+  <rect x="20" y="102" width="340" height="40" rx="8" fill="#fff" stroke="#1d4ed8" stroke-width="1.5"/>
+  <text x="34" y="127" font-size="11.5" font-weight="bold" fill="#0f172a">ขยายเกิน 1 เครื่อง / หลายภูมิภาค และยังต้อง SQL?</text>
+  <line x1="362" y1="122" x2="388" y2="122" stroke="#475569" stroke-width="2" marker-end="url(#a)"/>
+  <rect x="392" y="102" width="448" height="40" rx="8" fill="#f8fafc" stroke="#1d4ed8" stroke-width="1.5"/>
+  <text x="406" y="127" font-size="11.5" font-weight="bold" fill="#1d4ed8">ใช่ → NewSQL / Distributed SQL (TiDB, CockroachDB, Spanner)</text>
+  <rect x="20" y="152" width="340" height="40" rx="8" fill="#fff" stroke="#dc2626" stroke-width="1.5"/>
+  <text x="34" y="177" font-size="11.5" font-weight="bold" fill="#0f172a">ต้องตอบ &lt; 1 ms และอ่านซ้ำบ่อย?</text>
+  <line x1="362" y1="172" x2="388" y2="172" stroke="#475569" stroke-width="2" marker-end="url(#a)"/>
+  <rect x="392" y="152" width="448" height="40" rx="8" fill="#f8fafc" stroke="#dc2626" stroke-width="1.5"/>
+  <text x="406" y="177" font-size="11.5" font-weight="bold" fill="#dc2626">ใช่ → เพิ่ม Redis เป็น Cache (ไม่ใช่ฐานข้อมูลหลัก)</text>
+  <rect x="20" y="202" width="340" height="40" rx="8" fill="#fff" stroke="#16a34a" stroke-width="1.5"/>
+  <text x="34" y="227" font-size="11.5" font-weight="bold" fill="#0f172a">โครงสร้างแต่ละรายการต่างกันมาก?</text>
+  <line x1="362" y1="222" x2="388" y2="222" stroke="#475569" stroke-width="2" marker-end="url(#a)"/>
+  <rect x="392" y="202" width="448" height="40" rx="8" fill="#f8fafc" stroke="#16a34a" stroke-width="1.5"/>
+  <text x="406" y="227" font-size="11.5" font-weight="bold" fill="#16a34a">ใช่ → JSONB ก่อน ถ้าเป็นงานหลักของระบบจึงใช้ MongoDB</text>
+  <rect x="20" y="252" width="340" height="40" rx="8" fill="#fff" stroke="#db2777" stroke-width="1.5"/>
+  <text x="34" y="277" font-size="11.5" font-weight="bold" fill="#0f172a">ค้นหาด้วยข้อความหรือความหมาย (AI)?</text>
+  <line x1="362" y1="272" x2="388" y2="272" stroke="#475569" stroke-width="2" marker-end="url(#a)"/>
+  <rect x="392" y="252" width="448" height="40" rx="8" fill="#f8fafc" stroke="#db2777" stroke-width="1.5"/>
+  <text x="406" y="277" font-size="11.5" font-weight="bold" fill="#db2777">ใช่ → Full-Text + pgvector ก่อน ข้อมูลหลายสิบล้านจึงแยก Engine</text>
+  <rect x="20" y="302" width="340" height="40" rx="8" fill="#fff" stroke="#475569" stroke-width="1.5"/>
+  <text x="34" y="327" font-size="11.5" font-weight="bold" fill="#0f172a">ระบบอื่นต้องรู้การเปลี่ยนแปลงทันที?</text>
+  <line x1="362" y1="322" x2="388" y2="322" stroke="#475569" stroke-width="2" marker-end="url(#a)"/>
+  <rect x="392" y="302" width="448" height="40" rx="8" fill="#f8fafc" stroke="#475569" stroke-width="1.5"/>
+  <text x="406" y="327" font-size="11.5" font-weight="bold" fill="#475569">ใช่ → CDC + Kafka (หรือ Outbox) แทนการเขียนหลายที่</text>
+  <rect x="20" y="352" width="340" height="40" rx="8" fill="#fff" stroke="#ea580c" stroke-width="1.5"/>
+  <text x="34" y="377" font-size="11.5" font-weight="bold" fill="#0f172a">วิเคราะห์ข้อมูลหลายร้อยล้านแถว?</text>
+  <line x1="362" y1="372" x2="388" y2="372" stroke="#475569" stroke-width="2" marker-end="url(#a)"/>
+  <rect x="392" y="352" width="448" height="40" rx="8" fill="#f8fafc" stroke="#ea580c" stroke-width="1.5"/>
+  <text x="406" y="377" font-size="11.5" font-weight="bold" fill="#ea580c">ใช่ → Columnar / Lakehouse แยกจากฐานข้อมูล OLTP</text>
+  <rect x="20" y="412" width="820" height="92" rx="10" fill="#fffbeb" stroke="#d97706" stroke-width="1.5"/>
+  <text x="36" y="436" font-size="12.5" font-weight="bold" fill="#92400e">ต้นทุนที่ต้องจ่ายทุกครั้งที่เพิ่มเทคโนโลยีใหม่ 1 ตัว</text>
+  <text x="36" y="460" font-size="11.2" fill="#78350f">• RAM / Storage / Compute / Network ของเครื่องเพิ่ม (จากปฏิบัติการ: Kafka Connect ใช้ RAM ≈ 580 MB, Kafka ≈ 330 MB, Redis ≈ 10 MB)</text>
+  <text x="36" y="480" font-size="11.2" fill="#78350f">• คนดูแล: ติดตั้ง อัปเดต สำรองข้อมูล เฝ้าระวัง ความปลอดภัย และความรู้ของทีม · จุดที่อาจล้มเหลวเพิ่มขึ้น</text>
+  <text x="36" y="500" font-size="11.2" fill="#78350f">• ความสอดคล้องของข้อมูลระหว่างระบบ (Eventual Consistency) · ค่าโอนข้อมูลข้ามโซน/ข้ามคลาวด์</text>
+</svg>

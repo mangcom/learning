@@ -6,15 +6,20 @@
 // - กรอบ "ฐานข้อมูลของคุณ" แสดงตาราง View Function Procedure และ Trigger (⚡ ชื่อ → ตารางที่ผูกไว้)
 // - Transaction ที่เปิดค้าง (BEGIN ที่ยังไม่ COMMIT / ROLLBACK) คงอยู่ข้ามกล่อง และแสดงสถานะ 🔓 / ⛔ ท้ายผลลัพธ์และในกรอบฐานข้อมูล
 // - ข้อมูลตั้งต้นอ่านจาก <script type="text/plain" id="sql-seed">
+// - หน้าที่ต้องใช้ Extension ระบุใน data-extensions ของ sql-seed เช่น data-extensions="vector pg_trgm"
+//   (vector = pgvector, ชื่ออื่นโหลดจาก contrib ของ PGlite) แล้วสั่ง CREATE EXTENSION ใน seed
 (function () {
   const windows = Array.from(document.querySelectorAll(".code-window[data-run-sql]"));
   const panel = document.getElementById("sql-db-panel");
   if (windows.length === 0 && !panel) return;
 
-  const PGLITE_URL = "https://cdn.jsdelivr.net/npm/@electric-sql/pglite@0.5.15/dist/index.js";
+  const PGLITE_BASE = "https://cdn.jsdelivr.net/npm/@electric-sql/pglite@0.5.17/dist/";
+  const PGLITE_URL = PGLITE_BASE + "index.js";
+  const PGVECTOR_URL = "https://cdn.jsdelivr.net/npm/@electric-sql/pglite-pgvector@0.0.18/dist/index.js";
   const MAX_ROWS = 200;
   const seedEl = document.getElementById("sql-seed");
   const SEED = seedEl ? seedEl.textContent : "";
+  const EXTENSIONS = ((seedEl && seedEl.dataset.extensions) || "").split(/\s+/).filter((x) => /^[a-z_]+$/.test(x));
 
   const style = document.createElement("style");
   style.textContent = `
@@ -56,7 +61,12 @@
 
   async function createDb() {
     const { PGlite } = await import(PGLITE_URL);
-    const db = new PGlite();
+    const extensions = {};
+    for (const name of EXTENSIONS) {
+      const mod = await import(name === "vector" ? PGVECTOR_URL : PGLITE_BASE + "contrib/" + name + ".js");
+      extensions[name] = mod[name];
+    }
+    const db = new PGlite({ extensions });
     if (SEED) await db.exec(SEED);
     return db;
   }
@@ -312,7 +322,8 @@
         `SELECT p.proname, p.prokind, pg_get_function_identity_arguments(p.oid) AS args,
                 (p.prorettype = 'trigger'::regtype) AS is_trig
          FROM pg_proc p JOIN pg_namespace n ON n.oid = p.pronamespace
-         WHERE n.nspname = 'public' AND p.prokind IN ('f','p') ORDER BY p.prokind, p.proname`
+         WHERE n.nspname = 'public' AND p.prokind IN ('f','p')
+           AND NOT EXISTS (SELECT 1 FROM pg_depend d WHERE d.classid = 'pg_proc'::regclass AND d.objid = p.oid AND d.deptype = 'e') ORDER BY p.prokind, p.proname`
       );
       for (const r of routines.rows) {
         const item = document.createElement("span");
