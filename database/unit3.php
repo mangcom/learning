@@ -104,7 +104,7 @@ $active_nav = "database"; // เปิดสถานะเมนูที่ว
 
             <section class="lesson-section" id="sample-db">
                 <h3>🧪 ฐานข้อมูลตัวอย่างและวิธีใช้ Run SQL</h3>
-                <p>ทุกตัวอย่างในหน่วยนี้ใช้ฐานข้อมูล <strong>"วิทยาลัยเทคนิค"</strong> 5 ตาราง ซึ่งมีทั้งข้อมูลทั่วไปและข้อมูลที่ต้องปกป้อง (เบอร์โทร เลขบัตรประชาชน เงินเดือน) คลิกชื่อตารางเพื่อดูข้อมูล:</p>
+                <p>ทุกตัวอย่างในหน่วยนี้ใช้ฐานข้อมูล <strong>"วิทยาลัยเทคโนโลยีฐานข้อมูลพรชัยอุปถัมภ์"</strong> 5 ตาราง ซึ่งมีทั้งข้อมูลทั่วไปและข้อมูลที่ต้องปกป้อง (เบอร์โทร เลขบัตรประชาชน เงินเดือน) คลิกชื่อตารางเพื่อดูข้อมูล:</p>
                 <details class="sample-table" open>
                     <summary><strong>▦ students</strong> — ข้อมูลนักศึกษา (มีข้อมูลส่วนบุคคล: phone, id_card) (8 แถว)</summary>
                     <div class="table-scroll"><table class="grading-table">
@@ -795,7 +795,7 @@ docker compose ps</pre>
         <span class="code-lang">labs/01-mysql-schema.sql</span>
         <button class="copy-icon-btn" onclick="copyCode(this)" title="คัดลอกโค้ด"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg></button>
     </div>
-    <pre>-- ฐานข้อมูลตัวอย่าง: วิทยาลัยเทคนิค (MySQL / MariaDB)
+    <pre>-- ฐานข้อมูลตัวอย่าง: วิทยาลัยเทคโนโลยีฐานข้อมูลพรชัยอุปถัมภ์ (MySQL / MariaDB)
 USE college;
 DROP VIEW IF EXISTS v_student_public, v_it_students, v_dept_summary, v_student_contact, v_transcript;
 DROP TABLE IF EXISTS enrollments, teachers, subjects, students, departments;
@@ -1626,7 +1626,7 @@ docker compose --profile "*" down -v     # ลบข้อมูลทั้ง�
     </div>
 
     <script type="text/plain" id="sql-seed">
--- ฐานข้อมูลตัวอย่าง: วิทยาลัยเทคนิค (ใช้ทั้งหน่วยที่ 3)
+-- ฐานข้อมูลตัวอย่าง: วิทยาลัยเทคโนโลยีฐานข้อมูลพรชัยอุปถัมภ์ (ใช้ทั้งหน่วยที่ 3)
 CREATE TABLE departments (
   dept_id   INT PRIMARY KEY,
   dept_name VARCHAR(60) NOT NULL

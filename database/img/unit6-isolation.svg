@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="470" viewBox="0 0 860 470" font-family="Tahoma, 'Leelawadee UI', 'Noto Sans Thai', Sarabun, sans-serif">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker>
+    <marker id="g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#16a34a"/></marker>
+    <marker id="r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#dc2626"/></marker>
+    <marker id="b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#2563eb"/></marker>
+    <marker id="o" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#ea580c"/></marker>
+  </defs>
+  <rect width="860" height="470" rx="12" fill="#ffffff"/>
+  <text x="430" y="32" text-anchor="middle" font-size="18" font-weight="bold" fill="#0f172a">ระดับการแยก Transaction (Isolation Level) 4 ระดับตามมาตรฐาน SQL</text>
+  <rect x="20" y="52" width="820" height="40" rx="8" fill="#0f172a" stroke="#0f172a" stroke-width="1.5"/>
+  <text x="36" y="77" font-size="12.5" font-weight="bold" fill="#fff">Isolation Level</text>
+  <text x="310" y="77" text-anchor="middle" font-size="12" font-weight="bold" fill="#fff">Dirty Read</text>
+  <text x="452" y="77" text-anchor="middle" font-size="12" font-weight="bold" fill="#fff">Non-repeatable Read</text>
+  <text x="604" y="77" text-anchor="middle" font-size="12" font-weight="bold" fill="#fff">Phantom Read</text>
+  <text x="752" y="77" text-anchor="middle" font-size="12" font-weight="bold" fill="#fff">ค่าเริ่มต้นของ</text>
+  <rect x="20" y="98" width="820" height="56" rx="8" fill="#fef2f2" stroke="#e2e8f0" stroke-width="1.5"/>
+  <text x="36" y="122" font-size="12.5" font-weight="bold" font-family="Consolas, 'Courier New', monospace" fill="#0f172a">READ UNCOMMITTED</text>
+  <text x="36" y="141" font-size="11" fill="#475569">อ่านได้ทุกอย่าง แม้ยังไม่ COMMIT</text>
+  <rect x="258" y="111" width="104" height="30" rx="15" fill="#fee2e2" stroke="#dc2626" stroke-width="1"/>
+  <text x="310" y="131" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#991b1b">✖ เกิดได้</text>
+  <rect x="400" y="111" width="104" height="30" rx="15" fill="#fee2e2" stroke="#dc2626" stroke-width="1"/>
+  <text x="452" y="131" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#991b1b">✖ เกิดได้</text>
+  <rect x="552" y="111" width="104" height="30" rx="15" fill="#fee2e2" stroke="#dc2626" stroke-width="1"/>
+  <text x="604" y="131" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#991b1b">✖ เกิดได้</text>
+  <text x="752" y="131" text-anchor="middle" font-size="10.5" fill="#334155">—</text>
+  <rect x="20" y="160" width="820" height="56" rx="8" fill="#fff7ed" stroke="#e2e8f0" stroke-width="1.5"/>
+  <text x="36" y="184" font-size="12.5" font-weight="bold" font-family="Consolas, 'Courier New', monospace" fill="#0f172a">READ COMMITTED</text>
+  <text x="36" y="203" font-size="11" fill="#475569">อ่านเฉพาะที่ COMMIT แล้ว</text>
+  <rect x="258" y="173" width="104" height="30" rx="15" fill="#dcfce7" stroke="#16a34a" stroke-width="1"/>
+  <text x="310" y="193" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#14532d">✔ ป้องกันได้</text>
+  <rect x="400" y="173" width="104" height="30" rx="15" fill="#fee2e2" stroke="#dc2626" stroke-width="1"/>
+  <text x="452" y="193" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#991b1b">✖ เกิดได้</text>
+  <rect x="552" y="173" width="104" height="30" rx="15" fill="#fee2e2" stroke="#dc2626" stroke-width="1"/>
+  <text x="604" y="193" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#991b1b">✖ เกิดได้</text>
+  <text x="752" y="193" text-anchor="middle" font-size="10.5" fill="#334155">PostgreSQL, Oracle, SQL Server</text>
+  <rect x="20" y="222" width="820" height="56" rx="8" fill="#fefce8" stroke="#e2e8f0" stroke-width="1.5"/>
+  <text x="36" y="246" font-size="12.5" font-weight="bold" font-family="Consolas, 'Courier New', monospace" fill="#0f172a">REPEATABLE READ</text>
+  <text x="36" y="265" font-size="11" fill="#475569">อ่านซ้ำได้ค่าเดิมตลอด Transaction</text>
+  <rect x="258" y="235" width="104" height="30" rx="15" fill="#dcfce7" stroke="#16a34a" stroke-width="1"/>
+  <text x="310" y="255" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#14532d">✔ ป้องกันได้</text>
+  <rect x="400" y="235" width="104" height="30" rx="15" fill="#dcfce7" stroke="#16a34a" stroke-width="1"/>
+  <text x="452" y="255" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#14532d">✔ ป้องกันได้</text>
+  <rect x="552" y="235" width="104" height="30" rx="15" fill="#fee2e2" stroke="#dc2626" stroke-width="1"/>
+  <text x="604" y="255" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#991b1b">✖ เกิดได้</text>
+  <text x="752" y="255" text-anchor="middle" font-size="10.5" fill="#334155">MySQL, MariaDB (InnoDB)</text>
+  <rect x="20" y="284" width="820" height="56" rx="8" fill="#f0fdf4" stroke="#e2e8f0" stroke-width="1.5"/>
+  <text x="36" y="308" font-size="12.5" font-weight="bold" font-family="Consolas, 'Courier New', monospace" fill="#0f172a">SERIALIZABLE</text>
+  <text x="36" y="327" font-size="11" fill="#475569">เสมือนทำทีละ Transaction</text>
+  <rect x="258" y="297" width="104" height="30" rx="15" fill="#dcfce7" stroke="#16a34a" stroke-width="1"/>
+  <text x="310" y="317" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#14532d">✔ ป้องกันได้</text>
+  <rect x="400" y="297" width="104" height="30" rx="15" fill="#dcfce7" stroke="#16a34a" stroke-width="1"/>
+  <text x="452" y="317" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#14532d">✔ ป้องกันได้</text>
+  <rect x="552" y="297" width="104" height="30" rx="15" fill="#dcfce7" stroke="#16a34a" stroke-width="1"/>
+  <text x="604" y="317" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#14532d">✔ ป้องกันได้</text>
+  <text x="752" y="317" text-anchor="middle" font-size="10.5" fill="#334155">—</text>
+  <line x1="30" y1="366" x2="830" y2="366" stroke="#16a34a" stroke-width="2" marker-end="url(#g)"/>
+  <text x="40" y="358" font-size="11.5" font-weight="bold" fill="#14532d">ข้อมูลถูกต้องมากขึ้น ↓</text>
+  <text x="820" y="358" text-anchor="end" font-size="11.5" font-weight="bold" fill="#991b1b">ทำงานพร้อมกันได้น้อยลง / รอกันมากขึ้น / ถูกยกเลิกให้ทำใหม่บ่อยขึ้น</text>
+  <rect x="20" y="384" width="820" height="68" rx="10" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5"/>
+  <text x="36" y="405" font-size="11.5" font-weight="bold" fill="#0f172a">ของจริงเข้มกว่ามาตรฐาน (ผลจากปฏิบัติการท้ายหน่วย):</text>
+  <text x="36" y="424" font-size="11" fill="#334155">• PostgreSQL ไม่มี Dirty Read เลย (READ UNCOMMITTED ทำงานเหมือน READ COMMITTED) และ REPEATABLE READ ป้องกัน Phantom ได้ด้วย</text>
+  <text x="36" y="442" font-size="11" fill="#334155">• MySQL (InnoDB) ที่ REPEATABLE READ การอ่านปกติไม่เห็น Phantom แต่ยังเกิด Lost Update ได้ ต้องใช้ SELECT ... FOR UPDATE</text>
+</svg>

@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="430" viewBox="0 0 860 430" font-family="Tahoma, 'Leelawadee UI', 'Noto Sans Thai', Sarabun, sans-serif">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker>
+    <marker id="g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#16a34a"/></marker>
+    <marker id="r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#dc2626"/></marker>
+    <marker id="b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#2563eb"/></marker>
+    <marker id="o" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#ea580c"/></marker>
+  </defs>
+  <rect width="860" height="430" rx="12" fill="#ffffff"/>
+  <text x="430" y="32" text-anchor="middle" font-size="18" font-weight="bold" fill="#0f172a">คุณสมบัติ ACID: คำสัญญา 4 ข้อของ Transaction</text>
+  <rect x="20" y="52" width="199" height="300" rx="12" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+  <circle cx="120" cy="96" r="30" fill="#2563eb"/>
+  <text x="120" y="108" text-anchor="middle" font-size="32" font-weight="bold" fill="#fff">A</text>
+  <text x="120" y="150" text-anchor="middle" font-size="15" font-weight="bold" fill="#1e3a8a">Atomicity</text>
+  <text x="120" y="172" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#1e3a8a">ทำทั้งหมด หรือไม่ทำเลย</text>
+  <text x="120" y="200" text-anchor="middle" font-size="11.5" fill="#334155">ทุกคำสั่งใน Transaction</text>
+  <text x="120" y="219" text-anchor="middle" font-size="11.5" fill="#334155">สำเร็จพร้อมกัน หรือถูกยกเลิก</text>
+  <text x="120" y="238" text-anchor="middle" font-size="11.5" fill="#334155">พร้อมกัน ไม่มีครึ่ง ๆ กลาง ๆ</text>
+  <rect x="30" y="264" width="179" height="34" rx="6" fill="#fff" stroke="#2563eb" stroke-width="1"/>
+  <text x="120" y="285" text-anchor="middle" font-size="10.5" fill="#1e3a8a">ตัวอย่าง: หักเงินแล้วต้องเพิ่มเงิน</text>
+  <text x="120" y="328" text-anchor="middle" font-size="11" font-weight="bold" fill="#1e3a8a">กลไก: ROLLBACK / Undo Log</text>
+  <rect x="227" y="52" width="199" height="300" rx="12" fill="#f0fdf4" stroke="#16a34a" stroke-width="2"/>
+  <circle cx="327" cy="96" r="30" fill="#16a34a"/>
+  <text x="327" y="108" text-anchor="middle" font-size="32" font-weight="bold" fill="#fff">C</text>
+  <text x="327" y="150" text-anchor="middle" font-size="15" font-weight="bold" fill="#14532d">Consistency</text>
+  <text x="327" y="172" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#14532d">ข้อมูลถูกต้องตามกฎเสมอ</text>
+  <text x="327" y="200" text-anchor="middle" font-size="11.5" fill="#334155">ก่อนและหลัง Transaction</text>
+  <text x="327" y="219" text-anchor="middle" font-size="11.5" fill="#334155">ข้อมูลต้องผ่านกฎทุกข้อ</text>
+  <text x="327" y="238" text-anchor="middle" font-size="11.5" fill="#334155">(PK, FK, CHECK, Trigger)</text>
+  <rect x="237" y="264" width="179" height="34" rx="6" fill="#fff" stroke="#16a34a" stroke-width="1"/>
+  <text x="327" y="285" text-anchor="middle" font-size="10.5" fill="#14532d">ตัวอย่าง: ยอดเงินห้ามติดลบ</text>
+  <text x="327" y="328" text-anchor="middle" font-size="11" font-weight="bold" fill="#14532d">กลไก: Constraint</text>
+  <rect x="434" y="52" width="199" height="300" rx="12" fill="#fff7ed" stroke="#ea580c" stroke-width="2"/>
+  <circle cx="534" cy="96" r="30" fill="#ea580c"/>
+  <text x="534" y="108" text-anchor="middle" font-size="32" font-weight="bold" fill="#fff">I</text>
+  <text x="534" y="150" text-anchor="middle" font-size="15" font-weight="bold" fill="#9a3412">Isolation</text>
+  <text x="534" y="172" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#9a3412">ไม่รบกวนกันระหว่างทำงาน</text>
+  <text x="534" y="200" text-anchor="middle" font-size="11.5" fill="#334155">Transaction ที่ทำพร้อมกัน</text>
+  <text x="534" y="219" text-anchor="middle" font-size="11.5" fill="#334155">มองไม่เห็นงานที่ยังไม่เสร็จ</text>
+  <text x="534" y="238" text-anchor="middle" font-size="11.5" fill="#334155">ของกันและกัน</text>
+  <rect x="444" y="264" width="179" height="34" rx="6" fill="#fff" stroke="#ea580c" stroke-width="1"/>
+  <text x="534" y="285" text-anchor="middle" font-size="10.5" fill="#9a3412">ตัวอย่าง: 2 คนจองที่นั่งสุดท้าย</text>
+  <text x="534" y="328" text-anchor="middle" font-size="11" font-weight="bold" fill="#9a3412">กลไก: Lock / MVCC</text>
+  <rect x="641" y="52" width="199" height="300" rx="12" fill="#faf5ff" stroke="#9333ea" stroke-width="2"/>
+  <circle cx="741" cy="96" r="30" fill="#9333ea"/>
+  <text x="741" y="108" text-anchor="middle" font-size="32" font-weight="bold" fill="#fff">D</text>
+  <text x="741" y="150" text-anchor="middle" font-size="15" font-weight="bold" fill="#581c87">Durability</text>
+  <text x="741" y="172" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#581c87">COMMIT แล้วไม่หาย</text>
+  <text x="741" y="200" text-anchor="middle" font-size="11.5" fill="#334155">เมื่อ COMMIT สำเร็จ ข้อมูลคงอยู่</text>
+  <text x="741" y="219" text-anchor="middle" font-size="11.5" fill="#334155">แม้ไฟดับหรือเซิร์ฟเวอร์</text>
+  <text x="741" y="238" text-anchor="middle" font-size="11.5" fill="#334155">หยุดทำงานในวินาทีถัดไป</text>
+  <rect x="651" y="264" width="179" height="34" rx="6" fill="#fff" stroke="#9333ea" stroke-width="1"/>
+  <text x="741" y="285" text-anchor="middle" font-size="10.5" fill="#581c87">ตัวอย่าง: สลิปโอนเงินออกแล้ว</text>
+  <text x="741" y="328" text-anchor="middle" font-size="11" font-weight="bold" fill="#581c87">กลไก: Redo Log / WAL</text>
+  <rect x="20" y="366" width="820" height="46" rx="10" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5"/>
+  <text x="36" y="386" font-size="11.5" fill="#334155">• A, C, D ฐานข้อมูลรับประกันให้เต็มที่เสมอ   • I เลือกระดับได้ (Isolation Level) เพราะยิ่งแยกกันเด็ดขาด ยิ่งทำงานพร้อมกันได้น้อย</text>
+  <text x="36" y="404" font-size="11.5" fill="#334155">• ACID ใช้ได้กับตารางที่รองรับ Transaction เท่านั้น เช่น InnoDB ของ MySQL (MyISAM ไม่รองรับ ดูหน่วยที่ 2)</text>
+</svg>

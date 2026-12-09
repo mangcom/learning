@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="600" viewBox="0 0 860 600" font-family="Tahoma, 'Leelawadee UI', 'Noto Sans Thai', Sarabun, sans-serif">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker>
+    <marker id="g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#16a34a"/></marker>
+    <marker id="r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#dc2626"/></marker>
+    <marker id="b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#2563eb"/></marker>
+    <marker id="o" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#ea580c"/></marker>
+  </defs>
+  <rect width="860" height="600" rx="12" fill="#ffffff"/>
+  <text x="430" y="32" text-anchor="middle" font-size="18" font-weight="bold" fill="#0f172a">ปัญหา 4 แบบ เมื่อ Transaction ทำงานพร้อมกันโดยไม่ควบคุม</text>
+  <rect x="20" y="50" width="404" height="258" rx="12" fill="#fef2f2" stroke="#dc2626" stroke-width="1.5"/>
+  <text x="34" y="74" font-size="13.5" font-weight="bold" fill="#991b1b">① Dirty Read — อ่านข้อมูลที่ยังไม่ COMMIT</text>
+  <text x="34" y="93" font-size="11" fill="#475569">A เห็นค่าที่ B ยังทำไม่เสร็จ แล้ว B ยกเลิก</text>
+  <rect x="34" y="104" width="184" height="22" rx="5" fill="#1e3a8a" stroke="#1e3a8a" stroke-width="1.5"/>
+  <text x="126" y="120" text-anchor="middle" font-size="11" font-weight="bold" fill="#fff">Transaction A</text>
+  <rect x="226" y="104" width="184" height="22" rx="5" fill="#9a3412" stroke="#9a3412" stroke-width="1.5"/>
+  <text x="318" y="120" text-anchor="middle" font-size="11" font-weight="bold" fill="#fff">Transaction B</text>
+  <rect x="226" y="134" width="184" height="25" rx="5" fill="#fff" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="234" y="151" font-size="10.5" fill="#0f172a">UPDATE ยอดเงิน 1,000 → 0</text>
+  <text x="130" y="151" text-anchor="middle" font-size="12" fill="#cbd5e1">·</text>
+  <rect x="34" y="164" width="184" height="25" rx="5" fill="#fee2e2" stroke="#dc2626" stroke-width="1"/>
+  <text x="42" y="181" font-size="10.5" font-weight="bold" fill="#991b1b">SELECT ยอดเงิน → เห็น 0</text>
+  <text x="322" y="181" text-anchor="middle" font-size="12" fill="#cbd5e1">·</text>
+  <rect x="226" y="194" width="184" height="25" rx="5" fill="#fff" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="234" y="211" font-size="10.5" fill="#0f172a">ROLLBACK (ยอดกลับเป็น 1,000)</text>
+  <text x="130" y="211" text-anchor="middle" font-size="12" fill="#cbd5e1">·</text>
+  <rect x="34" y="224" width="184" height="25" rx="5" fill="#fee2e2" stroke="#dc2626" stroke-width="1"/>
+  <text x="42" y="241" font-size="10.5" font-weight="bold" fill="#991b1b">ตัดสินใจจากค่า 0 ที่ไม่เคยมีจริง</text>
+  <text x="322" y="241" text-anchor="middle" font-size="12" fill="#cbd5e1">·</text>
+  <text x="34" y="294" font-size="11" font-weight="bold" fill="#991b1b">✖ A ใช้ข้อมูลที่ไม่เคยมีอยู่จริง</text>
+  <rect x="436" y="50" width="404" height="258" rx="12" fill="#fff7ed" stroke="#ea580c" stroke-width="1.5"/>
+  <text x="450" y="74" font-size="13.5" font-weight="bold" fill="#9a3412">② Non-repeatable Read — อ่านซ้ำแล้วค่าเปลี่ยน</text>
+  <text x="450" y="93" font-size="11" fill="#475569">A อ่านแถวเดิม 2 ครั้ง แต่ได้ค่าไม่เท่ากัน</text>
+  <rect x="450" y="104" width="184" height="22" rx="5" fill="#1e3a8a" stroke="#1e3a8a" stroke-width="1.5"/>
+  <text x="542" y="120" text-anchor="middle" font-size="11" font-weight="bold" fill="#fff">Transaction A</text>
+  <rect x="642" y="104" width="184" height="22" rx="5" fill="#9a3412" stroke="#9a3412" stroke-width="1.5"/>
+  <text x="734" y="120" text-anchor="middle" font-size="11" font-weight="bold" fill="#fff">Transaction B</text>
+  <rect x="450" y="134" width="184" height="25" rx="5" fill="#fff" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="458" y="151" font-size="10.5" fill="#0f172a">SELECT ยอดเงิน → 500</text>
+  <text x="738" y="151" text-anchor="middle" font-size="12" fill="#cbd5e1">·</text>
+  <rect x="642" y="164" width="184" height="25" rx="5" fill="#fff" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="650" y="181" font-size="10.5" fill="#0f172a">UPDATE 500 → 1,000 ; COMMIT</text>
+  <text x="546" y="181" text-anchor="middle" font-size="12" fill="#cbd5e1">·</text>
+  <rect x="450" y="194" width="184" height="25" rx="5" fill="#fee2e2" stroke="#dc2626" stroke-width="1"/>
+  <text x="458" y="211" font-size="10.5" font-weight="bold" fill="#991b1b">SELECT ยอดเงิน → 1,000</text>
+  <text x="738" y="211" text-anchor="middle" font-size="12" fill="#cbd5e1">·</text>
+  <rect x="450" y="224" width="184" height="25" rx="5" fill="#fee2e2" stroke="#dc2626" stroke-width="1"/>
+  <text x="458" y="241" font-size="10.5" font-weight="bold" fill="#991b1b">รายงานหน้า 1 กับหน้า 2 ไม่ตรงกัน</text>
+  <text x="738" y="241" text-anchor="middle" font-size="12" fill="#cbd5e1">·</text>
+  <text x="450" y="294" font-size="11" font-weight="bold" fill="#9a3412">✖ ข้อมูลใน Transaction เดียวกันขัดแย้งกันเอง</text>
+  <rect x="20" y="322" width="404" height="258" rx="12" fill="#faf5ff" stroke="#9333ea" stroke-width="1.5"/>
+  <text x="34" y="346" font-size="13.5" font-weight="bold" fill="#581c87">③ Phantom Read — มีแถวโผล่มาใหม่</text>
+  <text x="34" y="365" font-size="11" fill="#475569">A ค้นด้วยเงื่อนไขเดิม 2 ครั้ง แต่จำนวนแถวไม่เท่ากัน</text>
+  <rect x="34" y="376" width="184" height="22" rx="5" fill="#1e3a8a" stroke="#1e3a8a" stroke-width="1.5"/>
+  <text x="126" y="392" text-anchor="middle" font-size="11" font-weight="bold" fill="#fff">Transaction A</text>
+  <rect x="226" y="376" width="184" height="22" rx="5" fill="#9a3412" stroke="#9a3412" stroke-width="1.5"/>
+  <text x="318" y="392" text-anchor="middle" font-size="11" font-weight="bold" fill="#fff">Transaction B</text>
+  <rect x="34" y="406" width="184" height="25" rx="5" fill="#fff" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="42" y="423" font-size="10.5" fill="#0f172a">SELECT COUNT(*) → 5 คน</text>
+  <text x="322" y="423" text-anchor="middle" font-size="12" fill="#cbd5e1">·</text>
+  <rect x="226" y="436" width="184" height="25" rx="5" fill="#fff" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="234" y="453" font-size="10.5" fill="#0f172a">INSERT นักศึกษาใหม่ ; COMMIT</text>
+  <text x="130" y="453" text-anchor="middle" font-size="12" fill="#cbd5e1">·</text>
+  <rect x="34" y="466" width="184" height="25" rx="5" fill="#fee2e2" stroke="#dc2626" stroke-width="1"/>
+  <text x="42" y="483" font-size="10.5" font-weight="bold" fill="#991b1b">SELECT COUNT(*) → 6 คน</text>
+  <text x="322" y="483" text-anchor="middle" font-size="12" fill="#cbd5e1">·</text>
+  <rect x="34" y="496" width="184" height="25" rx="5" fill="#fee2e2" stroke="#dc2626" stroke-width="1"/>
+  <text x="42" y="513" font-size="10.5" font-weight="bold" fill="#991b1b">ยอดรวมกับรายการไม่ตรงกัน</text>
+  <text x="322" y="513" text-anchor="middle" font-size="12" fill="#cbd5e1">·</text>
+  <text x="34" y="566" font-size="11" font-weight="bold" fill="#581c87">✖ มีแถว "ผี" ที่ครั้งแรกไม่เห็น</text>
+  <rect x="436" y="322" width="404" height="258" rx="12" fill="#f0fdfa" stroke="#0f766e" stroke-width="1.5"/>
+  <text x="450" y="346" font-size="13.5" font-weight="bold" fill="#134e4a">④ Lost Update — การแก้ไขหาย</text>
+  <text x="450" y="365" font-size="11" fill="#475569">A และ B อ่านค่าเดียวกัน แล้วต่างคนต่างเขียนทับ</text>
+  <rect x="450" y="376" width="184" height="22" rx="5" fill="#1e3a8a" stroke="#1e3a8a" stroke-width="1.5"/>
+  <text x="542" y="392" text-anchor="middle" font-size="11" font-weight="bold" fill="#fff">Transaction A</text>
+  <rect x="642" y="376" width="184" height="22" rx="5" fill="#9a3412" stroke="#9a3412" stroke-width="1.5"/>
+  <text x="734" y="392" text-anchor="middle" font-size="11" font-weight="bold" fill="#fff">Transaction B</text>
+  <rect x="450" y="406" width="184" height="25" rx="5" fill="#fff" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="458" y="423" font-size="10.5" fill="#0f172a">อ่านที่นั่ง = 3</text>
+  <text x="738" y="423" text-anchor="middle" font-size="12" fill="#cbd5e1">·</text>
+  <rect x="642" y="436" width="184" height="25" rx="5" fill="#fff" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="650" y="453" font-size="10.5" fill="#0f172a">อ่านที่นั่ง = 3</text>
+  <text x="546" y="453" text-anchor="middle" font-size="12" fill="#cbd5e1">·</text>
+  <rect x="450" y="466" width="184" height="25" rx="5" fill="#fff" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="458" y="483" font-size="10.5" fill="#0f172a">เขียน 3 + 1 = 4 ; COMMIT</text>
+  <text x="738" y="483" text-anchor="middle" font-size="12" fill="#cbd5e1">·</text>
+  <rect x="642" y="496" width="184" height="25" rx="5" fill="#fee2e2" stroke="#dc2626" stroke-width="1"/>
+  <text x="650" y="513" font-size="10.5" font-weight="bold" fill="#991b1b">เขียน 3 + 1 = 4 ; COMMIT</text>
+  <text x="546" y="513" text-anchor="middle" font-size="12" fill="#cbd5e1">·</text>
+  <text x="450" y="566" font-size="11" font-weight="bold" fill="#134e4a">✖ ลงทะเบียน 2 คน แต่ตัวนับเพิ่มแค่ 1</text>
+</svg>

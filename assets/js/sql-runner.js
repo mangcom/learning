@@ -4,6 +4,7 @@
 // - ฐานข้อมูลตัวอย่างใช้ร่วมกันทั้งหน้า (สร้าง View / Function / Procedure ในกล่องหนึ่ง แล้วใช้ในกล่องอื่นได้)
 // - ข้อความจาก RAISE NOTICE ภายใน Function / Procedure แสดงเป็นบรรทัด 📢 ก่อนผลลัพธ์ของคำสั่งนั้น
 // - กรอบ "ฐานข้อมูลของคุณ" แสดงตาราง View Function Procedure และ Trigger (⚡ ชื่อ → ตารางที่ผูกไว้)
+// - Transaction ที่เปิดค้าง (BEGIN ที่ยังไม่ COMMIT / ROLLBACK) คงอยู่ข้ามกล่อง และแสดงสถานะ 🔓 / ⛔ ท้ายผลลัพธ์และในกรอบฐานข้อมูล
 // - ข้อมูลตั้งต้นอ่านจาก <script type="text/plain" id="sql-seed">
 (function () {
   const windows = Array.from(document.querySelectorAll(".code-window[data-run-sql]"));
@@ -45,6 +46,8 @@
 #sql-db-panel .sql-db-item.func { border-color: #2563eb; color: #1d4ed8; }
 #sql-db-panel .sql-db-item.proc { border-color: #ea580c; color: #c2410c; }
 #sql-db-panel .sql-db-item.trig { border-color: #be123c; color: #be123c; }
+#sql-db-panel .sql-db-item.tx { border-color: #b45309; background: #fef3c7; color: #92400e; font-weight: 700; }
+#sql-db-panel .sql-db-item.tx.failed { border-color: #b91c1c; background: #fee2e2; color: #991b1b; }
 #sql-db-panel button { background: #0f172a; color: #fff; border: 0; border-radius: 6px; padding: 6px 12px; font-family: inherit; font-size: 0.85rem; cursor: pointer; margin-right: 6px; }
 `;
   document.head.appendChild(style);
@@ -133,6 +136,13 @@
     if (/^DELETE/.test(words)) return `DELETE สำเร็จ ${n} แถว`;
     const obj = words.match(/^(CREATE OR REPLACE|CREATE|ALTER|DROP|REFRESH)( MATERIALIZED)? (VIEW|TABLE|ROLE|INDEX|SCHEMA|EXTENSION|POLICY|FUNCTION|PROCEDURE|TRIGGER)\b/);
     if (obj) return `${obj[1]}${obj[2] || ""} ${obj[3]} สำเร็จ`;
+    if (/^(BEGIN|START TRANSACTION)\b/.test(words)) return "เริ่ม Transaction แล้ว (การเปลี่ยนแปลงต่อจากนี้ยังไม่ถาวรจนกว่าจะ COMMIT)";
+    if (/^(COMMIT|END|ROLLBACK|ABORT)$/.test(words) && res.txBefore === "none") return words + " (ไม่มี Transaction ที่เปิดอยู่ จึงไม่มีอะไรให้" + (/^(COMMIT|END)/.test(words) ? "บันทึก)" : "ยกเลิก)");
+    if (/^(COMMIT|END)\b/.test(words)) return res.txBefore === "failed" ? "COMMIT → ฐานข้อมูลทำ ROLLBACK ให้แทน เพราะ Transaction นี้ผิดพลาดไปแล้ว (ไม่มีอะไรถูกบันทึก)" : "COMMIT สำเร็จ (บันทึกการเปลี่ยนแปลงถาวรแล้ว)";
+    if (/^ROLLBACK TO\b/.test(words)) return "ROLLBACK TO SAVEPOINT สำเร็จ (ย้อนกลับถึงจุดที่บันทึกไว้ Transaction ยังเปิดอยู่)";
+    if (/^(ROLLBACK|ABORT)\b/.test(words)) return "ROLLBACK สำเร็จ (ยกเลิกการเปลี่ยนแปลงทั้งหมดของ Transaction)";
+    if (/^SAVEPOINT\b/.test(words)) return "SAVEPOINT สำเร็จ (บันทึกจุดย้อนกลับแล้ว)";
+    if (/^RELEASE\b/.test(words)) return "RELEASE SAVEPOINT สำเร็จ";
     if (/^CALL\b/.test(words)) return "CALL สำเร็จ (Procedure ทำงานเสร็จแล้ว)";
     if (/^DO\b/.test(words)) return "DO สำเร็จ (บล็อกคำสั่งทำงานเสร็จแล้ว)";
     const verb = words.match(/^(GRANT|REVOKE)\b/);
@@ -186,6 +196,18 @@
     container.appendChild(el);
   }
 
+  // สถานะ Transaction ของการเชื่อมต่อ: "none" = ไม่มี, "open" = เปิดค้างอยู่, "failed" = ผิดพลาด รอ ROLLBACK
+  // (SAVEPOINT ใช้ได้เฉพาะภายใน Transaction จึงใช้ตรวจสถานะได้โดยไม่กระทบข้อมูล)
+  async function txState(db) {
+    try {
+      await db.query("SAVEPOINT sql_runner_probe");
+      await db.query("RELEASE SAVEPOINT sql_runner_probe");
+      return "open";
+    } catch (e) {
+      return e.code === "25P02" ? "failed" : "none";
+    }
+  }
+
   async function runSql(sql, output) {
     output.textContent = "";
     const head = document.createElement("span");
@@ -198,7 +220,11 @@
       return;
     }
     const db = await getDb();
-    await db.query("RESET ROLE"); // เริ่มทุกครั้งด้วยผู้ดูแลระบบ (postgres)
+    try {
+      await db.query("RESET ROLE"); // เริ่มทุกครั้งด้วยผู้ดูแลระบบ (postgres)
+    } catch (e) {
+      /* Transaction ผิดพลาดค้างอยู่: ให้คำสั่งของผู้เรียนแสดง Error เอง */
+    }
     const multi = statements.length > 1;
     for (let k = 0; k < statements.length; k++) {
       const stmt = statements[k];
@@ -207,7 +233,9 @@
       const notices = [];
       const showNotices = () => notices.forEach((n) => msg(output, "notice", `📢 ${n.severity || "NOTICE"}: ${n.message}`));
       try {
+        const txBefore = /^(COMMIT|END|ROLLBACK|ABORT)$/.test(firstWords(stmt).words) ? await txState(db) : null;
         const res = await db.query(stmt, [], { rowMode: "array", onNotice: (n) => notices.push(n) });
+        res.txBefore = txBefore;
         showNotices();
         if (res.fields && res.fields.length > 0) {
           if (multi) {
@@ -232,17 +260,35 @@
         break;
       }
     }
+    const tx = await txState(db);
+    if (tx === "failed") {
+      msg(output, "err", "⛔ Transaction อยู่ในสถานะผิดพลาด: ทุกคำสั่งจะถูกปฏิเสธจนกว่าจะสั่ง ROLLBACK (หรือ ROLLBACK TO SAVEPOINT)");
+      refreshPanel(tx);
+      return;
+    }
+    if (tx === "open") msg(output, "notice", "🔓 Transaction ยังเปิดอยู่ (ยังไม่ COMMIT / ROLLBACK): การเปลี่ยนแปลงยังไม่ถาวร และคำสั่งที่รันต่อจากนี้ (ทุกกล่อง) อยู่ใน Transaction เดียวกัน");
     const who = await db.query("SELECT current_user AS u");
     if (who.rows[0].u !== "postgres") msg(output, "muted", `ผู้ใช้ปัจจุบันขณะจบการทำงาน: ${who.rows[0].u} (กด Run ครั้งถัดไปจะกลับเป็น postgres อัตโนมัติ)`);
-    refreshPanel();
+    refreshPanel(tx);
   }
 
-  async function refreshPanel() {
+  async function refreshPanel(tx) {
     if (!panel || !dbPromise) return;
     const list = panel.querySelector(".sql-db-list");
     if (!list) return;
     try {
       const db = await dbPromise;
+      if (!tx) tx = await txState(db);
+      const badge = () => {
+        list.querySelectorAll(".sql-db-item.tx").forEach((e) => e.remove());
+        if (tx === "none") return;
+        const item = document.createElement("span");
+        item.className = "sql-db-item tx" + (tx === "failed" ? " failed" : "");
+        item.textContent = tx === "failed" ? "⛔ Transaction ผิดพลาด — ต้อง ROLLBACK" : "🔓 Transaction เปิดอยู่ (ยังไม่ COMMIT)";
+        item.title = "สถานะ Transaction ของฐานข้อมูลในหน้านี้";
+        list.prepend(item);
+      };
+      if (tx === "failed") return badge(); // อ่านรายการวัตถุไม่ได้จนกว่าจะ ROLLBACK
       const res = await db.query(
         `SELECT c.relname, c.relkind FROM pg_class c JOIN pg_namespace n ON n.oid = c.relnamespace
          WHERE n.nspname = 'public' AND c.relkind IN ('r','v','m') ORDER BY c.relkind, c.relname`
@@ -284,6 +330,7 @@
         item.title = r.def;
         list.appendChild(item);
       }
+      badge();
     } catch (e) {
       /* ไม่ต้องทำอะไร */
     }

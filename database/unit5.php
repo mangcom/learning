@@ -132,7 +132,7 @@ $active_nav = "database"; // เปิดสถานะเมนูที่ว
 
             <section class="lesson-section" id="sample-db">
                 <h3>🧪 ฐานข้อมูลตัวอย่างและวิธีใช้ Run SQL</h3>
-                <p>หน่วยนี้ใช้ฐานข้อมูล <strong>"วิทยาลัยเทคนิค"</strong> ชุดเดียวกับหน่วยที่ 3-4 (5 ตาราง) และเพิ่มอีก 3 ตารางสำหรับเรื่อง Trigger และ Event คลิกชื่อตารางเพื่อดูข้อมูล:</p>
+                <p>หน่วยนี้ใช้ฐานข้อมูล <strong>"วิทยาลัยเทคโนโลยีฐานข้อมูลพรชัยอุปถัมภ์"</strong> ชุดเดียวกับหน่วยที่ 3-4 (5 ตาราง) และเพิ่มอีก 3 ตารางสำหรับเรื่อง Trigger และ Event คลิกชื่อตารางเพื่อดูข้อมูล:</p>
                 <details class="sample-table" open>
                     <summary><strong>▦ students</strong> — ข้อมูลนักศึกษา (มีข้อมูลส่วนบุคคล: phone, id_card) (8 แถว)</summary>
                     <div class="table-scroll"><table class="grading-table">
@@ -2342,7 +2342,7 @@ docker compose --profile "*" down -v     # ลบข้อมูลทั้ง�
     </div>
 
     <script type="text/plain" id="sql-seed">
--- ฐานข้อมูลตัวอย่าง: วิทยาลัยเทคนิค (ใช้ทั้งหน่วยที่ 5)
+-- ฐานข้อมูลตัวอย่าง: วิทยาลัยเทคโนโลยีฐานข้อมูลพรชัยอุปถัมภ์ (ใช้ทั้งหน่วยที่ 5)
 CREATE TABLE departments (
   dept_id   INT PRIMARY KEY,
   dept_name VARCHAR(60) NOT NULL
