@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="380" viewBox="0 0 860 380" font-family="Tahoma, 'Leelawadee UI', 'Noto Sans Thai', Sarabun, sans-serif">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker>
+    <marker id="p" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#be123c"/></marker>
+    <marker id="r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#dc2626"/></marker>
+  </defs>
+  <rect width="860" height="380" rx="12" fill="#ffffff"/>
+  <text x="430" y="32" text-anchor="middle" font-size="18" font-weight="bold" fill="#0f172a">คำสั่งเดียวของผู้ใช้ อาจทำให้ Trigger ทำงานต่อกันเป็นทอด</text>
+
+  <rect x="24" y="56" width="812" height="150" rx="12" fill="#f8fafc" stroke="#e2e8f0"/>
+  <rect x="40" y="96" width="150" height="62" rx="8" fill="#0f172a"/>
+  <text x="115" y="121" text-anchor="middle" font-size="12" font-weight="bold" fill="#fff">ผู้ใช้สั่ง 1 คำสั่ง</text>
+  <text x="115" y="141" text-anchor="middle" font-family="Consolas, monospace" font-size="11.5" fill="#fdba74">INSERT enrollments</text>
+
+  <rect x="240" y="96" width="150" height="62" rx="8" fill="#fff" stroke="#2563eb" stroke-width="2"/>
+  <text x="315" y="121" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#1e3a8a">▦ enrollments</text>
+  <text x="315" y="141" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#be123c">⚡ trg_seat_count</text>
+
+  <rect x="440" y="96" width="150" height="62" rx="8" fill="#fff" stroke="#2563eb" stroke-width="2"/>
+  <text x="515" y="121" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#1e3a8a">▦ subject_seats</text>
+  <text x="515" y="141" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#be123c">⚡ Trigger ของตารางนี้</text>
+
+  <rect x="640" y="96" width="180" height="62" rx="8" fill="#fff" stroke="#2563eb" stroke-width="2"/>
+  <text x="730" y="121" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#1e3a8a">▦ ตารางอื่น ๆ ...</text>
+  <text x="730" y="141" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#be123c">⚡ ...</text>
+
+  <line x1="190" y1="127" x2="234" y2="127" stroke="#475569" stroke-width="2" marker-end="url(#a)"/>
+  <line x1="390" y1="127" x2="434" y2="127" stroke="#be123c" stroke-width="2" marker-end="url(#p)"/>
+  <line x1="590" y1="127" x2="634" y2="127" stroke="#be123c" stroke-width="2" marker-end="url(#p)"/>
+  <text x="412" y="118" text-anchor="middle" font-size="10.5" fill="#be123c">UPDATE</text>
+  <text x="612" y="118" text-anchor="middle" font-size="10.5" fill="#be123c">INSERT</text>
+  <text x="40" y="82" font-size="12.5" font-weight="bold" fill="#0f172a">Trigger ซ้อน (Cascading): Trigger หนึ่งแก้ตารางอื่น ทำให้ Trigger ของตารางนั้นทำงานต่อ</text>
+  <text x="40" y="190" font-size="12" fill="#475569">ทั้งหมดอยู่ในคำสั่งเดียวกัน: ถ้าทอดใดผิดพลาด ทุกทอดถูกยกเลิก และผู้ใช้จะเห็น Error จากตารางที่ตนไม่ได้แตะ</text>
+
+  <!-- loop -->
+  <rect x="24" y="222" width="400" height="142" rx="12" fill="#fef2f2" stroke="#fecaca"/>
+  <text x="40" y="246" font-size="12.5" font-weight="bold" fill="#991b1b">✖ อันตราย: วนไม่รู้จบ (Recursive Trigger)</text>
+  <rect x="56" y="270" width="130" height="44" rx="8" fill="#fff" stroke="#dc2626" stroke-width="2"/>
+  <text x="121" y="297" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#991b1b">▦ ตาราง A ⚡</text>
+  <rect x="262" y="270" width="130" height="44" rx="8" fill="#fff" stroke="#dc2626" stroke-width="2"/>
+  <text x="327" y="297" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#991b1b">▦ ตาราง B ⚡</text>
+  <path d="M186,282 C210,268 238,268 256,280" stroke="#dc2626" stroke-width="2" fill="none" marker-end="url(#r)"/>
+  <path d="M262,304 C238,318 210,318 192,306" stroke="#dc2626" stroke-width="2" fill="none" marker-end="url(#r)"/>
+  <text x="224" y="262" text-anchor="middle" font-size="10.5" fill="#b91c1c">แก้ B</text>
+  <text x="224" y="334" text-anchor="middle" font-size="10.5" fill="#b91c1c">แก้ A</text>
+  <text x="40" y="354" font-size="11.5" fill="#b91c1c">จบด้วย Error: stack depth limit exceeded</text>
+
+  <!-- rules -->
+  <rect x="436" y="222" width="400" height="142" rx="12" fill="#f0fdf4" stroke="#bbf7d0"/>
+  <text x="452" y="246" font-size="12.5" font-weight="bold" fill="#14532d">✔ หลักการเขียน Trigger ให้ปลอดภัย</text>
+  <g font-size="12" fill="#166534">
+    <text x="452" y="270">• ให้ Trigger ทำงานสั้น เร็ว และทำเรื่องเดียว</text>
+    <text x="452" y="291">• หลีกเลี่ยง Trigger ที่แก้ตารางของตัวเอง</text>
+    <text x="452" y="312">• จดไว้ในเอกสารว่าตารางใดมี Trigger อะไร</text>
+    <text x="452" y="333">• ทดสอบด้วยคำสั่งที่แก้หลายแถวเสมอ</text>
+    <text x="452" y="354">• งานหนักหรือไม่เร่งด่วน ให้ Event ทำทีหลัง</text>
+  </g>
+</svg>

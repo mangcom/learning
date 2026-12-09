@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="480" viewBox="0 0 860 480" font-family="Tahoma, 'Leelawadee UI', 'Noto Sans Thai', Sarabun, sans-serif">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker>
+  </defs>
+  <rect width="860" height="480" rx="12" fill="#ffffff"/>
+  <text x="430" y="32" text-anchor="middle" font-size="18" font-weight="bold" fill="#0f172a">Event Scheduler: ฐานข้อมูลดูนาฬิกา แล้วทำงานเองเมื่อถึงเวลา</text>
+
+  <!-- scheduler -->
+  <rect x="24" y="52" width="250" height="150" rx="12" fill="#0f172a"/>
+  <text x="149" y="78" text-anchor="middle" font-size="13.5" font-weight="bold" fill="#fff">⏰ Event Scheduler</text>
+  <text x="149" y="97" text-anchor="middle" font-size="11.5" fill="#94a3b8">(เธรดเบื้องหลังของ MySQL)</text>
+  <circle cx="149" cy="150" r="38" fill="#1e293b" stroke="#fbbf24" stroke-width="3"/>
+  <line x1="149" y1="150" x2="149" y2="124" stroke="#fbbf24" stroke-width="3" stroke-linecap="round"/>
+  <line x1="149" y1="150" x2="168" y2="160" stroke="#fff" stroke-width="3" stroke-linecap="round"/>
+  <circle cx="149" cy="150" r="3" fill="#fff"/>
+
+  <!-- event list -->
+  <g font-size="12">
+    <rect x="310" y="52" width="526" height="44" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+    <text x="322" y="71" font-weight="bold" fill="#1e3a8a">ev_snapshot_stats — EVERY 1 HOUR</text>
+    <text x="322" y="88" fill="#1e40af">ทำซ้ำทุกชั่วโมง: บันทึกสถิติลงตาราง daily_stats</text>
+
+    <rect x="310" y="105" width="526" height="44" rx="8" fill="#fff1f2" stroke="#be123c" stroke-width="1.5"/>
+    <text x="322" y="124" font-weight="bold" fill="#881337">ev_purge_login_log — EVERY 1 DAY STARTS '... 02:00:00'</text>
+    <text x="322" y="141" fill="#9f1239">ทำซ้ำทุกคืนเวลา 02:00 น.: CALL sp_purge_login_log(90)</text>
+
+    <rect x="310" y="158" width="526" height="44" rx="8" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.5"/>
+    <text x="322" y="177" font-weight="bold" fill="#14532d">ev_open_enroll — AT '2026-11-02 08:30:00'</text>
+    <text x="322" y="194" fill="#166534">ทำครั้งเดียว: เปิดระบบลงทะเบียน แล้ว Event นี้ถูกลบเอง</text>
+  </g>
+  <line x1="274" y1="127" x2="304" y2="127" stroke="#475569" stroke-width="2" marker-end="url(#a)"/>
+
+  <!-- timeline -->
+  <text x="24" y="238" font-size="13.5" font-weight="bold" fill="#0f172a">เส้นเวลา 1 วัน</text>
+  <line x1="50" y1="290" x2="820" y2="290" stroke="#475569" stroke-width="2" marker-end="url(#a)"/>
+  <g font-size="11" fill="#475569" text-anchor="middle">
+    <text x="60" y="312">00:00</text><text x="124" y="312">02:00</text><text x="188" y="312">04:00</text><text x="252" y="312">06:00</text>
+    <text x="316" y="312">08:00</text><text x="380" y="312">10:00</text><text x="444" y="312">12:00</text><text x="508" y="312">14:00</text>
+    <text x="572" y="312">16:00</text><text x="636" y="312">18:00</text><text x="700" y="312">20:00</text><text x="764" y="312">22:00</text>
+  </g>
+  <!-- hourly ticks -->
+  <g fill="#2563eb">
+    <circle cx="60" cy="290" r="5"/><circle cx="92" cy="290" r="5"/><circle cx="124" cy="290" r="5"/><circle cx="156" cy="290" r="5"/>
+    <circle cx="188" cy="290" r="5"/><circle cx="220" cy="290" r="5"/><circle cx="252" cy="290" r="5"/><circle cx="284" cy="290" r="5"/>
+    <circle cx="316" cy="290" r="5"/><circle cx="348" cy="290" r="5"/><circle cx="380" cy="290" r="5"/><circle cx="412" cy="290" r="5"/>
+    <circle cx="444" cy="290" r="5"/><circle cx="476" cy="290" r="5"/><circle cx="508" cy="290" r="5"/><circle cx="540" cy="290" r="5"/>
+    <circle cx="572" cy="290" r="5"/><circle cx="604" cy="290" r="5"/><circle cx="636" cy="290" r="5"/><circle cx="668" cy="290" r="5"/>
+    <circle cx="700" cy="290" r="5"/><circle cx="732" cy="290" r="5"/><circle cx="764" cy="290" r="5"/><circle cx="796" cy="290" r="5"/>
+  </g>
+  <line x1="124" y1="282" x2="124" y2="258" stroke="#be123c" stroke-width="2"/>
+  <rect x="68" y="240" width="112" height="22" rx="11" fill="#be123c"/>
+  <text x="124" y="255" text-anchor="middle" font-size="11" font-weight="bold" fill="#fff">ลบประวัติเก่า</text>
+  <line x1="332" y1="282" x2="332" y2="258" stroke="#16a34a" stroke-width="2"/>
+  <rect x="270" y="240" width="124" height="22" rx="11" fill="#16a34a"/>
+  <text x="332" y="255" text-anchor="middle" font-size="11" font-weight="bold" fill="#fff">เปิดลงทะเบียน 08:30</text>
+  <circle cx="470" cy="251" r="5" fill="#2563eb"/>
+  <text x="482" y="255" font-size="11" fill="#1e40af">= บันทึกสถิติทุกชั่วโมง (24 ครั้ง/วัน)</text>
+
+  <!-- compare -->
+  <g font-size="12.5">
+    <rect x="24" y="334" width="400" height="128" rx="10" fill="#fff1f2" stroke="#fecdd3"/>
+    <text x="40" y="358" font-size="13.5" font-weight="bold" fill="#881337">⚡ Trigger — ทำเมื่อ "ข้อมูลเปลี่ยน"</text>
+    <text x="40" y="382" fill="#9f1239">• ผูกกับตาราง + INSERT / UPDATE / DELETE</text>
+    <text x="40" y="402" fill="#9f1239">• ทำทันที อยู่ในคำสั่งเดียวกับผู้ใช้</text>
+    <text x="40" y="422" fill="#9f1239">• มี OLD / NEW ให้ใช้</text>
+    <text x="40" y="442" fill="#9f1239">• ผิดพลาด = คำสั่งของผู้ใช้ถูกยกเลิก</text>
+
+    <rect x="436" y="334" width="400" height="128" rx="10" fill="#eff6ff" stroke="#bfdbfe"/>
+    <text x="452" y="358" font-size="13.5" font-weight="bold" fill="#1e3a8a">⏰ Event — ทำเมื่อ "ถึงเวลา"</text>
+    <text x="452" y="382" fill="#1e40af">• ผูกกับตารางเวลา (AT / EVERY)</text>
+    <text x="452" y="402" fill="#1e40af">• ทำเบื้องหลัง ไม่มีผู้ใช้รอผล</text>
+    <text x="452" y="422" fill="#1e40af">• ไม่มี OLD / NEW (ไม่ได้เกิดจากแถวใด)</text>
+    <text x="452" y="442" fill="#1e40af">• ผิดพลาด = เงียบ ต้องดู Log เอง</text>
+  </g>
+</svg>

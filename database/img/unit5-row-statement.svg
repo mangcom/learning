@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="400" viewBox="0 0 860 400" font-family="Tahoma, 'Leelawadee UI', 'Noto Sans Thai', Sarabun, sans-serif">
+  <defs>
+    <marker id="p" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#be123c"/></marker>
+    <marker id="v" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#7c3aed"/></marker>
+  </defs>
+  <rect width="860" height="400" rx="12" fill="#ffffff"/>
+  <text x="430" y="32" text-anchor="middle" font-size="18" font-weight="bold" fill="#0f172a">คำสั่งเดียวแก้ 3 แถว: Trigger ทำงานกี่ครั้ง</text>
+
+  <rect x="210" y="48" width="440" height="34" rx="17" fill="#0f172a"/>
+  <text x="430" y="70" text-anchor="middle" font-family="Consolas, monospace" font-size="12.5" fill="#fdba74">UPDATE teachers SET salary = salary + 500;</text>
+
+  <!-- left: row level -->
+  <rect x="20" y="100" width="402" height="230" rx="12" fill="#fff1f2" stroke="#fecdd3"/>
+  <text x="221" y="126" text-anchor="middle" font-size="14.5" font-weight="bold" fill="#881337">FOR EACH ROW — ทำงาน 3 ครั้ง</text>
+  <g font-size="11.5">
+    <rect x="36" y="144" width="190" height="36" rx="6" fill="#fff" stroke="#94a3b8"/>
+    <text x="44" y="167" fill="#0f172a">101 อ.สมพร   32,500 → 33,000</text>
+    <rect x="36" y="190" width="190" height="36" rx="6" fill="#fff" stroke="#94a3b8"/>
+    <text x="44" y="213" fill="#0f172a">102 อ.ประเสริฐ 28,750 → 29,250</text>
+    <rect x="36" y="236" width="190" height="36" rx="6" fill="#fff" stroke="#94a3b8"/>
+    <text x="44" y="259" fill="#0f172a">103 อ.วิทยา   30,100 → 30,600</text>
+  </g>
+  <g stroke="#be123c" stroke-width="2">
+    <line x1="226" y1="162" x2="274" y2="162" marker-end="url(#p)"/>
+    <line x1="226" y1="208" x2="274" y2="208" marker-end="url(#p)"/>
+    <line x1="226" y1="254" x2="274" y2="254" marker-end="url(#p)"/>
+  </g>
+  <g font-size="12" font-weight="bold" fill="#fff">
+    <rect x="280" y="146" width="126" height="32" rx="16" fill="#be123c"/><text x="343" y="167" text-anchor="middle">⚡ ครั้งที่ 1</text>
+    <rect x="280" y="192" width="126" height="32" rx="16" fill="#be123c"/><text x="343" y="213" text-anchor="middle">⚡ ครั้งที่ 2</text>
+    <rect x="280" y="238" width="126" height="32" rx="16" fill="#be123c"/><text x="343" y="259" text-anchor="middle">⚡ ครั้งที่ 3</text>
+  </g>
+  <text x="36" y="296" font-size="12" fill="#9f1239">✔ ใช้ OLD / NEW ของแต่ละแถวได้</text>
+  <text x="36" y="316" font-size="12" fill="#9f1239">เหมาะกับ: บันทึกประวัติรายแถว ตรวจค่ารายแถว</text>
+
+  <!-- right: statement level -->
+  <rect x="438" y="100" width="402" height="230" rx="12" fill="#f5f3ff" stroke="#ddd6fe"/>
+  <text x="639" y="126" text-anchor="middle" font-size="14.5" font-weight="bold" fill="#4c1d95">FOR EACH STATEMENT — ทำงาน 1 ครั้ง</text>
+  <rect x="454" y="144" width="190" height="128" rx="6" fill="#fff" stroke="#94a3b8"/>
+  <g font-size="12.5" fill="#0f172a">
+    <text x="466" y="167">101 อ.สมพร   → 33,000</text>
+    <text x="466" y="213">102 อ.ประเสริฐ → 29,250</text>
+    <text x="466" y="259">103 อ.วิทยา   → 30,600</text>
+  </g>
+  <line x1="644" y1="208" x2="692" y2="208" stroke="#7c3aed" stroke-width="2" marker-end="url(#v)"/>
+  <rect x="698" y="192" width="126" height="32" rx="16" fill="#7c3aed"/>
+  <text x="761" y="213" text-anchor="middle" font-size="12" font-weight="bold" fill="#fff">⚡ ครั้งเดียว</text>
+  <text x="454" y="296" font-size="12" fill="#5b21b6">✖ ไม่มี OLD / NEW   ✔ ทำงานแม้แก้ 0 แถว</text>
+  <text x="454" y="316" font-size="12" fill="#5b21b6">เหมาะกับ: บันทึกว่า "มีใครสั่งคำสั่งนี้" ตรวจสิทธิ์/เวลา</text>
+
+  <rect x="20" y="344" width="820" height="42" rx="10" fill="#f8fafc" stroke="#e2e8f0"/>
+  <text x="36" y="362" font-size="12" fill="#334155">MySQL / MariaDB มีเฉพาะ FOR EACH ROW · SQL Server มีเฉพาะระดับคำสั่ง (ใช้ตาราง inserted / deleted แทน OLD / NEW)</text>
+  <text x="36" y="379" font-size="12" fill="#334155">PostgreSQL และ Oracle เลือกได้ทั้งสองแบบ</text>
+</svg>

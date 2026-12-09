@@ -3,6 +3,7 @@
 // - กล่องโค้ดที่มี data-run-sql จะมีปุ่ม "▶ Run SQL" และแก้ไขโค้ดได้
 // - ฐานข้อมูลตัวอย่างใช้ร่วมกันทั้งหน้า (สร้าง View / Function / Procedure ในกล่องหนึ่ง แล้วใช้ในกล่องอื่นได้)
 // - ข้อความจาก RAISE NOTICE ภายใน Function / Procedure แสดงเป็นบรรทัด 📢 ก่อนผลลัพธ์ของคำสั่งนั้น
+// - กรอบ "ฐานข้อมูลของคุณ" แสดงตาราง View Function Procedure และ Trigger (⚡ ชื่อ → ตารางที่ผูกไว้)
 // - ข้อมูลตั้งต้นอ่านจาก <script type="text/plain" id="sql-seed">
 (function () {
   const windows = Array.from(document.querySelectorAll(".code-window[data-run-sql]"));
@@ -43,6 +44,7 @@
 #sql-db-panel .sql-db-item.mview { border-color: #7c3aed; color: #6d28d9; }
 #sql-db-panel .sql-db-item.func { border-color: #2563eb; color: #1d4ed8; }
 #sql-db-panel .sql-db-item.proc { border-color: #ea580c; color: #c2410c; }
+#sql-db-panel .sql-db-item.trig { border-color: #be123c; color: #be123c; }
 #sql-db-panel button { background: #0f172a; color: #fff; border: 0; border-radius: 6px; padding: 6px 12px; font-family: inherit; font-size: 0.85rem; cursor: pointer; margin-right: 6px; }
 `;
   document.head.appendChild(style);
@@ -255,7 +257,8 @@
       }
       // Function (ƒ) และ Procedure (⚙) ที่ผู้เรียนสร้าง
       const routines = await db.query(
-        `SELECT p.proname, p.prokind, pg_get_function_identity_arguments(p.oid) AS args
+        `SELECT p.proname, p.prokind, pg_get_function_identity_arguments(p.oid) AS args,
+                (p.prorettype = 'trigger'::regtype) AS is_trig
          FROM pg_proc p JOIN pg_namespace n ON n.oid = p.pronamespace
          WHERE n.nspname = 'public' AND p.prokind IN ('f','p') ORDER BY p.prokind, p.proname`
       );
@@ -263,7 +266,22 @@
         const item = document.createElement("span");
         item.className = "sql-db-item " + (r.prokind === "p" ? "proc" : "func");
         item.textContent = (r.prokind === "p" ? "⚙ " : "ƒ ") + r.proname + "()";
-        item.title = (r.prokind === "p" ? "Stored Procedure" : "Function") + (r.args ? " — พารามิเตอร์: " + r.args : " — ไม่มีพารามิเตอร์");
+        item.title = r.is_trig
+          ? "Trigger Function (ถูกเรียกโดย Trigger เท่านั้น)"
+          : (r.prokind === "p" ? "Stored Procedure" : "Function") + (r.args ? " — พารามิเตอร์: " + r.args : " — ไม่มีพารามิเตอร์");
+        list.appendChild(item);
+      }
+      // Trigger (⚡) ที่ผู้เรียนสร้าง พร้อมชื่อตารางที่ผูกไว้
+      const triggers = await db.query(
+        `SELECT t.tgname, c.relname, t.tgenabled, pg_get_triggerdef(t.oid) AS def
+         FROM pg_trigger t JOIN pg_class c ON c.oid = t.tgrelid JOIN pg_namespace n ON n.oid = c.relnamespace
+         WHERE n.nspname = 'public' AND NOT t.tgisinternal ORDER BY c.relname, t.tgname`
+      );
+      for (const r of triggers.rows) {
+        const item = document.createElement("span");
+        item.className = "sql-db-item trig";
+        item.textContent = "⚡ " + r.tgname + " → " + r.relname + (r.tgenabled === "D" ? " (ปิดอยู่)" : "");
+        item.title = r.def;
         list.appendChild(item);
       }
     } catch (e) {

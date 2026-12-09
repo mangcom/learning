@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="500" viewBox="0 0 860 500" font-family="Tahoma, 'Leelawadee UI', 'Noto Sans Thai', Sarabun, sans-serif">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker>
+    <marker id="r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#dc2626"/></marker>
+  </defs>
+  <rect width="860" height="500" rx="12" fill="#ffffff"/>
+  <text x="430" y="32" text-anchor="middle" font-size="18" font-weight="bold" fill="#0f172a">เส้นทางของ 1 แถว เมื่อสั่ง UPDATE: BEFORE → ตรวจ → เขียน → AFTER</text>
+
+  <rect x="230" y="48" width="400" height="34" rx="17" fill="#0f172a"/>
+  <text x="430" y="70" text-anchor="middle" font-family="Consolas, monospace" font-size="12.5" fill="#fdba74">UPDATE enrollments SET score = 52 WHERE ...</text>
+
+  <!-- pipeline -->
+  <g font-size="12.5">
+    <rect x="20" y="112" width="188" height="118" rx="10" fill="#fffbeb" stroke="#f59e0b" stroke-width="2"/>
+    <text x="114" y="136" text-anchor="middle" font-weight="bold" fill="#78350f">① ⚡ BEFORE Trigger</text>
+    <text x="32" y="160" font-size="11.5" fill="#92400e">• ตรวจกฎของงาน</text>
+    <text x="32" y="179" font-size="11.5" fill="#92400e">• แก้ค่า NEW ได้</text>
+    <text x="32" y="198" font-size="11.5" fill="#92400e">• ปฏิเสธด้วย EXCEPTION</text>
+    <text x="32" y="217" font-size="11.5" fill="#92400e">• ข้ามแถวด้วย RETURN NULL</text>
+
+    <rect x="230" y="112" width="188" height="118" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+    <text x="324" y="136" text-anchor="middle" font-weight="bold" fill="#1e3a8a">② ตรวจ Constraint</text>
+    <text x="242" y="160" font-size="11.5" fill="#1e40af">• NOT NULL</text>
+    <text x="242" y="179" font-size="11.5" fill="#1e40af">• CHECK (0-100)</text>
+    <text x="242" y="198" font-size="11.5" fill="#1e40af">• PRIMARY / FOREIGN KEY</text>
+    <text x="242" y="217" font-size="11.5" fill="#1e40af">ตรวจค่าหลัง BEFORE แก้แล้ว</text>
+
+    <rect x="440" y="112" width="188" height="118" rx="10" fill="#f0fdf4" stroke="#16a34a" stroke-width="2"/>
+    <text x="534" y="136" text-anchor="middle" font-weight="bold" fill="#14532d">③ เขียนแถวลงตาราง</text>
+    <text x="452" y="164" font-size="11.5" fill="#166534">score: 48 → 52</text>
+    <text x="452" y="186" font-size="11.5" fill="#166534">(ยังไม่ถาวรจนกว่า</text>
+    <text x="452" y="204" font-size="11.5" fill="#166534">จะ COMMIT)</text>
+
+    <rect x="650" y="112" width="190" height="118" rx="10" fill="#fff1f2" stroke="#be123c" stroke-width="2"/>
+    <text x="745" y="136" text-anchor="middle" font-weight="bold" fill="#881337">④ ⚡ AFTER Trigger</text>
+    <text x="662" y="160" font-size="11.5" fill="#9f1239">• บันทึกประวัติ (Audit)</text>
+    <text x="662" y="179" font-size="11.5" fill="#9f1239">• ปรับยอดสรุปตารางอื่น</text>
+    <text x="662" y="198" font-size="11.5" fill="#9f1239">• แก้ค่า NEW ไม่ได้แล้ว</text>
+    <text x="662" y="217" font-size="11.5" fill="#9f1239">• ปฏิเสธด้วย EXCEPTION ได้</text>
+  </g>
+  <g stroke="#475569" stroke-width="2" fill="none">
+    <line x1="430" y1="82" x2="120" y2="108" marker-end="url(#a)"/>
+    <line x1="208" y1="171" x2="226" y2="171" marker-end="url(#a)"/>
+    <line x1="418" y1="171" x2="436" y2="171" marker-end="url(#a)"/>
+    <line x1="628" y1="171" x2="646" y2="171" marker-end="url(#a)"/>
+    <line x1="745" y1="230" x2="745" y2="262" marker-end="url(#a)"/>
+  </g>
+  <rect x="650" y="266" width="190" height="34" rx="17" fill="#16a34a"/>
+  <text x="745" y="288" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#fff">✔ COMMIT: ผลถาวร</text>
+
+  <!-- failure -->
+  <path d="M114,230 L114,283 L420,283" stroke="#dc2626" stroke-width="2" fill="none" stroke-dasharray="6 4"/>
+  <path d="M324,230 L324,283" stroke="#dc2626" stroke-width="2" fill="none" stroke-dasharray="6 4"/>
+  <rect x="424" y="262" width="204" height="42" rx="8" fill="#fef2f2" stroke="#dc2626" stroke-width="1.5"/>
+  <text x="526" y="280" text-anchor="middle" font-size="12" font-weight="bold" fill="#991b1b">✖ ผิดพลาดที่ขั้นใดก็ตาม</text>
+  <text x="526" y="297" text-anchor="middle" font-size="11.5" fill="#b91c1c">ยกเลิกทั้งคำสั่ง รวมสิ่งที่ Trigger ทำ</text>
+  <path d="M700,230 C700,250 660,250 632,270" stroke="#dc2626" stroke-width="2" fill="none" stroke-dasharray="6 4" marker-end="url(#r)"/>
+
+  <!-- OLD / NEW table -->
+  <text x="24" y="340" font-size="13.5" font-weight="bold" fill="#0f172a">ตัวแปร OLD และ NEW มีในเหตุการณ์ใดบ้าง</text>
+  <g font-size="12.5">
+    <rect x="24" y="352" width="816" height="32" fill="#e2e8f0"/>
+    <text x="40" y="373" font-weight="bold" fill="#0f172a">เหตุการณ์</text>
+    <text x="250" y="373" font-weight="bold" fill="#0f172a">OLD (แถวเดิม)</text>
+    <text x="440" y="373" font-weight="bold" fill="#0f172a">NEW (แถวใหม่)</text>
+    <text x="630" y="373" font-weight="bold" fill="#0f172a">ตัวอย่างการใช้</text>
+
+    <rect x="24" y="384" width="816" height="32" fill="#fff" stroke="#e2e8f0"/>
+    <text x="40" y="405" font-weight="bold" fill="#14532d">INSERT</text>
+    <text x="250" y="405" fill="#94a3b8">✖ ไม่มี</text>
+    <text x="440" y="405" fill="#15803d">✔ แถวที่กำลังจะเพิ่ม</text>
+    <text x="630" y="405" fill="#334155">ตัดช่องว่าง ตรวจที่นั่งเต็ม</text>
+
+    <rect x="24" y="416" width="816" height="32" fill="#f8fafc" stroke="#e2e8f0"/>
+    <text x="40" y="437" font-weight="bold" fill="#1e3a8a">UPDATE</text>
+    <text x="250" y="437" fill="#15803d">✔ ค่าก่อนแก้</text>
+    <text x="440" y="437" fill="#15803d">✔ ค่าหลังแก้</text>
+    <text x="630" y="437" fill="#334155">บันทึก "เดิม → ใหม่"</text>
+
+    <rect x="24" y="448" width="816" height="32" fill="#fff" stroke="#e2e8f0"/>
+    <text x="40" y="469" font-weight="bold" fill="#991b1b">DELETE</text>
+    <text x="250" y="469" fill="#15803d">✔ แถวที่กำลังจะถูกลบ</text>
+    <text x="440" y="469" fill="#94a3b8">✖ ไม่มี</text>
+    <text x="630" y="469" fill="#334155">เก็บสำเนาก่อนลบ ลดตัวนับ</text>
+  </g>
+</svg>

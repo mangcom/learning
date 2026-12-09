@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="520" viewBox="0 0 860 520" font-family="Tahoma, 'Leelawadee UI', 'Noto Sans Thai', Sarabun, sans-serif">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker>
+  </defs>
+  <rect width="860" height="520" rx="12" fill="#ffffff"/>
+  <text x="430" y="32" text-anchor="middle" font-size="18" font-weight="bold" fill="#0f172a">Trigger ใน PostgreSQL มี 2 ส่วน: "จะทำอะไร" และ "ทำเมื่อใด"</text>
+
+  <!-- part 1 -->
+  <text x="24" y="62" font-size="13.5" font-weight="bold" fill="#1d4ed8">ส่วนที่ 1: Trigger Function — จะทำอะไร</text>
+  <rect x="24" y="72" width="452" height="196" rx="10" fill="#0f172a"/>
+  <g font-family="Consolas, 'Courier New', monospace" font-size="12.5" fill="#e2e8f0">
+    <text x="40" y="96"><tspan fill="#93c5fd">CREATE FUNCTION</tspan> tf_log_score()</text>
+    <text x="40" y="115"><tspan fill="#c4b5fd">RETURNS trigger</tspan></text>
+    <text x="40" y="134">LANGUAGE plpgsql AS $$</text>
+    <text x="40" y="153"><tspan fill="#86efac">BEGIN</tspan></text>
+    <text x="54" y="172">INSERT INTO score_log (..., old_score, new_score)</text>
+    <text x="54" y="191">VALUES (..., <tspan fill="#fdba74" font-weight="bold">OLD</tspan>.score, <tspan fill="#fdba74" font-weight="bold">NEW</tspan>.score);</text>
+    <text x="54" y="216"><tspan fill="#f9a8d4">RETURN NEW</tspan>;</text>
+    <text x="40" y="235"><tspan fill="#86efac">END</tspan>;</text>
+    <text x="40" y="254">$$;</text>
+  </g>
+
+  <g font-size="12">
+    <rect x="530" y="72" width="310" height="52" rx="8" fill="#f5f3ff" stroke="#8b5cf6" stroke-width="1.5"/>
+    <text x="542" y="93" font-weight="bold" fill="#5b21b6">RETURNS trigger และไม่มีพารามิเตอร์</text>
+    <text x="542" y="112" fill="#6d28d9">Function ชนิดพิเศษ เรียกเองด้วย SELECT ไม่ได้</text>
+
+    <rect x="530" y="134" width="310" height="68" rx="8" fill="#fff7ed" stroke="#ea580c" stroke-width="1.5"/>
+    <text x="542" y="155" font-weight="bold" fill="#9a3412">OLD = แถวก่อนแก้ · NEW = แถวหลังแก้</text>
+    <text x="542" y="174" fill="#c2410c">ฐานข้อมูลเตรียมให้อัตโนมัติ ทีละแถว</text>
+    <text x="542" y="192" fill="#c2410c">OLD.score = 48 , NEW.score = 52</text>
+
+    <rect x="530" y="212" width="310" height="52" rx="8" fill="#fdf2f8" stroke="#db2777" stroke-width="1.5"/>
+    <text x="542" y="233" font-weight="bold" fill="#9d174d">RETURN NEW = ให้ทำต่อด้วยแถวนี้</text>
+    <text x="542" y="252" fill="#be185d">ใน BEFORE: RETURN NULL = ข้ามแถวนี้</text>
+  </g>
+  <g stroke="#475569" stroke-width="1.5" fill="none">
+    <line x1="528" y1="98" x2="170" y2="112" marker-end="url(#a)"/>
+    <line x1="528" y1="168" x2="330" y2="186" marker-end="url(#a)"/>
+    <line x1="528" y1="238" x2="150" y2="213" marker-end="url(#a)"/>
+  </g>
+
+  <!-- part 2 -->
+  <text x="24" y="302" font-size="13.5" font-weight="bold" fill="#be123c">ส่วนที่ 2: CREATE TRIGGER — ทำเมื่อใด กับตารางใด</text>
+  <rect x="24" y="312" width="452" height="118" rx="10" fill="#0f172a"/>
+  <g font-family="Consolas, 'Courier New', monospace" font-size="12.5" fill="#e2e8f0">
+    <text x="40" y="338"><tspan fill="#93c5fd">CREATE TRIGGER</tspan> trg_score_audit</text>
+    <text x="40" y="360"><tspan fill="#fcd34d" font-weight="bold">AFTER</tspan> <tspan fill="#86efac" font-weight="bold">UPDATE</tspan> ON <tspan fill="#7dd3fc" font-weight="bold">enrollments</tspan></text>
+    <text x="40" y="382"><tspan fill="#f9a8d4">FOR EACH ROW</tspan></text>
+    <text x="40" y="404"><tspan fill="#c4b5fd">EXECUTE FUNCTION</tspan> tf_log_score();</text>
+  </g>
+
+  <g font-size="12">
+    <rect x="530" y="290" width="310" height="34" rx="8" fill="#fffbeb" stroke="#f59e0b" stroke-width="1.5"/>
+    <text x="542" y="312" fill="#78350f"><tspan font-weight="bold">① จังหวะ:</tspan> BEFORE / AFTER / INSTEAD OF</text>
+    <rect x="530" y="332" width="310" height="34" rx="8" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.5"/>
+    <text x="542" y="354" fill="#14532d"><tspan font-weight="bold">② เหตุการณ์:</tspan> INSERT / UPDATE / DELETE</text>
+    <rect x="530" y="374" width="310" height="34" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+    <text x="542" y="396" fill="#1e3a8a"><tspan font-weight="bold">③ ตาราง:</tspan> Trigger ผูกกับตารางเดียวเสมอ</text>
+    <rect x="530" y="416" width="310" height="34" rx="8" fill="#fdf2f8" stroke="#db2777" stroke-width="1.5"/>
+    <text x="542" y="438" fill="#9d174d"><tspan font-weight="bold">④ ระดับ:</tspan> ทุกแถว (ROW) หรือทุกคำสั่ง (STATEMENT)</text>
+  </g>
+  <g stroke="#475569" stroke-width="1.5" fill="none">
+    <line x1="528" y1="308" x2="84" y2="350" marker-end="url(#a)"/>
+    <line x1="528" y1="350" x2="134" y2="364" marker-end="url(#a)"/>
+    <line x1="528" y1="390" x2="252" y2="364" marker-end="url(#a)"/>
+    <line x1="528" y1="432" x2="140" y2="386" marker-end="url(#a)"/>
+  </g>
+
+  <rect x="24" y="462" width="816" height="44" rx="10" fill="#f8fafc" stroke="#e2e8f0"/>
+  <text x="40" y="481" font-size="12" fill="#334155">• Function เดียวผูกกับ Trigger ได้หลายตัว หลายตาราง   • MySQL และ SQL Server เขียนเนื้อหาไว้ใน CREATE TRIGGER เลย</text>
+  <text x="40" y="498" font-size="12" fill="#334155">• ไม่มีคำสั่ง "เรียก" Trigger — มันทำงานเองเมื่อเกิดเหตุการณ์กับตารางเท่านั้น</text>
+</svg>
