@@ -1,7 +1,8 @@
 // ตัวรันคำสั่ง SQL ในหน้าบทเรียน (แบบ W3Schools "Try it Yourself")
 // ใช้ PGlite = PostgreSQL ตัวจริงที่คอมไพล์เป็น WebAssembly ทำงานในเบราว์เซอร์ ไม่ต้องมีเซิร์ฟเวอร์
 // - กล่องโค้ดที่มี data-run-sql จะมีปุ่ม "▶ Run SQL" และแก้ไขโค้ดได้
-// - ฐานข้อมูลตัวอย่างใช้ร่วมกันทั้งหน้า (สร้าง View ในกล่องหนึ่ง แล้วใช้ในกล่องอื่นได้)
+// - ฐานข้อมูลตัวอย่างใช้ร่วมกันทั้งหน้า (สร้าง View / Function / Procedure ในกล่องหนึ่ง แล้วใช้ในกล่องอื่นได้)
+// - ข้อความจาก RAISE NOTICE ภายใน Function / Procedure แสดงเป็นบรรทัด 📢 ก่อนผลลัพธ์ของคำสั่งนั้น
 // - ข้อมูลตั้งต้นอ่านจาก <script type="text/plain" id="sql-seed">
 (function () {
   const windows = Array.from(document.querySelectorAll(".code-window[data-run-sql]"));
@@ -29,6 +30,7 @@
 .sql-msg.err { color: #b91c1c; background: #fef2f2; border-left: 4px solid #dc2626; padding: 6px 10px; border-radius: 4px; }
 .sql-msg.muted { color: #64748b; font-style: italic; }
 .sql-msg.stmt { color: #475569; }
+.sql-msg.notice { color: #1e40af; background: #eff6ff; border-left: 4px solid #3b82f6; padding: 4px 10px; border-radius: 4px; }
 .sql-table-wrap { overflow-x: auto; margin: 6px 0 12px; max-height: 420px; overflow-y: auto; border: 1px solid #cbd5e1; border-radius: 6px; background: #fff; }
 .sql-table { border-collapse: collapse; width: 100%; font-size: 0.85rem; }
 .sql-table th { background: #e2e8f0; position: sticky; top: 0; text-align: left; padding: 6px 10px; border-bottom: 1px solid #cbd5e1; white-space: nowrap; }
@@ -39,6 +41,8 @@
 #sql-db-panel .sql-db-item { background: #fff; border: 1px solid #cbd5e1; border-radius: 6px; padding: 4px 10px; font-size: 0.85rem; font-family: Consolas, monospace; }
 #sql-db-panel .sql-db-item.view { border-color: #16a34a; color: #15803d; }
 #sql-db-panel .sql-db-item.mview { border-color: #7c3aed; color: #6d28d9; }
+#sql-db-panel .sql-db-item.func { border-color: #2563eb; color: #1d4ed8; }
+#sql-db-panel .sql-db-item.proc { border-color: #ea580c; color: #c2410c; }
 #sql-db-panel button { background: #0f172a; color: #fff; border: 0; border-radius: 6px; padding: 6px 12px; font-family: inherit; font-size: 0.85rem; cursor: pointer; margin-right: 6px; }
 `;
   document.head.appendChild(style);
@@ -125,8 +129,10 @@
     if (/^INSERT/.test(words)) return `INSERT สำเร็จ ${n} แถว`;
     if (/^UPDATE/.test(words)) return `UPDATE สำเร็จ ${n} แถว`;
     if (/^DELETE/.test(words)) return `DELETE สำเร็จ ${n} แถว`;
-    const obj = words.match(/^(CREATE OR REPLACE|CREATE|ALTER|DROP|REFRESH)( MATERIALIZED)? (VIEW|TABLE|ROLE|INDEX|SCHEMA|EXTENSION|POLICY|FUNCTION|TRIGGER)\b/);
+    const obj = words.match(/^(CREATE OR REPLACE|CREATE|ALTER|DROP|REFRESH)( MATERIALIZED)? (VIEW|TABLE|ROLE|INDEX|SCHEMA|EXTENSION|POLICY|FUNCTION|PROCEDURE|TRIGGER)\b/);
     if (obj) return `${obj[1]}${obj[2] || ""} ${obj[3]} สำเร็จ`;
+    if (/^CALL\b/.test(words)) return "CALL สำเร็จ (Procedure ทำงานเสร็จแล้ว)";
+    if (/^DO\b/.test(words)) return "DO สำเร็จ (บล็อกคำสั่งทำงานเสร็จแล้ว)";
     const verb = words.match(/^(GRANT|REVOKE)\b/);
     if (verb) return `${verb[1]} สำเร็จ`;
     return words.split(" ").slice(0, 2).join(" ") + " สำเร็จ";
@@ -142,6 +148,7 @@
       td.textContent = JSON.stringify(v);
     } else {
       td.textContent = String(v);
+      if (td.textContent.includes("\n")) td.style.whiteSpace = "pre"; // เช่น ซอร์สโค้ดของ Function หลายบรรทัด
     }
     return td;
   }
@@ -194,8 +201,12 @@
     for (let k = 0; k < statements.length; k++) {
       const stmt = statements[k];
       const label = multi ? `คำสั่งที่ ${k + 1}: ` : "";
+      // ข้อความจาก RAISE NOTICE / WARNING ระหว่างที่คำสั่งนี้ทำงาน
+      const notices = [];
+      const showNotices = () => notices.forEach((n) => msg(output, "notice", `📢 ${n.severity || "NOTICE"}: ${n.message}`));
       try {
-        const res = await db.query(stmt, [], { rowMode: "array" });
+        const res = await db.query(stmt, [], { rowMode: "array", onNotice: (n) => notices.push(n) });
+        showNotices();
         if (res.fields && res.fields.length > 0) {
           if (multi) {
             const line = firstWords(stmt).clean.replace(/\s+/g, " ");
@@ -206,9 +217,11 @@
           msg(output, "ok", "✔ " + label + describe(stmt, res));
         }
       } catch (e) {
+        showNotices();
         let text = "✖ " + label + "ERROR: " + e.message + (e.code ? `  (SQLSTATE ${e.code})` : "");
         if (e.detail) text += "\nรายละเอียด: " + e.detail;
         if (e.hint) text += "\nคำแนะนำ: " + e.hint;
+        if (e.where) text += "\nตำแหน่ง: " + e.where;
         msg(output, "err", text);
         if (k < statements.length - 1) {
           const rest = k + 2 === statements.length ? `คำสั่งที่ ${k + 2}` : `คำสั่งที่ ${k + 2} ถึง ${statements.length}`;
@@ -238,6 +251,19 @@
         item.className = "sql-db-item" + (r.relkind === "v" ? " view" : r.relkind === "m" ? " mview" : "");
         item.textContent = (r.relkind === "v" ? "👁 " : r.relkind === "m" ? "📦 " : "▦ ") + r.relname;
         item.title = r.relkind === "v" ? "View" : r.relkind === "m" ? "Materialized View" : "ตาราง (Table)";
+        list.appendChild(item);
+      }
+      // Function (ƒ) และ Procedure (⚙) ที่ผู้เรียนสร้าง
+      const routines = await db.query(
+        `SELECT p.proname, p.prokind, pg_get_function_identity_arguments(p.oid) AS args
+         FROM pg_proc p JOIN pg_namespace n ON n.oid = p.pronamespace
+         WHERE n.nspname = 'public' AND p.prokind IN ('f','p') ORDER BY p.prokind, p.proname`
+      );
+      for (const r of routines.rows) {
+        const item = document.createElement("span");
+        item.className = "sql-db-item " + (r.prokind === "p" ? "proc" : "func");
+        item.textContent = (r.prokind === "p" ? "⚙ " : "ƒ ") + r.proname + "()";
+        item.title = (r.prokind === "p" ? "Stored Procedure" : "Function") + (r.args ? " — พารามิเตอร์: " + r.args : " — ไม่มีพารามิเตอร์");
         list.appendChild(item);
       }
     } catch (e) {
@@ -323,7 +349,7 @@
             old.close();
           }
           await getDb();
-          setStatus("✔ คืนค่าฐานข้อมูลตัวอย่างเรียบร้อย (View ที่สร้างไว้ถูกลบหมด)");
+          setStatus("✔ คืนค่าฐานข้อมูลตัวอย่างเรียบร้อย (สิ่งที่สร้างเพิ่มไว้ถูกลบหมด)");
           refreshPanel();
         } catch (e) {
           setStatus("✖ " + e.message);

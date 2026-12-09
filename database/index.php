@@ -90,7 +90,7 @@ $active_nav = "database"; // เปิดสถานะเมนูที่ว
                             <span class="unit-badge" style="background:#f1f5f9; padding:3px 10px; border-radius:15px; font-size:0.8rem; font-weight:700;">หน่วยที่ 4</span>
                             <span style="font-size:0.8rem; color:#64748b; margin-left:10px; font-weight:600;">สัปดาห์ที่ 5-6 (10 ชม.)</span>
                             <h4 style="margin:8px 0 5px 0; color:#0f172a;">การโปรแกรมฐานข้อมูลด้วย Stored Procedure และ Function</h4>
-                            <p style="font-size:0.85rem; color:#475569; margin:0;">ไวยากรณ์การส่งผ่านพารามิเตอร์ การสร้าง Stored Procedure และ User-Defined Function เพื่อใช้งานในระบบงานจริง</p>
+                            <p style="font-size:0.85rem; color:#475569; margin:0;">ประโยชน์ของ Stored Routine การสร้าง Function และ Stored Procedure พารามิเตอร์ IN/OUT/INOUT การจัดการข้อผิดพลาด และ GRANT EXECUTE พร้อม Run SQL ในหน้าเว็บ และ Routine Lab (MySQL, PostgreSQL, SQL Server, PHP) ด้วย Docker</p>
                         </div>
                         <a href="unit4.php" class="btn-enter-unit" style="width:auto; white-space:nowrap; margin-left:20px;">ดูเนื้อหา ➔</a>
                     </div>

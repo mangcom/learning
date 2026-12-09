@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="470" viewBox="0 0 860 470" font-family="Tahoma, 'Leelawadee UI', 'Noto Sans Thai', Sarabun, sans-serif">
+  <defs>
+    <marker id="b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#2563eb"/></marker>
+    <marker id="o" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#ea580c"/></marker>
+  </defs>
+  <rect width="860" height="470" rx="12" fill="#ffffff"/>
+  <text x="430" y="32" text-anchor="middle" font-size="18" font-weight="bold" fill="#0f172a">Function "คำนวณแล้วคืนค่า" — Stored Procedure "ทำงานตามขั้นตอน"</text>
+
+  <!-- ============ FUNCTION ============ -->
+  <rect x="20" y="50" width="400" height="404" rx="10" fill="#eff6ff" stroke="#bfdbfe"/>
+  <text x="220" y="76" text-anchor="middle" font-size="15" font-weight="bold" fill="#1e3a8a">ƒ Function = เครื่องคิดเลข</text>
+
+  <rect x="36" y="90" width="368" height="56" rx="8" fill="#0f172a"/>
+  <g xml:space="preserve" style="white-space:pre" font-family="Consolas, 'Courier New', monospace" font-size="12" fill="#e2e8f0">
+    <text x="48" y="112">SELECT student_id, score,</text>
+    <text x="94.2" y="132"><tspan fill="#93c5fd" font-weight="bold">fn_grade(score)</tspan> AS grade ...</text>
+  </g>
+
+  <rect x="56" y="186" width="84" height="40" rx="8" fill="#fff" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="98" y="204" text-anchor="middle" font-size="11.5" fill="#1e3a8a">ค่าเข้า</text>
+  <text x="98" y="220" text-anchor="middle" font-size="13" font-weight="bold" fill="#1e3a8a">82</text>
+  <line x1="142" y1="206" x2="172" y2="206" stroke="#2563eb" stroke-width="2" marker-end="url(#b)"/>
+  <rect x="176" y="170" width="120" height="72" rx="10" fill="#2563eb"/>
+  <text x="236" y="198" text-anchor="middle" font-size="13" font-weight="bold" fill="#fff">ƒ fn_grade</text>
+  <text x="236" y="220" text-anchor="middle" font-size="11.5" fill="#dbeafe">คะแนน ≥ 80 ?</text>
+  <line x1="298" y1="206" x2="328" y2="206" stroke="#2563eb" stroke-width="2" marker-end="url(#b)"/>
+  <rect x="332" y="186" width="72" height="40" rx="8" fill="#fff" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="368" y="204" text-anchor="middle" font-size="11.5" fill="#1e3a8a">ค่ากลับ</text>
+  <text x="368" y="220" text-anchor="middle" font-size="13" font-weight="bold" fill="#1e3a8a">4</text>
+
+  <text x="220" y="268" text-anchor="middle" font-size="12" fill="#1e40af">ถูกเรียก 1 ครั้งต่อ 1 แถว แล้วค่าที่ได้กลายเป็นคอลัมน์ในผลลัพธ์</text>
+
+  <g font-size="12.5" fill="#1e3a8a">
+    <text x="40" y="302">✔ ต้อง <tspan font-weight="bold">RETURN</tspan> ค่ากลับเสมอ (1 ค่า หรือ 1 ตาราง)</text>
+    <text x="40" y="328">✔ ใช้ใน <tspan font-weight="bold">SELECT, WHERE, ORDER BY, View</tspan> ได้</text>
+    <text x="40" y="354">✔ เหมาะกับ <tspan font-weight="bold">สูตรคำนวณ</tspan> ที่ใช้ซ้ำหลายที่</text>
+    <text x="40" y="380">✖ ไม่ควรแก้ไขข้อมูลในตาราง</text>
+    <text x="40" y="406">✖ สั่ง COMMIT / ROLLBACK ไม่ได้</text>
+  </g>
+  <text x="40" y="438" font-size="11.5" fill="#475569">ตัวอย่าง: คำนวณเกรด, ราคาหลังหักส่วนลด, อายุจากวันเกิด</text>
+
+  <!-- ============ PROCEDURE ============ -->
+  <rect x="440" y="50" width="400" height="404" rx="10" fill="#fff7ed" stroke="#fed7aa"/>
+  <text x="640" y="76" text-anchor="middle" font-size="15" font-weight="bold" fill="#9a3412">⚙ Stored Procedure = พนักงานที่ทำตามคู่มือ</text>
+
+  <rect x="456" y="90" width="368" height="56" rx="8" fill="#0f172a"/>
+  <g xml:space="preserve" style="white-space:pre" font-family="Consolas, 'Courier New', monospace" font-size="12" fill="#e2e8f0">
+    <text x="468" y="112"><tspan fill="#fdba74" font-weight="bold">CALL</tspan> sp_update_score(</text>
+    <text x="481.2" y="132">'6703', 'DB301', 52, 'อ.สมพร');</text>
+  </g>
+
+  <rect x="456" y="170" width="150" height="72" rx="10" fill="#ea580c"/>
+  <text x="531" y="196" text-anchor="middle" font-size="13" font-weight="bold" fill="#fff">⚙ sp_update_score</text>
+  <text x="531" y="216" text-anchor="middle" font-size="11.5" fill="#ffedd5">ทำ 3 ขั้นตอน</text>
+  <text x="531" y="232" text-anchor="middle" font-size="11.5" fill="#ffedd5">สำเร็จทั้งหมด หรือไม่ทำเลย</text>
+  <g stroke="#ea580c" stroke-width="1.8" fill="none">
+    <line x1="608" y1="186" x2="664" y2="176" marker-end="url(#o)"/>
+    <line x1="608" y1="206" x2="664" y2="206" marker-end="url(#o)"/>
+    <line x1="608" y1="226" x2="664" y2="236" marker-end="url(#o)"/>
+  </g>
+  <g font-size="11.5" fill="#7c2d12">
+    <rect x="668" y="160" width="156" height="26" rx="6" fill="#fff" stroke="#ea580c"/>
+    <text x="676" y="178">① อ่านคะแนนเดิม</text>
+    <rect x="668" y="193" width="156" height="26" rx="6" fill="#fff" stroke="#ea580c"/>
+    <text x="676" y="211">② INSERT score_log</text>
+    <rect x="668" y="226" width="156" height="26" rx="6" fill="#fff" stroke="#ea580c"/>
+    <text x="676" y="244">③ UPDATE enrollments</text>
+  </g>
+
+  <text x="640" y="276" text-anchor="middle" font-size="12" fill="#9a3412">ถูกเรียกด้วยคำสั่งของตัวเอง ไม่ได้ฝังอยู่ในคำสั่ง SELECT</text>
+
+  <g font-size="12.5" fill="#7c2d12">
+    <text x="460" y="302">✔ ไม่ต้องคืนค่า (ส่งกลับได้หลายค่าผ่าน <tspan font-weight="bold">OUT</tspan>)</text>
+    <text x="460" y="328">✔ เรียกใช้ด้วยคำสั่ง <tspan font-weight="bold">CALL</tspan></text>
+    <text x="460" y="354">✔ เหมาะกับ <tspan font-weight="bold">งานหลายขั้นตอน</tspan> ที่แก้ไขข้อมูล</text>
+    <text x="460" y="380">✔ ควบคุม <tspan font-weight="bold">Transaction</tspan> ได้ (COMMIT / ROLLBACK)</text>
+    <text x="460" y="406">✖ ใช้ในคำสั่ง SELECT ไม่ได้</text>
+  </g>
+  <text x="460" y="438" font-size="11.5" fill="#475569">ตัวอย่าง: ลงทะเบียนเรียน, โอนเงิน, ตัดสต็อก, ปิดยอดสิ้นเดือน</text>
+</svg>

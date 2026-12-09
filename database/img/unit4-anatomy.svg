@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="500" viewBox="0 0 860 500" font-family="Tahoma, 'Leelawadee UI', 'Noto Sans Thai', Sarabun, sans-serif">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker>
+  </defs>
+  <rect width="860" height="500" rx="12" fill="#ffffff"/>
+  <text x="430" y="32" text-anchor="middle" font-size="18" font-weight="bold" fill="#0f172a">ส่วนประกอบของ Function (ภาษา PL/pgSQL ของ PostgreSQL)</text>
+
+  <!-- code panel -->
+  <rect x="24" y="52" width="440" height="430" rx="10" fill="#0f172a"/>
+  <!-- colored bands -->
+  <rect x="24" y="66" width="6" height="42" fill="#3b82f6"/>
+  <rect x="24" y="112" width="6" height="20" fill="#a855f7"/>
+  <rect x="24" y="136" width="6" height="42" fill="#94a3b8"/>
+  <rect x="24" y="182" width="6" height="64" fill="#f59e0b"/>
+  <rect x="24" y="250" width="6" height="198" fill="#22c55e"/>
+  <g xml:space="preserve" style="white-space:pre" font-family="Consolas, 'Courier New', monospace" font-size="12.5" fill="#e2e8f0">
+    <text x="42" y="82"><tspan fill="#93c5fd">CREATE FUNCTION</tspan> fn_calc_gpa(</text>
+    <text x="69.6" y="102">p_student_id <tspan fill="#fcd34d">VARCHAR</tspan>)</text>
+    <text x="42" y="126"><tspan fill="#d8b4fe">RETURNS</tspan> <tspan fill="#fcd34d">NUMERIC</tspan></text>
+    <text x="42" y="150"><tspan fill="#cbd5e1">LANGUAGE</tspan> plpgsql</text>
+    <text x="42" y="170"><tspan fill="#cbd5e1">AS</tspan> $$</text>
+    <text x="42" y="196"><tspan fill="#fdba74">DECLARE</tspan></text>
+    <text x="55.8" y="216">v_points  <tspan fill="#fcd34d">NUMERIC</tspan>;</text>
+    <text x="55.8" y="236">v_credits <tspan fill="#fcd34d">INT</tspan>;</text>
+    <text x="42" y="264"><tspan fill="#86efac">BEGIN</tspan></text>
+    <text x="55.8" y="284">SELECT SUM(...), SUM(sub.credit)</text>
+    <text x="69.6" y="304"><tspan fill="#86efac">INTO</tspan> v_points, v_credits</text>
+    <text x="55.8" y="324">FROM enrollments ...</text>
+    <text x="55.8" y="344">WHERE e.student_id = p_student_id;</text>
+    <text x="55.8" y="372"><tspan fill="#86efac">IF</tspan> v_credits IS NULL <tspan fill="#86efac">THEN</tspan></text>
+    <text x="69.6" y="392"><tspan fill="#f9a8d4">RETURN</tspan> NULL;</text>
+    <text x="55.8" y="412"><tspan fill="#86efac">END IF</tspan>;</text>
+    <text x="55.8" y="436"><tspan fill="#f9a8d4">RETURN</tspan> ROUND(v_points / v_credits, 2);</text>
+    <text x="42" y="460"><tspan fill="#86efac">END</tspan>;</text>
+    <text x="42" y="476">$$;</text>
+  </g>
+
+  <!-- callouts -->
+  <g font-size="12.5">
+    <line x1="560" y1="86" x2="472" y2="86" stroke="#475569" stroke-width="1.5" marker-end="url(#a)"/>
+    <rect x="564" y="58" width="276" height="56" rx="8" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.5"/>
+    <text x="576" y="80" font-weight="bold" fill="#1e3a8a">① ชื่อ และ พารามิเตอร์</text>
+    <text x="576" y="100" fill="#1e40af">ค่าที่รับเข้ามา (นิยมขึ้นต้นด้วย p_)</text>
+
+    <line x1="560" y1="134" x2="472" y2="124" stroke="#475569" stroke-width="1.5" marker-end="url(#a)"/>
+    <rect x="564" y="122" width="276" height="42" rx="8" fill="#faf5ff" stroke="#a855f7" stroke-width="1.5"/>
+    <text x="576" y="140" font-weight="bold" fill="#581c87">② RETURNS: ชนิดของค่าที่ส่งกลับ</text>
+    <text x="576" y="157" fill="#6b21a8" font-size="11.5">Function ต้องส่งค่ากลับเสมอ</text>
+
+    <line x1="560" y1="184" x2="472" y2="160" stroke="#475569" stroke-width="1.5" marker-end="url(#a)"/>
+    <rect x="564" y="172" width="276" height="42" rx="8" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.5"/>
+    <text x="576" y="190" font-weight="bold" fill="#334155">③ ภาษา และ ตัวครอบเนื้อหา $$ ... $$</text>
+    <text x="576" y="207" fill="#475569" font-size="11.5">(MySQL ใช้ DELIMITER $$ แทน)</text>
+
+    <line x1="560" y1="244" x2="472" y2="216" stroke="#475569" stroke-width="1.5" marker-end="url(#a)"/>
+    <rect x="564" y="222" width="276" height="56" rx="8" fill="#fffbeb" stroke="#f59e0b" stroke-width="1.5"/>
+    <text x="576" y="244" font-weight="bold" fill="#78350f">④ DECLARE: ประกาศตัวแปร</text>
+    <text x="576" y="264" fill="#92400e">ที่พักข้อมูลชั่วคราว (นิยมขึ้นต้นด้วย v_)</text>
+
+    <line x1="560" y1="318" x2="472" y2="318" stroke="#475569" stroke-width="1.5" marker-end="url(#a)"/>
+    <rect x="564" y="288" width="276" height="74" rx="8" fill="#f0fdf4" stroke="#22c55e" stroke-width="1.5"/>
+    <text x="576" y="310" font-weight="bold" fill="#14532d">⑤ BEGIN ... END: ส่วนการทำงาน</text>
+    <text x="576" y="330" fill="#166534">คำสั่ง SQL + เงื่อนไข (IF) + การวนซ้ำ</text>
+    <text x="576" y="350" fill="#166534">SELECT ... INTO = เก็บผลลงตัวแปร</text>
+
+    <line x1="560" y1="408" x2="472" y2="430" stroke="#475569" stroke-width="1.5" marker-end="url(#a)"/>
+    <rect x="564" y="372" width="276" height="56" rx="8" fill="#fdf2f8" stroke="#ec4899" stroke-width="1.5"/>
+    <text x="576" y="394" font-weight="bold" fill="#831843">⑥ RETURN: ส่งค่ากลับและจบการทำงาน</text>
+    <text x="576" y="414" fill="#9d174d">ค่านี้คือผลลัพธ์ที่ SELECT มองเห็น</text>
+  </g>
+
+  <rect x="564" y="440" width="276" height="42" rx="8" fill="#f1f5f9"/>
+  <text x="576" y="458" font-size="12" fill="#0f172a" font-weight="bold">เรียกใช้:</text>
+  <text x="576" y="475" font-family="Consolas, monospace" font-size="11.5" fill="#0f172a">SELECT fn_calc_gpa('6701');  → 3.50</text>
+</svg>
