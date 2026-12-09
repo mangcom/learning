@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="510" viewBox="0 0 860 510" font-family="Tahoma, 'Leelawadee UI', 'Noto Sans Thai', Sarabun, sans-serif">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker>
+    <marker id="g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#16a34a"/></marker>
+    <marker id="r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#dc2626"/></marker>
+    <marker id="b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#2563eb"/></marker>
+    <marker id="o" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#ea580c"/></marker>
+  </defs>
+  <rect width="860" height="510" rx="12" fill="#ffffff"/>
+  <text x="430" y="32" text-anchor="middle" font-size="18" font-weight="bold" fill="#0f172a">Replication แบบ Primary-Replica: เขียนที่เดียว อ่านได้หลายเครื่อง</text>
+  <rect x="20" y="150" width="120" height="110" rx="8" fill="#0f172a" stroke="#0f172a" stroke-width="1.5"/>
+  <text x="80" y="190" text-anchor="middle" font-size="14" font-weight="bold" fill="#fff">โปรแกรม</text>
+  <text x="80" y="212" text-anchor="middle" font-size="11.5" fill="#cbd5e1">(เว็บไซต์)</text>
+  <rect x="250" y="110" width="190" height="190" rx="12" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+  <text x="345" y="136" text-anchor="middle" font-size="14" font-weight="bold" fill="#1e3a8a">Primary (Source)</text>
+  <text x="345" y="158" text-anchor="middle" font-size="11.5" fill="#1e3a8a">อ่านและเขียนได้</text>
+  <rect x="268" y="176" width="154" height="40" rx="8" fill="#fff" stroke="#93c5fd" stroke-width="1.5"/>
+  <text x="345" y="201" text-anchor="middle" font-size="12" fill="#1e3a8a">ข้อมูล (Data)</text>
+  <rect x="268" y="228" width="154" height="52" rx="8" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.5"/>
+  <text x="345" y="250" text-anchor="middle" font-size="12" font-weight="bold" fill="#92400e">Binary Log / WAL</text>
+  <text x="345" y="268" text-anchor="middle" font-size="10.5" fill="#92400e">ทุกการเปลี่ยนแปลง</text>
+  <line x1="140" y1="180" x2="246" y2="180" stroke="#2563eb" stroke-width="2" marker-end="url(#b)"/>
+  <text x="193" y="172" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#1d4ed8">INSERT/UPDATE</text>
+  <rect x="570" y="60" width="270" height="130" rx="12" fill="#f0fdf4" stroke="#16a34a" stroke-width="2"/>
+  <text x="705" y="86" text-anchor="middle" font-size="13.5" font-weight="bold" fill="#14532d">Replica 1 (อ่านอย่างเดียว)</text>
+  <rect x="584" y="100" width="116" height="36" rx="8" fill="#fff" stroke="#86efac" stroke-width="1.5"/>
+  <text x="642" y="123" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#14532d">รับ Log</text>
+  <rect x="712" y="100" width="116" height="36" rx="8" fill="#fff" stroke="#86efac" stroke-width="1.5"/>
+  <text x="770" y="123" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#14532d">ทำซ้ำ (Replay)</text>
+  <line x1="700" y1="118" x2="710" y2="118" stroke="#16a34a" stroke-width="2" marker-end="url(#g)"/>
+  <text x="705" y="158" text-anchor="middle" font-size="10.5" fill="#475569">MySQL: I/O Thread → Relay Log → SQL Thread</text>
+  <text x="705" y="176" text-anchor="middle" font-size="10.5" fill="#475569">PostgreSQL: WAL Receiver → Startup Process</text>
+  <rect x="570" y="300" width="270" height="130" rx="12" fill="#f0fdf4" stroke="#16a34a" stroke-width="2"/>
+  <text x="705" y="326" text-anchor="middle" font-size="13.5" font-weight="bold" fill="#14532d">Replica 2 (อ่านอย่างเดียว)</text>
+  <rect x="584" y="340" width="116" height="36" rx="8" fill="#fff" stroke="#86efac" stroke-width="1.5"/>
+  <text x="642" y="363" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#14532d">รับ Log</text>
+  <rect x="712" y="340" width="116" height="36" rx="8" fill="#fff" stroke="#86efac" stroke-width="1.5"/>
+  <text x="770" y="363" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#14532d">ทำซ้ำ (Replay)</text>
+  <line x1="700" y1="358" x2="710" y2="358" stroke="#16a34a" stroke-width="2" marker-end="url(#g)"/>
+  <text x="705" y="398" text-anchor="middle" font-size="10.5" fill="#475569">MySQL: I/O Thread → Relay Log → SQL Thread</text>
+  <text x="705" y="416" text-anchor="middle" font-size="10.5" fill="#475569">PostgreSQL: WAL Receiver → Startup Process</text>
+  <path d="M422,246 C500,246 500,118 580,118" stroke="#ea580c" stroke-width="2" fill="none" marker-end="url(#o)"/>
+  <path d="M422,262 C500,262 500,356 580,356" stroke="#ea580c" stroke-width="2" fill="none" marker-end="url(#o)"/>
+  <text x="528" y="236" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#c2410c">ส่ง Log</text>
+  <text x="528" y="254" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#c2410c">ต่อเนื่อง</text>
+  <path d="M80,150 C80,30 400,30 566,90" stroke="#16a34a" stroke-width="2" fill="none" stroke-dasharray="6 4" marker-end="url(#g)"/>
+  <path d="M80,260 C80,470 400,470 566,400" stroke="#16a34a" stroke-width="2" fill="none" stroke-dasharray="6 4" marker-end="url(#g)"/>
+  <text x="300" y="78" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#15803d">SELECT (รายงาน / ค้นหา) แบ่งไปอ่านที่ Replica</text>
+  <text x="430" y="496" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#15803d">Primary เสีย → เลื่อน Replica ขึ้นเป็น Primary ใหม่ (Failover / Promote)</text>
+  <text x="345" y="324" text-anchor="middle" font-size="11" fill="#334155">Async (ค่าเริ่มต้น): COMMIT ไม่รอ Replica</text>
+  <text x="345" y="342" text-anchor="middle" font-size="11" fill="#334155">Sync / Semi-sync: รอ Replica ยืนยันก่อน</text>
+  <text x="345" y="360" text-anchor="middle" font-size="11" fill="#334155">Lag = Replica ตามหลังกี่วินาที</text>
+</svg>

@@ -143,6 +143,10 @@
     if (/^(ROLLBACK|ABORT)\b/.test(words)) return "ROLLBACK สำเร็จ (ยกเลิกการเปลี่ยนแปลงทั้งหมดของ Transaction)";
     if (/^SAVEPOINT\b/.test(words)) return "SAVEPOINT สำเร็จ (บันทึกจุดย้อนกลับแล้ว)";
     if (/^RELEASE\b/.test(words)) return "RELEASE SAVEPOINT สำเร็จ";
+    if (/^VACUUM( \(.*)? FULL\b/.test(words)) return "VACUUM FULL สำเร็จ (เขียนตารางใหม่และคืนพื้นที่ว่างให้ระบบแล้ว)";
+    if (/^VACUUM\b/.test(words)) return "VACUUM สำเร็จ (เก็บกวาด Dead Tuple ให้นำพื้นที่กลับมาใช้ใหม่ได้แล้ว)";
+    if (/^ANALYZE\b/.test(words)) return "ANALYZE สำเร็จ (ปรับสถิติของตารางให้เป็นปัจจุบันแล้ว)";
+    if (/^REINDEX\b/.test(words)) return "REINDEX สำเร็จ (สร้าง Index ใหม่แล้ว)";
     if (/^CALL\b/.test(words)) return "CALL สำเร็จ (Procedure ทำงานเสร็จแล้ว)";
     if (/^DO\b/.test(words)) return "DO สำเร็จ (บล็อกคำสั่งทำงานเสร็จแล้ว)";
     const verb = words.match(/^(GRANT|REVOKE)\b/);
@@ -290,8 +294,10 @@
       };
       if (tx === "failed") return badge(); // อ่านรายการวัตถุไม่ได้จนกว่าจะ ROLLBACK
       const res = await db.query(
-        `SELECT c.relname, c.relkind FROM pg_class c JOIN pg_namespace n ON n.oid = c.relnamespace
-         WHERE n.nspname = 'public' AND c.relkind IN ('r','v','m') ORDER BY c.relkind, c.relname`
+        `SELECT CASE WHEN n.nspname = 'public' THEN c.relname ELSE n.nspname || '.' || c.relname END AS relname, c.relkind
+         FROM pg_class c JOIN pg_namespace n ON n.oid = c.relnamespace
+         WHERE n.nspname NOT IN ('pg_catalog', 'information_schema') AND n.nspname NOT LIKE 'pg\\_%'
+           AND c.relkind IN ('r','v','m') ORDER BY n.nspname <> 'public', n.nspname, c.relkind, c.relname`
       );
       list.textContent = "";
       for (const r of res.rows) {

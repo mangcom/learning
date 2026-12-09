@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="500" viewBox="0 0 860 500" font-family="Tahoma, 'Leelawadee UI', 'Noto Sans Thai', Sarabun, sans-serif">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker>
+    <marker id="g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#16a34a"/></marker>
+    <marker id="r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#dc2626"/></marker>
+    <marker id="b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#2563eb"/></marker>
+    <marker id="o" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#ea580c"/></marker>
+  </defs>
+  <rect width="860" height="500" rx="12" fill="#ffffff"/>
+  <text x="430" y="32" text-anchor="middle" font-size="18" font-weight="bold" fill="#0f172a">ภัยที่ทำให้ข้อมูลเสียหาย และวิธีป้องกันที่ตรงกับภัย</text>
+  <rect x="20" y="52" width="156" height="92" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="98.0" y="76" text-anchor="middle" font-size="13" font-weight="bold" fill="#1e3a8a">ฮาร์ดแวร์เสีย</text>
+  <text x="98.0" y="98" text-anchor="middle" font-size="11.5" fill="#1e3a8a">ดิสก์เสีย ไฟดับ</text>
+  <text x="98.0" y="117" text-anchor="middle" font-size="11.5" fill="#1e3a8a">เครื่องแม่ข่ายพัง</text>
+  <line x1="98" y1="146" x2="98" y2="166" stroke="#475569" stroke-width="2" marker-end="url(#a)"/>
+  <rect x="20" y="170" width="156" height="32" rx="16" fill="#fff" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="98" y="191" text-anchor="middle" font-size="12" font-weight="bold" fill="#1e3a8a">Replication</text>
+  <rect x="186" y="52" width="156" height="92" rx="8" fill="#fef2f2" stroke="#dc2626" stroke-width="1.5"/>
+  <text x="264.0" y="76" text-anchor="middle" font-size="13" font-weight="bold" fill="#991b1b">ความผิดพลาดของคน</text>
+  <text x="264.0" y="98" text-anchor="middle" font-size="11.5" fill="#991b1b">DELETE ลืมใส่ WHERE</text>
+  <text x="264.0" y="117" text-anchor="middle" font-size="11.5" fill="#991b1b">DROP TABLE ผิดตาราง</text>
+  <line x1="264" y1="146" x2="264" y2="166" stroke="#475569" stroke-width="2" marker-end="url(#a)"/>
+  <rect x="186" y="170" width="156" height="32" rx="16" fill="#fff" stroke="#dc2626" stroke-width="1.5"/>
+  <text x="264" y="191" text-anchor="middle" font-size="12" font-weight="bold" fill="#991b1b">Backup + PITR</text>
+  <rect x="352" y="52" width="156" height="92" rx="8" fill="#fff7ed" stroke="#ea580c" stroke-width="1.5"/>
+  <text x="430.0" y="76" text-anchor="middle" font-size="13" font-weight="bold" fill="#9a3412">โปรแกรมผิดพลาด</text>
+  <text x="430.0" y="98" text-anchor="middle" font-size="11.5" fill="#9a3412">บั๊กแก้ข้อมูลผิด</text>
+  <text x="430.0" y="117" text-anchor="middle" font-size="11.5" fill="#9a3412">หลายพันแถว</text>
+  <line x1="430" y1="146" x2="430" y2="166" stroke="#475569" stroke-width="2" marker-end="url(#a)"/>
+  <rect x="352" y="170" width="156" height="32" rx="16" fill="#fff" stroke="#ea580c" stroke-width="1.5"/>
+  <text x="430" y="191" text-anchor="middle" font-size="12" font-weight="bold" fill="#9a3412">Backup + PITR</text>
+  <rect x="518" y="52" width="156" height="92" rx="8" fill="#faf5ff" stroke="#9333ea" stroke-width="1.5"/>
+  <text x="596.0" y="76" text-anchor="middle" font-size="13" font-weight="bold" fill="#581c87">ถูกโจมตี</text>
+  <text x="596.0" y="98" text-anchor="middle" font-size="11.5" fill="#581c87">Ransomware เข้ารหัส</text>
+  <text x="596.0" y="117" text-anchor="middle" font-size="11.5" fill="#581c87">ไฟล์ทั้งเครื่อง</text>
+  <line x1="596" y1="146" x2="596" y2="166" stroke="#475569" stroke-width="2" marker-end="url(#a)"/>
+  <rect x="518" y="170" width="156" height="32" rx="16" fill="#fff" stroke="#9333ea" stroke-width="1.5"/>
+  <text x="596" y="191" text-anchor="middle" font-size="12" font-weight="bold" fill="#581c87">สำเนาแบบ Offline</text>
+  <rect x="684" y="52" width="156" height="92" rx="8" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.5"/>
+  <text x="762.0" y="76" text-anchor="middle" font-size="13" font-weight="bold" fill="#14532d">ภัยพิบัติ</text>
+  <text x="762.0" y="98" text-anchor="middle" font-size="11.5" fill="#14532d">ไฟไหม้ น้ำท่วม</text>
+  <text x="762.0" y="117" text-anchor="middle" font-size="11.5" fill="#14532d">ทั้งอาคาร</text>
+  <line x1="762" y1="146" x2="762" y2="166" stroke="#475569" stroke-width="2" marker-end="url(#a)"/>
+  <rect x="684" y="170" width="156" height="32" rx="16" fill="#fff" stroke="#16a34a" stroke-width="1.5"/>
+  <text x="762" y="191" text-anchor="middle" font-size="12" font-weight="bold" fill="#14532d">สำเนาต่างสถานที่</text>
+  <text x="430" y="228" text-anchor="middle" font-size="12" font-weight="bold" fill="#991b1b">Replication ป้องกันได้เฉพาะเครื่องเสีย: คำสั่งที่ผิดพลาดถูกคัดลอกไปยัง Replica ทันที จึงต้องมีไฟล์สำรองเสมอ</text>
+  <rect x="20" y="246" width="820" height="236" rx="12" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5"/>
+  <text x="36" y="272" font-size="13.5" font-weight="bold" fill="#0f172a">ตัวชี้วัดที่ใช้วางแผน: RPO และ RTO (ตัวอย่างเหตุการณ์ในหนึ่งวัน)</text>
+  <line x1="60" y1="360" x2="810" y2="360" stroke="#475569" stroke-width="3" marker-end="url(#a)"/>
+  <circle cx="110" cy="360" r="9" fill="#2563eb"/>
+  <text x="110" y="386" text-anchor="middle" font-size="12.5" font-weight="bold" font-family="Consolas, 'Courier New', monospace" fill="#2563eb">02:00</text>
+  <text x="110" y="404" text-anchor="middle" font-size="11.5" fill="#2563eb">สำรองข้อมูลเต็ม</text>
+  <circle cx="520" cy="360" r="9" fill="#dc2626"/>
+  <text x="520" y="386" text-anchor="middle" font-size="12.5" font-weight="bold" font-family="Consolas, 'Courier New', monospace" fill="#dc2626">14:35</text>
+  <text x="520" y="404" text-anchor="middle" font-size="11.5" fill="#dc2626">เกิดเหตุ DELETE ผิดพลาด</text>
+  <circle cx="720" cy="360" r="9" fill="#16a34a"/>
+  <text x="720" y="386" text-anchor="middle" font-size="12.5" font-weight="bold" font-family="Consolas, 'Courier New', monospace" fill="#16a34a">16:35</text>
+  <text x="720" y="404" text-anchor="middle" font-size="11.5" fill="#16a34a">ระบบกลับมาใช้งานได้</text>
+  <path d="M110,326 L110,316 L520,316 L520,326" fill="none" stroke="#dc2626" stroke-width="2"/>
+  <text x="315" y="306" text-anchor="middle" font-size="12" font-weight="bold" fill="#991b1b">RPO (Recovery Point Objective): ข้อมูลหายได้มากที่สุดเท่าใด</text>
+  <text x="315" y="340" text-anchor="middle" font-size="11" fill="#7f1d1d">ไม่มี Log: หาย 12 ชม. 35 นาที  |  มี Binary Log / WAL: แทบไม่หาย</text>
+  <path d="M520,326 L520,316 L720,316 L720,326" fill="none" stroke="#16a34a" stroke-width="2"/>
+  <text x="620" y="306" text-anchor="middle" font-size="12" font-weight="bold" fill="#14532d">RTO: หยุดได้นานเท่าใด</text>
+  <text x="620" y="340" text-anchor="middle" font-size="11" fill="#14532d">2 ชั่วโมง</text>
+  <text x="36" y="436" font-size="11.5" fill="#334155">RPO กำหนดว่าต้องสำรองถี่แค่ไหน และต้องเก็บ Log หรือไม่  ·  RTO กำหนดว่าต้องกู้คืนเร็วแค่ไหน (มี Replica พร้อม Failover หรือไม่)</text>
+  <text x="36" y="458" font-size="11.5" fill="#334155">ระบบลงทะเบียนเรียน: RPO 5 นาที / RTO 1 ชม.   ·   ระบบธนาคาร: RPO 0 / RTO ไม่กี่วินาที   ·   เว็บข่าวภายใน: RPO 1 วัน / RTO 1 วัน</text>
+</svg>

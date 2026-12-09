@@ -1,0 +1,132 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="470" viewBox="0 0 860 470" font-family="Tahoma, 'Leelawadee UI', 'Noto Sans Thai', Sarabun, sans-serif">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker>
+    <marker id="g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#16a34a"/></marker>
+    <marker id="r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#dc2626"/></marker>
+    <marker id="b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#2563eb"/></marker>
+    <marker id="o" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#ea580c"/></marker>
+  </defs>
+  <rect width="860" height="470" rx="12" fill="#ffffff"/>
+  <text x="430" y="32" text-anchor="middle" font-size="18" font-weight="bold" fill="#0f172a">MVCC ทิ้ง Dead Tuple ไว้: VACUUM เก็บกวาด และ VACUUM FULL คืนพื้นที่</text>
+  <rect x="20" y="52" width="264" height="290" rx="12" fill="#fef2f2" stroke="#dc2626" stroke-width="1.5"/>
+  <text x="152" y="78" text-anchor="middle" font-size="13.5" font-weight="bold" fill="#dc2626">① หลัง DELETE (ราว 80%)</text>
+  <text x="152" y="98" text-anchor="middle" font-size="11.5" fill="#334155">Dead Tuple ยังใช้พื้นที่</text>
+  <text x="34" y="136" font-size="10.5" fill="#475569">หน้า 1</text>
+  <rect x="76" y="120" width="15" height="26" rx="2" fill="#fca5a5" stroke="#94a3b8" stroke-width="1"/>
+  <rect x="95" y="120" width="15" height="26" rx="2" fill="#fca5a5" stroke="#94a3b8" stroke-width="1"/>
+  <rect x="114" y="120" width="15" height="26" rx="2" fill="#3b82f6" stroke="#94a3b8" stroke-width="1"/>
+  <rect x="133" y="120" width="15" height="26" rx="2" fill="#fca5a5" stroke="#94a3b8" stroke-width="1"/>
+  <rect x="152" y="120" width="15" height="26" rx="2" fill="#fca5a5" stroke="#94a3b8" stroke-width="1"/>
+  <rect x="171" y="120" width="15" height="26" rx="2" fill="#fca5a5" stroke="#94a3b8" stroke-width="1"/>
+  <rect x="190" y="120" width="15" height="26" rx="2" fill="#fca5a5" stroke="#94a3b8" stroke-width="1"/>
+  <rect x="209" y="120" width="15" height="26" rx="2" fill="#3b82f6" stroke="#94a3b8" stroke-width="1"/>
+  <rect x="228" y="120" width="15" height="26" rx="2" fill="#fca5a5" stroke="#94a3b8" stroke-width="1"/>
+  <rect x="247" y="120" width="15" height="26" rx="2" fill="#fca5a5" stroke="#94a3b8" stroke-width="1"/>
+  <text x="34" y="182" font-size="10.5" fill="#475569">หน้า 2</text>
+  <rect x="76" y="166" width="15" height="26" rx="2" fill="#3b82f6" stroke="#94a3b8" stroke-width="1"/>
+  <rect x="95" y="166" width="15" height="26" rx="2" fill="#fca5a5" stroke="#94a3b8" stroke-width="1"/>
+  <rect x="114" y="166" width="15" height="26" rx="2" fill="#fca5a5" stroke="#94a3b8" stroke-width="1"/>
+  <rect x="133" y="166" width="15" height="26" rx="2" fill="#fca5a5" stroke="#94a3b8" stroke-width="1"/>
+  <rect x="152" y="166" width="15" height="26" rx="2" fill="#fca5a5" stroke="#94a3b8" stroke-width="1"/>
+  <rect x="171" y="166" width="15" height="26" rx="2" fill="#3b82f6" stroke="#94a3b8" stroke-width="1"/>
+  <rect x="190" y="166" width="15" height="26" rx="2" fill="#fca5a5" stroke="#94a3b8" stroke-width="1"/>
+  <rect x="209" y="166" width="15" height="26" rx="2" fill="#fca5a5" stroke="#94a3b8" stroke-width="1"/>
+  <rect x="228" y="166" width="15" height="26" rx="2" fill="#fca5a5" stroke="#94a3b8" stroke-width="1"/>
+  <rect x="247" y="166" width="15" height="26" rx="2" fill="#fca5a5" stroke="#94a3b8" stroke-width="1"/>
+  <text x="34" y="228" font-size="10.5" fill="#475569">หน้า 3</text>
+  <rect x="76" y="212" width="15" height="26" rx="2" fill="#fca5a5" stroke="#94a3b8" stroke-width="1"/>
+  <rect x="95" y="212" width="15" height="26" rx="2" fill="#fca5a5" stroke="#94a3b8" stroke-width="1"/>
+  <rect x="114" y="212" width="15" height="26" rx="2" fill="#fca5a5" stroke="#94a3b8" stroke-width="1"/>
+  <rect x="133" y="212" width="15" height="26" rx="2" fill="#3b82f6" stroke="#94a3b8" stroke-width="1"/>
+  <rect x="152" y="212" width="15" height="26" rx="2" fill="#fca5a5" stroke="#94a3b8" stroke-width="1"/>
+  <rect x="171" y="212" width="15" height="26" rx="2" fill="#fca5a5" stroke="#94a3b8" stroke-width="1"/>
+  <rect x="190" y="212" width="15" height="26" rx="2" fill="#fca5a5" stroke="#94a3b8" stroke-width="1"/>
+  <rect x="209" y="212" width="15" height="26" rx="2" fill="#fca5a5" stroke="#94a3b8" stroke-width="1"/>
+  <rect x="228" y="212" width="15" height="26" rx="2" fill="#3b82f6" stroke="#94a3b8" stroke-width="1"/>
+  <rect x="247" y="212" width="15" height="26" rx="2" fill="#fca5a5" stroke="#94a3b8" stroke-width="1"/>
+  <text x="34" y="274" font-size="10.5" fill="#475569">หน้า 4</text>
+  <rect x="76" y="258" width="15" height="26" rx="2" fill="#fca5a5" stroke="#94a3b8" stroke-width="1"/>
+  <rect x="95" y="258" width="15" height="26" rx="2" fill="#3b82f6" stroke="#94a3b8" stroke-width="1"/>
+  <rect x="114" y="258" width="15" height="26" rx="2" fill="#fca5a5" stroke="#94a3b8" stroke-width="1"/>
+  <rect x="133" y="258" width="15" height="26" rx="2" fill="#fca5a5" stroke="#94a3b8" stroke-width="1"/>
+  <rect x="152" y="258" width="15" height="26" rx="2" fill="#fca5a5" stroke="#94a3b8" stroke-width="1"/>
+  <rect x="171" y="258" width="15" height="26" rx="2" fill="#fca5a5" stroke="#94a3b8" stroke-width="1"/>
+  <rect x="190" y="258" width="15" height="26" rx="2" fill="#3b82f6" stroke="#94a3b8" stroke-width="1"/>
+  <rect x="209" y="258" width="15" height="26" rx="2" fill="#fca5a5" stroke="#94a3b8" stroke-width="1"/>
+  <rect x="228" y="258" width="15" height="26" rx="2" fill="#fca5a5" stroke="#94a3b8" stroke-width="1"/>
+  <rect x="247" y="258" width="15" height="26" rx="2" fill="#fca5a5" stroke="#94a3b8" stroke-width="1"/>
+  <text x="152" y="320" text-anchor="middle" font-size="13" font-weight="bold" fill="#dc2626">ตาราง 13 MB</text>
+  <rect x="298" y="52" width="264" height="290" rx="12" fill="#fffbeb" stroke="#d97706" stroke-width="1.5"/>
+  <text x="430" y="78" text-anchor="middle" font-size="13.5" font-weight="bold" fill="#d97706">② หลัง VACUUM</text>
+  <text x="430" y="98" text-anchor="middle" font-size="11.5" fill="#334155">ช่องว่างใช้ซ้ำได้ ไม่ล็อกตาราง</text>
+  <text x="312" y="136" font-size="10.5" fill="#475569">หน้า 1</text>
+  <rect x="354" y="120" width="15" height="26" rx="2" fill="#ffffff" stroke="#94a3b8" stroke-width="1"/>
+  <rect x="373" y="120" width="15" height="26" rx="2" fill="#ffffff" stroke="#94a3b8" stroke-width="1"/>
+  <rect x="392" y="120" width="15" height="26" rx="2" fill="#3b82f6" stroke="#94a3b8" stroke-width="1"/>
+  <rect x="411" y="120" width="15" height="26" rx="2" fill="#ffffff" stroke="#94a3b8" stroke-width="1"/>
+  <rect x="430" y="120" width="15" height="26" rx="2" fill="#ffffff" stroke="#94a3b8" stroke-width="1"/>
+  <rect x="449" y="120" width="15" height="26" rx="2" fill="#ffffff" stroke="#94a3b8" stroke-width="1"/>
+  <rect x="468" y="120" width="15" height="26" rx="2" fill="#ffffff" stroke="#94a3b8" stroke-width="1"/>
+  <rect x="487" y="120" width="15" height="26" rx="2" fill="#3b82f6" stroke="#94a3b8" stroke-width="1"/>
+  <rect x="506" y="120" width="15" height="26" rx="2" fill="#ffffff" stroke="#94a3b8" stroke-width="1"/>
+  <rect x="525" y="120" width="15" height="26" rx="2" fill="#ffffff" stroke="#94a3b8" stroke-width="1"/>
+  <text x="312" y="182" font-size="10.5" fill="#475569">หน้า 2</text>
+  <rect x="354" y="166" width="15" height="26" rx="2" fill="#3b82f6" stroke="#94a3b8" stroke-width="1"/>
+  <rect x="373" y="166" width="15" height="26" rx="2" fill="#ffffff" stroke="#94a3b8" stroke-width="1"/>
+  <rect x="392" y="166" width="15" height="26" rx="2" fill="#ffffff" stroke="#94a3b8" stroke-width="1"/>
+  <rect x="411" y="166" width="15" height="26" rx="2" fill="#ffffff" stroke="#94a3b8" stroke-width="1"/>
+  <rect x="430" y="166" width="15" height="26" rx="2" fill="#ffffff" stroke="#94a3b8" stroke-width="1"/>
+  <rect x="449" y="166" width="15" height="26" rx="2" fill="#3b82f6" stroke="#94a3b8" stroke-width="1"/>
+  <rect x="468" y="166" width="15" height="26" rx="2" fill="#ffffff" stroke="#94a3b8" stroke-width="1"/>
+  <rect x="487" y="166" width="15" height="26" rx="2" fill="#ffffff" stroke="#94a3b8" stroke-width="1"/>
+  <rect x="506" y="166" width="15" height="26" rx="2" fill="#ffffff" stroke="#94a3b8" stroke-width="1"/>
+  <rect x="525" y="166" width="15" height="26" rx="2" fill="#ffffff" stroke="#94a3b8" stroke-width="1"/>
+  <text x="312" y="228" font-size="10.5" fill="#475569">หน้า 3</text>
+  <rect x="354" y="212" width="15" height="26" rx="2" fill="#ffffff" stroke="#94a3b8" stroke-width="1"/>
+  <rect x="373" y="212" width="15" height="26" rx="2" fill="#ffffff" stroke="#94a3b8" stroke-width="1"/>
+  <rect x="392" y="212" width="15" height="26" rx="2" fill="#ffffff" stroke="#94a3b8" stroke-width="1"/>
+  <rect x="411" y="212" width="15" height="26" rx="2" fill="#3b82f6" stroke="#94a3b8" stroke-width="1"/>
+  <rect x="430" y="212" width="15" height="26" rx="2" fill="#ffffff" stroke="#94a3b8" stroke-width="1"/>
+  <rect x="449" y="212" width="15" height="26" rx="2" fill="#ffffff" stroke="#94a3b8" stroke-width="1"/>
+  <rect x="468" y="212" width="15" height="26" rx="2" fill="#ffffff" stroke="#94a3b8" stroke-width="1"/>
+  <rect x="487" y="212" width="15" height="26" rx="2" fill="#ffffff" stroke="#94a3b8" stroke-width="1"/>
+  <rect x="506" y="212" width="15" height="26" rx="2" fill="#3b82f6" stroke="#94a3b8" stroke-width="1"/>
+  <rect x="525" y="212" width="15" height="26" rx="2" fill="#ffffff" stroke="#94a3b8" stroke-width="1"/>
+  <text x="312" y="274" font-size="10.5" fill="#475569">หน้า 4</text>
+  <rect x="354" y="258" width="15" height="26" rx="2" fill="#ffffff" stroke="#94a3b8" stroke-width="1"/>
+  <rect x="373" y="258" width="15" height="26" rx="2" fill="#3b82f6" stroke="#94a3b8" stroke-width="1"/>
+  <rect x="392" y="258" width="15" height="26" rx="2" fill="#ffffff" stroke="#94a3b8" stroke-width="1"/>
+  <rect x="411" y="258" width="15" height="26" rx="2" fill="#ffffff" stroke="#94a3b8" stroke-width="1"/>
+  <rect x="430" y="258" width="15" height="26" rx="2" fill="#ffffff" stroke="#94a3b8" stroke-width="1"/>
+  <rect x="449" y="258" width="15" height="26" rx="2" fill="#ffffff" stroke="#94a3b8" stroke-width="1"/>
+  <rect x="468" y="258" width="15" height="26" rx="2" fill="#3b82f6" stroke="#94a3b8" stroke-width="1"/>
+  <rect x="487" y="258" width="15" height="26" rx="2" fill="#ffffff" stroke="#94a3b8" stroke-width="1"/>
+  <rect x="506" y="258" width="15" height="26" rx="2" fill="#ffffff" stroke="#94a3b8" stroke-width="1"/>
+  <rect x="525" y="258" width="15" height="26" rx="2" fill="#ffffff" stroke="#94a3b8" stroke-width="1"/>
+  <text x="430" y="320" text-anchor="middle" font-size="13" font-weight="bold" fill="#d97706">ไฟล์ยัง 13 MB</text>
+  <rect x="576" y="52" width="264" height="290" rx="12" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.5"/>
+  <text x="708" y="78" text-anchor="middle" font-size="13.5" font-weight="bold" fill="#16a34a">③ หลัง VACUUM FULL</text>
+  <text x="708" y="98" text-anchor="middle" font-size="11.5" fill="#334155">เขียนตารางใหม่ ล็อกตาราง</text>
+  <text x="590" y="136" font-size="10.5" fill="#475569">หน้า 1</text>
+  <rect x="632" y="120" width="15" height="26" rx="2" fill="#3b82f6" stroke="#94a3b8" stroke-width="1"/>
+  <rect x="651" y="120" width="15" height="26" rx="2" fill="#3b82f6" stroke="#94a3b8" stroke-width="1"/>
+  <rect x="670" y="120" width="15" height="26" rx="2" fill="#3b82f6" stroke="#94a3b8" stroke-width="1"/>
+  <rect x="689" y="120" width="15" height="26" rx="2" fill="#3b82f6" stroke="#94a3b8" stroke-width="1"/>
+  <rect x="708" y="120" width="15" height="26" rx="2" fill="#3b82f6" stroke="#94a3b8" stroke-width="1"/>
+  <rect x="727" y="120" width="15" height="26" rx="2" fill="#3b82f6" stroke="#94a3b8" stroke-width="1"/>
+  <rect x="746" y="120" width="15" height="26" rx="2" fill="#3b82f6" stroke="#94a3b8" stroke-width="1"/>
+  <rect x="765" y="120" width="15" height="26" rx="2" fill="#3b82f6" stroke="#94a3b8" stroke-width="1"/>
+  <text x="590" y="182" font-size="10.5" fill="#475569">หน้า 2</text>
+  <text x="590" y="228" font-size="10.5" fill="#475569">หน้า 3</text>
+  <text x="590" y="274" font-size="10.5" fill="#475569">หน้า 4</text>
+  <text x="708" y="320" text-anchor="middle" font-size="13" font-weight="bold" fill="#16a34a">เหลือ 2.8 MB</text>
+  <rect x="36" y="352" width="14" height="14" rx="2" fill="#3b82f6" stroke="#94a3b8" stroke-width="1"/>
+  <text x="56" y="364" font-size="11.5" fill="#334155">แถวที่ใช้งาน</text>
+  <rect x="156" y="352" width="14" height="14" rx="2" fill="#fca5a5" stroke="#94a3b8" stroke-width="1"/>
+  <text x="176" y="364" font-size="11.5" fill="#334155">Dead Tuple (แถวรุ่นเก่า / ถูกลบ)</text>
+  <rect x="386" y="352" width="14" height="14" rx="2" fill="#ffffff" stroke="#94a3b8" stroke-width="1"/>
+  <text x="406" y="364" font-size="11.5" fill="#334155">ช่องว่างที่ INSERT ใหม่ใช้ซ้ำได้</text>
+  <text x="36" y="398" font-size="11.5" fill="#334155">ANALYZE: ปรับสถิติให้ตัววางแผนคำสั่งเลือกวิธีค้นหาถูก  ·  REINDEX: สร้าง Index ใหม่เมื่อบวมหรือเสียหาย  ·  autovacuum ทำ VACUUM + ANALYZE ให้อัตโนมัติ</text>
+  <text x="36" y="422" font-size="11.5" fill="#334155">MySQL (InnoDB): Purge Thread เก็บกวาดแถวเก่าให้อัตโนมัติ  ·  OPTIMIZE TABLE ≈ VACUUM FULL  ·  ANALYZE TABLE ≈ ANALYZE</text>
+  <text x="36" y="446" font-size="11.5" fill="#334155">CHECK TABLE / mysqlcheck / amcheck / pg_amcheck: ตรวจความเสียหาย  ·  REPAIR TABLE: ซ่อมได้เฉพาะ MyISAM / ARCHIVE / CSV</text>
+</svg>

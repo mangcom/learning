@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="470" viewBox="0 0 860 470" font-family="Tahoma, 'Leelawadee UI', 'Noto Sans Thai', Sarabun, sans-serif">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker>
+    <marker id="g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#16a34a"/></marker>
+    <marker id="r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#dc2626"/></marker>
+    <marker id="b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#2563eb"/></marker>
+    <marker id="o" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#ea580c"/></marker>
+  </defs>
+  <rect width="860" height="470" rx="12" fill="#ffffff"/>
+  <text x="430" y="32" text-anchor="middle" font-size="18" font-weight="bold" fill="#0f172a">Point-in-Time Recovery: ไฟล์สำรองเต็ม + Log การเปลี่ยนแปลง</text>
+  <line x1="40" y1="150" x2="830" y2="150" stroke="#475569" stroke-width="3" marker-end="url(#a)"/>
+  <rect x="40" y="62" width="130" height="60" rx="8" fill="#2563eb" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="105" y="86" text-anchor="middle" font-size="12" font-weight="bold" fill="#fff">02:00 Full Backup</text>
+  <text x="105" y="106" text-anchor="middle" font-size="10.5" fill="#dbeafe">mysqldump / pg_dump</text>
+  <line x1="105" y1="122" x2="105" y2="144" stroke="#2563eb" stroke-width="2" marker-end="url(#b)"/>
+  <circle cx="260" cy="150" r="8" fill="#16a34a"/>
+  <text x="260" y="128" text-anchor="middle" font-size="12" font-weight="bold" font-family="Consolas, 'Courier New', monospace" fill="#16a34a">09:10</text>
+  <text x="260" y="176" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#16a34a">INSERT 6709</text>
+  <circle cx="390" cy="150" r="8" fill="#16a34a"/>
+  <text x="390" y="128" text-anchor="middle" font-size="12" font-weight="bold" font-family="Consolas, 'Courier New', monospace" fill="#16a34a">11:20</text>
+  <text x="390" y="176" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#16a34a">UPDATE คะแนน</text>
+  <circle cx="520" cy="150" r="8" fill="#dc2626"/>
+  <text x="520" y="128" text-anchor="middle" font-size="12" font-weight="bold" font-family="Consolas, 'Courier New', monospace" fill="#dc2626">14:35</text>
+  <text x="520" y="176" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#dc2626">DELETE ลืม WHERE</text>
+  <circle cx="660" cy="150" r="8" fill="#16a34a"/>
+  <text x="660" y="128" text-anchor="middle" font-size="12" font-weight="bold" font-family="Consolas, 'Courier New', monospace" fill="#16a34a">15:00</text>
+  <text x="660" y="176" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#16a34a">INSERT อาจารย์</text>
+  <circle cx="790" cy="150" r="8" fill="#0f172a"/>
+  <text x="790" y="128" text-anchor="middle" font-size="12" font-weight="bold" font-family="Consolas, 'Courier New', monospace" fill="#0f172a">15:10</text>
+  <text x="790" y="176" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#0f172a">พบเหตุ</text>
+  <rect x="180" y="192" width="650" height="26" rx="6" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.5"/>
+  <text x="505" y="210" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#92400e">Binary Log (MySQL) / WAL (PostgreSQL): บันทึกทุกการเปลี่ยนแปลงต่อเนื่องหลังการสำรอง</text>
+  <rect x="20" y="236" width="820" height="218" rx="12" fill="#f0fdf4" stroke="#bbf7d0" stroke-width="1.5"/>
+  <text x="36" y="262" font-size="13.5" font-weight="bold" fill="#14532d">ขั้นตอนกู้คืน (ทำในฐานข้อมูลใหม่ แล้วจึงนำข้อมูลที่ถูกต้องกลับไป)</text>
+  <rect x="36" y="278" width="186" height="84" rx="8" fill="#fff" stroke="#16a34a" stroke-width="1.5"/>
+  <text x="129" y="302" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#14532d">① โหลดไฟล์สำรองเต็ม</text>
+  <text x="129" y="324" text-anchor="middle" font-size="11.5" fill="#14532d">ได้ข้อมูลของเวลา 02:00</text>
+  <text x="129" y="346" text-anchor="middle" font-size="10.5" font-family="Consolas, 'Courier New', monospace" fill="#475569">mysql &lt; full.sql / pg_restore</text>
+  <line x1="222" y1="320" x2="234" y2="320" stroke="#16a34a" stroke-width="2" marker-end="url(#g)"/>
+  <rect x="236" y="278" width="186" height="84" rx="8" fill="#fff" stroke="#16a34a" stroke-width="1.5"/>
+  <text x="329" y="302" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#14532d">② เล่น Log ต่อ</text>
+  <text x="329" y="324" text-anchor="middle" font-size="11.5" fill="#14532d">ทำซ้ำ 09:10 และ 11:20</text>
+  <text x="329" y="346" text-anchor="middle" font-size="10.5" font-family="Consolas, 'Courier New', monospace" fill="#475569">mysqlbinlog ... | mysql</text>
+  <line x1="422" y1="320" x2="434" y2="320" stroke="#16a34a" stroke-width="2" marker-end="url(#g)"/>
+  <rect x="436" y="278" width="186" height="84" rx="8" fill="#fff" stroke="#16a34a" stroke-width="1.5"/>
+  <text x="529" y="302" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#14532d">③ ข้ามคำสั่งที่ผิด</text>
+  <text x="529" y="324" text-anchor="middle" font-size="11.5" fill="#14532d">ไม่ทำ DELETE ของ 14:35</text>
+  <text x="529" y="346" text-anchor="middle" font-size="10.5" font-family="Consolas, 'Courier New', monospace" fill="#475569">--exclude-gtids / stop ก่อน</text>
+  <line x1="622" y1="320" x2="634" y2="320" stroke="#16a34a" stroke-width="2" marker-end="url(#g)"/>
+  <rect x="636" y="278" width="186" height="84" rx="8" fill="#fff" stroke="#16a34a" stroke-width="1.5"/>
+  <text x="729" y="302" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#14532d">④ ตรวจและนำกลับ</text>
+  <text x="729" y="324" text-anchor="middle" font-size="11.5" fill="#14532d">ข้อมูลถึง 15:00 ครบ</text>
+  <text x="729" y="346" text-anchor="middle" font-size="10.5" font-family="Consolas, 'Courier New', monospace" fill="#475569">INSERT ... SELECT / pg_dump</text>
+  <text x="36" y="390" font-size="11.5" fill="#334155">MySQL: --stop-datetime='2026-12-09 14:34:59' หรือ --stop-position=ตำแหน่ง (หยุดก่อนเหตุ งานหลังเหตุหายด้วย)</text>
+  <text x="36" y="412" font-size="11.5" fill="#334155">หรือ   --exclude-gtids='uuid:403' (ข้ามเฉพาะ Transaction ที่ผิด งานหลังเหตุยังอยู่)</text>
+  <text x="36" y="434" font-size="11.5" fill="#334155">PostgreSQL: เก็บ WAL ด้วย archive_command แล้วกำหนด recovery_target_time = '2026-12-09 14:34:59' ตอนกู้คืนจาก pg_basebackup</text>
+</svg>

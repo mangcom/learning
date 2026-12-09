@@ -1,0 +1,101 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="540" viewBox="0 0 860 540" font-family="Tahoma, 'Leelawadee UI', 'Noto Sans Thai', Sarabun, sans-serif">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker>
+    <marker id="g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#16a34a"/></marker>
+    <marker id="r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#dc2626"/></marker>
+    <marker id="b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#2563eb"/></marker>
+    <marker id="o" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#ea580c"/></marker>
+  </defs>
+  <rect width="860" height="540" rx="12" fill="#ffffff"/>
+  <text x="430" y="32" text-anchor="middle" font-size="18" font-weight="bold" fill="#0f172a">รูปแบบการสำรองข้อมูลตลอด 1 สัปดาห์: Full, Incremental และ Differential</text>
+  <text x="180" y="62" font-size="12" font-weight="bold" fill="#475569">ขนาดไฟล์สำรองแต่ละวัน (GB)</text>
+  <text x="700" y="62" text-anchor="middle" font-size="12" font-weight="bold" fill="#475569">พื้นที่ต่อสัปดาห์</text>
+  <text x="790" y="62" text-anchor="middle" font-size="12" font-weight="bold" fill="#475569">กู้คืนวันพฤ.</text>
+  <rect x="20" y="76" width="820" height="126" rx="10" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5"/>
+  <text x="32" y="102" font-size="13" font-weight="bold" fill="#2563eb">Full ทุกวัน</text>
+  <rect x="190" y="110" width="40" height="70" rx="3" fill="#cbd5e1" stroke="#94a3b8" stroke-width="1"/>
+  <text x="210" y="105" text-anchor="middle" font-size="11" font-weight="bold" fill="#0f172a">10</text>
+  <text x="210" y="196" text-anchor="middle" font-size="11.5" fill="#334155">อา.</text>
+  <rect x="256" y="110" width="40" height="70" rx="3" fill="#cbd5e1" stroke="#94a3b8" stroke-width="1"/>
+  <text x="276" y="105" text-anchor="middle" font-size="11" font-weight="bold" fill="#0f172a">10</text>
+  <text x="276" y="196" text-anchor="middle" font-size="11.5" fill="#334155">จ.</text>
+  <rect x="322" y="110" width="40" height="70" rx="3" fill="#cbd5e1" stroke="#94a3b8" stroke-width="1"/>
+  <text x="342" y="105" text-anchor="middle" font-size="11" font-weight="bold" fill="#0f172a">10</text>
+  <text x="342" y="196" text-anchor="middle" font-size="11.5" fill="#334155">อ.</text>
+  <rect x="388" y="110" width="40" height="70" rx="3" fill="#cbd5e1" stroke="#94a3b8" stroke-width="1"/>
+  <text x="408" y="105" text-anchor="middle" font-size="11" font-weight="bold" fill="#0f172a">10</text>
+  <text x="408" y="196" text-anchor="middle" font-size="11.5" fill="#334155">พ.</text>
+  <rect x="454" y="110" width="40" height="70" rx="3" fill="#2563eb" stroke="#ea580c" stroke-width="3"/>
+  <text x="474" y="105" text-anchor="middle" font-size="11" font-weight="bold" fill="#0f172a">10</text>
+  <text x="474" y="196" text-anchor="middle" font-size="11.5" fill="#334155">พฤ.</text>
+  <rect x="520" y="110" width="40" height="70" rx="3" fill="#cbd5e1" stroke="#94a3b8" stroke-width="1"/>
+  <text x="540" y="105" text-anchor="middle" font-size="11" font-weight="bold" fill="#0f172a">10</text>
+  <text x="540" y="196" text-anchor="middle" font-size="11.5" fill="#334155">ศ.</text>
+  <rect x="586" y="110" width="40" height="70" rx="3" fill="#cbd5e1" stroke="#94a3b8" stroke-width="1"/>
+  <text x="606" y="105" text-anchor="middle" font-size="11" font-weight="bold" fill="#0f172a">10</text>
+  <text x="606" y="196" text-anchor="middle" font-size="11.5" fill="#334155">ส.</text>
+  <text x="700" y="146" text-anchor="middle" font-size="15" font-weight="bold" fill="#2563eb">70 GB</text>
+  <text x="790" y="146" text-anchor="middle" font-size="11.5" fill="#0f172a">1 ไฟล์ (พฤ.)</text>
+  <rect x="20" y="214" width="820" height="126" rx="10" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5"/>
+  <text x="32" y="240" font-size="13" font-weight="bold" fill="#16a34a">Full (อา.) + Incremental</text>
+  <rect x="190" y="248" width="40" height="70" rx="3" fill="#16a34a" stroke="#ea580c" stroke-width="3"/>
+  <text x="210" y="243" text-anchor="middle" font-size="11" font-weight="bold" fill="#0f172a">10</text>
+  <text x="210" y="334" text-anchor="middle" font-size="11.5" fill="#334155">อา.</text>
+  <rect x="256" y="311" width="40" height="7" rx="3" fill="#16a34a" stroke="#ea580c" stroke-width="3"/>
+  <text x="276" y="306" text-anchor="middle" font-size="11" font-weight="bold" fill="#0f172a">1</text>
+  <text x="276" y="334" text-anchor="middle" font-size="11.5" fill="#334155">จ.</text>
+  <rect x="322" y="311" width="40" height="7" rx="3" fill="#16a34a" stroke="#ea580c" stroke-width="3"/>
+  <text x="342" y="306" text-anchor="middle" font-size="11" font-weight="bold" fill="#0f172a">1</text>
+  <text x="342" y="334" text-anchor="middle" font-size="11.5" fill="#334155">อ.</text>
+  <rect x="388" y="311" width="40" height="7" rx="3" fill="#16a34a" stroke="#ea580c" stroke-width="3"/>
+  <text x="408" y="306" text-anchor="middle" font-size="11" font-weight="bold" fill="#0f172a">1</text>
+  <text x="408" y="334" text-anchor="middle" font-size="11.5" fill="#334155">พ.</text>
+  <rect x="454" y="311" width="40" height="7" rx="3" fill="#16a34a" stroke="#ea580c" stroke-width="3"/>
+  <text x="474" y="306" text-anchor="middle" font-size="11" font-weight="bold" fill="#0f172a">1</text>
+  <text x="474" y="334" text-anchor="middle" font-size="11.5" fill="#334155">พฤ.</text>
+  <rect x="520" y="311" width="40" height="7" rx="3" fill="#cbd5e1" stroke="#94a3b8" stroke-width="1"/>
+  <text x="540" y="306" text-anchor="middle" font-size="11" font-weight="bold" fill="#0f172a">1</text>
+  <text x="540" y="334" text-anchor="middle" font-size="11.5" fill="#334155">ศ.</text>
+  <rect x="586" y="311" width="40" height="7" rx="3" fill="#cbd5e1" stroke="#94a3b8" stroke-width="1"/>
+  <text x="606" y="306" text-anchor="middle" font-size="11" font-weight="bold" fill="#0f172a">1</text>
+  <text x="606" y="334" text-anchor="middle" font-size="11.5" fill="#334155">ส.</text>
+  <text x="700" y="284" text-anchor="middle" font-size="15" font-weight="bold" fill="#16a34a">16 GB</text>
+  <text x="790" y="284" text-anchor="middle" font-size="11.5" fill="#0f172a">5 ไฟล์ (อา.-พฤ.)</text>
+  <rect x="20" y="352" width="820" height="126" rx="10" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5"/>
+  <text x="32" y="378" font-size="13" font-weight="bold" fill="#9333ea">Full (อา.) + Differential</text>
+  <rect x="190" y="386" width="40" height="70" rx="3" fill="#9333ea" stroke="#ea580c" stroke-width="3"/>
+  <text x="210" y="381" text-anchor="middle" font-size="11" font-weight="bold" fill="#0f172a">10</text>
+  <text x="210" y="472" text-anchor="middle" font-size="11.5" fill="#334155">อา.</text>
+  <rect x="256" y="449" width="40" height="7" rx="3" fill="#cbd5e1" stroke="#94a3b8" stroke-width="1"/>
+  <text x="276" y="444" text-anchor="middle" font-size="11" font-weight="bold" fill="#0f172a">1</text>
+  <text x="276" y="472" text-anchor="middle" font-size="11.5" fill="#334155">จ.</text>
+  <rect x="322" y="442" width="40" height="14" rx="3" fill="#cbd5e1" stroke="#94a3b8" stroke-width="1"/>
+  <text x="342" y="437" text-anchor="middle" font-size="11" font-weight="bold" fill="#0f172a">2</text>
+  <text x="342" y="472" text-anchor="middle" font-size="11.5" fill="#334155">อ.</text>
+  <rect x="388" y="435" width="40" height="21" rx="3" fill="#cbd5e1" stroke="#94a3b8" stroke-width="1"/>
+  <text x="408" y="430" text-anchor="middle" font-size="11" font-weight="bold" fill="#0f172a">3</text>
+  <text x="408" y="472" text-anchor="middle" font-size="11.5" fill="#334155">พ.</text>
+  <rect x="454" y="428" width="40" height="28" rx="3" fill="#9333ea" stroke="#ea580c" stroke-width="3"/>
+  <text x="474" y="423" text-anchor="middle" font-size="11" font-weight="bold" fill="#0f172a">4</text>
+  <text x="474" y="472" text-anchor="middle" font-size="11.5" fill="#334155">พฤ.</text>
+  <rect x="520" y="421" width="40" height="35" rx="3" fill="#cbd5e1" stroke="#94a3b8" stroke-width="1"/>
+  <text x="540" y="416" text-anchor="middle" font-size="11" font-weight="bold" fill="#0f172a">5</text>
+  <text x="540" y="472" text-anchor="middle" font-size="11.5" fill="#334155">ศ.</text>
+  <rect x="586" y="414" width="40" height="42" rx="3" fill="#cbd5e1" stroke="#94a3b8" stroke-width="1"/>
+  <text x="606" y="409" text-anchor="middle" font-size="11" font-weight="bold" fill="#0f172a">6</text>
+  <text x="606" y="472" text-anchor="middle" font-size="11.5" fill="#334155">ส.</text>
+  <text x="700" y="422" text-anchor="middle" font-size="15" font-weight="bold" fill="#9333ea">31 GB</text>
+  <text x="790" y="422" text-anchor="middle" font-size="11.5" fill="#0f172a">2 ไฟล์ (อา. + พฤ.)</text>
+  <text x="32" y="128" font-size="11" fill="#475569">สำรองทั้งหมดทุกวัน</text>
+  <text x="32" y="146" font-size="11" fill="#475569">กู้คืนง่ายที่สุด แต่ใช้</text>
+  <text x="32" y="164" font-size="11" fill="#475569">พื้นที่และเวลามากที่สุด</text>
+  <text x="32" y="266" font-size="11" fill="#475569">สำรองเฉพาะที่เปลี่ยน</text>
+  <text x="32" y="284" font-size="11" fill="#475569">นับจากไฟล์ล่าสุด: เล็ก</text>
+  <text x="32" y="302" font-size="11" fill="#475569">แต่กู้คืนต้องใช้ทุกไฟล์</text>
+  <text x="32" y="404" font-size="11" fill="#475569">สำรองที่เปลี่ยนนับจาก</text>
+  <text x="32" y="422" font-size="11" fill="#475569">Full ครั้งล่าสุด: โตขึ้น</text>
+  <text x="32" y="440" font-size="11" fill="#475569">ทุกวัน กู้คืนใช้ 2 ไฟล์</text>
+  <rect x="190" y="494" width="14" height="14" rx="3" fill="#94a3b8" stroke="#ea580c" stroke-width="3"/>
+  <text x="212" y="506" font-size="11.5" fill="#334155">= ไฟล์ที่ต้องใช้กู้คืน เมื่อเกิดความเสียหายวันพฤหัสบดี</text>
+  <text x="190" y="526" font-size="11.5" fill="#334155">ตัวอย่าง: ฐานข้อมูลขนาด 10 GB มีข้อมูลเปลี่ยนแปลงวันละ 1 GB</text>
+</svg>

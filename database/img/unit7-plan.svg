@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="460" viewBox="0 0 860 460" font-family="Tahoma, 'Leelawadee UI', 'Noto Sans Thai', Sarabun, sans-serif">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker>
+    <marker id="g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#16a34a"/></marker>
+    <marker id="r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#dc2626"/></marker>
+    <marker id="b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#2563eb"/></marker>
+    <marker id="o" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#ea580c"/></marker>
+  </defs>
+  <rect width="860" height="460" rx="12" fill="#ffffff"/>
+  <text x="430" y="32" text-anchor="middle" font-size="18" font-weight="bold" fill="#0f172a">หลัก 3-2-1 และแผนงานสำรองข้อมูลและบำรุงรักษา</text>
+  <rect x="20" y="52" width="300" height="390" rx="12" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.5"/>
+  <circle cx="62" cy="114" r="30" fill="#2563eb"/>
+  <text x="62" y="125" text-anchor="middle" font-size="30" font-weight="bold" fill="#fff">3</text>
+  <text x="104" y="108" font-size="13" font-weight="bold" fill="#1e3a8a">สำเนาข้อมูล 3 ชุด</text>
+  <text x="104" y="130" font-size="11" fill="#334155">ข้อมูลจริง 1 + สำรอง 2</text>
+  <circle cx="62" cy="232" r="30" fill="#2563eb"/>
+  <text x="62" y="243" text-anchor="middle" font-size="30" font-weight="bold" fill="#fff">2</text>
+  <text x="104" y="226" font-size="13" font-weight="bold" fill="#1e3a8a">เก็บในสื่อ 2 ประเภท</text>
+  <text x="104" y="248" font-size="11" fill="#334155">เช่น ดิสก์ของเซิร์ฟเวอร์ + NAS / เทป</text>
+  <circle cx="62" cy="350" r="30" fill="#2563eb"/>
+  <text x="62" y="361" text-anchor="middle" font-size="30" font-weight="bold" fill="#fff">1</text>
+  <text x="104" y="344" font-size="13" font-weight="bold" fill="#1e3a8a">อย่างน้อย 1 ชุดอยู่นอกสถานที่</text>
+  <text x="104" y="366" font-size="11" fill="#334155">Cloud / อีกอาคาร (และควรแยกเป็น Offline)</text>
+  <text x="170" y="430" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#991b1b">+ ทดสอบกู้คืนจริงเป็นประจำ</text>
+  <rect x="336" y="52" width="504" height="390" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="352" y="78" font-size="13.5" font-weight="bold" fill="#0f172a">ตัวอย่างตารางงาน (ระบบของวิทยาลัย)</text>
+  <rect x="352" y="94" width="112" height="72" rx="8" fill="#dc2626" stroke="#dc2626" stroke-width="1.5"/>
+  <text x="408" y="136" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#fff">ตลอดเวลา</text>
+  <rect x="470" y="94" width="356" height="72" rx="8" fill="#fff" stroke="#dc2626" stroke-width="1.5"/>
+  <text x="482" y="122" font-size="11.5" fill="#0f172a">• เก็บ Binary Log / WAL ต่อเนื่อง (PITR)</text>
+  <text x="482" y="146" font-size="11.5" fill="#0f172a">• Replica พร้อม Failover, เฝ้าระวัง Lag และพื้นที่ดิสก์</text>
+  <rect x="352" y="180" width="112" height="72" rx="8" fill="#ea580c" stroke="#ea580c" stroke-width="1.5"/>
+  <text x="408" y="222" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#fff">ทุกวัน 02:00</text>
+  <rect x="470" y="180" width="356" height="72" rx="8" fill="#fff" stroke="#ea580c" stroke-width="1.5"/>
+  <text x="482" y="208" font-size="11.5" fill="#0f172a">• สำรองข้อมูล (Full หรือ Incremental)</text>
+  <text x="482" y="232" font-size="11.5" fill="#0f172a">• ทดสอบกู้คืนอัตโนมัติ แล้วส่งสำเนาออกนอกสถานที่</text>
+  <rect x="352" y="266" width="112" height="72" rx="8" fill="#2563eb" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="408" y="308" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#fff">ทุกสัปดาห์</text>
+  <rect x="470" y="266" width="356" height="72" rx="8" fill="#fff" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="482" y="294" font-size="11.5" fill="#0f172a">• Full Backup, ลบไฟล์เก่าตามระยะเวลาที่กำหนด</text>
+  <text x="482" y="318" font-size="11.5" fill="#0f172a">• ANALYZE, CHECK TABLE / amcheck</text>
+  <rect x="352" y="352" width="112" height="72" rx="8" fill="#16a34a" stroke="#16a34a" stroke-width="1.5"/>
+  <text x="408" y="394" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#fff">ทุกเดือน</text>
+  <rect x="470" y="352" width="356" height="72" rx="8" fill="#fff" stroke="#16a34a" stroke-width="1.5"/>
+  <text x="482" y="380" font-size="11.5" fill="#0f172a">• ซ้อมกู้คืนทั้งระบบจริง จับเวลาเทียบกับ RTO</text>
+  <text x="482" y="404" font-size="11.5" fill="#0f172a">• OPTIMIZE / VACUUM FULL ตารางที่บวม (นอกเวลาทำงาน)</text>
+</svg>
