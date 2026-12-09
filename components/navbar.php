@@ -99,7 +99,7 @@ if (!isset($active_nav)) {
             </li>
 
             <li class="dropdown-menu-item">
-                <a href="#" style="color: <?php echo ($active_nav != 'home' && $active_nav != '') ? '#3b82f6' : '#94a3b8'; ?>; text-decoration: none; font-size: 0.95rem; font-weight: 600; padding: 5px 0; display: flex; align-items: center;">
+                <a href="#" style="color: <?php echo ($active_nav != 'home' && $active_nav != 'admin' && $active_nav != '') ? '#3b82f6' : '#94a3b8'; ?>; text-decoration: none; font-size: 0.95rem; font-weight: 600; padding: 5px 0; display: flex; align-items: center;">
                     📚 รายชื่อวิชาในระบบ <span class="arrow-down">▼</span>
                 </a>
 
@@ -135,6 +135,13 @@ if (!isset($active_nav)) {
                         </a>
                     </li>
                 </ul>
+            </li>
+
+            <li>
+                <a href="<?php echo $base_dir; ?>admin/" title="แผงควบคุม Sync: ดึงเวอร์ชันใหม่จาก GitHub (ต้องใช้ DEPLOY_TOKEN)"
+                    style="color: <?php echo ($active_nav == 'admin') ? '#3b82f6' : '#94a3b8'; ?>; text-decoration: none; font-size: 0.95rem; font-weight: 600; transition: color 0.2s;">
+                    🔄 Admin
+                </a>
             </li>
 
         </ul>
