@@ -42,10 +42,10 @@ $active_nav = "frontend";
                 <div class="key-concept-box">
                     <strong>🎯 สารสำคัญ (Key Concepts)</strong>
                     <p>
-                        หน่วยนี้คือจุดที่ Front-End และ Back-End มาบรรจบกัน หน้าเว็บ Next.js ไม่เก็บข้อมูลไว้ในตัวเองอีกต่อไป แต่ <strong>ขอข้อมูลจาก RESTful API</strong> ผ่านโปรโตคอล HTTP ด้วยฟังก์ชัน <code class="inline-code">fetch()</code> แล้ว API เป็นผู้อ่านและเขียน <strong>ฐานข้อมูล MySQL</strong> ให้ หน้าเว็บจึงต้องเข้าใจภาษาของ HTTP คือ Method, Header, Body และ Status Code และต้องรับมือกับทุกผลลัพธ์ที่เป็นไปได้ ทั้งสำเร็จ ข้อมูลไม่ถูกต้อง ไม่มีสิทธิ์ และเชื่อมต่อไม่ได้
+                        หน่วยนี้คือจุดที่ Front-End และ Back-End มาบรรจบกัน หน้าเว็บ Next.js ไม่เก็บข้อมูลไว้ในตัวเองอีกต่อไป แต่ <strong>ขอข้อมูลจาก RESTful API</strong> ผ่านโปรโตคอล HTTP ด้วยฟังก์ชัน <code class="inline-code">fetch()</code> แล้ว API เป็นผู้อ่านและเขียน <strong>ฐานข้อมูล PostgreSQL</strong> ให้ หน้าเว็บจึงต้องเข้าใจภาษาของ HTTP คือ Method, Header, Body และ Status Code และต้องรับมือกับทุกผลลัพธ์ที่เป็นไปได้ ทั้งสำเร็จ ข้อมูลไม่ถูกต้อง ไม่มีสิทธิ์ และเชื่อมต่อไม่ได้
                     </p>
                     <p>
-                        ข้อมูลบางอย่าง เช่น การเพิ่มหรือลบคะแนน ต้องอนุญาตเฉพาะผู้ที่ <strong>ยืนยันตัวตน (Authentication)</strong> แล้วและ <strong>มีสิทธิ์ (Authorization)</strong> เท่านั้น หน่วยนี้ใช้ <strong>JSON Web Token (JWT)</strong>: ผู้ใช้ Login ครั้งเดียว ได้ Token กลับมา แล้วแนบ Token ไปกับทุกคำขอที่ต้องใช้สิทธิ์ ตัวอย่าง TypeScript และ React ในส่วนทฤษฎี <strong>เรียก API จำลองที่ทำงานเหมือน Score API จริงได้ในหน้าเว็บทันที</strong> จากนั้นในปฏิบัติการจะสร้าง Score API ตัวจริงด้วย Express + MySQL ใน Docker แล้วเปลี่ยนหน้า <code class="inline-code">/students</code> จากข้อมูลจำลองเป็นข้อมูลจริงจากฐานข้อมูล พร้อมหน้าเข้าสู่ระบบสำหรับครู
+                        ข้อมูลบางอย่าง เช่น การเพิ่มหรือลบคะแนน ต้องอนุญาตเฉพาะผู้ที่ <strong>ยืนยันตัวตน (Authentication)</strong> แล้วและ <strong>มีสิทธิ์ (Authorization)</strong> เท่านั้น หน่วยนี้ใช้ <strong>JSON Web Token (JWT)</strong>: ผู้ใช้ Login ครั้งเดียว ได้ Token กลับมา แล้วแนบ Token ไปกับทุกคำขอที่ต้องใช้สิทธิ์ ตัวอย่าง TypeScript และ React ในส่วนทฤษฎี <strong>เรียก API จำลองที่ทำงานเหมือน Score API จริงได้ในหน้าเว็บทันที</strong> จากนั้นในปฏิบัติการจะสร้าง Score API ตัวจริงด้วย Express + PostgreSQL 18 ใน Docker (ใช้ MySQL แทนได้ ดูกล่องเปรียบเทียบในขั้นตอนที่ 1) แล้วเปลี่ยนหน้า <code class="inline-code">/students</code> จากข้อมูลจำลองเป็นข้อมูลจริงจากฐานข้อมูล พร้อมหน้าเข้าสู่ระบบสำหรับครู
                     </p>
                 </div>
             </section>
@@ -54,7 +54,7 @@ $active_nav = "frontend";
                 🔗 <strong>เชื่อมโยงกับวิชา Back-End:</strong> Score API ในหน่วยนี้สร้างด้วย Express.js ตามแนวทางของ
                 <a href="<?php echo $base_dir; ?>backend/unit1.php">หน่วยที่ 1: Introduction to Back-End Development</a> และใช้ระบบ JWT แบบเดียวกับ
                 <a href="<?php echo $base_dir; ?>backend/unit8.php">หน่วยที่ 8: User Authentication &amp; Security (JWT)</a>
-                ผู้ที่สร้าง API ของตนเองไว้แล้วในวิชา Back-End นำมาใช้แทนได้ โดยให้ API ทำงานที่พอร์ต <code class="inline-code">4000</code> (หน้าเว็บ Next.js ใช้พอร์ต 3000 อยู่แล้ว) และมีเส้นทางตามตารางในเรื่องที่ 6.1
+                ฐานข้อมูลใช้ <strong>PostgreSQL 18</strong> Image เดียวกับวิชาเทคโนโลยีการจัดการฐานข้อมูล (ผู้ที่ถนัด MySQL ใช้แทนได้ตามกล่องเปรียบเทียบในปฏิบัติการขั้นตอนที่ 1) ผู้ที่สร้าง API ของตนเองไว้แล้วในวิชา Back-End นำมาใช้แทนได้ โดยให้ API ทำงานที่พอร์ต <code class="inline-code">4000</code> (หน้าเว็บ Next.js ใช้พอร์ต 3000 อยู่แล้ว) และมีเส้นทางตามตารางในเรื่องที่ 6.1
             </div>
 
             <section class="lesson-section">
@@ -91,7 +91,7 @@ $active_nav = "frontend";
                     <li><a href="#topic-6-7">เรื่องที่ 6.7: Authentication, Authorization และ JSON Web Token</a></li>
                     <li><a href="#topic-6-8">เรื่องที่ 6.8: ระบบ Login ใน React — AuthContext และการเก็บ Token อย่างปลอดภัย</a></li>
                     <li><a href="#topic-6-9">เรื่องที่ 6.9: โหลดข้อมูลใน Server Component และ Suspense</a></li>
-                    <li><a href="#workshop">ปฏิบัติการ: สร้าง Score API ด้วย Express + MySQL และเชื่อมต่อหน้า /students พร้อมระบบ Login (9 ขั้นตอน)</a></li>
+                    <li><a href="#workshop">ปฏิบัติการ: สร้าง Score API ด้วย Express + PostgreSQL และเชื่อมต่อหน้า /students พร้อมระบบ Login (9 ขั้นตอน)</a></li>
                 </ul>
             </div>
 
@@ -458,7 +458,7 @@ export default function StudentSearch() {
                 <div class="image-container">
                     <div>
                         <figure class="custom-image-box" style="max-width: 860px;">
-                            <img src="img/unit6-architecture.svg" alt="แผนภาพเบราว์เซอร์เรียก fetch ไปที่ localhost:4000 ของ score-api ซึ่งตอบ Header Access-Control-Allow-Origin กลับมา ส่วน Server Component ใน container first-nextjs-app เรียก API ผ่าน host.docker.internal:4000 และ score-api เชื่อมต่อ MySQL ด้วยชื่อ db:3306 พร้อมกล่องอธิบาย CORS และความหมายของ localhost ในแต่ละที่" class="responsive-img">
+                            <img src="img/unit6-architecture.svg" alt="แผนภาพเบราว์เซอร์เรียก fetch ไปที่ localhost:4000 ของ score-api ซึ่งตอบ Header Access-Control-Allow-Origin กลับมา ส่วน Server Component ใน container first-nextjs-app เรียก API ผ่าน host.docker.internal:4000 และ score-api เชื่อมต่อ PostgreSQL ด้วยชื่อ db:5432 พร้อมกล่องอธิบาย CORS และความหมายของ localhost ในแต่ละที่" class="responsive-img">
                             <figcaption class="image-caption">
                                 <strong>รูปที่ 6.2:</strong> สถาปัตยกรรมของปฏิบัติการ: คำขอ ① จากเบราว์เซอร์ต้องผ่าน CORS ส่วนคำขอ ② จากเซิร์ฟเวอร์ Next.js ไม่ผ่าน CORS แต่ต้องใช้ที่อยู่ที่ถูกต้องภายใน Docker
                                 <span class="image-source">🔗 แหล่งอ้างอิงภาพ: ภาพประกอบจัดทำขึ้นสำหรับบทเรียนนี้</span>
@@ -504,7 +504,7 @@ NEXT_PUBLIC_API_URL=http://localhost:4000
 API_URL_SERVER=http://host.docker.internal:4000</pre>
 </div>
                 <p>
-                    <strong>localhost ใน Docker:</strong> คำว่า localhost หมายถึง "เครื่องที่โค้ดกำลังทำงานอยู่" โค้ดในเบราว์เซอร์ทำงานบน Windows จึงเรียก <code class="inline-code">localhost:4000</code> ได้ แต่ Server Component ทำงานใน Container ของ Next.js ซึ่ง localhost คือตัว Container เอง (ไม่มี API อยู่ข้างใน) จึงต้องใช้ชื่อพิเศษ <code class="inline-code">host.docker.internal</code> ที่ Docker Desktop จัดไว้ให้หมายถึงเครื่อง Windows ส่วน API เรียก MySQL ด้วยชื่อ Service <code class="inline-code">db</code> เพราะอยู่ใน docker-compose.yml เดียวกัน ทดลองดูว่า JavaScript เห็นอะไรเมื่อเรียกที่อยู่ที่ไม่มีเซิร์ฟเวอร์:
+                    <strong>localhost ใน Docker:</strong> คำว่า localhost หมายถึง "เครื่องที่โค้ดกำลังทำงานอยู่" โค้ดในเบราว์เซอร์ทำงานบน Windows จึงเรียก <code class="inline-code">localhost:4000</code> ได้ แต่ Server Component ทำงานใน Container ของ Next.js ซึ่ง localhost คือตัว Container เอง (ไม่มี API อยู่ข้างใน) จึงต้องใช้ชื่อพิเศษ <code class="inline-code">host.docker.internal</code> ที่ Docker Desktop จัดไว้ให้หมายถึงเครื่อง Windows ส่วน API เรียก PostgreSQL ด้วยชื่อ Service <code class="inline-code">db</code> เพราะอยู่ใน docker-compose.yml เดียวกัน ทดลองดูว่า JavaScript เห็นอะไรเมื่อเรียกที่อยู่ที่ไม่มีเซิร์ฟเวอร์:
                 </p>
 <div class="code-window" data-run-ts data-mock-api>
     <div class="code-header">
@@ -542,7 +542,7 @@ for (const url of urls) {
                 <div class="image-container">
                     <div>
                         <figure class="custom-image-box" style="max-width: 860px;">
-                            <img src="img/unit6-jwt-flow.svg" alt="แผนภาพลำดับขั้นตอน หน้าเว็บส่ง POST /api/login ไปยัง Score API ซึ่งค้นผู้ใช้ใน MySQL ตรวจรหัสผ่านด้วย bcrypt และสร้าง JWT ส่งกลับ หน้าเว็บเก็บ Token ใน localStorage แล้วแนบ Authorization Bearer ไปกับ POST /api/students ซึ่ง API ตรวจด้วย jwt.verify และตรวจ role ก่อน INSERT ด้านล่างแสดงโครงสร้าง JWT 3 ส่วน Header Payload Signature" class="responsive-img">
+                            <img src="img/unit6-jwt-flow.svg" alt="แผนภาพลำดับขั้นตอน หน้าเว็บส่ง POST /api/login ไปยัง Score API ซึ่งค้นผู้ใช้ใน PostgreSQL ตรวจรหัสผ่านด้วย bcrypt และสร้าง JWT ส่งกลับ หน้าเว็บเก็บ Token ใน localStorage แล้วแนบ Authorization Bearer ไปกับ POST /api/students ซึ่ง API ตรวจด้วย jwt.verify และตรวจ role ก่อน INSERT ด้านล่างแสดงโครงสร้าง JWT 3 ส่วน Header Payload Signature" class="responsive-img">
                             <figcaption class="image-caption">
                                 <strong>รูปที่ 6.3:</strong> ขั้นตอนการ Login และการใช้ Token กับคำขอที่ต้องใช้สิทธิ์ และโครงสร้าง 3 ส่วนของ JWT
                                 <span class="image-source">🔗 แหล่งอ้างอิงภาพ: ภาพประกอบจัดทำขึ้นสำหรับบทเรียนนี้</span>
@@ -835,7 +835,7 @@ export default function StudentsPage() {
     &lt;section className="mx-auto max-w-4xl px-4 py-12"&gt;
       &lt;h1 className="mb-2 text-3xl font-bold"&gt;ระบบคะแนนนักศึกษา&lt;/h1&gt;
       &lt;p className="mb-4 text-slate-600"&gt;
-        ข้อมูลจริงจากฐานข้อมูล MySQL ผ่าน Score API: ทุกคนดูได้ ครูที่เข้าสู่ระบบเพิ่มและลบได้
+        ข้อมูลจริงจากฐานข้อมูล PostgreSQL ผ่าน Score API: ทุกคนดูได้ ครูที่เข้าสู่ระบบเพิ่มและลบได้
       &lt;/p&gt;
       {/* ส่วนที่ต้องรอข้อมูลจาก API: แสดง fallback ก่อน แล้วส่งผลจริงตามมา (Streaming) */}
       &lt;Suspense fallback={&lt;p className="mb-6 text-sm text-slate-500"&gt;⏳ กำลังตรวจการเชื่อมต่อ API...&lt;/p&gt;}&gt;
@@ -873,7 +873,7 @@ Ways to fix this:
                 <h3>🛠️ 4. ตัวอย่างการปฏิบัติการทีละขั้นตอน (Step-by-Step Walkthrough)</h3>
                 <p>
                     ปฏิบัติการนี้สร้างระบบ 2 ส่วนที่ทำงานร่วมกันตามรูปที่ 6.2 แบ่งเป็น 3 ช่วง
-                    <strong>ช่วงที่ 1 (ขั้นตอนที่ 1–2)</strong> สร้าง <strong>Score API</strong> ด้วย Express 5 + MySQL 8.4 ใน Docker แล้วทดสอบด้วย PowerShell โดยยังไม่แตะหน้าเว็บ
+                    <strong>ช่วงที่ 1 (ขั้นตอนที่ 1–2)</strong> สร้าง <strong>Score API</strong> ด้วย Express 5 + PostgreSQL 18 ใน Docker แล้วทดสอบด้วย PowerShell โดยยังไม่แตะหน้าเว็บ
                     <strong>ช่วงที่ 2 (ขั้นตอนที่ 3–5)</strong> สร้างฟังก์ชันเรียก API ในโปรเจกต์ <code class="inline-code">first-nextjs-app</code> แล้วเปลี่ยน Custom Hook <code class="inline-code">useStudents</code> จากหน่วยที่ 5 ให้โหลด เพิ่ม และลบข้อมูลจริงในฐานข้อมูล
                     <strong>ช่วงที่ 3 (ขั้นตอนที่ 6–9)</strong> เพิ่มระบบ Login ด้วย JWT แสดงผลตามสิทธิ์ เพิ่ม Server Component ที่ตรวจการเชื่อมต่อ API ตรวจคุณภาพ และส่งงาน
                     ผลลัพธ์เป็นดังรูปที่ 6.4: ครูที่ Login แล้วเห็นชื่อตนเองใน Navbar เพิ่มและลบข้อมูลได้ ข้อมูลยังอยู่หลังรีเฟรชหน้าหรือปิดเครื่อง ส่วนผู้ที่ยังไม่ Login ดูได้อย่างเดียว
@@ -883,7 +883,7 @@ Ways to fix this:
                         <figure class="custom-image-box" style="max-width: 760px;">
                             <img src="img/unit6-students-teacher.png" alt="ภาพหน้าจอหน้าระบบคะแนนนักศึกษาเมื่อครู Login แล้ว Navbar แสดงชื่อครูสมศรี สอนดี (ครู) และปุ่มออกจากระบบ แถบสีเขียวแจ้งว่าเซิร์ฟเวอร์ Next.js เชื่อมต่อ Score API สำเร็จ ฐานข้อมูลมีนักศึกษา 6 คน รายชื่อนักศึกษา 7 คนรวมชูใจ เรียนดี 88 คะแนนที่เพิ่งเพิ่ม ทุกแถวมีปุ่มลบ และมีฟอร์มเพิ่มนักศึกษาด้านล่าง" class="responsive-img">
                             <figcaption class="image-caption">
-                                <strong>รูปที่ 6.4:</strong> เป้าหมายของปฏิบัติการ — หน้า <code>/students</code> ที่อ่านและเขียนฐานข้อมูล MySQL ผ่าน Score API เมื่อครู Login แล้ว
+                                <strong>รูปที่ 6.4:</strong> เป้าหมายของปฏิบัติการ — หน้า <code>/students</code> ที่อ่านและเขียนฐานข้อมูล PostgreSQL ผ่าน Score API เมื่อครู Login แล้ว
                                 <span class="image-source">🔗 แหล่งอ้างอิงภาพ: ภาพหน้าจอจากการรันโค้ดตัวอย่างจริง</span>
                             </figcaption>
                         </figure>
@@ -899,13 +899,13 @@ Ways to fix this:
 ├── db/init.sql                     ← สร้างตาราง users, students และข้อมูลตั้งต้น
 ├── src/
 │   ├── server.js                   ← Express + CORS + บันทึกคำขอ + จัดการ Error
-│   ├── db.js                       ← Connection Pool ของ MySQL
+│   ├── db.js                       ← Connection Pool ของ PostgreSQL
 │   ├── auth.js                     ← signToken, requireAuth, requireRole
 │   └── routes/
 │       ├── auth.js                 ← /api/register, /api/login, /api/profile
 │       └── students.js             ← CRUD /api/students
 ├── .env.example, .env, .gitignore
-├── docker-compose.yml              ← api (Node 22) + db (MySQL 8.4)
+├── docker-compose.yml              ← api (Node 22) + db (PostgreSQL 18)
 └── package.json
 
 first-nextjs-app/                   ← โปรเจกต์เดิม (ช่วงที่ 2–3)
@@ -928,7 +928,7 @@ first-nextjs-app/                   ← โปรเจกต์เดิม (�
                 <div class="step-box">
                     <div class="step-num">ขั้นตอนที่ 1</div>
                     <div class="step-detail">
-                        <strong>สร้างโปรเจกต์ Score API ด้วย Express และ MySQL ใน Docker</strong>
+                        <strong>สร้างโปรเจกต์ Score API ด้วย Express และ PostgreSQL ใน Docker</strong>
                         <p><strong>1.1</strong> สร้างโฟลเดอร์และเปิดใน VS Code (ทำในโฟลเดอร์แม่ของ first-nextjs-app):</p>
 <div class="code-window">
     <div class="code-header">
@@ -940,7 +940,7 @@ cd score-api
 mkdir src/routes, db
 code .</pre>
 </div>
-                        <p><strong>1.2</strong> สร้าง <code class="inline-code">package.json</code> ระบุไลบรารีที่ใช้ ได้แก่ <code class="inline-code">express</code> (เว็บเซิร์ฟเวอร์), <code class="inline-code">mysql2</code> (เชื่อมต่อ MySQL), <code class="inline-code">bcryptjs</code> (แฮชรหัสผ่าน), <code class="inline-code">jsonwebtoken</code> (สร้าง/ตรวจ JWT), <code class="inline-code">cors</code> และ <code class="inline-code">nodemon</code> (รีสตาร์ตเซิร์ฟเวอร์อัตโนมัติเมื่อแก้โค้ด):</p>
+                        <p><strong>1.2</strong> สร้าง <code class="inline-code">package.json</code> ระบุไลบรารีที่ใช้ ได้แก่ <code class="inline-code">express</code> (เว็บเซิร์ฟเวอร์), <code class="inline-code">pg</code> (เชื่อมต่อ PostgreSQL ไลบรารีที่นิยมที่สุดของ Node.js), <code class="inline-code">bcryptjs</code> (แฮชรหัสผ่าน), <code class="inline-code">jsonwebtoken</code> (สร้าง/ตรวจ JWT), <code class="inline-code">cors</code> และ <code class="inline-code">nodemon</code> (รีสตาร์ตเซิร์ฟเวอร์อัตโนมัติเมื่อแก้โค้ด):</p>
 <div class="code-window">
     <div class="code-header">
         <span class="code-lang">score-api/package.json</span>
@@ -960,7 +960,7 @@ code .</pre>
     "cors": "^2.8.6",
     "express": "^5.3.0",
     "jsonwebtoken": "^9.0.3",
-    "mysql2": "^3.26.6"
+    "pg": "^8.23.1"
   },
   "devDependencies": {
     "nodemon": "^3.1.14"
@@ -977,6 +977,7 @@ code .</pre>
     <pre># คัดลอกเป็นไฟล์ .env แล้วเปลี่ยนค่า (ไฟล์ .env ห้าม Commit ขึ้น GitHub)
 PORT=4000
 DB_HOST=db
+DB_PORT=5432
 DB_USER=score_app
 DB_PASSWORD=score_pass
 DB_NAME=score_db
@@ -991,7 +992,7 @@ CORS_ORIGIN=http://localhost:3000</pre>
     <pre>node_modules
 .env</pre>
 </div>
-                        <p><strong>1.4</strong> สร้าง <code class="inline-code">docker-compose.yml</code> ที่มี 2 Service: <code class="inline-code">api</code> รอจน <code class="inline-code">db</code> พร้อม (healthcheck) ก่อนเริ่ม ส่วน <code class="inline-code">db</code> เปิดพอร์ต 3307 ให้เครื่องมืออย่าง MySQL Workbench บน Windows เชื่อมต่อได้ (3306 อาจชนกับ MySQL ของวิชาฐานข้อมูล) และรันไฟล์ <code class="inline-code">init.sql</code> อัตโนมัติครั้งแรก:</p>
+                        <p><strong>1.4</strong> สร้าง <code class="inline-code">docker-compose.yml</code> ที่มี 2 Service: <code class="inline-code">api</code> รอจน <code class="inline-code">db</code> พร้อม (healthcheck) ก่อนเริ่ม ส่วน <code class="inline-code">db</code> ใช้ Image <code class="inline-code">postgres:18</code> และเก็บข้อมูลใน Volume ที่ <code class="inline-code">/var/lib/postgresql</code> แบบเดียวกับวิชาเทคโนโลยีการจัดการฐานข้อมูล เปิดพอร์ต 5433 ให้เครื่องมืออย่าง pgAdmin หรือ DBeaver บน Windows เชื่อมต่อได้ (5432 อาจชนกับ PostgreSQL ของวิชาฐานข้อมูล) และรันไฟล์ <code class="inline-code">init.sql</code> อัตโนมัติครั้งแรก ตาราง <code class="inline-code">users</code> ใช้ <code class="inline-code">CHECK</code> จำกัดค่า role และตาราง <code class="inline-code">students</code> จำกัดคะแนน 0–100 ให้ฐานข้อมูลช่วยตรวจอีกชั้นหนึ่ง:</p>
 <div class="code-window">
     <div class="code-header">
         <span class="code-lang">score-api/docker-compose.yml</span>
@@ -1014,20 +1015,19 @@ CORS_ORIGIN=http://localhost:3000</pre>
         condition: service_healthy
 
   db:
-    image: mysql:8.4
+    image: postgres:18
     container_name: score-db
     environment:
-      MYSQL_ROOT_PASSWORD: root_pass
-      MYSQL_DATABASE: score_db
-      MYSQL_USER: score_app
-      MYSQL_PASSWORD: score_pass
+      POSTGRES_USER: score_app
+      POSTGRES_PASSWORD: score_pass
+      POSTGRES_DB: score_db
     ports:
-      - "3307:3306"
+      - "5433:5432"
     volumes:
       - ./db/init.sql:/docker-entrypoint-initdb.d/init.sql:ro
-      - db_data:/var/lib/mysql
+      - db_data:/var/lib/postgresql
     healthcheck:
-      test: ["CMD", "mysqladmin", "ping", "-h", "127.0.0.1", "-uroot", "-proot_pass"]
+      test: ["CMD-SHELL", "pg_isready -U score_app -d score_db"]
       interval: 5s
       retries: 20
 
@@ -1040,24 +1040,23 @@ volumes:
         <span class="code-lang">score-api/db/init.sql</span>
         <button class="copy-icon-btn" onclick="copyCode(this)" title="คัดลอกโค้ด"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg></button>
     </div>
-    <pre>-- สร้างตารางและข้อมูลตั้งต้น (MySQL รันไฟล์นี้อัตโนมัติเฉพาะครั้งแรกที่สร้างฐานข้อมูล)
-SET NAMES utf8mb4;
+    <pre>-- สร้างตารางและข้อมูลตั้งต้น (PostgreSQL รันไฟล์นี้อัตโนมัติเฉพาะครั้งแรกที่สร้างฐานข้อมูล)
 
 CREATE TABLE users (
-  id INT AUTO_INCREMENT PRIMARY KEY,
+  id INTEGER GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
   username VARCHAR(50) NOT NULL UNIQUE,
   password_hash VARCHAR(100) NOT NULL,          -- เก็บเฉพาะค่าแฮชจาก bcrypt ห้ามเก็บรหัสผ่านจริง
   name VARCHAR(100) NOT NULL,
-  role ENUM('teacher', 'student') NOT NULL DEFAULT 'student',
-  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
-) DEFAULT CHARSET = utf8mb4 COLLATE = utf8mb4_0900_ai_ci;
+  role VARCHAR(10) NOT NULL DEFAULT 'student' CHECK (role IN ('teacher', 'student')),
+  created_at TIMESTAMPTZ NOT NULL DEFAULT now()
+);
 
 CREATE TABLE students (
-  id INT AUTO_INCREMENT PRIMARY KEY,
+  id INTEGER GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
   name VARCHAR(100) NOT NULL,
-  score TINYINT UNSIGNED NOT NULL CHECK (score &lt;= 100),
-  updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
-) DEFAULT CHARSET = utf8mb4 COLLATE = utf8mb4_0900_ai_ci;
+  score SMALLINT NOT NULL CHECK (score BETWEEN 0 AND 100),
+  updated_at TIMESTAMPTZ NOT NULL DEFAULT now()
+);
 
 -- บัญชีครูสำหรับทดสอบ: teacher / password123
 INSERT INTO users (username, password_hash, name, role) VALUES
@@ -1067,25 +1066,22 @@ INSERT INTO students (name, score) VALUES
   ('สมชาย ใจดี', 85), ('สมหญิง รักเรียน', 92), ('สมศักดิ์ ตั้งใจ', 47),
   ('มานี มีนา', 68), ('ปิติ ชูใจ', 76), ('วีระ กล้าหาญ', 58);</pre>
 </div>
-                        <p><strong>1.5</strong> สร้างไฟล์ใน <code class="inline-code">src/</code>: Connection Pool, Middleware ยืนยันตัวตน (ดูไฟล์ <code class="inline-code">auth.js</code> ในเรื่องที่ 6.7) และเส้นทางทั้งหมดตามตารางในเรื่องที่ 6.1 สังเกตว่าทุกคำสั่ง SQL ใช้ <code class="inline-code">?</code> แทนการต่อข้อความ เพื่อป้องกัน SQL Injection:</p>
+                        <p><strong>1.5</strong> สร้างไฟล์ใน <code class="inline-code">src/</code>: Connection Pool, Middleware ยืนยันตัวตน (ดูไฟล์ <code class="inline-code">auth.js</code> ในเรื่องที่ 6.7) และเส้นทางทั้งหมดตามตารางในเรื่องที่ 6.1 สังเกต 3 เรื่องของ PostgreSQL: (1) ทุกคำสั่ง SQL ใช้ <code class="inline-code">$1, $2</code> แทนการต่อข้อความ เพื่อป้องกัน SQL Injection (2) <code class="inline-code">INSERT/UPDATE ... RETURNING</code> ส่งแถวที่บันทึกแล้ว (มี id จริง) กลับมาในคำสั่งเดียว API จึงตอบข้อมูลนั้นให้หน้าเว็บนำไปแสดงได้ทันที (3) การสมัครสมาชิกไม่ต้อง SELECT ตรวจชื่อซ้ำก่อน แต่ให้ข้อจำกัด <code class="inline-code">UNIQUE</code> ของฐานข้อมูลตรวจ แล้วแปลงรหัส Error <code class="inline-code">23505</code> (unique_violation) เป็น 409 ซึ่งถูกต้องแม้มีผู้สมัครชื่อเดียวกันพร้อมกัน 2 คน:</p>
 <div class="code-window">
     <div class="code-header">
         <span class="code-lang">score-api/src/db.js</span>
         <button class="copy-icon-btn" onclick="copyCode(this)" title="คัดลอกโค้ด"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg></button>
     </div>
-    <pre>const mysql = require("mysql2/promise");
+    <pre>const { Pool } = require("pg");
 
 // Connection Pool: เปิดการเชื่อมต่อไว้หลายเส้นแล้วหมุนเวียนใช้ (ทบทวนวิชา Back-End หน่วยที่ 7)
-const pool = mysql.createPool({
+const pool = new Pool({
   host: process.env.DB_HOST,
+  port: Number(process.env.DB_PORT ?? 5432),
   user: process.env.DB_USER,
   password: process.env.DB_PASSWORD,
   database: process.env.DB_NAME,
-  connectionLimit: 10,
-  charset: "utf8mb4",
-  // MySQL 8.4 ใช้ caching_sha2_password: อนุญาตให้ขอ Public Key ได้ เพราะเชื่อมต่อกันภายในเครือข่าย Docker ของเครื่องพัฒนาเท่านั้น
-  // (เซิร์ฟเวอร์จริงควรเชื่อมต่อแบบ TLS ด้วยตัวเลือก ssl แทน)
-  allowPublicKeyRetrieval: true,
+  max: 10,
 });
 
 module.exports = pool;</pre>
@@ -1109,17 +1105,21 @@ function validate(body) {
   return errors;
 }
 
+// PostgreSQL ใช้ $1, $2, ... แทนค่าในคำสั่ง SQL (ป้องกัน SQL Injection) และคืนผลใน result.rows
+
 // GET /api/students?q=คำค้น : ทุกคนเรียกได้
 router.get("/", async (req, res) =&gt; {
   const q = typeof req.query.q === "string" ? req.query.q.trim() : "";
-  const [rows] = await pool.query("SELECT id, name, score FROM students WHERE name LIKE ? ORDER BY id", [`%${q}%`]);
+  const { rows } = await pool.query("SELECT id, name, score FROM students WHERE name ILIKE $1 ORDER BY id", [`%${q}%`]);
   res.json(rows);
 });
 
 // GET /api/students/:id
 router.get("/:id", async (req, res) =&gt; {
-  const [rows] = await pool.query("SELECT id, name, score FROM students WHERE id = ?", [req.params.id]);
-  if (rows.length === 0) return res.status(404).json({ message: `ไม่พบนักศึกษารหัส ${req.params.id}` });
+  const id = Number(req.params.id);
+  if (!Number.isInteger(id)) return res.status(404).json({ message: `ไม่พบนักศึกษารหัส ${req.params.id}` });
+  const { rows } = await pool.query("SELECT id, name, score FROM students WHERE id = $1", [id]);
+  if (rows.length === 0) return res.status(404).json({ message: `ไม่พบนักศึกษารหัส ${id}` });
   res.json(rows[0]);
 });
 
@@ -1130,25 +1130,32 @@ router.use(requireAuth, requireRole("teacher"));
 router.post("/", async (req, res) =&gt; {
   const errors = validate(req.body);
   if (Object.keys(errors).length &gt; 0) return res.status(400).json({ message: "ข้อมูลไม่ถูกต้อง", errors });
-  const name = req.body.name.trim();
-  const [result] = await pool.query("INSERT INTO students (name, score) VALUES (?, ?)", [name, req.body.score]);
-  res.status(201).json({ id: result.insertId, name, score: req.body.score });
+  // RETURNING: ให้ PostgreSQL ส่งแถวที่เพิ่งบันทึก (พร้อม id ที่สร้างให้) กลับมาในคำสั่งเดียว
+  const { rows } = await pool.query("INSERT INTO students (name, score) VALUES ($1, $2) RETURNING id, name, score", [
+    req.body.name.trim(),
+    req.body.score,
+  ]);
+  res.status(201).json(rows[0]);
 });
 
 // PUT /api/students/:id
 router.put("/:id", async (req, res) =&gt; {
   const errors = validate(req.body);
   if (Object.keys(errors).length &gt; 0) return res.status(400).json({ message: "ข้อมูลไม่ถูกต้อง", errors });
-  const name = req.body.name.trim();
-  const [result] = await pool.query("UPDATE students SET name = ?, score = ? WHERE id = ?", [name, req.body.score, req.params.id]);
-  if (result.affectedRows === 0) return res.status(404).json({ message: `ไม่พบนักศึกษารหัส ${req.params.id}` });
-  res.json({ id: Number(req.params.id), name, score: req.body.score });
+  const id = Number(req.params.id);
+  const { rows } = await pool.query(
+    "UPDATE students SET name = $1, score = $2, updated_at = now() WHERE id = $3 RETURNING id, name, score",
+    [req.body.name.trim(), req.body.score, Number.isInteger(id) ? id : 0],
+  );
+  if (rows.length === 0) return res.status(404).json({ message: `ไม่พบนักศึกษารหัส ${req.params.id}` });
+  res.json(rows[0]);
 });
 
 // DELETE /api/students/:id
 router.delete("/:id", async (req, res) =&gt; {
-  const [result] = await pool.query("DELETE FROM students WHERE id = ?", [req.params.id]);
-  if (result.affectedRows === 0) return res.status(404).json({ message: `ไม่พบนักศึกษารหัส ${req.params.id}` });
+  const id = Number(req.params.id);
+  const { rowCount } = await pool.query("DELETE FROM students WHERE id = $1", [Number.isInteger(id) ? id : 0]);
+  if (rowCount === 0) return res.status(404).json({ message: `ไม่พบนักศึกษารหัส ${req.params.id}` });
   res.status(204).end();
 });
 
@@ -1176,18 +1183,24 @@ router.post("/register", async (req, res) =&gt; {
   if (typeof name !== "string" || name.trim() === "") errors.name = "กรุณากรอกชื่อ";
   if (Object.keys(errors).length &gt; 0) return res.status(400).json({ message: "ข้อมูลไม่ถูกต้อง", errors });
 
-  const [found] = await pool.query("SELECT id FROM users WHERE username = ?", [username]);
-  if (found.length &gt; 0) return res.status(409).json({ message: "ชื่อผู้ใช้นี้ถูกใช้แล้ว" });
-
   const hash = await bcrypt.hash(password, 10);
-  const [result] = await pool.query("INSERT INTO users (username, password_hash, name) VALUES (?, ?, ?)", [username, hash, name.trim()]);
-  res.status(201).json({ user: { id: result.insertId, username, name: name.trim(), role: "student" } });
+  try {
+    const { rows } = await pool.query(
+      "INSERT INTO users (username, password_hash, name) VALUES ($1, $2, $3) RETURNING id, username, name, role",
+      [username, hash, name.trim()],
+    );
+    res.status(201).json({ user: rows[0] });
+  } catch (err) {
+    // 23505 = unique_violation: ชื่อผู้ใช้ซ้ำกับที่มีอยู่ (ให้ฐานข้อมูลตรวจ UNIQUE แทนการ SELECT ก่อน)
+    if (err.code === "23505") return res.status(409).json({ message: "ชื่อผู้ใช้นี้ถูกใช้แล้ว" });
+    throw err;
+  }
 });
 
 // POST /api/login: ตรวจรหัสผ่านกับค่าแฮช แล้วออก Token
 router.post("/login", async (req, res) =&gt; {
   const { username, password } = req.body ?? {};
-  const [rows] = await pool.query("SELECT * FROM users WHERE username = ?", [username ?? ""]);
+  const { rows } = await pool.query("SELECT * FROM users WHERE username = $1", [String(username ?? "")]);
   const user = rows[0];
   // ข้อความเดียวกันทั้ง "ไม่พบผู้ใช้" และ "รหัสผิด" เพื่อไม่บอกใบ้ผู้ไม่หวังดีว่าชื่อผู้ใช้ใดมีอยู่จริง
   if (!user || typeof password !== "string" || !(await bcrypt.compare(password, user.password_hash))) {
@@ -1198,7 +1211,7 @@ router.post("/login", async (req, res) =&gt; {
 
 // GET /api/profile: ต้องแนบ Token
 router.get("/profile", requireAuth, async (req, res) =&gt; {
-  const [rows] = await pool.query("SELECT * FROM users WHERE id = ?", [req.user.sub]);
+  const { rows } = await pool.query("SELECT * FROM users WHERE id = $1", [req.user.sub]);
   if (rows.length === 0) return res.status(404).json({ message: "ไม่พบผู้ใช้" });
   res.json({ user: publicUser(rows[0]) });
 });
@@ -1245,18 +1258,28 @@ app.use((err, req, res, next) =&gt; {
 const port = Number(process.env.PORT ?? 4000);
 app.listen(port, () =&gt; console.log(`🚀 Score API พร้อมใช้งานที่ http://localhost:${port}`));</pre>
 </div>
-                        <p><strong>1.6</strong> เริ่มระบบและดูบันทึกของ API (ครั้งแรกจะดาวน์โหลด Image ของ MySQL และสร้างฐานข้อมูลประมาณ 30 วินาที):</p>
+                        <p><strong>1.6</strong> เริ่มระบบและดูบันทึกของ API (ครั้งแรกจะดาวน์โหลด Image ของ PostgreSQL และสร้างฐานข้อมูลประมาณ 20 วินาที) แล้วตรวจว่าทั้ง 2 Container ทำงาน และ db มีสถานะ healthy:</p>
 <div class="code-window">
     <div class="code-header">
         <span class="code-lang">PowerShell</span>
         <button class="copy-icon-btn" onclick="copyCode(this)" title="คัดลอกโค้ด"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg></button>
     </div>
     <pre>docker compose up -d
+docker compose ps
 docker compose logs -f api</pre>
 </div>
 <div class="code-window">
     <div class="code-header">
-        <span class="code-lang">Output</span>
+        <span class="code-lang">Output (docker compose ps)</span>
+        <button class="copy-icon-btn" onclick="copyCode(this)" title="คัดลอกโค้ด"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg></button>
+    </div>
+    <pre>NAME        IMAGE            STATUS                    PORTS
+score-api   node:22-alpine   Up 6 seconds              0.0.0.0:4000-&gt;4000/tcp, [::]:4000-&gt;4000/tcp
+score-db    postgres:18      Up 11 seconds (healthy)   0.0.0.0:5433-&gt;5432/tcp, [::]:5433-&gt;5432/tcp</pre>
+</div>
+<div class="code-window">
+    <div class="code-header">
+        <span class="code-lang">Output (docker compose logs -f api)</span>
         <button class="copy-icon-btn" onclick="copyCode(this)" title="คัดลอกโค้ด"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg></button>
     </div>
     <pre>[nodemon] 3.1.14
@@ -1265,14 +1288,39 @@ docker compose logs -f api</pre>
 GET /api/health → 200 (6 ms)</pre>
 </div>
                         <p>เห็น 🚀 แล้วกด <kbd>Ctrl</kbd>+<kbd>C</kbd> เพื่อออกจากการดูบันทึก (เซิร์ฟเวอร์ยังทำงานต่อ) เปิด <code class="inline-code">http://localhost:4000/api/students</code> ในเบราว์เซอร์จะเห็นข้อมูล JSON นักศึกษา 6 คน</p>
-                        <p style="font-size:0.9rem; color:#64748b;">💡 ตัวเลือก <code class="inline-code">allowPublicKeyRetrieval: true</code> ใน <code class="inline-code">db.js</code> จำเป็นสำหรับ MySQL 8.4 ที่ใช้วิธียืนยันตัวตน <code class="inline-code">caching_sha2_password</code> ถ้าไม่ใส่ การเรียก API ครั้งแรกจะได้ 500 และบันทึกของ API แสดง Error ด้านล่าง ซึ่งอธิบายไว้ชัดเจนว่าทางเลือกคือใช้ TLS หรือยอมรับความเสี่ยงด้วยตัวเลือกนี้ (ยอมรับได้เพราะ API กับฐานข้อมูลคุยกันภายในเครือข่าย Docker ของเครื่องพัฒนาเท่านั้น)</p>
+                        <p style="font-size:0.9rem; color:#64748b;">💡 ข้อผิดพลาดที่พบบ่อยที่สุดเมื่อคัดลอกโค้ดจากตัวอย่างที่ใช้ MySQL คือลืมเปลี่ยน <code class="inline-code">?</code> เป็น <code class="inline-code">$1</code> PostgreSQL ไม่รู้จัก <code class="inline-code">?</code> จึงแจ้ง Syntax Error ที่ไม่ได้บอกตรง ๆ ว่าผิดที่ตัวแทนค่า (ผลจริงจากการทดลองเรียก <code class="inline-code">WHERE id = ?</code>) และถ้าส่งข้อความที่ไม่ใช่ตัวเลขไปเทียบกับคอลัมน์ INTEGER จะได้ Error รหัส 22P02 เป็น 500 เส้นทาง <code class="inline-code">/:id</code> จึงตรวจด้วย <code class="inline-code">Number.isInteger</code> ก่อน:</p>
 <div class="code-window">
     <div class="code-header">
-        <span class="code-lang">Output (เมื่อไม่ใส่ allowPublicKeyRetrieval)</span>
+        <span class="code-lang">Output (ลืมเปลี่ยน ? เป็น $1)</span>
+        <button class="copy-icon-btn" onclick="copyCode(this)" title="คัดลอกโค้ด"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg></button>
+    </div>
+    <pre>error: syntax error at end of input
+  code: 42601</pre>
+</div>
+                        <div class="key-concept-box" style="border-left-color:#ea580c;">
+                            <strong>🔁 ใช้ MySQL 8.4 แทน PostgreSQL ได้หรือไม่?</strong>
+                            <p>ได้ หน้าเว็บ Next.js ไม่ต้องแก้แม้แต่บรรทัดเดียว เพราะหน้าเว็บคุยกับ API ผ่าน HTTP และไม่รู้ว่า API เก็บข้อมูลในฐานข้อมูลชนิดใด นี่คือข้อดีของการมี API คั่นกลาง ส่วนที่ต้องเปลี่ยนอยู่ใน score-api เท่านั้น:</p>
+                            <table class="grading-table" style="margin: 10px 0;">
+                                <tr><th width="24%">เรื่อง</th><th width="38%">PostgreSQL 18 (ใช้ในบทเรียน)</th><th>MySQL 8.4</th></tr>
+                                <tr><td>ไลบรารีของ Node.js</td><td><code>pg</code> → <code>new Pool({...})</code></td><td><code>mysql2/promise</code> → <code>mysql.createPool({...})</code></td></tr>
+                                <tr><td>ตัวแทนค่าใน SQL</td><td><code>$1, $2, $3</code> (ระบุลำดับ)</td><td><code>?, ?, ?</code></td></tr>
+                                <tr><td>ผลของ SELECT</td><td><code>const { rows } = await pool.query(...)</code></td><td><code>const [rows] = await pool.query(...)</code></td></tr>
+                                <tr><td>id ที่เพิ่งสร้าง</td><td><code>INSERT ... RETURNING id, name, score</code> → <code>rows[0]</code></td><td><code>result.insertId</code> (ต้องประกอบข้อมูลคืนเอง)</td></tr>
+                                <tr><td>จำนวนแถวที่แก้/ลบ</td><td><code>rowCount</code></td><td><code>result.affectedRows</code></td></tr>
+                                <tr><td>คอลัมน์ id อัตโนมัติ</td><td><code>INTEGER GENERATED ALWAYS AS IDENTITY</code></td><td><code>INT AUTO_INCREMENT</code></td></tr>
+                                <tr><td>ค้นหาไม่สนตัวพิมพ์เล็ก/ใหญ่</td><td><code>ILIKE</code></td><td><code>LIKE</code> (Collation ตั้งต้นไม่สนอยู่แล้ว)</td></tr>
+                                <tr><td>ชื่อผู้ใช้ซ้ำ (UNIQUE)</td><td><code>err.code === "23505"</code></td><td><code>err.code === "ER_DUP_ENTRY"</code></td></tr>
+                                <tr><td>docker-compose.yml</td><td><code>postgres:18</code>, พอร์ต <code>5433:5432</code>, Volume <code>/var/lib/postgresql</code>, healthcheck <code>pg_isready</code></td><td><code>mysql:8.4</code>, พอร์ต <code>3307:3306</code>, Volume <code>/var/lib/mysql</code>, healthcheck <code>mysqladmin ping</code></td></tr>
+                            </table>
+                            <p>ข้อควรระวังเฉพาะ MySQL 8.4: ต้องใส่ตัวเลือก <code class="inline-code">allowPublicKeyRetrieval: true</code> ใน <code class="inline-code">createPool</code> เพราะ MySQL 8.4 ใช้วิธียืนยันตัวตน <code class="inline-code">caching_sha2_password</code> ถ้าไม่ใส่ คำขอแรกจะได้ 500 และบันทึกของ API แสดง Error ด้านล่าง (ผลจริงตอนทดลองใช้ MySQL) ซึ่งบอกทางเลือกไว้ว่าให้ใช้ TLS หรือยอมรับความเสี่ยงด้วยตัวเลือกนี้ (ยอมรับได้เพราะ API กับฐานข้อมูลคุยกันภายในเครือข่าย Docker ของเครื่องพัฒนาเท่านั้น):</p>
+<div class="code-window">
+    <div class="code-header">
+        <span class="code-lang">Output (MySQL 8.4 เมื่อไม่ใส่ allowPublicKeyRetrieval)</span>
         <button class="copy-icon-btn" onclick="copyCode(this)" title="คัดลอกโค้ด"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg></button>
     </div>
     <pre>Error: Server requested authentication using caching_sha2_password, which needs the server's RSA public key. Retrieving that key over a connection without TLS lets anyone on the network path substitute their own key and recover the password, so it is disabled by default. Connect over TLS (`ssl` option), provide the trusted key with the `serverPublicKey` option, or set `allowPublicKeyRetrieval` to `true` to accept this risk.</pre>
 </div>
+                        </div>
                     </div>
                 </div>
 
@@ -1341,8 +1389,8 @@ $headers = @{ Authorization = "Bearer $($login.token)" }</pre>
         <button class="copy-icon-btn" onclick="copyCode(this)" title="คัดลอกโค้ด"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg></button>
     </div>
     <pre>token : eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOjEsInVzZXJuYW1lIjoidGVhY2hlciIsIm5hbWUiOiLguITguKPguLnguKrguKHguK
-        jguKPguLUg4Liq4Lit4LiZ4LiU4Li1Iiwicm9sZSI6InRlYWNoZXIiLCJpYXQiOjE3OTY5NTc5NTYsImV4cCI6MTc5Njk2MTU1Nn0.QHO_3f1B-
-        txJNNXnmKIhxUHyhBWC8UzRrrl1f9yWS2c
+        jguKPguLUg4Liq4Lit4LiZ4LiU4Li1Iiwicm9sZSI6InRlYWNoZXIiLCJpYXQiOjE3OTY5NjUyODAsImV4cCI6MTc5Njk2ODg4MH0.9tT-pa7mT
+        MAK_VUgJ8kCC2dTmrPKqESNuW4fdp96pys
 user  : @{id=1; username=teacher; name=ครูสมศรี สอนดี; role=teacher}</pre>
 </div>
                         <p><strong>2.4</strong> เพิ่มข้อมูลอีกครั้งพร้อม Token ได้ข้อมูลที่มี id จากฐานข้อมูลกลับมา และลองส่งข้อมูลไม่ถูกต้อง:</p>
@@ -2124,19 +2172,54 @@ export default function StudentBoard() {
         <span class="code-lang">Output</span>
         <button class="copy-icon-btn" onclick="copyCode(this)" title="คัดลอกโค้ด"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg></button>
     </div>
-    <pre>POST /api/login → 200 (253 ms)
+    <pre>POST /api/login → 200 (289 ms)
+GET /api/students → 200 (6 ms)
 GET /api/students → 200 (4 ms)
-GET /api/students → 304 (6 ms)
-GET /api/students → 304 (4 ms)
-POST /api/students → 201 (10 ms)
-DELETE /api/students/9 → 204 (9 ms)
+GET /api/students → 304 (3 ms)
+POST /api/students → 201 (14 ms)
+DELETE /api/students/8 → 204 (18 ms)
 GET /api/students → 200 (3 ms)
-GET /api/profile → 200 (2 ms)
-GET /api/profile → 304 (2 ms)
-GET /api/students → 200 (1 ms)
-GET /api/students → 200 (2 ms)</pre>
+GET /api/profile → 200 (5 ms)
+GET /api/profile → 304 (4 ms)
+GET /api/students → 200 (3 ms)</pre>
 </div>
                         <p>สังเกต: (1) <code class="inline-code">GET /api/students</code> หลัง Login เกิดหลายครั้ง เพราะเปลี่ยนหน้าแล้ว StrictMode ในโหมดพัฒนาเรียก Effect ซ้ำ บางครั้งได้ <code class="inline-code">304 Not Modified</code> หมายถึงเบราว์เซอร์มีข้อมูลชุดเดิมอยู่แล้ว (2) หลังรีเฟรช AuthProvider เรียก <code class="inline-code">/api/profile</code> เพื่อตรวจ Token ที่เก็บไว้ (3) Login ใช้เวลาประมาณ 250 ms มากกว่าคำขออื่นมาก เพราะ bcrypt จงใจคำนวณช้าเพื่อให้การเดารหัสผ่านทีละมาก ๆ ทำได้ยาก</p>
+                        <p>ตรวจว่าข้อมูลอยู่ในฐานข้อมูลจริงด้วย <code class="inline-code">psql</code> ซึ่งมากับ Image ของ PostgreSQL (สั่งในโฟลเดอร์ score-api):</p>
+<div class="code-window">
+    <div class="code-header">
+        <span class="code-lang">PowerShell</span>
+        <button class="copy-icon-btn" onclick="copyCode(this)" title="คัดลอกโค้ด"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg></button>
+    </div>
+    <pre>docker compose exec db psql -U score_app -d score_db -c "SELECT id, name, score, updated_at::date FROM students ORDER BY id;"
+docker compose exec db psql -U score_app -d score_db -c "SELECT id, username, role, left(password_hash, 20) || '...' AS password_hash FROM users;"</pre>
+</div>
+<div class="code-window">
+    <div class="code-header">
+        <span class="code-lang">Output (คำสั่งแรก)</span>
+        <button class="copy-icon-btn" onclick="copyCode(this)" title="คัดลอกโค้ด"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg></button>
+    </div>
+    <pre> id |     name     | score | updated_at 
+----+--------------+-------+------------
+  1 | สมชาย ใจดี    |    85 | 2026-12-11
+  2 | สมหญิง รักเรียน |    92 | 2026-12-11
+  3 | สมศักดิ์ ตั้งใจ   |    47 | 2026-12-11
+  4 | มานี มีนา      |    68 | 2026-12-11
+  5 | ปิติ ชูใจ       |    76 | 2026-12-11
+  6 | วีระ กล้าหาญ   |    58 | 2026-12-11
+  7 | ชูใจ เรียนดี    |    88 | 2026-12-11
+(7 rows)</pre>
+</div>
+<div class="code-window">
+    <div class="code-header">
+        <span class="code-lang">Output (คำสั่งที่สอง)</span>
+        <button class="copy-icon-btn" onclick="copyCode(this)" title="คัดลอกโค้ด"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg></button>
+    </div>
+    <pre> id | username |  role   |      password_hash      
+----+----------+---------+-------------------------
+  1 | teacher  | teacher | $2b$10$17bkm5ZyrZX2e...
+(1 row)</pre>
+</div>
+                        <p>รายการที่ลบจากหน้าเว็บ (id 8) ไม่อยู่แล้ว และคอลัมน์ password_hash เก็บเฉพาะค่าแฮชของ bcrypt (ขึ้นต้นด้วย <code class="inline-code">$2b$10$</code> คือรุ่นของอัลกอริทึมและจำนวนรอบ) ไม่มีรหัสผ่านจริงในฐานข้อมูล (คอลัมน์ภาษาไทยในผลของ psql อาจไม่ตรงแนว เพราะสระและวรรณยุกต์ไม่กินที่ในหน้าจอ เป็นเรื่องปกติ)</p>
                         <p style="font-size:0.9rem; color:#64748b;">💡 ตรวจ Token ที่เก็บไว้ได้ใน F12 → แท็บ Application → Local Storage → <code class="inline-code">http://localhost:3000</code> คีย์ <code class="inline-code">score-token</code> ลองแก้ค่าแล้วรีเฟรช AuthProvider ต้องลบ Token ทิ้งและแสดงปุ่มเข้าสู่ระบบ ส่วนแท็บ Network จะเห็นคำขอ <code class="inline-code">login</code> พร้อม Request Payload และ Response แบบเดียวกับรูปที่ 6.1</p>
                     </div>
                 </div>
@@ -2207,7 +2290,7 @@ React does not immediately render components when JSX is rendered, so any errors
   {
     unit: 6,
     title: "เชื่อมต่อ RESTful API และยืนยันตัวตน",
-    skills: ["fetch + REST", "CORS", "JWT Login", "MySQL ผ่าน API"],
+    skills: ["fetch + REST", "CORS", "JWT Login", "PostgreSQL ผ่าน API"],
     status: "in-progress",
     link: { href: "/login", label: "หน้าเข้าสู่ระบบ" },
   },
@@ -2269,7 +2352,9 @@ Route (app)
                                 <li><strong><code>Access to fetch at 'http://localhost:4000/...' from origin 'http://localhost:3000' has been blocked by CORS policy</code></strong> — ค่า <code>CORS_ORIGIN</code> ใน <code>score-api/.env</code> ไม่ตรงกับที่อยู่ของหน้าเว็บ (ต้องไม่มี / ท้าย) แก้แล้วสั่ง <code>docker compose up -d</code> ในโฟลเดอร์ score-api</li>
                                 <li><strong>หน้าเว็บแจ้ง "เชื่อมต่อ API ไม่ได้" และ Console มี <code>net::ERR_CONNECTION_REFUSED</code></strong> — Score API ไม่ได้เปิด หรือ Container หยุดเพราะ Error ตรวจด้วย <code>docker compose ps</code> และ <code>docker compose logs api</code></li>
                                 <li><strong>ได้ 400 "ข้อมูลไม่ถูกต้อง" ทั้งที่ส่งข้อมูลถูกต้อง</strong> — ลืม Header <code>Content-Type: application/json</code> หรือลืม <code>JSON.stringify</code> (ใช้ apiFetch จะไม่เกิดปัญหานี้)</li>
-                                <li><strong><code>Server requested authentication using caching_sha2_password ...</code></strong> — ขาด <code>allowPublicKeyRetrieval: true</code> ใน <code>src/db.js</code></li>
+                                <li><strong><code>error: syntax error at end of input</code> (code 42601)</strong> — คำสั่ง SQL ยังใช้ <code>?</code> แบบ MySQL ต้องเปลี่ยนเป็น <code>$1, $2, ...</code></li>
+                                <li><strong><code>error: invalid input syntax for type integer</code> (code 22P02)</strong> — ส่งข้อความที่ไม่ใช่ตัวเลขไปเทียบกับคอลัมน์ INTEGER ตรวจค่าด้วย <code>Number.isInteger</code> ก่อน Query</li>
+                                <li><strong><code>error: password authentication failed for user "score_app"</code> หรือ <code>ECONNREFUSED</code> ตอน API เริ่มทำงาน</strong> — ค่า DB_USER/DB_PASSWORD ใน <code>.env</code> ไม่ตรงกับ POSTGRES_USER/POSTGRES_PASSWORD ใน docker-compose.yml หรือใช้ DB_HOST=localhost แทนชื่อ Service <code>db</code> (ใช้ MySQL: ขาด <code>allowPublicKeyRetrieval: true</code> จะได้ <code>Server requested authentication using caching_sha2_password</code>)</li>
                                 <li><strong>แก้ init.sql แล้วฐานข้อมูลไม่เปลี่ยน</strong> — ไฟล์นี้รันเฉพาะครั้งแรกที่สร้าง Volume ต้องลบข้อมูลเดิมด้วย <code>docker compose down -v</code> แล้ว <code>up -d</code> ใหม่ (ข้อมูลที่เพิ่มไว้จะหายทั้งหมด)</li>
                                 <li><strong>แก้โค้ด API แล้วผลไม่เปลี่ยน</strong> — ใช้ <code>node --watch</code> ซึ่งไม่ทำงานกับโฟลเดอร์ที่ Mount จาก Windows ให้ใช้ <code>nodemon --legacy-watch</code> ตามขั้นตอนที่ 1.2</li>
                                 <li><strong><code>process.env.NEXT_PUBLIC_API_URL</code> เป็น undefined หรือแก้แล้วไม่มีผล</strong> — ลืม Restart หลังแก้ <code>.env.local</code> หรือชื่อไฟล์/ชื่อตัวแปรสะกดผิด (ตัวแปรที่ใช้ในเบราว์เซอร์ต้องขึ้นต้นด้วย <code>NEXT_PUBLIC_</code>)</li>
@@ -2304,7 +2389,7 @@ git push</pre>
     <pre>git init -b main
 git add .
 git status
-git commit -m "feat: score API with Express, MySQL and JWT"
+git commit -m "feat: score API with Express, PostgreSQL and JWT"
 git remote add origin https://github.com/ชื่อผู้ใช้/score-api.git
 git push -u origin main</pre>
 </div>
