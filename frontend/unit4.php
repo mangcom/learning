@@ -47,7 +47,7 @@ $active_nav = "frontend";
                         <strong>TypeScript</strong> คือ JavaScript ที่เพิ่ม "ชนิดข้อมูล (Type)" เข้าไป ทำให้ตรวจพบข้อผิดพลาดได้ตั้งแต่ตอนเขียนโค้ด ก่อนที่ผู้ใช้จะเจอปัญหาจริง เช่น การนำข้อความ <code class="inline-code">"85"</code> ไปบวกกับตัวเลขแล้วได้ <code class="inline-code">855</code> ซึ่งเป็นปัญหาที่พบในหน่วยที่ 3 TypeScript จึงกลายเป็นมาตรฐานของโปรเจกต์ React และ Next.js ในปัจจุบัน
                     </p>
                     <p>
-                        หน่วยนี้เรียนไวยากรณ์ TypeScript ตามลำดับหัวข้อของ W3Schools โดยทุกตัวอย่าง <strong>กดรันและตรวจ Type ได้ในหน้าเว็บทันที</strong> เรียนความแตกต่างของเครื่องมือ <code class="inline-code">tsc</code>, <code class="inline-code">tsx</code>, <code class="inline-code">ts-node</code> และ <code class="inline-code">node</code> จากนั้นแปลงโปรเจกต์ <code class="inline-code">first-nextjs-app</code> ที่พัฒนามาตั้งแต่หน่วยที่ 1 ให้เป็น TypeScript ทั้งโปรเจกต์ และสร้างหน้า <strong>"ความก้าวหน้าการเรียน" (/progress)</strong> ที่สรุปผลงานตั้งแต่หน่วยที่ 1 จนถึงปัจจุบัน
+                        หน่วยนี้เรียนไวยากรณ์ TypeScript ทีละหัวข้อ โดยทุกตัวอย่าง <strong>กดรันและตรวจ Type ได้ในหน้าเว็บทันที</strong> เรียนความแตกต่างของเครื่องมือ <code class="inline-code">tsc</code>, <code class="inline-code">tsx</code>, <code class="inline-code">ts-node</code> และ <code class="inline-code">node</code> จากนั้นแปลงโปรเจกต์ <code class="inline-code">first-nextjs-app</code> ที่พัฒนามาตั้งแต่หน่วยที่ 1 ให้เป็น TypeScript ทั้งโปรเจกต์ และสร้างหน้า <strong>"ความก้าวหน้าการเรียน" (/progress)</strong> ที่สรุปผลงานตั้งแต่หน่วยที่ 1 จนถึงปัจจุบัน
                     </p>
                 </div>
             </section>
@@ -157,7 +157,7 @@ console.log("คะแนนรวมโบนัส =", addBonus(fromForm, 5));
                 <blockquote>
                     <strong>📌 TypeScript ในปี 2569:</strong> TypeScript 7 เขียนตัวคอมไพเลอร์ใหม่ทั้งหมดด้วยภาษา Go ทำให้ตรวจ Type ได้เร็วขึ้นราว 10 เท่า แต่ไม่มี JavaScript API ให้เครื่องมืออื่นเรียกใช้แล้ว ส่วน TypeScript 6 เป็นเวอร์ชันสุดท้ายที่เขียนด้วย JavaScript ซึ่งเครื่องมือหลายตัวยังต้องพึ่งอยู่ (รายละเอียดในเรื่องที่ 4.12) กฎการตรวจ Type ของทั้งสองเวอร์ชันเหมือนกัน ตัวตรวจในหน้าเว็บนี้ใช้ TypeScript 6.0.3 เพราะต้องทำงานในเบราว์เซอร์ได้
                 </blockquote>
-                <p class="w3-ref">📚 อ่านเพิ่มเติมที่ W3Schools: <a href="https://www.w3schools.com/typescript/index.php" target="_blank" rel="noopener">TypeScript Tutorial</a> · <a href="https://www.w3schools.com/typescript/typescript_intro.php" target="_blank" rel="noopener">TS Introduction</a> · <a href="https://www.w3schools.com/typescript/typescript_getstarted.php" target="_blank" rel="noopener">TS Get Started</a></p>
+                <p class="w3-ref">📚 อ่านเพิ่มเติม: <a href="https://www.w3schools.com/typescript/index.php" target="_blank" rel="noopener">TypeScript Tutorial</a> · <a href="https://www.w3schools.com/typescript/typescript_intro.php" target="_blank" rel="noopener">TS Introduction</a> · <a href="https://www.w3schools.com/typescript/typescript_getstarted.php" target="_blank" rel="noopener">TS Get Started</a></p>
 
                 <!-- ===================== 4.2 ===================== -->
                 <h4 class="topic-title" id="topic-4-2">เรื่องที่ 4.2: Simple Types — Type Annotation และ Type Inference</h4>
@@ -191,7 +191,7 @@ console.log(typeof studentName, typeof score, typeof isPassed);
 // score = "เก้าสิบ"; // ❌ ลองลบ // แล้วตรวจ Type
 // room = 101;        // ❌ ลองลบ // แล้วตรวจ Type</pre>
 </div>
-                <p class="w3-ref">📚 อ่านเพิ่มเติมที่ W3Schools: <a href="https://www.w3schools.com/typescript/typescript_simple_types.php" target="_blank" rel="noopener">TS Simple Types</a> · <a href="https://www.w3schools.com/typescript/typescript_explicit_inference.php" target="_blank" rel="noopener">TS Explicit &amp; Inference</a></p>
+                <p class="w3-ref">📚 อ่านเพิ่มเติม: <a href="https://www.w3schools.com/typescript/typescript_simple_types.php" target="_blank" rel="noopener">TS Simple Types</a> · <a href="https://www.w3schools.com/typescript/typescript_explicit_inference.php" target="_blank" rel="noopener">TS Explicit &amp; Inference</a></p>
 
                 <!-- ===================== 4.3 ===================== -->
                 <h4 class="topic-title" id="topic-4-3">เรื่องที่ 4.3: Special Types — any, unknown, void และ never</h4>
@@ -239,7 +239,7 @@ try {
   console.log("never →", error instanceof Error ? error.message : error);
 }</pre>
 </div>
-                <p class="w3-ref">📚 อ่านเพิ่มเติมที่ W3Schools: <a href="https://www.w3schools.com/typescript/typescript_special_types.php" target="_blank" rel="noopener">TS Special Types</a></p>
+                <p class="w3-ref">📚 อ่านเพิ่มเติม: <a href="https://www.w3schools.com/typescript/typescript_special_types.php" target="_blank" rel="noopener">TS Special Types</a></p>
 
                 <!-- ===================== 4.4 ===================== -->
                 <h4 class="topic-title" id="topic-4-4">เรื่องที่ 4.4: null, undefined และ Optional Chaining</h4>
@@ -282,7 +282,7 @@ if (top) {
   console.log("คนแรกที่ได้เกิน 90 คะแนน:", top.name);
 }</pre>
 </div>
-                <p class="w3-ref">📚 อ่านเพิ่มเติมที่ W3Schools: <a href="https://www.w3schools.com/typescript/typescript_null.php" target="_blank" rel="noopener">TS Null &amp; Undefined</a></p>
+                <p class="w3-ref">📚 อ่านเพิ่มเติม: <a href="https://www.w3schools.com/typescript/typescript_null.php" target="_blank" rel="noopener">TS Null &amp; Undefined</a></p>
 
                 <!-- ===================== 4.5 ===================== -->
                 <h4 class="topic-title" id="topic-4-5">เรื่องที่ 4.5: Arrays, Tuples และ Object Types</h4>
@@ -324,7 +324,7 @@ console.log(scores, names, grades);
 console.log(id, name, score + 5);
 console.log(course.title, course.credit, "หน่วยกิต | ออนไลน์:", course.online ?? false);</pre>
 </div>
-                <p class="w3-ref">📚 อ่านเพิ่มเติมที่ W3Schools: <a href="https://www.w3schools.com/typescript/typescript_arrays.php" target="_blank" rel="noopener">TS Arrays</a> · <a href="https://www.w3schools.com/typescript/typescript_tuples.php" target="_blank" rel="noopener">TS Tuples</a> · <a href="https://www.w3schools.com/typescript/typescript_object_types.php" target="_blank" rel="noopener">TS Object Types</a></p>
+                <p class="w3-ref">📚 อ่านเพิ่มเติม: <a href="https://www.w3schools.com/typescript/typescript_arrays.php" target="_blank" rel="noopener">TS Arrays</a> · <a href="https://www.w3schools.com/typescript/typescript_tuples.php" target="_blank" rel="noopener">TS Tuples</a> · <a href="https://www.w3schools.com/typescript/typescript_object_types.php" target="_blank" rel="noopener">TS Object Types</a></p>
 
                 <!-- ===================== 4.6 ===================== -->
                 <h4 class="topic-title" id="topic-4-6">เรื่องที่ 4.6: Type Alias, Interface และ Class</h4>
@@ -412,7 +412,7 @@ room.add({ id: 2, name: "สมหญิง", score: 92 });
 // room.students = []; // ❌ ลองลบ //: Property 'students' is private
 console.log(room.room, "มีนักศึกษา", room.count(), "คน เฉลี่ย", room.average());</pre>
 </div>
-                <p class="w3-ref">📚 อ่านเพิ่มเติมที่ W3Schools: <a href="https://www.w3schools.com/typescript/typescript_aliases_and_interfaces.php" target="_blank" rel="noopener">TS Aliases &amp; Interfaces</a> · <a href="https://www.w3schools.com/typescript/typescript_classes.php" target="_blank" rel="noopener">TS Classes</a></p>
+                <p class="w3-ref">📚 อ่านเพิ่มเติม: <a href="https://www.w3schools.com/typescript/typescript_aliases_and_interfaces.php" target="_blank" rel="noopener">TS Aliases &amp; Interfaces</a> · <a href="https://www.w3schools.com/typescript/typescript_classes.php" target="_blank" rel="noopener">TS Classes</a></p>
 
                 <!-- ===================== 4.7 ===================== -->
                 <h4 class="topic-title" id="topic-4-7">เรื่องที่ 4.7: Union Type, Literal Type และ Narrowing</h4>
@@ -467,7 +467,7 @@ console.log(showState({ status: "success", count: 6 }));
 console.log(showState({ status: "error", message: "โหลดข้อมูลไม่สำเร็จ (สถานะ 404)" }));</pre>
 </div>
                 <div class="try-hint">🔍 <strong>ลองทำ:</strong> ในฟังก์ชัน <code class="inline-code">showState</code> เปลี่ยน <code class="inline-code">state.message</code> เป็น <code class="inline-code">state.count</code> แล้วตรวจ Type จะพบว่า TypeScript รู้ว่าสถานะ <code class="inline-code">"error"</code> ไม่มี <code class="inline-code">count</code> นี่คือเหตุผลที่ Discriminated Union นิยมใช้กับสถานะการโหลดข้อมูลแบบ Asynchronous</div>
-                <p class="w3-ref">📚 อ่านเพิ่มเติมที่ W3Schools: <a href="https://www.w3schools.com/typescript/typescript_union_types.php" target="_blank" rel="noopener">TS Union Types</a></p>
+                <p class="w3-ref">📚 อ่านเพิ่มเติม: <a href="https://www.w3schools.com/typescript/typescript_union_types.php" target="_blank" rel="noopener">TS Union Types</a></p>
 
                 <!-- ===================== 4.8 ===================== -->
                 <h4 class="topic-title" id="topic-4-8">เรื่องที่ 4.8: Functions และ Casting</h4>
@@ -511,7 +511,7 @@ const asText = raw as string;
 console.log("ความยาว", asText.length, "| typeof ยังเป็น", typeof (raw as number));
 console.log("แปลงจริงด้วย Number():", Number(raw) + 5);</pre>
 </div>
-                <p class="w3-ref">📚 อ่านเพิ่มเติมที่ W3Schools: <a href="https://www.w3schools.com/typescript/typescript_functions.php" target="_blank" rel="noopener">TS Functions</a> · <a href="https://www.w3schools.com/typescript/typescript_casting.php" target="_blank" rel="noopener">TS Casting</a></p>
+                <p class="w3-ref">📚 อ่านเพิ่มเติม: <a href="https://www.w3schools.com/typescript/typescript_functions.php" target="_blank" rel="noopener">TS Functions</a> · <a href="https://www.w3schools.com/typescript/typescript_casting.php" target="_blank" rel="noopener">TS Casting</a></p>
 
                 <!-- ===================== 4.9 ===================== -->
                 <h4 class="topic-title" id="topic-4-9">เรื่องที่ 4.9: Enums</h4>
@@ -546,7 +546,7 @@ const goal: LevelName = "ปริญญาตรี";
 // const wrong: LevelName = "ปวท."; // ❌ ลองลบ //
 console.log(LEVELS.join(" → "), "| เป้าหมาย:", goal);</pre>
 </div>
-                <p class="w3-ref">📚 อ่านเพิ่มเติมที่ W3Schools: <a href="https://www.w3schools.com/typescript/typescript_enums.php" target="_blank" rel="noopener">TS Enums</a></p>
+                <p class="w3-ref">📚 อ่านเพิ่มเติม: <a href="https://www.w3schools.com/typescript/typescript_enums.php" target="_blank" rel="noopener">TS Enums</a></p>
 
                 <!-- ===================== 4.10 ===================== -->
                 <h4 class="topic-title" id="topic-4-10">เรื่องที่ 4.10: Generics, Utility Types และ keyof</h4>
@@ -615,7 +615,7 @@ function getField&lt;K extends keyof Student&gt;(student: Student, key: K): Stud
 console.log(getField(res.data[0], "score") + 1, getField(res.data[0], "name"));
 // getField(res.data[0], "age"); // ❌ ลองลบ //</pre>
 </div>
-                <p class="w3-ref">📚 อ่านเพิ่มเติมที่ W3Schools: <a href="https://www.w3schools.com/typescript/typescript_basic_generics.php" target="_blank" rel="noopener">TS Basic Generics</a> · <a href="https://www.w3schools.com/typescript/typescript_utility_types.php" target="_blank" rel="noopener">TS Utility Types</a> · <a href="https://www.w3schools.com/typescript/typescript_keyof.php" target="_blank" rel="noopener">TS Keyof</a></p>
+                <p class="w3-ref">📚 อ่านเพิ่มเติม: <a href="https://www.w3schools.com/typescript/typescript_basic_generics.php" target="_blank" rel="noopener">TS Basic Generics</a> · <a href="https://www.w3schools.com/typescript/typescript_utility_types.php" target="_blank" rel="noopener">TS Utility Types</a> · <a href="https://www.w3schools.com/typescript/typescript_keyof.php" target="_blank" rel="noopener">TS Keyof</a></p>
 
                 <!-- ===================== 4.11 ===================== -->
                 <h4 class="topic-title" id="topic-4-11">เรื่องที่ 4.11: TypeScript กับ React และ Next.js</h4>
@@ -672,7 +672,7 @@ export default function Example() {
                 <p>
                     ตัวอย่างนี้ไม่มีปุ่มรัน เพราะต้องทำงานภายใน React ส่วนการติดตั้ง Type ของไลบรารี เช่น React และ Node.js ใช้แพ็กเกจ <code class="inline-code">@types/react</code>, <code class="inline-code">@types/node</code> ซึ่งมาจากโครงการ <strong>DefinitelyTyped</strong> ที่รวบรวมไฟล์นิยาม Type (<code class="inline-code">.d.ts</code>) ให้ไลบรารีที่เขียนด้วย JavaScript ส่วนไลบรารีที่เขียนด้วย TypeScript อยู่แล้ว (เช่น Next.js) มี Type มาในตัว ไม่ต้องติดตั้งเพิ่ม
                 </p>
-                <p class="w3-ref">📚 อ่านเพิ่มเติมที่ W3Schools: <a href="https://www.w3schools.com/typescript/typescript_definitely_typed.php" target="_blank" rel="noopener">TS Definitely Typed</a> · <a href="https://www.w3schools.com/react/react_typescript.asp" target="_blank" rel="noopener">React TypeScript</a> และเอกสาร Next.js: <a href="https://nextjs.org/docs/app/api-reference/config/typescript" target="_blank" rel="noopener">TypeScript</a></p>
+                <p class="w3-ref">📚 อ่านเพิ่มเติม: <a href="https://www.w3schools.com/typescript/typescript_definitely_typed.php" target="_blank" rel="noopener">TS Definitely Typed</a> · <a href="https://www.w3schools.com/react/react_typescript.asp" target="_blank" rel="noopener">React TypeScript</a> และเอกสาร Next.js: <a href="https://nextjs.org/docs/app/api-reference/config/typescript" target="_blank" rel="noopener">TypeScript</a></p>
 
                 <!-- ===================== 4.12 ===================== -->
                 <h4 class="topic-title" id="topic-4-12">เรื่องที่ 4.12: เครื่องมือ tsc, tsx, ts-node, node และการเริ่มโปรเจกต์ TypeScript</h4>
@@ -774,7 +774,7 @@ npx ts-node hello.ts</pre>
                     <tr><td><code class="inline-code">"noEmit": true</code></td><td>ตรวจอย่างเดียว ไม่สร้างไฟล์ .js (Next.js ใช้ค่านี้เพราะแปลงโค้ดเอง)</td></tr>
                     <tr><td><code class="inline-code">"paths"</code></td><td>ตั้งชื่อย่อของ Path เช่น <code class="inline-code">"@/*": ["./*"]</code> ให้ <code class="inline-code">import ... from "@/lib/grades"</code> ได้</td></tr>
                 </table>
-                <p class="w3-ref">📚 อ่านเพิ่มเติมที่ W3Schools: <a href="https://www.w3schools.com/typescript/typescript_getstarted.php" target="_blank" rel="noopener">TS Get Started</a> · <a href="https://www.w3schools.com/typescript/typescript_5_updates.php" target="_blank" rel="noopener">TS 5 Updates</a> และเอกสารทางการ: <a href="https://tsx.is/" target="_blank" rel="noopener">tsx</a> · <a href="https://nodejs.org/api/typescript.html" target="_blank" rel="noopener">Node.js — Modules: TypeScript</a> · <a href="https://www.typescriptlang.org/tsconfig/" target="_blank" rel="noopener">TSConfig Reference</a></p>
+                <p class="w3-ref">📚 อ่านเพิ่มเติม: <a href="https://www.w3schools.com/typescript/typescript_getstarted.php" target="_blank" rel="noopener">TS Get Started</a> · <a href="https://www.w3schools.com/typescript/typescript_5_updates.php" target="_blank" rel="noopener">TS 5 Updates</a> และเอกสารทางการ: <a href="https://tsx.is/" target="_blank" rel="noopener">tsx</a> · <a href="https://nodejs.org/api/typescript.html" target="_blank" rel="noopener">Node.js — Modules: TypeScript</a> · <a href="https://www.typescriptlang.org/tsconfig/" target="_blank" rel="noopener">TSConfig Reference</a></p>
             </section>
 
             <hr style="margin: 40px 0; border: 0; border-top: 1px dashed #cbd5e1;">

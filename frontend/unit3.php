@@ -148,7 +148,7 @@ $active_nav = "frontend";
 console.log("1 + 2 =", 1 + 2);
 console.log("วันนี้คือ", new Date().toLocaleDateString("th-TH"));</pre>
                 </div>
-                <p class="w3-ref">📚 อ่านเพิ่มเติมที่ W3Schools: <a href="https://www.w3schools.com/js/js_intro.asp" target="_blank" rel="noopener">JS Introduction</a> · <a href="https://www.w3schools.com/js/js_output.asp" target="_blank" rel="noopener">JS Output</a> · <a href="https://www.w3schools.com/js/js_es6.asp" target="_blank" rel="noopener">JS 2015 (ES6)</a></p>
+                <p class="w3-ref">📚 อ่านเพิ่มเติม: <a href="https://www.w3schools.com/js/js_intro.asp" target="_blank" rel="noopener">JS Introduction</a> · <a href="https://www.w3schools.com/js/js_output.asp" target="_blank" rel="noopener">JS Output</a> · <a href="https://www.w3schools.com/js/js_es6.asp" target="_blank" rel="noopener">JS 2015 (ES6)</a></p>
 
                 <!-- ===================== 3.2 ===================== -->
                 <h4 class="topic-title" id="topic-3-2">เรื่องที่ 3.2: ตัวแปร ชนิดข้อมูล และ Template Literal</h4>
@@ -210,7 +210,7 @@ console.log((71.6666).toFixed(1), (1290).toLocaleString("th-TH"));
 // const กำหนดค่าใหม่ไม่ได้ ลองเอาเครื่องหมาย // หน้าบรรทัดล่างออกแล้วรันใหม่
 // name = "สมหญิง";</pre>
                 </div>
-                <p class="w3-ref">📚 อ่านเพิ่มเติมที่ W3Schools: <a href="https://www.w3schools.com/js/js_varletconst.asp" target="_blank" rel="noopener">JS var/let/const</a> · <a href="https://www.w3schools.com/js/js_datatypes.asp" target="_blank" rel="noopener">JS Data Types</a> · <a href="https://www.w3schools.com/js/js_string_templates.asp" target="_blank" rel="noopener">JS String Templates</a> · <a href="https://www.w3schools.com/js/js_string_methods.asp" target="_blank" rel="noopener">JS String Methods</a></p>
+                <p class="w3-ref">📚 อ่านเพิ่มเติม: <a href="https://www.w3schools.com/js/js_varletconst.asp" target="_blank" rel="noopener">JS var/let/const</a> · <a href="https://www.w3schools.com/js/js_datatypes.asp" target="_blank" rel="noopener">JS Data Types</a> · <a href="https://www.w3schools.com/js/js_string_templates.asp" target="_blank" rel="noopener">JS String Templates</a> · <a href="https://www.w3schools.com/js/js_string_methods.asp" target="_blank" rel="noopener">JS String Methods</a></p>
 
                 <!-- ===================== 3.3 ===================== -->
                 <h4 class="topic-title" id="topic-3-3">เรื่องที่ 3.3: ตัวดำเนินการและการตัดสินใจด้วยเงื่อนไข</h4>
@@ -264,7 +264,7 @@ console.log(user.address?.city);
 console.log(user.nickname ?? "ไม่มีชื่อเล่น");</pre>
                 </div>
                 <p style="font-size:0.9rem; color:#64748b;">💡 ใน JSX ของ React ใช้คำสั่ง <code class="inline-code">if</code> ภายในแท็กไม่ได้ จึงนิยมใช้ Ternary <code class="inline-code">{loading ? ... : ...}</code> และ <code class="inline-code">{error &amp;&amp; &lt;p&gt;...&lt;/p&gt;}</code> (แสดงเมื่อ error มีค่า) แทน หรือคำนวณด้วย <code class="inline-code">if</code> ไว้ก่อนส่วน <code class="inline-code">return</code> ซึ่งจะได้เห็นทั้งสองแบบในปฏิบัติการ</p>
-                <p class="w3-ref">📚 อ่านเพิ่มเติมที่ W3Schools: <a href="https://www.w3schools.com/js/js_comparisons.asp" target="_blank" rel="noopener">JS Comparisons</a> · <a href="https://www.w3schools.com/js/js_logical.asp" target="_blank" rel="noopener">JS Logical</a> · <a href="https://www.w3schools.com/js/js_if_else.asp" target="_blank" rel="noopener">JS If Else</a> · <a href="https://www.w3schools.com/js/js_if_ternary.asp" target="_blank" rel="noopener">JS Ternary</a> · <a href="https://www.w3schools.com/js/js_2020.asp" target="_blank" rel="noopener">JS 2020 (?. และ ??)</a></p>
+                <p class="w3-ref">📚 อ่านเพิ่มเติม: <a href="https://www.w3schools.com/js/js_comparisons.asp" target="_blank" rel="noopener">JS Comparisons</a> · <a href="https://www.w3schools.com/js/js_logical.asp" target="_blank" rel="noopener">JS Logical</a> · <a href="https://www.w3schools.com/js/js_if_else.asp" target="_blank" rel="noopener">JS If Else</a> · <a href="https://www.w3schools.com/js/js_if_ternary.asp" target="_blank" rel="noopener">JS Ternary</a> · <a href="https://www.w3schools.com/js/js_2020.asp" target="_blank" rel="noopener">JS 2020 (?. และ ??)</a></p>
 
                 <!-- ===================== 3.4 ===================== -->
                 <h4 class="topic-title" id="topic-3-4">เรื่องที่ 3.4: ฟังก์ชันและ Arrow Function</h4>
@@ -313,7 +313,7 @@ const repeat = (times, action) =&gt; {
 };
 repeat(3, (n) =&gt; console.log(`รอบที่ ${n}`));</pre>
                 </div>
-                <p class="w3-ref">📚 อ่านเพิ่มเติมที่ W3Schools: <a href="https://www.w3schools.com/js/js_functions.asp" target="_blank" rel="noopener">JS Functions</a> · <a href="https://www.w3schools.com/js/js_arrow_function.asp" target="_blank" rel="noopener">Function Arrow</a> · <a href="https://www.w3schools.com/js/js_function_parameters.asp" target="_blank" rel="noopener">Function Parameters</a> · <a href="https://www.w3schools.com/js/js_callback.asp" target="_blank" rel="noopener">Function Callbacks</a></p>
+                <p class="w3-ref">📚 อ่านเพิ่มเติม: <a href="https://www.w3schools.com/js/js_functions.asp" target="_blank" rel="noopener">JS Functions</a> · <a href="https://www.w3schools.com/js/js_arrow_function.asp" target="_blank" rel="noopener">Function Arrow</a> · <a href="https://www.w3schools.com/js/js_function_parameters.asp" target="_blank" rel="noopener">Function Parameters</a> · <a href="https://www.w3schools.com/js/js_callback.asp" target="_blank" rel="noopener">Function Callbacks</a></p>
 
                 <!-- ===================== 3.5 ===================== -->
                 <h4 class="topic-title" id="topic-3-5">เรื่องที่ 3.5: Object, Array, Destructuring และ Spread/Rest</h4>
@@ -368,7 +368,7 @@ const json = JSON.stringify(student);
 console.log(json);
 console.log(JSON.parse(json).name);</pre>
                 </div>
-                <p class="w3-ref">📚 อ่านเพิ่มเติมที่ W3Schools: <a href="https://www.w3schools.com/js/js_objects.asp" target="_blank" rel="noopener">JS Objects</a> · <a href="https://www.w3schools.com/js/js_arrays.asp" target="_blank" rel="noopener">JS Arrays</a> · <a href="https://www.w3schools.com/js/js_destructuring.asp" target="_blank" rel="noopener">JS Destructuring</a> · <a href="https://www.w3schools.com/js/js_es6.asp" target="_blank" rel="noopener">JS ES6 (Spread)</a> · <a href="https://www.w3schools.com/js/js_json.asp" target="_blank" rel="noopener">JS JSON</a></p>
+                <p class="w3-ref">📚 อ่านเพิ่มเติม: <a href="https://www.w3schools.com/js/js_objects.asp" target="_blank" rel="noopener">JS Objects</a> · <a href="https://www.w3schools.com/js/js_arrays.asp" target="_blank" rel="noopener">JS Arrays</a> · <a href="https://www.w3schools.com/js/js_destructuring.asp" target="_blank" rel="noopener">JS Destructuring</a> · <a href="https://www.w3schools.com/js/js_es6.asp" target="_blank" rel="noopener">JS ES6 (Spread)</a> · <a href="https://www.w3schools.com/js/js_json.asp" target="_blank" rel="noopener">JS JSON</a></p>
 
                 <!-- ===================== 3.6 ===================== -->
                 <h4 class="topic-title" id="topic-3-6">เรื่องที่ 3.6: Array Methods ที่ใช้บ่อยใน React (map, filter, reduce และอื่น ๆ)</h4>
@@ -438,7 +438,7 @@ console.log("chain:", report);</pre>
                 <p>
                     <strong>reduce ทำงานอย่างไร?</strong> <code class="inline-code">reduce((sum, s) =&gt; sum + s.score, 0)</code> เริ่มจาก <code class="inline-code">sum = 0</code> (ค่าเริ่มต้นตัวที่สอง) แล้วเรียก Callback กับทีละคน: รอบแรก 0 + 85 = 85, รอบสอง 85 + 92 = 177, รอบสาม 177 + 70 = 247 ค่าที่ return ในแต่ละรอบจะกลายเป็น <code class="inline-code">sum</code> ของรอบถัดไป เมื่อครบทุกตัวจึงได้ 247 เป็นผลลัพธ์
                 </p>
-                <p class="w3-ref">📚 อ่านเพิ่มเติมที่ W3Schools: <a href="https://www.w3schools.com/js/js_array_iteration.asp" target="_blank" rel="noopener">JS Array Iterations (map, filter, reduce)</a> · <a href="https://www.w3schools.com/js/js_array_search.asp" target="_blank" rel="noopener">JS Array Search (find, includes)</a> · <a href="https://www.w3schools.com/js/js_array_sort.asp" target="_blank" rel="noopener">JS Array Sort</a> · <a href="https://www.w3schools.com/js/js_array_methods.asp" target="_blank" rel="noopener">JS Array Methods</a></p>
+                <p class="w3-ref">📚 อ่านเพิ่มเติม: <a href="https://www.w3schools.com/js/js_array_iteration.asp" target="_blank" rel="noopener">JS Array Iterations (map, filter, reduce)</a> · <a href="https://www.w3schools.com/js/js_array_search.asp" target="_blank" rel="noopener">JS Array Search (find, includes)</a> · <a href="https://www.w3schools.com/js/js_array_sort.asp" target="_blank" rel="noopener">JS Array Sort</a> · <a href="https://www.w3schools.com/js/js_array_methods.asp" target="_blank" rel="noopener">JS Array Methods</a></p>
 
                 <!-- ===================== 3.7 ===================== -->
                 <h4 class="topic-title" id="topic-3-7">เรื่องที่ 3.7: Modules — import และ export</h4>
@@ -455,7 +455,7 @@ console.log("chain:", report);</pre>
                     <tr><td><code class="inline-code">export default function StudentBoard() {...}</code></td><td><code class="inline-code">import StudentBoard from "./StudentBoard";</code></td><td><strong>Default Export</strong>: มีได้ 1 ตัวต่อไฟล์ ไม่ต้องมีปีกกา (คอมโพเนนต์และไฟล์ page.js ใช้แบบนี้)</td></tr>
                     <tr><td colspan="2"><code class="inline-code">import { students } from "@/data/students";</code></td><td><code class="inline-code">@/</code> คือทางลัดไปที่โฟลเดอร์นอกสุดของโปรเจกต์ (ตั้งไว้ใน <code class="inline-code">jsconfig.json</code> ตั้งแต่หน่วยที่ 1) ไม่ต้องนับ <code class="inline-code">../../</code></td></tr>
                 </table>
-                <p class="w3-ref">📚 อ่านเพิ่มเติมที่ W3Schools: <a href="https://www.w3schools.com/js/js_modules.asp" target="_blank" rel="noopener">JS Modules</a> · <a href="https://www.w3schools.com/js/js_modules_export.asp" target="_blank" rel="noopener">Modules Export</a> · <a href="https://www.w3schools.com/js/js_modules_import.asp" target="_blank" rel="noopener">Modules Import</a></p>
+                <p class="w3-ref">📚 อ่านเพิ่มเติม: <a href="https://www.w3schools.com/js/js_modules.asp" target="_blank" rel="noopener">JS Modules</a> · <a href="https://www.w3schools.com/js/js_modules_export.asp" target="_blank" rel="noopener">Modules Export</a> · <a href="https://www.w3schools.com/js/js_modules_import.asp" target="_blank" rel="noopener">Modules Import</a></p>
 
                 <!-- ===================== 3.8 ===================== -->
                 <h4 class="topic-title" id="topic-3-8">เรื่องที่ 3.8: DOM และ Event — หัวใจของการโต้ตอบกับผู้ใช้</h4>
@@ -560,7 +560,7 @@ export default function Counter() {
                     </div>
                 </div>
                 <p style="font-size:0.9rem; color:#64748b;">💡 <code class="inline-code">useState</code> คือเครื่องมือของ React สำหรับเก็บข้อมูลที่เปลี่ยนแปลงได้ คืนค่ามาเป็น Array 2 ตัว คือ <strong>ค่าปัจจุบัน</strong> และ <strong>ฟังก์ชันสำหรับเปลี่ยนค่า</strong> (จึงใช้ Array Destructuring รับค่า) ในหน่วยนี้ใช้เท่าที่จำเป็นเพื่อให้หน้าเว็บโต้ตอบได้ รายละเอียดเชิงลึกจะเรียนในหน่วยที่ 5</p>
-                <p class="w3-ref">📚 อ่านเพิ่มเติมที่ W3Schools: <a href="https://www.w3schools.com/js/js_htmldom.asp" target="_blank" rel="noopener">JS HTML DOM</a> · <a href="https://www.w3schools.com/js/js_htmldom_elements.asp" target="_blank" rel="noopener">Selecting Elements</a> · <a href="https://www.w3schools.com/js/js_htmldom_html.asp" target="_blank" rel="noopener">Changing HTML</a> · <a href="https://www.w3schools.com/js/js_htmldom_eventlistener.asp" target="_blank" rel="noopener">Event Listener</a> · <a href="https://www.w3schools.com/js/js_events.asp" target="_blank" rel="noopener">JS HTML Events</a></p>
+                <p class="w3-ref">📚 อ่านเพิ่มเติม: <a href="https://www.w3schools.com/js/js_htmldom.asp" target="_blank" rel="noopener">JS HTML DOM</a> · <a href="https://www.w3schools.com/js/js_htmldom_elements.asp" target="_blank" rel="noopener">Selecting Elements</a> · <a href="https://www.w3schools.com/js/js_htmldom_html.asp" target="_blank" rel="noopener">Changing HTML</a> · <a href="https://www.w3schools.com/js/js_htmldom_eventlistener.asp" target="_blank" rel="noopener">Event Listener</a> · <a href="https://www.w3schools.com/js/js_events.asp" target="_blank" rel="noopener">JS HTML Events</a></p>
 
                 <!-- ===================== 3.9 ===================== -->
                 <h4 class="topic-title" id="topic-3-9">เรื่องที่ 3.9: Asynchronous JavaScript (Promise, async/await และ fetch)</h4>
@@ -639,7 +639,7 @@ console.log("ทำงานต่อหลังโหลดเสร็จ");<
 await loadStudents("assets/data/students.json");
 // ลองเปลี่ยนชื่อไฟล์ให้ผิด เช่น "assets/data/nofile.json" แล้วรันใหม่</pre>
                 </div>
-                <p class="w3-ref">📚 อ่านเพิ่มเติมที่ W3Schools: <a href="https://www.w3schools.com/js/js_async.asp" target="_blank" rel="noopener">Async Programming</a> · <a href="https://www.w3schools.com/js/js_async_promises.asp" target="_blank" rel="noopener">Async Promises</a> · <a href="https://www.w3schools.com/js/js_async_await.asp" target="_blank" rel="noopener">Async Await</a> · <a href="https://www.w3schools.com/js/js_api_fetch.asp" target="_blank" rel="noopener">JS Fetch API</a> · <a href="https://www.w3schools.com/js/js_errors.asp" target="_blank" rel="noopener">JS Errors (try...catch)</a></p>
+                <p class="w3-ref">📚 อ่านเพิ่มเติม: <a href="https://www.w3schools.com/js/js_async.asp" target="_blank" rel="noopener">Async Programming</a> · <a href="https://www.w3schools.com/js/js_async_promises.asp" target="_blank" rel="noopener">Async Promises</a> · <a href="https://www.w3schools.com/js/js_async_await.asp" target="_blank" rel="noopener">Async Await</a> · <a href="https://www.w3schools.com/js/js_api_fetch.asp" target="_blank" rel="noopener">JS Fetch API</a> · <a href="https://www.w3schools.com/js/js_errors.asp" target="_blank" rel="noopener">JS Errors (try...catch)</a></p>
             </section>
 
             <hr style="margin: 40px 0; border: 0; border-top: 1px dashed #cbd5e1;">

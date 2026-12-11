@@ -57,7 +57,7 @@ $active_nav = "database"; // เปิดสถานะเมนูที่ว
                         <strong>View (มุมมองข้อมูล)</strong> คือ "ตารางเสมือน" ที่สร้างจากคำสั่ง SELECT ฐานข้อมูลเก็บเพียงคำสั่ง ไม่ได้เก็บข้อมูลซ้ำ ทุกครั้งที่เรียกใช้จะดึงข้อมูลล่าสุดจากตารางจริง View ช่วยให้คำสั่งที่ซับซ้อน (เช่น JOIN หลายตาราง) ใช้ซ้ำได้ง่ายเหมือนตารางเดียว และเป็นเครื่องมือสำคัญด้าน <strong>ความมั่นคงปลอดภัยของข้อมูล</strong> เพราะสามารถซ่อนคอลัมน์ กรองแถว ปิดบังข้อมูลส่วนบุคคล แล้วให้สิทธิ์ผู้ใช้เข้าถึงเฉพาะ View โดยไม่ต้องให้สิทธิ์ตารางจริง
                     </p>
                     <p>
-                        หน่วยนี้ฝึกเขียนคำสั่ง View ได้ทันทีในหน้าเว็บด้วย <strong>PostgreSQL ตัวจริงที่ทำงานในเบราว์เซอร์</strong> (กด ▶ Run SQL แล้วเห็นผลทันทีแบบ W3Schools) เปรียบเทียบไวยากรณ์และพฤติกรรมของ View ใน MySQL, MariaDB, PostgreSQL, SQL Server, Oracle, SQLite, MongoDB, ClickHouse, Redis และ Firebase แล้วทดลองจริงด้วย Docker โดยสร้างผู้ใช้ที่มีสิทธิ์จำกัดเพื่อพิสูจน์ว่า View ป้องกันข้อมูลได้จริง
+                        หน่วยนี้ฝึกเขียนคำสั่ง View ได้ทันทีในหน้าเว็บด้วย <strong>PostgreSQL ตัวจริงที่ทำงานในเบราว์เซอร์</strong> (กด ▶ Run SQL แล้วเห็นผลทันที) เปรียบเทียบไวยากรณ์และพฤติกรรมของ View ใน MySQL, MariaDB, PostgreSQL, SQL Server, Oracle, SQLite, MongoDB, ClickHouse, Redis และ Firebase แล้วทดลองจริงด้วย Docker โดยสร้างผู้ใช้ที่มีสิทธิ์จำกัดเพื่อพิสูจน์ว่า View ป้องกันข้อมูลได้จริง
                     </p>
                 </div>
             </section>
@@ -226,7 +226,7 @@ $active_nav = "database"; // เปิดสถานะเมนูที่ว
                     <tr><td>ความเร็วเมื่อคำสั่งซับซ้อน</td><td>-</td><td>ช้า (คำนวณทุกครั้ง)</td><td>เร็ว</td></tr>
                     <tr><td>ใช้พื้นที่ดิสก์</td><td>✔</td><td>แทบไม่ใช้</td><td>✔</td></tr>
                 </table>
-                <p class="w3-ref">📚 อ่านเพิ่มเติมที่ W3Schools: <a href="https://www.w3schools.com/sql/sql_view.asp" target="_blank" rel="noopener">SQL Views</a> · <a href="https://www.w3schools.com/postgresql/index.php" target="_blank" rel="noopener">PostgreSQL Tutorial</a> · <a href="https://www.w3schools.com/mysql/mysql_view.asp" target="_blank" rel="noopener">MySQL Views</a></p>
+                <p class="w3-ref">📚 อ่านเพิ่มเติม: <a href="https://www.w3schools.com/sql/sql_view.asp" target="_blank" rel="noopener">SQL Views</a> · <a href="https://www.w3schools.com/postgresql/index.php" target="_blank" rel="noopener">PostgreSQL Tutorial</a> · <a href="https://www.w3schools.com/mysql/mysql_view.asp" target="_blank" rel="noopener">MySQL Views</a></p>
 
                 <!-- ===================== 3.2 ===================== -->
                 <h4 class="topic-title" id="topic-3-2">เรื่องที่ 3.2: ไวยากรณ์และการสร้าง View</h4>
