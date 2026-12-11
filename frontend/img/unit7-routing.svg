@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="596" viewBox="0 0 860 596" font-family="Tahoma, 'Leelawadee UI', 'Noto Sans Thai', Sarabun, sans-serif">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker>
+    <marker id="g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#16a34a"/></marker>
+    <marker id="r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#dc2626"/></marker>
+    <marker id="b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#2563eb"/></marker>
+    <marker id="o" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#ea580c"/></marker>
+  </defs>
+  <rect width="860" height="596" rx="12" fill="#ffffff"/>
+  <text x="430" y="32" text-anchor="middle" font-size="18" font-weight="bold" fill="#0f172a">โฟลเดอร์ใน app/ กลายเป็น URL: Dynamic Segment [id] และไฟล์พิเศษ</text>
+  <rect x="20" y="52" width="380" height="530" rx="10" fill="#0f172a" stroke="#0f172a" stroke-width="1.5"/>
+  <text x="36" y="82" font-size="11.5" font-family="Consolas, 'Courier New', monospace" fill="#e2e8f0">app/</text>
+  <text x="36" y="104" font-size="11.5" font-family="Consolas, 'Courier New', monospace" fill="#94a3b8">├── layout.tsx            ครอบทุกหน้า</text>
+  <text x="36" y="126" font-size="11.5" font-family="Consolas, 'Courier New', monospace" fill="#e2e8f0">├── students/</text>
+  <text x="36" y="148" font-size="11.5" font-family="Consolas, 'Courier New', monospace" fill="#fde68a">│   ├── page.tsx</text>
+  <text x="36" y="170" font-size="11.5" font-family="Consolas, 'Courier New', monospace" fill="#f0abfc">│   └── [id]/             ← Dynamic</text>
+  <text x="36" y="192" font-size="11.5" font-family="Consolas, 'Courier New', monospace" fill="#fde68a">│       ├── page.tsx</text>
+  <text x="36" y="214" font-size="11.5" font-family="Consolas, 'Courier New', monospace" fill="#93c5fd">│       ├── loading.tsx   ⏳</text>
+  <text x="36" y="236" font-size="11.5" font-family="Consolas, 'Courier New', monospace" fill="#93c5fd">│       ├── error.tsx     ⚠️</text>
+  <text x="36" y="258" font-size="11.5" font-family="Consolas, 'Courier New', monospace" fill="#93c5fd">│       ├── not-found.tsx 🔍</text>
+  <text x="36" y="280" font-size="11.5" font-family="Consolas, 'Courier New', monospace" fill="#e2e8f0">│       └── edit/</text>
+  <text x="36" y="302" font-size="11.5" font-family="Consolas, 'Courier New', monospace" fill="#fde68a">│           └── page.tsx</text>
+  <text x="36" y="324" font-size="11.5" font-family="Consolas, 'Courier New', monospace" fill="#e2e8f0">├── api/students/</text>
+  <text x="36" y="346" font-size="11.5" font-family="Consolas, 'Courier New', monospace" fill="#86efac">│   ├── route.ts</text>
+  <text x="36" y="368" font-size="11.5" font-family="Consolas, 'Courier New', monospace" fill="#86efac">│   └── [id]/route.ts</text>
+  <text x="36" y="390" font-size="11.5" font-family="Consolas, 'Courier New', monospace" fill="#fdba74">└── actions/students.ts   "use server"</text>
+  <text x="36" y="412" font-size="11.5" font-family="Consolas, 'Courier New', monospace" fill="#fdba74">proxy.ts                  ตรวจก่อนถึงหน้า</text>
+  <text x="298" y="148" font-size="14" font-weight="bold" fill="#fde68a">①</text>
+  <text x="298" y="192" font-size="14" font-weight="bold" fill="#fde68a">②</text>
+  <text x="298" y="302" font-size="14" font-weight="bold" fill="#fde68a">③</text>
+  <text x="298" y="346" font-size="14" font-weight="bold" fill="#86efac">④</text>
+  <text x="298" y="368" font-size="14" font-weight="bold" fill="#86efac">⑤</text>
+  <text x="36" y="450" font-size="11.5" fill="#fde68a">page.tsx = หน้าเว็บ (มี URL)</text>
+  <text x="36" y="472" font-size="11.5" fill="#86efac">route.ts = API (GET/POST/...)</text>
+  <text x="36" y="494" font-size="11.5" fill="#cbd5e1">ไฟล์อื่น/โฟลเดอร์ที่ไม่มี page.tsx</text>
+  <text x="36" y="514" font-size="11.5" fill="#cbd5e1">หรือ route.ts ไม่มี URL</text>
+  <text x="36" y="544" font-size="11.5" fill="#f0abfc">[id] = ชื่อพารามิเตอร์ ใส่ค่าใดก็ได้</text>
+  <text x="36" y="564" font-size="11.5" fill="#f0abfc">ในตำแหน่งนั้นของ URL</text>
+  <rect x="440" y="62" width="400" height="70" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="456" y="88" font-size="15" font-weight="bold" fill="#1e3a8a">①</text>
+  <text x="482" y="88" font-size="13" font-weight="bold" font-family="Consolas, 'Courier New', monospace" fill="#1e3a8a">/students</text>
+  <text x="482" y="110" font-size="11.5" font-family="Consolas, 'Courier New', monospace" fill="#334155">รายชื่อทั้งหมด</text>
+  <rect x="440" y="144" width="400" height="70" rx="8" fill="#faf5ff" stroke="#9333ea" stroke-width="1.5"/>
+  <text x="456" y="170" font-size="15" font-weight="bold" fill="#581c87">②</text>
+  <text x="482" y="170" font-size="13" font-weight="bold" font-family="Consolas, 'Courier New', monospace" fill="#581c87">/students/3</text>
+  <text x="482" y="192" font-size="11.5" font-family="Consolas, 'Courier New', monospace" fill="#334155">params = { id: "3" }</text>
+  <text x="830" y="192" text-anchor="end" font-size="10.5" fill="#64748b">/students/abc → { id: "abc" }</text>
+  <rect x="440" y="226" width="400" height="70" rx="8" fill="#faf5ff" stroke="#9333ea" stroke-width="1.5"/>
+  <text x="456" y="252" font-size="15" font-weight="bold" fill="#581c87">③</text>
+  <text x="482" y="252" font-size="13" font-weight="bold" font-family="Consolas, 'Courier New', monospace" fill="#581c87">/students/3/edit</text>
+  <text x="482" y="274" font-size="11.5" font-family="Consolas, 'Courier New', monospace" fill="#334155">params = { id: "3" }</text>
+  <text x="830" y="274" text-anchor="end" font-size="10.5" fill="#64748b">ผ่าน proxy.ts ก่อน</text>
+  <rect x="440" y="308" width="400" height="70" rx="8" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.5"/>
+  <text x="456" y="334" font-size="15" font-weight="bold" fill="#14532d">④</text>
+  <text x="482" y="334" font-size="13" font-weight="bold" font-family="Consolas, 'Courier New', monospace" fill="#14532d">GET /api/students?q=สม</text>
+  <text x="482" y="356" font-size="11.5" font-family="Consolas, 'Courier New', monospace" fill="#334155">searchParams q = "สม"</text>
+  <rect x="440" y="390" width="400" height="70" rx="8" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.5"/>
+  <text x="456" y="416" font-size="15" font-weight="bold" fill="#14532d">⑤</text>
+  <text x="482" y="416" font-size="13" font-weight="bold" font-family="Consolas, 'Courier New', monospace" fill="#14532d">GET /api/students/3</text>
+  <text x="482" y="438" font-size="11.5" font-family="Consolas, 'Courier New', monospace" fill="#334155">ctx.params = { id: "3" }</text>
+  <line x1="316" y1="148" x2="436" y2="96" stroke="#475569" stroke-width="2" marker-end="url(#a)"/>
+  <line x1="316" y1="192" x2="436" y2="178" stroke="#475569" stroke-width="2" marker-end="url(#a)"/>
+  <line x1="316" y1="302" x2="436" y2="260" stroke="#475569" stroke-width="2" marker-end="url(#a)"/>
+  <line x1="316" y1="346" x2="436" y2="342" stroke="#16a34a" stroke-width="2" marker-end="url(#g)"/>
+  <line x1="316" y1="368" x2="436" y2="424" stroke="#16a34a" stroke-width="2" marker-end="url(#g)"/>
+  <rect x="440" y="478" width="400" height="104" rx="8" fill="#fff" stroke="#94a3b8" stroke-width="1.5"/>
+  <text x="456" y="500" font-size="12" font-weight="bold" fill="#0f172a">Next.js ประกอบไฟล์พิเศษซ้อนกันให้อัตโนมัติ:</text>
+  <text x="456" y="524" font-size="11" font-family="Consolas, 'Courier New', monospace" fill="#334155">&lt;Layout&gt;</text>
+  <text x="456" y="539" font-size="11" font-family="Consolas, 'Courier New', monospace" fill="#c2410c">  &lt;ErrorBoundary fallback={&lt;Error/&gt;}&gt;</text>
+  <text x="456" y="554" font-size="11" font-family="Consolas, 'Courier New', monospace" fill="#2563eb">    &lt;Suspense fallback={&lt;Loading/&gt;}&gt;</text>
+  <text x="456" y="569" font-size="11" font-family="Consolas, 'Courier New', monospace" fill="#7e22ce">      &lt;Page/&gt; หรือ &lt;NotFound/&gt;</text>
+</svg>

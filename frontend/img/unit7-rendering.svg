@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="640" viewBox="0 0 860 640" font-family="Tahoma, 'Leelawadee UI', 'Noto Sans Thai', Sarabun, sans-serif">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker>
+    <marker id="g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#16a34a"/></marker>
+    <marker id="r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#dc2626"/></marker>
+    <marker id="b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#2563eb"/></marker>
+    <marker id="o" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#ea580c"/></marker>
+  </defs>
+  <rect width="860" height="640" rx="12" fill="#ffffff"/>
+  <text x="430" y="32" text-anchor="middle" font-size="18" font-weight="bold" fill="#0f172a">สร้าง HTML เมื่อไหร่ และที่ไหน: 4 กลยุทธ์การเรนเดอร์</text>
+  <rect x="20" y="52" width="197" height="300" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="118" y="82" text-anchor="middle" font-size="22" font-weight="bold" fill="#1e3a8a">CSR</text>
+  <text x="118" y="102" text-anchor="middle" font-size="10.5" fill="#1e3a8a">Client-Side Rendering</text>
+  <text x="118" y="132" text-anchor="middle" font-size="11.5" fill="#334155">เบราว์เซอร์ได้ HTML เปล่า</text>
+  <text x="118" y="151" text-anchor="middle" font-size="11.5" fill="#334155">แล้ว JavaScript ดึงข้อมูล</text>
+  <text x="118" y="170" text-anchor="middle" font-size="11.5" fill="#334155">และสร้างหน้าเอง</text>
+  <rect x="30" y="200" width="177" height="28" rx="6" fill="#fff" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="118" y="219" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#1e3a8a">สร้างใน: เบราว์เซอร์</text>
+  <text x="34" y="254" font-size="11" fill="#64748b">Next.js 16 ใช้:</text>
+  <text x="34" y="274" font-size="10.2" font-family="Consolas, 'Courier New', monospace" fill="#0f172a">Client Component + useEffect</text>
+  <text x="34" y="306" font-size="11" fill="#64748b">ตัวอย่างในโปรเจกต์:</text>
+  <text x="34" y="326" font-size="11" font-weight="bold" fill="#1e3a8a">ตาราง /students (useStudents)</text>
+  <rect x="227" y="52" width="197" height="300" rx="10" fill="#fff7ed" stroke="#ea580c" stroke-width="1.5"/>
+  <text x="325" y="82" text-anchor="middle" font-size="22" font-weight="bold" fill="#9a3412">SSR</text>
+  <text x="325" y="102" text-anchor="middle" font-size="10.5" fill="#9a3412">Server-Side Rendering</text>
+  <text x="325" y="132" text-anchor="middle" font-size="11.5" fill="#334155">เซิร์ฟเวอร์สร้าง HTML ใหม่</text>
+  <text x="325" y="151" text-anchor="middle" font-size="11.5" fill="#334155">ทุกคำขอ ข้อมูลสดเสมอ</text>
+  <text x="325" y="170" text-anchor="middle" font-size="11.5" fill="#334155">แต่ช้ากว่าและใช้เซิร์ฟเวอร์มาก</text>
+  <rect x="237" y="200" width="177" height="28" rx="6" fill="#fff" stroke="#ea580c" stroke-width="1.5"/>
+  <text x="325" y="219" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#9a3412">สร้างใน: เซิร์ฟเวอร์ ทุกคำขอ</text>
+  <text x="241" y="254" font-size="11" fill="#64748b">Next.js 16 ใช้:</text>
+  <text x="241" y="274" font-size="10.2" font-family="Consolas, 'Courier New', monospace" fill="#0f172a">อ่าน cookies(), headers()</text>
+  <text x="241" y="306" font-size="11" fill="#64748b">ตัวอย่างในโปรเจกต์:</text>
+  <text x="241" y="326" font-size="11" font-weight="bold" fill="#9a3412">ปุ่มแก้ไข, ชื่อผู้ใช้ใน Navbar</text>
+  <rect x="434" y="52" width="197" height="300" rx="10" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.5"/>
+  <text x="532" y="82" text-anchor="middle" font-size="22" font-weight="bold" fill="#14532d">SSG</text>
+  <text x="532" y="102" text-anchor="middle" font-size="10.5" fill="#14532d">Static Site Generation</text>
+  <text x="532" y="132" text-anchor="middle" font-size="11.5" fill="#334155">สร้าง HTML ครั้งเดียวตอน Build</text>
+  <text x="532" y="151" text-anchor="middle" font-size="11.5" fill="#334155">ส่งไฟล์เดิมให้ทุกคน เร็วที่สุด</text>
+  <text x="532" y="170" text-anchor="middle" font-size="11.5" fill="#334155">แต่ข้อมูลไม่เปลี่ยนจนกว่าจะ Build</text>
+  <rect x="444" y="200" width="177" height="28" rx="6" fill="#fff" stroke="#16a34a" stroke-width="1.5"/>
+  <text x="532" y="219" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#14532d">สร้างใน: ตอน Build</text>
+  <text x="448" y="254" font-size="11" fill="#64748b">Next.js 16 ใช้:</text>
+  <text x="448" y="274" font-size="11" font-family="Consolas, 'Courier New', monospace" fill="#0f172a">ไม่มีข้อมูลภายนอก</text>
+  <text x="448" y="306" font-size="11" fill="#64748b">ตัวอย่างในโปรเจกต์:</text>
+  <text x="448" y="326" font-size="11" font-weight="bold" fill="#14532d">เนื้อหา /about, /api/hello</text>
+  <rect x="641" y="52" width="197" height="300" rx="10" fill="#faf5ff" stroke="#9333ea" stroke-width="1.5"/>
+  <text x="739" y="82" text-anchor="middle" font-size="22" font-weight="bold" fill="#581c87">ISR</text>
+  <text x="739" y="102" text-anchor="middle" font-size="10.5" fill="#581c87">Incremental Static Regeneration</text>
+  <text x="739" y="132" text-anchor="middle" font-size="11.5" fill="#334155">สร้างล่วงหน้าเหมือน SSG</text>
+  <text x="739" y="151" text-anchor="middle" font-size="11.5" fill="#334155">แล้วสร้างใหม่เบื้องหลังเมื่อครบเวลา</text>
+  <text x="739" y="170" text-anchor="middle" font-size="11.5" fill="#334155">หรือเมื่อสั่งล้าง Cache</text>
+  <rect x="651" y="200" width="177" height="28" rx="6" fill="#fff" stroke="#9333ea" stroke-width="1.5"/>
+  <text x="739" y="219" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#581c87">สร้างใน: Build + เป็นระยะ</text>
+  <text x="655" y="254" font-size="11" fill="#64748b">Next.js 16 ใช้:</text>
+  <text x="655" y="274" font-size="10.2" font-family="Consolas, 'Courier New', monospace" fill="#0f172a">"use cache" + cacheLife/cacheTag</text>
+  <text x="655" y="306" font-size="11" fill="#64748b">ตัวอย่างในโปรเจกต์:</text>
+  <text x="655" y="326" font-size="11" font-weight="bold" fill="#581c87">/students/[id] (รายละเอียด)</text>
+  <text x="430" y="384" text-anchor="middle" font-size="13" font-weight="bold" fill="#0f172a">Partial Prerendering (◐): หน้าเดียวผสมได้หลายแบบ — ตัวอย่าง /students/3 ในปฏิบัติการ</text>
+  <rect x="20" y="398" width="520" height="226" rx="10" fill="#fff" stroke="#94a3b8" stroke-width="1.5"/>
+  <rect x="32" y="410" width="496" height="30" rx="6" fill="#0f172a" stroke="#0f172a" stroke-width="1.5"/>
+  <text x="44" y="430" font-size="11.5" fill="#e2e8f0">Navbar  (Static: สร้างตอน Build)</text>
+  <rect x="380" y="414" width="140" height="22" rx="5" fill="#fff7ed" stroke="#ea580c" stroke-width="1.5" stroke-dasharray="4 3"/>
+  <text x="450" y="429" text-anchor="middle" font-size="10.5" fill="#9a3412">ชื่อผู้ใช้ ← Cookie</text>
+  <rect x="32" y="450" width="496" height="120" rx="6" fill="#faf5ff" stroke="#9333ea" stroke-width="1.5"/>
+  <text x="44" y="472" font-size="12.5" font-weight="bold" fill="#581c87">สมศักดิ์ ตั้งใจ   คะแนน 47 · เกรด 0 · อันดับ 7/7</text>
+  <text x="44" y="494" font-size="11" fill="#581c87">ข้อมูลจาก getStudent() / getStudents() ที่มี "use cache"</text>
+  <text x="44" y="514" font-size="11" fill="#581c87">→ ฝังใน HTML ตั้งแต่ Build (generateStaticParams)</text>
+  <text x="44" y="534" font-size="11" fill="#581c87">→ ล้างด้วย updateTag("students") เมื่อแก้ไขข้อมูล</text>
+  <rect x="44" y="546" width="150" height="18" rx="4" fill="#fff" stroke="#9333ea" stroke-width="1.5"/>
+  <text x="119" y="559" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#581c87">ISR (Cached)</text>
+  <rect x="32" y="580" width="300" height="34" rx="6" fill="#fff7ed" stroke="#ea580c" stroke-width="1.5" stroke-dasharray="4 3"/>
+  <text x="44" y="602" font-size="11.5" fill="#9a3412">&lt;Suspense&gt; ปุ่ม ✎ แก้ไขคะแนน (เฉพาะครู)</text>
+  <text x="340" y="602" font-size="11" fill="#9a3412">← Dynamic: สร้างตอนมีคำขอ</text>
+  <rect x="556" y="398" width="284" height="226" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="570" y="422" font-size="12.5" font-weight="bold" fill="#0f172a">ผลการ Build (npm run build)</text>
+  <text x="570" y="448" font-size="11.5" font-family="Consolas, 'Courier New', monospace" fill="#15803d">○  /api/hello    Static</text>
+  <text x="570" y="469" font-size="11.5" font-family="Consolas, 'Courier New', monospace" fill="#7e22ce">◐  /about        Partial</text>
+  <text x="570" y="490" font-size="11.5" font-family="Consolas, 'Courier New', monospace" fill="#7e22ce">◐  /students/1   Partial</text>
+  <text x="570" y="511" font-size="11.5" font-family="Consolas, 'Courier New', monospace" fill="#c2410c">ƒ  /api/students Dynamic</text>
+  <text x="570" y="548" font-size="11.5" fill="#334155">เบราว์เซอร์ได้ส่วน Static ทันที</text>
+  <text x="570" y="568" font-size="11.5" fill="#334155">ส่วน Dynamic ส่งตามมาใน</text>
+  <text x="570" y="588" font-size="11.5" fill="#334155">Response เดียวกัน (Streaming)</text>
+  <text x="570" y="610" font-size="11.5" font-weight="bold" fill="#0f172a">ไม่ต้องเลือกทั้งหน้าเป็นแบบเดียว</text>
+</svg>
