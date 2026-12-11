@@ -136,8 +136,8 @@ $active_nav = "frontend"; // เปิดสถานะเมนูที่ว
                         <div>
                             <span class="unit-badge" style="background:#f1f5f9; padding:3px 10px; border-radius:15px; font-size:0.8rem; font-weight:700;">หน่วยที่ 8</span>
                             <span style="font-size:0.8rem; color:#64748b; margin-left:10px; font-weight:600;">สัปดาห์ที่ 12-13 (10 ชม.)</span>
-                            <h4 style="margin:8px 0 5px 0; color:#0f172a;">การทดสอบระบบ การแก้จุดบกพร่อง และการวัดประสิทธิภาพซอฟต์แวร์</h4>
-                            <p style="font-size:0.85rem; color:#475569; margin:0;">การดีบักด้วย React/Next.js DevTools, Integration Test ของหน้าเว็บที่เชื่อมต่อ API จริง และตรวจประสิทธิภาพด้วย Lighthouse</p>
+                            <h4 style="margin:8px 0 5px 0; color:#0f172a;">การทดสอบระบบ การแก้จุดบกพร่อง การวัดประสิทธิภาพ และการตรวจสอบความปลอดภัยซอฟต์แวร์</h4>
+                            <p style="font-size:0.85rem; color:#475569; margin:0;">Unit/Component Test ด้วย Vitest และ Testing Library, ดีบักและวัด Core Web Vitals ด้วย Lighthouse, Security Headers/CSP และตรวจสอบความปลอดภัยด้วย OWASP ZAP, Trivy และ SonarQube</p>
                         </div>
                         <a href="unit8.php" class="btn-enter-unit" style="width:auto; white-space:nowrap; margin-left:20px;">ดูเนื้อหา ➔</a>
                     </div>

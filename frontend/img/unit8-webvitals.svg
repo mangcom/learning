@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="380" viewBox="0 0 860 380" font-family="Tahoma, 'Leelawadee UI', 'Noto Sans Thai', Sarabun, sans-serif">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker>
+    <marker id="g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#16a34a"/></marker>
+    <marker id="r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#dc2626"/></marker>
+    <marker id="b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#2563eb"/></marker>
+    <marker id="o" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#ea580c"/></marker>
+  </defs>
+  <rect width="860" height="380" rx="12" fill="#ffffff"/>
+  <text x="430" y="32" text-anchor="middle" font-size="18" font-weight="bold" fill="#0f172a">Core Web Vitals: 3 ตัวชี้วัดประสบการณ์ผู้ใช้ และเกณฑ์ที่ใช้ตัดสิน</text>
+  <text x="30" y="86" font-size="22" font-weight="bold" fill="#0f172a">LCP</text>
+  <text x="30" y="106" font-size="10.5" fill="#64748b">Largest Contentful Paint</text>
+  <text x="30" y="126" font-size="11.5" fill="#334155">เนื้อหาหลักแสดงเสร็จเมื่อไร (ความเร็ว)</text>
+  <rect x="300" y="70" width="176" height="36" rx="6" fill="#16a34a" stroke="#16a34a" stroke-width="1.5"/>
+  <text x="388" y="93" text-anchor="middle" font-size="12" font-weight="bold" fill="#fff">ดี  ≤ 2.5 วินาที</text>
+  <rect x="480" y="70" width="176" height="36" rx="6" fill="#f59e0b" stroke="#f59e0b" stroke-width="1.5"/>
+  <text x="568" y="93" text-anchor="middle" font-size="12" font-weight="bold" fill="#fff">ควรปรับปรุง  ≤ 4 วินาที</text>
+  <rect x="660" y="70" width="176" height="36" rx="6" fill="#dc2626" stroke="#dc2626" stroke-width="1.5"/>
+  <text x="748" y="93" text-anchor="middle" font-size="12" font-weight="bold" fill="#fff">แย่  &gt; 4 วินาที</text>
+  <text x="300" y="130" font-size="11.5" font-weight="bold" fill="#1e3a8a">ผลในปฏิบัติการ: /students: 0.66 วินาที</text>
+  <path d="M397.2,68 l-6,-9 h12 z" fill="#0f172a"/>
+  <text x="407.2" y="62" font-size="10.5" font-weight="bold" fill="#0f172a">0.66 วินาที</text>
+  <text x="30" y="190" font-size="22" font-weight="bold" fill="#0f172a">INP</text>
+  <text x="30" y="210" font-size="10.5" fill="#64748b">Interaction to Next Paint</text>
+  <text x="30" y="230" font-size="11.5" fill="#334155">คลิกแล้วหน้าจอตอบสนองเร็วแค่ไหน</text>
+  <rect x="300" y="174" width="176" height="36" rx="6" fill="#16a34a" stroke="#16a34a" stroke-width="1.5"/>
+  <text x="388" y="197" text-anchor="middle" font-size="12" font-weight="bold" fill="#fff">ดี  ≤ 200 ms</text>
+  <rect x="480" y="174" width="176" height="36" rx="6" fill="#f59e0b" stroke="#f59e0b" stroke-width="1.5"/>
+  <text x="568" y="197" text-anchor="middle" font-size="12" font-weight="bold" fill="#fff">ควรปรับปรุง  ≤ 500 ms</text>
+  <rect x="660" y="174" width="176" height="36" rx="6" fill="#dc2626" stroke="#dc2626" stroke-width="1.5"/>
+  <text x="748" y="197" text-anchor="middle" font-size="12" font-weight="bold" fill="#fff">แย่  &gt; 500 ms</text>
+  <text x="300" y="234" font-size="11.5" font-weight="bold" fill="#1e3a8a">ผลในปฏิบัติการ: วัดตอนผู้ใช้คลิกหรือพิมพ์จริง</text>
+  <text x="30" y="294" font-size="22" font-weight="bold" fill="#0f172a">CLS</text>
+  <text x="30" y="314" font-size="10.5" fill="#64748b">Cumulative Layout Shift</text>
+  <text x="30" y="334" font-size="11.5" fill="#334155">เนื้อหากระโดดระหว่างโหลดมากแค่ไหน</text>
+  <rect x="300" y="278" width="176" height="36" rx="6" fill="#16a34a" stroke="#16a34a" stroke-width="1.5"/>
+  <text x="388" y="301" text-anchor="middle" font-size="12" font-weight="bold" fill="#fff">ดี  ≤ 0.1</text>
+  <rect x="480" y="278" width="176" height="36" rx="6" fill="#f59e0b" stroke="#f59e0b" stroke-width="1.5"/>
+  <text x="568" y="301" text-anchor="middle" font-size="12" font-weight="bold" fill="#fff">ควรปรับปรุง  ≤ 0.25</text>
+  <rect x="660" y="278" width="176" height="36" rx="6" fill="#dc2626" stroke="#dc2626" stroke-width="1.5"/>
+  <text x="748" y="301" text-anchor="middle" font-size="12" font-weight="bold" fill="#fff">แย่  &gt; 0.25</text>
+  <text x="300" y="338" font-size="11.5" font-weight="bold" fill="#1e3a8a">ผลในปฏิบัติการ: ก่อนแก้ 0.179 → หลังแก้ 0.061</text>
+  <path d="M553.8,276 l-6,-9 h12 z" fill="#dc2626"/>
+  <text x="563.8" y="270" font-size="10.5" font-weight="bold" fill="#dc2626">ก่อน 0.179</text>
+  <path d="M408.0,276 l-6,-9 h12 z" fill="#16a34a"/>
+  <text x="418.0" y="270" font-size="10.5" font-weight="bold" fill="#16a34a">หลัง 0.061</text>
+  <text x="430" y="368" text-anchor="middle" font-size="11.5" fill="#64748b">เกณฑ์ตัดสินที่เปอร์เซ็นไทล์ที่ 75 ของผู้ใช้จริง: ผู้ใช้อย่างน้อย 3 ใน 4 คนต้องได้ค่าอยู่ในช่วง "ดี"</text>
+</svg>

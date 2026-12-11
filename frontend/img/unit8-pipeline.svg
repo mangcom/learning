@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="472" viewBox="0 0 860 472" font-family="Tahoma, 'Leelawadee UI', 'Noto Sans Thai', Sarabun, sans-serif">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker>
+    <marker id="g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#16a34a"/></marker>
+    <marker id="r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#dc2626"/></marker>
+    <marker id="b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#2563eb"/></marker>
+    <marker id="o" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#ea580c"/></marker>
+  </defs>
+  <rect width="860" height="472" rx="12" fill="#ffffff"/>
+  <text x="430" y="32" text-anchor="middle" font-size="18" font-weight="bold" fill="#0f172a">Quality Pipeline: ด่านตรวจก่อนนำโค้ดขึ้นระบบจริง (Shift Left)</text>
+  <rect x="20" y="60" width="150" height="150" rx="10" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.5"/>
+  <circle cx="44" cy="84" r="13" fill="#94a3b8"/>
+  <text x="44" y="89" text-anchor="middle" font-size="13" font-weight="bold" fill="#fff">1</text>
+  <text x="102" y="90" text-anchor="middle" font-size="13.5" font-weight="bold" fill="#334155">tsc + lint</text>
+  <text x="95" y="126" text-anchor="middle" font-size="11.5" fill="#334155">ตรวจ Type และ</text>
+  <text x="95" y="145" text-anchor="middle" font-size="11.5" fill="#334155">รูปแบบโค้ด</text>
+  <text x="95" y="194" text-anchor="middle" font-size="11" font-weight="bold" fill="#334155">ทุกครั้งที่บันทึก</text>
+  <line x1="170" y1="135" x2="184" y2="135" stroke="#475569" stroke-width="2" marker-end="url(#a)"/>
+  <rect x="186" y="60" width="150" height="150" rx="10" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.5"/>
+  <circle cx="210" cy="84" r="13" fill="#16a34a"/>
+  <text x="210" y="89" text-anchor="middle" font-size="13" font-weight="bold" fill="#fff">2</text>
+  <text x="268" y="90" text-anchor="middle" font-size="13.5" font-weight="bold" fill="#14532d">Vitest</text>
+  <text x="261" y="126" text-anchor="middle" font-size="11.5" fill="#334155">Unit/Integration</text>
+  <text x="261" y="145" text-anchor="middle" font-size="11.5" fill="#334155">+ Coverage</text>
+  <text x="261" y="194" text-anchor="middle" font-size="11" font-weight="bold" fill="#14532d">ก่อน commit</text>
+  <line x1="336" y1="135" x2="350" y2="135" stroke="#475569" stroke-width="2" marker-end="url(#a)"/>
+  <rect x="352" y="60" width="150" height="150" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+  <circle cx="376" cy="84" r="13" fill="#2563eb"/>
+  <text x="376" y="89" text-anchor="middle" font-size="13" font-weight="bold" fill="#fff">3</text>
+  <text x="434" y="90" text-anchor="middle" font-size="13.5" font-weight="bold" fill="#1e3a8a">SonarQube</text>
+  <text x="427" y="126" text-anchor="middle" font-size="11.5" fill="#334155">Quality Gate</text>
+  <text x="427" y="145" text-anchor="middle" font-size="11.5" fill="#334155">ของโค้ดใหม่</text>
+  <text x="427" y="194" text-anchor="middle" font-size="11" font-weight="bold" fill="#1e3a8a">หลัง push</text>
+  <line x1="502" y1="135" x2="516" y2="135" stroke="#475569" stroke-width="2" marker-end="url(#a)"/>
+  <rect x="518" y="60" width="150" height="150" rx="10" fill="#faf5ff" stroke="#9333ea" stroke-width="1.5"/>
+  <circle cx="542" cy="84" r="13" fill="#9333ea"/>
+  <text x="542" y="89" text-anchor="middle" font-size="13" font-weight="bold" fill="#fff">4</text>
+  <text x="600" y="90" text-anchor="middle" font-size="13.5" font-weight="bold" fill="#581c87">Build + Trivy</text>
+  <text x="593" y="126" text-anchor="middle" font-size="11.5" fill="#334155">CVE ใน</text>
+  <text x="593" y="145" text-anchor="middle" font-size="11.5" fill="#334155">lockfile + Image</text>
+  <text x="593" y="194" text-anchor="middle" font-size="11" font-weight="bold" fill="#581c87">ก่อน deploy</text>
+  <line x1="668" y1="135" x2="682" y2="135" stroke="#475569" stroke-width="2" marker-end="url(#a)"/>
+  <rect x="684" y="60" width="150" height="150" rx="10" fill="#fff7ed" stroke="#ea580c" stroke-width="1.5"/>
+  <circle cx="708" cy="84" r="13" fill="#ea580c"/>
+  <text x="708" y="89" text-anchor="middle" font-size="13" font-weight="bold" fill="#fff">5</text>
+  <text x="766" y="90" text-anchor="middle" font-size="13.5" font-weight="bold" fill="#9a3412">OWASP ZAP</text>
+  <text x="759" y="126" text-anchor="middle" font-size="11.5" fill="#334155">Baseline Scan</text>
+  <text x="759" y="145" text-anchor="middle" font-size="11.5" fill="#334155">เว็บที่รันจริง</text>
+  <text x="759" y="194" text-anchor="middle" font-size="11" font-weight="bold" fill="#9a3412">บน staging</text>
+  <text x="430" y="246" text-anchor="middle" font-size="13" font-weight="bold" fill="#0f172a">แต่ละด่านคืน Exit Code: 0 = ผ่านไปด่านถัดไป, ไม่ใช่ 0 = หยุด Pipeline ทันที</text>
+  <rect x="20" y="262" width="820" height="90" rx="10" fill="#fff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="36" y="290" font-size="11.2" font-family="Consolas, 'Courier New', monospace" fill="#0f172a">npx vitest run</text>
+  <text x="426" y="290" text-anchor="end" font-size="11.5" font-weight="bold" fill="#dc2626">เทสต์ล้ม → 1</text>
+  <text x="446" y="290" font-size="11.2" font-family="Consolas, 'Courier New', monospace" fill="#0f172a">sonar-scanner -Dsonar.qualitygate.wait=true</text>
+  <text x="836" y="290" text-anchor="end" font-size="11.5" font-weight="bold" fill="#dc2626">Gate ไม่ผ่าน → 3</text>
+  <text x="36" y="326" font-size="11.2" font-family="Consolas, 'Courier New', monospace" fill="#0f172a">trivy fs --exit-code 1 --severity HIGH</text>
+  <text x="426" y="326" text-anchor="end" font-size="11.5" font-weight="bold" fill="#dc2626">พบ HIGH → 1</text>
+  <text x="446" y="326" font-size="11.2" font-family="Consolas, 'Courier New', monospace" fill="#0f172a">zap-baseline.py -c rules.tsv</text>
+  <text x="836" y="326" text-anchor="end" font-size="11.5" font-weight="bold" fill="#dc2626">FAIL → 1, WARN → 2</text>
+  <rect x="20" y="366" width="820" height="92" rx="10" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.5"/>
+  <text x="36" y="392" font-size="13" font-weight="bold" fill="#14532d">ยิ่งพบปัญหาเร็ว ยิ่งแก้ถูก (Shift Left)</text>
+  <text x="36" y="414" font-size="11.5" fill="#334155">Type Error ที่ tsc เจอแก้ได้ในไม่กี่วินาที แต่ช่องโหว่ที่ผู้ใช้จริงเจอหลังขึ้นระบบอาจต้องแจ้งผู้ใช้ทุกคน</text>
+  <text x="36" y="434" font-size="11.5" fill="#334155">หน่วยนี้รันแต่ละด่านด้วยมือผ่าน Docker เมื่อคล่องแล้วนำคำสั่งเดียวกันไปใส่ใน CI (เช่น GitHub Actions) ให้รันอัตโนมัติทุก push</text>
+</svg>
