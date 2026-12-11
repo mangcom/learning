@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="470" viewBox="0 0 860 470" font-family="Tahoma, 'Leelawadee UI', 'Noto Sans Thai', Sarabun, sans-serif">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker>
+    <marker id="g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#16a34a"/></marker>
+    <marker id="r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#dc2626"/></marker>
+    <marker id="b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#2563eb"/></marker>
+    <marker id="o" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#ea580c"/></marker>
+  </defs>
+  <rect width="860" height="470" rx="12" fill="#ffffff"/>
+  <text x="430" y="32" text-anchor="middle" font-size="18" font-weight="bold" fill="#0f172a">Props ไหลลง Event ไหลขึ้น และ Context แก้ปัญหา Prop Drilling</text>
+  <rect x="20" y="52" width="400" height="400" rx="12" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5"/>
+  <text x="220" y="76" text-anchor="middle" font-size="13" font-weight="bold" fill="#0f172a">Data Down, Events Up</text>
+  <rect x="50" y="92" width="340" height="70" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="220" y="114" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#1e3a8a">StudentBoard (แม่)</text>
+  <text x="220" y="134" text-anchor="middle" font-size="10.5" font-family="Consolas, 'Courier New', monospace" fill="#1e3a8a">const [students, setStudents] = useState(...)</text>
+  <text x="220" y="151" text-anchor="middle" font-size="10.5" font-family="Consolas, 'Courier New', monospace" fill="#1e3a8a">function remove(id) { setStudents(...) }</text>
+  <rect x="50" y="262" width="340" height="70" rx="8" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.5"/>
+  <text x="220" y="284" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#14532d">StudentRow (ลูก)</text>
+  <text x="220" y="304" text-anchor="middle" font-size="10.5" font-family="Consolas, 'Courier New', monospace" fill="#14532d">props.student.name  (อ่านอย่างเดียว)</text>
+  <text x="220" y="321" text-anchor="middle" font-size="10.5" font-family="Consolas, 'Courier New', monospace" fill="#14532d">onClick={() =&gt; onDelete(id)}</text>
+  <line x1="160" y1="164" x2="160" y2="258" stroke="#2563eb" stroke-width="2.5" marker-end="url(#b)"/>
+  <text x="150" y="200" text-anchor="end" font-size="11.5" font-weight="bold" fill="#1d4ed8">① Props</text>
+  <text x="150" y="216" text-anchor="end" font-size="10.5" font-family="Consolas, 'Courier New', monospace" fill="#1d4ed8">student, onDelete</text>
+  <line x1="280" y1="260" x2="280" y2="166" stroke="#ea580c" stroke-width="2.5" marker-end="url(#o)"/>
+  <text x="290" y="200" font-size="11.5" font-weight="bold" fill="#c2410c">② เรียก Callback</text>
+  <text x="290" y="216" font-size="10.5" font-family="Consolas, 'Courier New', monospace" fill="#c2410c">onDelete(3)</text>
+  <rect x="40" y="350" width="360" height="86" rx="8" fill="#fff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="56" y="374" font-size="11.5" fill="#334155">③ แม่เรียก setStudents → React Render แม่ใหม่</text>
+  <text x="56" y="396" font-size="11.5" fill="#334155">④ ลูกได้ Props ชุดใหม่ หน้าจออัปเดตเอง</text>
+  <text x="56" y="418" font-size="11.5" font-weight="bold" fill="#b91c1c">ลูกห้ามแก้ Props เอง: State อยู่ที่ไหน ที่นั่นเป็นคนแก้</text>
+  <rect x="440" y="52" width="400" height="400" rx="12" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5"/>
+  <text x="640" y="76" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#0f172a">ส่งค่าข้ามหลายชั้น: Props ทุกชั้น เทียบกับ Context</text>
+  <text x="540" y="102" text-anchor="middle" font-size="12" font-weight="bold" fill="#b91c1c">Prop Drilling</text>
+  <text x="740" y="102" text-anchor="middle" font-size="12" font-weight="bold" fill="#15803d">Context</text>
+  <rect x="470" y="116" width="140" height="40" rx="8" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.8"/>
+  <text x="540.0" y="135" text-anchor="middle" font-size="12.5" font-weight="bold" font-family="Consolas, 'Courier New', monospace" fill="#334155">Board</text>
+  <text x="540.0" y="151" text-anchor="middle" font-size="10.5" fill="#334155">passScore</text>
+  <line x1="540" y1="156" x2="540" y2="176" stroke="#dc2626" stroke-width="2" marker-end="url(#r)"/>
+  <rect x="470" y="178" width="140" height="40" rx="8" fill="#fef2f2" stroke="#fca5a5" stroke-width="1.8"/>
+  <text x="540.0" y="197" text-anchor="middle" font-size="12.5" font-weight="bold" font-family="Consolas, 'Courier New', monospace" fill="#991b1b">StudentList</text>
+  <text x="540.0" y="213" text-anchor="middle" font-size="10.5" fill="#991b1b">passScore</text>
+  <line x1="540" y1="218" x2="540" y2="238" stroke="#dc2626" stroke-width="2" marker-end="url(#r)"/>
+  <rect x="470" y="240" width="140" height="40" rx="8" fill="#fef2f2" stroke="#fca5a5" stroke-width="1.8"/>
+  <text x="540.0" y="259" text-anchor="middle" font-size="12.5" font-weight="bold" font-family="Consolas, 'Courier New', monospace" fill="#991b1b">StudentRow</text>
+  <text x="540.0" y="275" text-anchor="middle" font-size="10.5" fill="#991b1b">passScore</text>
+  <line x1="540" y1="280" x2="540" y2="300" stroke="#dc2626" stroke-width="2" marker-end="url(#r)"/>
+  <rect x="470" y="302" width="140" height="40" rx="8" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.8"/>
+  <text x="540.0" y="321" text-anchor="middle" font-size="12.5" font-weight="bold" font-family="Consolas, 'Courier New', monospace" fill="#334155">Badge</text>
+  <text x="540.0" y="337" text-anchor="middle" font-size="10.5" fill="#334155">ใช้ passScore</text>
+  <text x="540" y="380" text-anchor="middle" font-size="10.5" fill="#991b1b">StudentList, StudentRow ไม่ได้ใช้</text>
+  <text x="540" y="396" text-anchor="middle" font-size="10.5" fill="#991b1b">แต่ต้องรับและส่งต่อ</text>
+  <rect x="670" y="116" width="140" height="40" rx="8" fill="#faf5ff" stroke="#9333ea" stroke-width="1.8"/>
+  <text x="740.0" y="135" text-anchor="middle" font-size="12.5" font-weight="bold" font-family="Consolas, 'Courier New', monospace" fill="#581c87">Provider</text>
+  <text x="740.0" y="151" text-anchor="middle" font-size="10.5" fill="#581c87">value={passScore}</text>
+  <rect x="670" y="178" width="140" height="40" rx="8" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.8"/>
+  <text x="740.0" y="197" text-anchor="middle" font-size="12.5" font-weight="bold" font-family="Consolas, 'Courier New', monospace" fill="#334155">StudentList</text>
+  <text x="740.0" y="213" text-anchor="middle" font-size="10.5" fill="#334155">ไม่ต้องรู้เรื่องนี้</text>
+  <rect x="670" y="240" width="140" height="40" rx="8" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.8"/>
+  <text x="740.0" y="259" text-anchor="middle" font-size="12.5" font-weight="bold" font-family="Consolas, 'Courier New', monospace" fill="#334155">StudentRow</text>
+  <text x="740.0" y="275" text-anchor="middle" font-size="10.5" fill="#334155">ไม่ต้องรู้เรื่องนี้</text>
+  <rect x="670" y="302" width="140" height="40" rx="8" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.8"/>
+  <text x="740.0" y="321" text-anchor="middle" font-size="12.5" font-weight="bold" font-family="Consolas, 'Courier New', monospace" fill="#14532d">Badge</text>
+  <text x="740.0" y="337" text-anchor="middle" font-size="10.5" fill="#14532d">usePassScore()</text>
+  <path d="M812,136 C850,170 850,290 812,320" stroke="#16a34a" stroke-width="2" fill="none" stroke-dasharray="5 4" marker-end="url(#g)"/>
+  <text x="740" y="380" text-anchor="middle" font-size="10.5" fill="#15803d">คอมโพเนนต์ที่ต้องใช้ ดึงค่าเอง</text>
+  <text x="740" y="396" text-anchor="middle" font-size="10.5" fill="#15803d">ใช้กับค่าที่หลายส่วนต้องใช้ เช่น ธีม ผู้ใช้</text>
+  <rect x="460" y="408" width="360" height="34" rx="6" fill="#fefce8" stroke="#ca8a04" stroke-width="1.5"/>
+  <text x="640" y="430" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#713f12">เริ่มจาก Props ก่อนเสมอ ใช้ Context เมื่อส่งเกิน 2-3 ชั้น</text>
+</svg>
