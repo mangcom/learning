@@ -226,7 +226,7 @@ $active_nav = "database"; // เปิดสถานะเมนูที่ว
                     </table></div>
                 </details>
                 <div id="sql-db-panel">
-                    <strong>▶ วิธีใช้: กด Run SQL ได้ทันทีในหน้าเว็บ (เหมือน W3Schools "Try it Yourself")</strong>
+                    <strong>▶ วิธีใช้: กด Run SQL ได้ทันทีในหน้าเว็บ (Try it Yourself)</strong>
                     <ul style="margin: 8px 0 8px 20px; line-height: 1.8;">
                         <li>กล่องโค้ดที่มีปุ่ม <strong style="color:#16a34a;">▶ Run SQL</strong> รันด้วย <strong>PostgreSQL 18 ตัวจริง</strong> ที่ทำงานในเบราว์เซอร์ (PGlite) ไม่ต้องติดตั้งอะไร การกดครั้งแรกจะดาวน์โหลดประมาณ 5 MB</li>
                         <li><strong>คลิกแก้ไขโค้ดในกล่องได้</strong> รันหลายคำสั่งได้โดยคั่นด้วย <code class="inline-code">;</code> ถ้าคำสั่งใดผิดจะหยุดที่คำสั่งนั้นและแจ้ง Error พร้อมรหัส SQLSTATE</li>
