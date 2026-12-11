@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="440" viewBox="0 0 860 440" font-family="Tahoma, 'Leelawadee UI', 'Noto Sans Thai', Sarabun, sans-serif">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker>
+    <marker id="g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#16a34a"/></marker>
+    <marker id="r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#dc2626"/></marker>
+    <marker id="b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#2563eb"/></marker>
+    <marker id="o" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#ea580c"/></marker>
+  </defs>
+  <rect width="860" height="440" rx="12" fill="#ffffff"/>
+  <text x="430" y="32" text-anchor="middle" font-size="18" font-weight="bold" fill="#0f172a">ระบบทั้งหมดใน compose.prod.yaml</text>
+  <rect x="24" y="56" width="120" height="70" rx="10" fill="#fff" stroke="#94a3b8" stroke-width="1.5"/>
+  <text x="84" y="86" text-anchor="middle" font-size="13" font-weight="bold" fill="#0f172a">เบราว์เซอร์</text>
+  <text x="84" y="106" text-anchor="middle" font-size="11" fill="#64748b">ผู้ใช้</text>
+  <rect x="176" y="46" width="660" height="300" rx="12" fill="#f8fafc" stroke="#2563eb" stroke-width="1.5" stroke-dasharray="8 5"/>
+  <text x="506" y="70" text-anchor="middle" font-size="12" font-weight="bold" fill="#1e3a8a">เครือข่ายของ Compose (score-system_default): เรียกกันด้วยชื่อบริการ</text>
+  <rect x="196" y="86" width="184" height="150" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="288" y="112" text-anchor="middle" font-size="16" font-weight="bold" fill="#1e3a8a">web</text>
+  <text x="288" y="132" text-anchor="middle" font-size="11" font-family="Consolas, 'Courier New', monospace" fill="#1e3a8a">first-nextjs-app:1.0.0</text>
+  <text x="288" y="160" text-anchor="middle" font-size="11" fill="#334155">Next.js standalone</text>
+  <text x="288" y="182" text-anchor="middle" font-size="11" fill="#334155">API_URL_SERVER=http://api:4000</text>
+  <text x="288" y="204" text-anchor="middle" font-size="11" fill="#334155">ports 3000:3000</text>
+  <rect x="416" y="86" width="184" height="150" rx="10" fill="#fff7ed" stroke="#ea580c" stroke-width="1.5"/>
+  <text x="508" y="112" text-anchor="middle" font-size="16" font-weight="bold" fill="#9a3412">api</text>
+  <text x="508" y="132" text-anchor="middle" font-size="11" font-family="Consolas, 'Courier New', monospace" fill="#9a3412">score-api:1.0.0</text>
+  <text x="508" y="160" text-anchor="middle" font-size="11" fill="#334155">Express + JWT</text>
+  <text x="508" y="182" text-anchor="middle" font-size="11" fill="#334155">DB_HOST=db</text>
+  <text x="508" y="204" text-anchor="middle" font-size="11" fill="#334155">ports 127.0.0.1:4000:4000</text>
+  <rect x="636" y="86" width="184" height="150" rx="10" fill="#faf5ff" stroke="#9333ea" stroke-width="1.5"/>
+  <text x="728" y="112" text-anchor="middle" font-size="16" font-weight="bold" fill="#581c87">db</text>
+  <text x="728" y="132" text-anchor="middle" font-size="11" font-family="Consolas, 'Courier New', monospace" fill="#581c87">postgres:18</text>
+  <text x="728" y="160" text-anchor="middle" font-size="11" fill="#334155">volume db_data</text>
+  <text x="728" y="182" text-anchor="middle" font-size="11" fill="#334155">init.sql (ข้อมูลเริ่มต้น)</text>
+  <text x="728" y="204" text-anchor="middle" font-size="11" fill="#334155">ไม่มี ports (ภายในเท่านั้น)</text>
+  <line x1="146" y1="92" x2="194" y2="120" stroke="#2563eb" stroke-width="2" marker-end="url(#b)"/>
+  <text x="170" y="150" text-anchor="middle" font-size="11" font-weight="bold" fill="#1e3a8a">:3000</text>
+  <line x1="382" y1="160" x2="414" y2="160" stroke="#475569" stroke-width="2" marker-end="url(#a)"/>
+  <line x1="602" y1="160" x2="634" y2="160" stroke="#475569" stroke-width="2" marker-end="url(#a)"/>
+  <rect x="208" y="250" width="160" height="30" rx="6" fill="#fff" stroke="#16a34a" stroke-width="1"/>
+  <rect x="428" y="250" width="160" height="30" rx="6" fill="#fff" stroke="#16a34a" stroke-width="1"/>
+  <rect x="648" y="250" width="160" height="30" rx="6" fill="#fff" stroke="#16a34a" stroke-width="1"/>
+  <text x="288" y="270" text-anchor="middle" font-size="11" font-weight="bold" fill="#14532d">healthy: /api/hello</text>
+  <text x="508" y="270" text-anchor="middle" font-size="11" font-weight="bold" fill="#14532d">healthy: /api/health</text>
+  <text x="728" y="270" text-anchor="middle" font-size="11" font-weight="bold" fill="#14532d">healthy: pg_isready</text>
+  <text x="506" y="312" text-anchor="middle" font-size="11.5" fill="#334155">depends_on: condition: service_healthy → db พร้อมก่อน api, api พร้อมก่อน web</text>
+  <text x="506" y="332" text-anchor="middle" font-size="11.5" fill="#334155">restart: unless-stopped → คอนเทนเนอร์หยุดเพราะ Error จะถูกเปิดใหม่ให้อัตโนมัติ</text>
+  <rect x="24" y="360" width="812" height="66" rx="10" fill="#fefce8" stroke="#ca8a04" stroke-width="1.5"/>
+  <text x="430" y="386" text-anchor="middle" font-size="12" font-weight="bold" fill="#713f12">ลำดับการเปิด: build ของ web ต้องเรียก API → เปิด db และ api ก่อน (--wait) แล้วจึง build และเปิด web</text>
+  <text x="430" y="408" text-anchor="middle" font-size="11" fill="#334155">สั่ง up --build ทีเดียวไม่ได้ เพราะ Compose จะ build ทุก Image ก่อนเปิดบริการใด ๆ (ผลจริง: Failed to collect page data)</text>
+</svg>

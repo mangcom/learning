@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="470" viewBox="0 0 860 470" font-family="Tahoma, 'Leelawadee UI', 'Noto Sans Thai', Sarabun, sans-serif">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker>
+    <marker id="g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#16a34a"/></marker>
+    <marker id="r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#dc2626"/></marker>
+    <marker id="b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#2563eb"/></marker>
+    <marker id="o" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#ea580c"/></marker>
+  </defs>
+  <rect width="860" height="470" rx="12" fill="#ffffff"/>
+  <text x="430" y="32" text-anchor="middle" font-size="18" font-weight="bold" fill="#0f172a">Docker Multi-stage Build: 3 ขั้น แต่ส่งมอบแค่ขั้นสุดท้าย</text>
+  <rect x="24" y="58" width="256" height="196" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5" stroke-dasharray="6 4"/>
+  <text x="152" y="86" text-anchor="middle" font-size="14" font-weight="bold" fill="#1e3a8a">ขั้นที่ 1: deps</text>
+  <text x="152" y="116" text-anchor="middle" font-size="11.5" font-family="Consolas, 'Courier New', monospace" fill="#334155">FROM node:22-alpine</text>
+  <text x="152" y="142" text-anchor="middle" font-size="11.5" font-family="Consolas, 'Courier New', monospace" fill="#334155">COPY package*.json</text>
+  <text x="152" y="168" text-anchor="middle" font-size="11.5" font-family="Consolas, 'Courier New', monospace" fill="#334155">RUN npm ci</text>
+  <text x="152" y="220" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#334155">node_modules ครบทุกตัว</text>
+  <line x1="282" y1="156" x2="300" y2="156" stroke="#475569" stroke-width="2" marker-end="url(#a)"/>
+  <rect x="302" y="58" width="256" height="196" rx="10" fill="#faf5ff" stroke="#9333ea" stroke-width="1.5" stroke-dasharray="6 4"/>
+  <text x="430" y="86" text-anchor="middle" font-size="14" font-weight="bold" fill="#581c87">ขั้นที่ 2: builder</text>
+  <text x="430" y="116" text-anchor="middle" font-size="11.5" font-family="Consolas, 'Courier New', monospace" fill="#334155">COPY --from=deps node_modules</text>
+  <text x="430" y="142" text-anchor="middle" font-size="11.5" font-family="Consolas, 'Courier New', monospace" fill="#334155">COPY . .  (ตาม .dockerignore)</text>
+  <text x="430" y="168" text-anchor="middle" font-size="11.5" font-family="Consolas, 'Courier New', monospace" fill="#334155">RUN npm run build</text>
+  <text x="430" y="220" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#334155">.next/standalone + static</text>
+  <line x1="560" y1="156" x2="578" y2="156" stroke="#475569" stroke-width="2" marker-end="url(#a)"/>
+  <rect x="580" y="58" width="256" height="196" rx="10" fill="#f0fdf4" stroke="#16a34a" stroke-width="2"/>
+  <text x="708" y="86" text-anchor="middle" font-size="14" font-weight="bold" fill="#14532d">ขั้นที่ 3: runner</text>
+  <text x="708" y="116" text-anchor="middle" font-size="11.5" fill="#334155">COPY --from=builder เฉพาะ</text>
+  <text x="708" y="142" text-anchor="middle" font-size="11.5" fill="#334155">standalone, static, public</text>
+  <text x="708" y="168" text-anchor="middle" font-size="11.5" fill="#334155">ลบ npm, USER node</text>
+  <text x="708" y="194" text-anchor="middle" font-size="11.5" fill="#334155">HEALTHCHECK</text>
+  <text x="708" y="220" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#334155">CMD node server.js</text>
+  <text x="152" y="276" text-anchor="middle" font-size="11.5" fill="#64748b">ทิ้งหลัง build เสร็จ</text>
+  <text x="430" y="276" text-anchor="middle" font-size="11.5" fill="#64748b">ทิ้งหลัง build เสร็จ</text>
+  <text x="708" y="276" text-anchor="middle" font-size="12" font-weight="bold" fill="#14532d">= Image ที่ส่งมอบ</text>
+  <rect x="24" y="296" width="812" height="158" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="430" y="322" text-anchor="middle" font-size="13" font-weight="bold" fill="#0f172a">ขนาดจริงจากปฏิบัติการ (docker image ls)</text>
+  <text x="220" y="366" text-anchor="end" font-size="12.5" font-weight="bold" fill="#334155">แบบขั้นเดียว (naive)</text>
+  <rect x="232" y="348" width="520.0" height="28" rx="6" fill="#fef2f2" stroke="#dc2626" stroke-width="1.5"/>
+  <text x="760.0" y="368" font-size="13" font-weight="bold" fill="#991b1b">1.8 GB</text>
+  <text x="220" y="418" text-anchor="end" font-size="12.5" font-weight="bold" fill="#334155">Multi-stage + standalone</text>
+  <rect x="232" y="400" width="97.35555555555557" height="28" rx="6" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.5"/>
+  <text x="337.35555555555555" y="420" font-size="13" font-weight="bold" fill="#14532d">337 MB</text>
+  <text x="430" y="444" text-anchor="middle" font-size="11" fill="#64748b">แบบขั้นเดียวพกทั้ง node_modules (devDependencies), ซอร์สโค้ด และแคชของ build ไปด้วย</text>
+</svg>

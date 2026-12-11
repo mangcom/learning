@@ -147,7 +147,7 @@ $active_nav = "frontend"; // เปิดสถานะเมนูที่ว
                             <span class="unit-badge" style="background:#f1f5f9; padding:3px 10px; border-radius:15px; font-size:0.8rem; font-weight:700;">หน่วยที่ 9</span>
                             <span style="font-size:0.8rem; color:#64748b; margin-left:10px; font-weight:600;">สัปดาห์ที่ 14-15 (10 ชม.)</span>
                             <h4 style="margin:8px 0 5px 0; color:#0f172a;">การจัดทำเอกสารคู่มือ การส่งมอบงาน และการประยุกต์ใช้ในงานอาชีพ</h4>
-                            <p style="font-size:0.85rem; color:#475569; margin:0;">เขียน Specification/README, Build โปรเจกต์ไปใช้งานจริง (next build), การนำเสนอโครงงานฟูลสแตกฉบับสมบูรณ์</p>
+                            <p style="font-size:0.85rem; color:#475569; margin:0;">README คู่มือผู้ใช้และ CHANGELOG ด้วย Markdown, ค่าตั้งค่าและความลับ, Production Build แบบ standalone, Docker Multi-stage และ Compose พร้อม Health Check, CI ด้วย GitHub Actions, Semantic Versioning และการส่งมอบและนำเสนอโครงงานฟูลสแตก</p>
                         </div>
                         <a href="unit9.php" class="btn-enter-unit" style="width:auto; white-space:nowrap; margin-left:20px;">ดูเนื้อหา ➔</a>
                     </div>

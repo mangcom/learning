@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="420" viewBox="0 0 860 420" font-family="Tahoma, 'Leelawadee UI', 'Noto Sans Thai', Sarabun, sans-serif">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker>
+    <marker id="g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#16a34a"/></marker>
+    <marker id="r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#dc2626"/></marker>
+    <marker id="b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#2563eb"/></marker>
+    <marker id="o" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#ea580c"/></marker>
+  </defs>
+  <rect width="860" height="420" rx="12" fill="#ffffff"/>
+  <text x="430" y="32" text-anchor="middle" font-size="18" font-weight="bold" fill="#0f172a">Semantic Versioning และ Conventional Commits</text>
+  <rect x="60" y="56" width="220" height="170" rx="10" fill="#fef2f2" stroke="#dc2626" stroke-width="1.5"/>
+  <text x="170" y="104" text-anchor="middle" font-size="42" font-weight="bold" font-family="Consolas, 'Courier New', monospace" fill="#991b1b">1</text>
+  <text x="170" y="134" text-anchor="middle" font-size="15" font-weight="bold" fill="#991b1b">MAJOR</text>
+  <text x="170" y="160" text-anchor="middle" font-size="11" fill="#334155">เปลี่ยนแบบที่ทำให้ของเดิมใช้ไม่ได้</text>
+  <rect x="90" y="178" width="160" height="32" rx="6" fill="#fff" stroke="#dc2626" stroke-width="1"/>
+  <text x="170" y="199" text-anchor="middle" font-size="12" font-weight="bold" font-family="Consolas, 'Courier New', monospace" fill="#991b1b">feat!: / BREAKING CHANGE</text>
+  <text x="300" y="108" text-anchor="middle" font-size="42" font-weight="bold" font-family="Consolas, 'Courier New', monospace" fill="#0f172a">.</text>
+  <rect x="320" y="56" width="220" height="170" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="430" y="104" text-anchor="middle" font-size="42" font-weight="bold" font-family="Consolas, 'Courier New', monospace" fill="#1e3a8a">0</text>
+  <text x="430" y="134" text-anchor="middle" font-size="15" font-weight="bold" fill="#1e3a8a">MINOR</text>
+  <text x="430" y="160" text-anchor="middle" font-size="11" fill="#334155">เพิ่มความสามารถ ของเดิมยังใช้ได้</text>
+  <rect x="350" y="178" width="160" height="32" rx="6" fill="#fff" stroke="#2563eb" stroke-width="1"/>
+  <text x="430" y="199" text-anchor="middle" font-size="12" font-weight="bold" font-family="Consolas, 'Courier New', monospace" fill="#1e3a8a">feat:</text>
+  <text x="560" y="108" text-anchor="middle" font-size="42" font-weight="bold" font-family="Consolas, 'Courier New', monospace" fill="#0f172a">.</text>
+  <rect x="580" y="56" width="220" height="170" rx="10" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.5"/>
+  <text x="690" y="104" text-anchor="middle" font-size="42" font-weight="bold" font-family="Consolas, 'Courier New', monospace" fill="#14532d">0</text>
+  <text x="690" y="134" text-anchor="middle" font-size="15" font-weight="bold" fill="#14532d">PATCH</text>
+  <text x="690" y="160" text-anchor="middle" font-size="11" fill="#334155">แก้บั๊ก ไม่เพิ่มความสามารถ</text>
+  <rect x="610" y="178" width="160" height="32" rx="6" fill="#fff" stroke="#16a34a" stroke-width="1"/>
+  <text x="690" y="199" text-anchor="middle" font-size="12" font-weight="bold" font-family="Consolas, 'Courier New', monospace" fill="#14532d">fix:</text>
+  <text x="430" y="252" text-anchor="middle" font-size="12" fill="#475569">chore:, docs:, test:, ci:, build:, refactor: ไม่เปลี่ยนเลขเวอร์ชันของผู้ใช้</text>
+  <rect x="24" y="270" width="812" height="134" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="430" y="294" text-anchor="middle" font-size="13" font-weight="bold" fill="#0f172a">เส้นเวลาของโปรเจกต์ (git tag ในปฏิบัติการ: 0.7.0 และ 0.8.0 ติดย้อนหลัง)</text>
+  <line x1="70" y1="340" x2="800" y2="340" stroke="#475569" stroke-width="2" marker-end="url(#a)"/>
+  <circle cx="170" cy="340" r="8" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+  <text x="170" y="322" text-anchor="middle" font-size="12" font-weight="bold" font-family="Consolas, 'Courier New', monospace" fill="#1e3a8a">v0.7.0</text>
+  <text x="170" y="368" text-anchor="middle" font-size="11.5" fill="#334155">หน่วยที่ 7: Full-stack</text>
+  <circle cx="430" cy="340" r="8" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+  <text x="430" y="322" text-anchor="middle" font-size="12" font-weight="bold" font-family="Consolas, 'Courier New', monospace" fill="#1e3a8a">v0.8.0</text>
+  <text x="430" y="368" text-anchor="middle" font-size="11.5" fill="#334155">หน่วยที่ 8: Tests + Security</text>
+  <circle cx="690" cy="340" r="11" fill="#f0fdf4" stroke="#16a34a" stroke-width="2"/>
+  <text x="690" y="322" text-anchor="middle" font-size="13" font-weight="bold" font-family="Consolas, 'Courier New', monospace" fill="#14532d">v1.0.0</text>
+  <text x="690" y="368" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#334155">หน่วยที่ 9: ส่งมอบใช้งานจริง</text>
+  <text x="430" y="392" text-anchor="middle" font-size="11" fill="#64748b">ก่อน 1.0.0 = ยังพัฒนาอยู่ อะไรเปลี่ยนได้ทุกเมื่อ, 1.0.0 = สัญญากับผู้ใช้ว่าส่วนที่ประกาศไว้จะไม่เปลี่ยนแบบทำให้ของเดิมพัง</text>
+</svg>

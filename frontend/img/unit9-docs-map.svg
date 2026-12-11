@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="470" viewBox="0 0 860 470" font-family="Tahoma, 'Leelawadee UI', 'Noto Sans Thai', Sarabun, sans-serif">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker>
+    <marker id="g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#16a34a"/></marker>
+    <marker id="r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#dc2626"/></marker>
+    <marker id="b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#2563eb"/></marker>
+    <marker id="o" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#ea580c"/></marker>
+  </defs>
+  <rect width="860" height="470" rx="12" fill="#ffffff"/>
+  <text x="430" y="32" text-anchor="middle" font-size="18" font-weight="bold" fill="#0f172a">เอกสารของซอฟต์แวร์: เขียนให้ใคร อ่านเพื่ออะไร</text>
+  <rect x="24" y="58" width="194" height="270" rx="10" fill="#faf5ff" stroke="#9333ea" stroke-width="1.5"/>
+  <text x="121" y="86" text-anchor="middle" font-size="15" font-weight="bold" fill="#581c87">ลูกค้า / ผู้ว่าจ้าง</text>
+  <text x="121" y="108" text-anchor="middle" font-size="11.5" fill="#581c87">ตกลงว่าจะสร้างอะไร</text>
+  <rect x="36" y="124" width="170" height="38" rx="6" fill="#fff" stroke="#9333ea" stroke-width="1"/>
+  <text x="121" y="148" text-anchor="middle" font-size="11.5" fill="#334155">ข้อกำหนดความต้องการ</text>
+  <rect x="36" y="172" width="170" height="38" rx="6" fill="#fff" stroke="#9333ea" stroke-width="1"/>
+  <text x="121" y="196" text-anchor="middle" font-size="11.5" fill="#334155">(Specification / SRS)</text>
+  <rect x="36" y="220" width="170" height="38" rx="6" fill="#fff" stroke="#9333ea" stroke-width="1"/>
+  <text x="121" y="244" text-anchor="middle" font-size="11.5" fill="#334155">เอกสารส่งมอบงาน</text>
+  <rect x="36" y="268" width="170" height="38" rx="6" fill="#fff" stroke="#9333ea" stroke-width="1"/>
+  <text x="121" y="292" text-anchor="middle" font-size="11.5" fill="#334155">ผลการทดสอบรับงาน (UAT)</text>
+  <rect x="230" y="58" width="194" height="270" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="327" y="86" text-anchor="middle" font-size="15" font-weight="bold" fill="#1e3a8a">นักพัฒนา</text>
+  <text x="327" y="108" text-anchor="middle" font-size="11.5" fill="#1e3a8a">รับช่วงต่อและแก้ไขได้</text>
+  <rect x="242" y="124" width="170" height="38" rx="6" fill="#fff" stroke="#2563eb" stroke-width="1"/>
+  <text x="327" y="148" text-anchor="middle" font-size="11.5" fill="#334155">README.md</text>
+  <rect x="242" y="172" width="170" height="38" rx="6" fill="#fff" stroke="#2563eb" stroke-width="1"/>
+  <text x="327" y="196" text-anchor="middle" font-size="11.5" fill="#334155">CHANGELOG.md</text>
+  <rect x="242" y="220" width="170" height="38" rx="6" fill="#fff" stroke="#2563eb" stroke-width="1"/>
+  <text x="327" y="244" text-anchor="middle" font-size="11.5" fill="#334155">เอกสาร API</text>
+  <rect x="242" y="268" width="170" height="38" rx="6" fill="#fff" stroke="#2563eb" stroke-width="1"/>
+  <text x="327" y="292" text-anchor="middle" font-size="11.5" fill="#334155">คอมเมนต์ในโค้ด / ADR</text>
+  <rect x="436" y="58" width="194" height="270" rx="10" fill="#fff7ed" stroke="#ea580c" stroke-width="1.5"/>
+  <text x="533" y="86" text-anchor="middle" font-size="15" font-weight="bold" fill="#9a3412">ผู้ดูแลระบบ</text>
+  <text x="533" y="108" text-anchor="middle" font-size="11.5" fill="#9a3412">ติดตั้งและดูแลระบบ</text>
+  <rect x="448" y="124" width="170" height="38" rx="6" fill="#fff" stroke="#ea580c" stroke-width="1"/>
+  <text x="533" y="148" text-anchor="middle" font-size="11.5" fill="#334155">วิธีติดตั้ง (Deployment)</text>
+  <rect x="448" y="172" width="170" height="38" rx="6" fill="#fff" stroke="#ea580c" stroke-width="1"/>
+  <text x="533" y="196" text-anchor="middle" font-size="11.5" fill="#334155">.env.prod.example</text>
+  <rect x="448" y="220" width="170" height="38" rx="6" fill="#fff" stroke="#ea580c" stroke-width="1"/>
+  <text x="533" y="244" text-anchor="middle" font-size="11.5" fill="#334155">Health Check / Log</text>
+  <rect x="448" y="268" width="170" height="38" rx="6" fill="#fff" stroke="#ea580c" stroke-width="1"/>
+  <text x="533" y="292" text-anchor="middle" font-size="11.5" fill="#334155">วิธีสำรองและกู้คืนข้อมูล</text>
+  <rect x="642" y="58" width="194" height="270" rx="10" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.5"/>
+  <text x="739" y="86" text-anchor="middle" font-size="15" font-weight="bold" fill="#14532d">ผู้ใช้งาน</text>
+  <text x="739" y="108" text-anchor="middle" font-size="11.5" fill="#14532d">ใช้งานได้โดยไม่ต้องถาม</text>
+  <rect x="654" y="124" width="170" height="38" rx="6" fill="#fff" stroke="#16a34a" stroke-width="1"/>
+  <text x="739" y="148" text-anchor="middle" font-size="11.5" fill="#334155">คู่มือผู้ใช้ (User Guide)</text>
+  <rect x="654" y="172" width="170" height="38" rx="6" fill="#fff" stroke="#16a34a" stroke-width="1"/>
+  <text x="739" y="196" text-anchor="middle" font-size="11.5" fill="#334155">ภาพหน้าจอทีละขั้นตอน</text>
+  <rect x="654" y="220" width="170" height="38" rx="6" fill="#fff" stroke="#16a34a" stroke-width="1"/>
+  <text x="739" y="244" text-anchor="middle" font-size="11.5" fill="#334155">ปัญหาที่พบบ่อย</text>
+  <rect x="654" y="268" width="170" height="38" rx="6" fill="#fff" stroke="#16a34a" stroke-width="1"/>
+  <text x="739" y="292" text-anchor="middle" font-size="11.5" fill="#334155">ช่องทางติดต่อ</text>
+  <rect x="24" y="346" width="812" height="106" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="430" y="372" text-anchor="middle" font-size="13" font-weight="bold" fill="#0f172a">ในปฏิบัติการของหน่วยนี้ (โปรเจกต์ first-nextjs-app)</text>
+  <text x="130" y="402" text-anchor="middle" font-size="12.5" font-weight="bold" font-family="Consolas, 'Courier New', monospace" fill="#1e3a8a">README.md</text>
+  <text x="130" y="424" text-anchor="middle" font-size="11" fill="#475569">หน้าแรกของ Repository</text>
+  <text x="328" y="402" text-anchor="middle" font-size="12.5" font-weight="bold" font-family="Consolas, 'Courier New', monospace" fill="#1e3a8a">docs/USER-GUIDE.md</text>
+  <text x="328" y="424" text-anchor="middle" font-size="11" fill="#475569">คู่มือครูพร้อมภาพ 4 ภาพ</text>
+  <text x="526" y="402" text-anchor="middle" font-size="12.5" font-weight="bold" font-family="Consolas, 'Courier New', monospace" fill="#1e3a8a">CHANGELOG.md</text>
+  <text x="526" y="424" text-anchor="middle" font-size="11" fill="#475569">เปลี่ยนอะไรในแต่ละเวอร์ชัน</text>
+  <text x="724" y="402" text-anchor="middle" font-size="12.5" font-weight="bold" font-family="Consolas, 'Courier New', monospace" fill="#1e3a8a">.env.prod.example</text>
+  <text x="724" y="424" text-anchor="middle" font-size="11" fill="#475569">ค่าที่ต้องตั้งตอนติดตั้ง</text>
+</svg>
