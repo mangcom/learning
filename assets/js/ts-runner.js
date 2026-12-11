@@ -40,6 +40,9 @@
 .run-line.err { color: #fca5a5; }
 .run-line.warn { color: #fde68a; }
 .run-line.ok { color: #86efac; }
+.run-line.net { color: #67e8f9; }
+.run-line.net::before, .run-line.net-err::before { content: ""; }
+.run-line.net-err { color: #fda4af; }
 .run-line.muted { color: #94a3b8; font-style: italic; }
 .run-line.type-err { color: #fca5a5; }
 .run-line.type-err::before { content: "✖ "; color: #f87171; }
@@ -93,19 +96,26 @@
     return loading;
   }
 
-  // โหมด React: โหลดนิยาม Type ของ DOM/React และตัว React เพิ่ม (ครั้งแรกเท่านั้น)
+  // นิยาม Type ของ DOM (fetch, Response, localStorage) และ React โหลดครั้งแรกเท่านั้น
+  let typesLoading = null;
+  function loadTypes() {
+    if (typesLoading) return typesLoading;
+    typesLoading = fetchJson(REACT_TYPES_URL, "ไฟล์นิยาม Type ของ DOM และ React ").then((types) => types.files);
+    typesLoading.catch(() => (typesLoading = null));
+    return typesLoading;
+  }
+
+  // โหมด React: โหลดนิยาม Type และตัว React เพิ่ม (ครั้งแรกเท่านั้น)
   function loadReact() {
     if (reactLoading) return reactLoading;
-    reactLoading = Promise.all([
-      fetchJson(REACT_TYPES_URL, "ไฟล์นิยาม Type ของ React "),
-      window.LessonReact ? Promise.resolve() : loadScript(REACT_URL),
-    ]).then(([types]) => types.files);
+    reactLoading = Promise.all([loadTypes(), window.LessonReact ? Promise.resolve() : loadScript(REACT_URL)]).then(([files]) => files);
     reactLoading.catch(() => (reactLoading = null));
     return reactLoading;
   }
 
-  function check(ts, libFiles, code, reactFiles) {
-    const isReact = !!reactFiles;
+  // reactFiles = นิยาม Type เพิ่มเติม (DOM + React) ส่งมาเมื่อเป็นโหมด React หรือกล่องที่ใช้ API จำลอง
+  function check(ts, libFiles, code, reactFiles, isReact) {
+    const withDom = !!reactFiles;
     const FILE = isReact ? "lesson.tsx" : "lesson.ts";
     const options = {
       target: ts.ScriptTarget.ES2020,
@@ -113,7 +123,7 @@
       moduleDetection: ts.ModuleDetectionKind.Force,
       strict: true,
       noEmit: true,
-      lib: isReact ? ["lib.es2020.d.ts", "lib.dom.d.ts", "lib.dom.iterable.d.ts"] : ["lib.es2020.d.ts"],
+      lib: withDom ? ["lib.es2020.d.ts", "lib.dom.d.ts", "lib.dom.iterable.d.ts"] : ["lib.es2020.d.ts"],
       types: [],
     };
     if (isReact) {
@@ -121,13 +131,13 @@
       options.moduleResolution = ts.ModuleResolutionKind.Bundler;
       options.esModuleInterop = true;
     }
-    const allLibs = isReact ? Object.assign({}, libFiles, reactFiles) : libFiles;
+    const allLibs = withDom ? Object.assign({}, libFiles, reactFiles) : libFiles;
     const norm = (name) => name.replace(/^\/(?=lesson\.|globals\.)/, "");
     const textOf = (name) => {
       const n = norm(name);
       if (n === FILE) return code;
-      if (n === "globals.d.ts" && !isReact) return GLOBALS;
-      if (isReact && reactFiles[name] !== undefined) return reactFiles[name];
+      if (n === "globals.d.ts" && !withDom) return GLOBALS;
+      if (withDom && reactFiles[name] !== undefined) return reactFiles[name];
       if (name.indexOf("/node_modules/") !== -1) return undefined;
       return allLibs[name.split("/").pop()];
     };
@@ -150,7 +160,7 @@
       getCurrentDirectory: () => "/",
       getDirectories: () => [],
       directoryExists: (dir) => {
-        if (!isReact) return true;
+        if (!withDom) return true;
         const d = dir.replace(/\/$/, "") + "/";
         if (d === "/" ) return true;
         return Object.keys(reactFiles).some((k) => k.indexOf(d) === 0);
@@ -162,7 +172,7 @@
       useCaseSensitiveFileNames: () => true,
       getNewLine: () => "\n",
     };
-    const roots = isReact ? [FILE] : [FILE, "globals.d.ts"];
+    const roots = withDom ? [FILE] : [FILE, "globals.d.ts"];
     const program = ts.createProgram(roots, options, host);
     return ts.getPreEmitDiagnostics(program).map((d) => ({
       line: d.file && d.start !== undefined ? d.file.getLineAndCharacterOfPosition(d.start).line + 1 : null,
@@ -195,6 +205,8 @@
     if (value === undefined) return "undefined";
     if (value instanceof Error) return value.name + ": " + value.message;
     if (typeof value === "function") return "ƒ " + (value.name || "anonymous") + "()";
+    if (typeof Response !== "undefined" && value instanceof Response) return "Response { status: " + value.status + ", ok: " + value.ok + ', statusText: "' + value.statusText + '" }';
+    if (typeof Headers !== "undefined" && value instanceof Headers) return "Headers " + JSON.stringify(Object.fromEntries(value.entries()));
     if (value && typeof value === "object" && value.$$typeof) return "<" + ((value.type && (value.type.name || value.type)) || "element") + " /> (React Element)";
     try {
       return JSON.stringify(value);
@@ -215,6 +227,197 @@
       return [first].concat(args.slice(i).map(format)).join(" ").trim();
     }
     return args.map(format).join(" ");
+  }
+
+
+  // ===== API จำลอง (กล่องที่มีแอตทริบิวต์ data-mock-api) =====
+  // ทำงานเหมือน Score API ในปฏิบัติการหน่วยที่ 6 (Express + MySQL + JWT) ทุกเส้นทางและทุกข้อความ
+  // แต่เก็บข้อมูลในหน่วยความจำของหน้าเว็บ และเริ่มข้อมูลใหม่ทุกครั้งที่กดรัน
+  const API_ORIGIN = "http://localhost:4000";
+  const STATUS_TEXT = { 200: "OK", 201: "Created", 204: "No Content", 400: "Bad Request", 401: "Unauthorized", 403: "Forbidden", 404: "Not Found", 409: "Conflict" };
+
+  function b64url(text) {
+    const bytes = new TextEncoder().encode(text);
+    let bin = "";
+    bytes.forEach((b) => (bin += String.fromCharCode(b)));
+    return btoa(bin).replace(/=+$/, "").replace(/\+/g, "-").replace(/\//g, "_");
+  }
+  function fromB64url(part) {
+    const bin = atob(part.replace(/-/g, "+").replace(/_/g, "/"));
+    return new TextDecoder().decode(Uint8Array.from(bin, (c) => c.charCodeAt(0)));
+  }
+  // ลายเซ็นจำลอง (เซิร์ฟเวอร์จริงใช้ HMAC-SHA256 กับ JWT_SECRET) แก้ Payload แล้วลายเซ็นจะไม่ตรง
+  function fakeSign(data) {
+    let h1 = 0x811c9dc5, h2 = 0x01000193;
+    for (let i = 0; i < data.length; i++) {
+      h1 = Math.imul(h1 ^ data.charCodeAt(i), 16777619) >>> 0;
+      h2 = Math.imul(h2 + data.charCodeAt(i), 2246822519) >>> 0;
+    }
+    return b64url(h1.toString(16).padStart(8, "0") + h2.toString(16).padStart(8, "0") + "lesson-secret");
+  }
+
+  function createMockApi(log) {
+    const users = [{ id: 1, username: "teacher", password: "password123", name: "ครูสมศรี สอนดี", role: "teacher" }];
+    const students = [
+      { id: 1, name: "สมชาย ใจดี", score: 85 },
+      { id: 2, name: "สมหญิง รักเรียน", score: 92 },
+      { id: 3, name: "สมศักดิ์ ตั้งใจ", score: 47 },
+      { id: 4, name: "มานี มีนา", score: 68 },
+      { id: 5, name: "ปิติ ชูใจ", score: 76 },
+      { id: 6, name: "วีระ กล้าหาญ", score: 58 },
+    ];
+    let nextStudentId = 7;
+    const publicUser = (u) => ({ id: u.id, username: u.username, name: u.name, role: u.role });
+
+    function signToken(u) {
+      const now = Math.floor(Date.now() / 1000);
+      const head = b64url(JSON.stringify({ alg: "HS256", typ: "JWT" }));
+      const body = b64url(JSON.stringify({ sub: u.id, username: u.username, name: u.name, role: u.role, iat: now, exp: now + 3600 }));
+      return head + "." + body + "." + fakeSign(head + "." + body);
+    }
+    function verify(token) {
+      const parts = String(token).split(".");
+      if (parts.length !== 3 || fakeSign(parts[0] + "." + parts[1]) !== parts[2]) return null;
+      try {
+        const payload = JSON.parse(fromB64url(parts[1]));
+        return payload.exp * 1000 > Date.now() ? payload : null;
+      } catch (e) {
+        return null;
+      }
+    }
+    function validateStudent(body) {
+      const errors = {};
+      if (typeof body.name !== "string" || body.name.trim() === "") errors.name = "กรุณากรอกชื่อ";
+      if (typeof body.score !== "number" || !Number.isInteger(body.score) || body.score < 0 || body.score > 100) errors.score = "คะแนนต้องเป็นจำนวนเต็ม 0–100";
+      return errors;
+    }
+
+    function handle(method, url, headers, rawBody) {
+      const path = url.pathname;
+      const json = (status, data) => ({ status, data });
+      let body;
+      const type = headers.get("content-type") || "";
+      if (rawBody != null && rawBody !== "" && type.indexOf("application/json") !== -1) {
+        try {
+          body = JSON.parse(rawBody);
+        } catch (e) {
+          return json(400, { message: "รูปแบบ JSON ไม่ถูกต้อง" });
+        }
+      }
+      body = body && typeof body === "object" ? body : {};
+      const auth = () => {
+        const h = headers.get("authorization") || "";
+        if (h.indexOf("Bearer ") !== 0) return json(401, { message: "กรุณาเข้าสู่ระบบ (ไม่พบ Token)" });
+        const user = verify(h.slice(7));
+        if (!user) return json(401, { message: "Token ไม่ถูกต้องหรือหมดอายุ กรุณาเข้าสู่ระบบใหม่" });
+        return user;
+      };
+
+      if (method === "GET" && path === "/api/health") return json(200, { status: "ok" });
+      if (method === "POST" && path === "/api/login") {
+        const u = users.find((x) => x.username === body.username);
+        if (!u || u.password !== body.password) return json(401, { message: "ชื่อผู้ใช้หรือรหัสผ่านไม่ถูกต้อง" });
+        return json(200, { token: signToken(u), user: publicUser(u) });
+      }
+      if (method === "POST" && path === "/api/register") {
+        const errors = {};
+        if (typeof body.username !== "string" || !/^[a-z0-9_]{4,20}$/.test(body.username)) errors.username = "ใช้ a-z, 0-9 หรือ _ ยาว 4–20 ตัว";
+        if (typeof body.password !== "string" || body.password.length < 8) errors.password = "อย่างน้อย 8 ตัวอักษร";
+        if (typeof body.name !== "string" || body.name.trim() === "") errors.name = "กรุณากรอกชื่อ";
+        if (Object.keys(errors).length > 0) return json(400, { message: "ข้อมูลไม่ถูกต้อง", errors });
+        if (users.some((x) => x.username === body.username)) return json(409, { message: "ชื่อผู้ใช้นี้ถูกใช้แล้ว" });
+        const u = { id: users.length + 1, username: body.username, password: body.password, name: body.name.trim(), role: "student" };
+        users.push(u);
+        return json(201, { user: publicUser(u) });
+      }
+      if (method === "GET" && path === "/api/profile") {
+        const who = auth();
+        if (who.status) return who;
+        const u = users.find((x) => x.id === who.sub);
+        return u ? json(200, { user: publicUser(u) }) : json(404, { message: "ไม่พบผู้ใช้" });
+      }
+      const m = path.match(/^\/api\/students(?:\/([^/]+))?\/?$/);
+      if (m) {
+        const id = m[1];
+        if (method === "GET" && id === undefined) {
+          const q = (url.searchParams.get("q") || "").trim();
+          return json(200, students.filter((x) => x.name.indexOf(q) !== -1).map((x) => Object.assign({}, x)));
+        }
+        if (method === "GET") {
+          const found = students.find((x) => String(x.id) === id);
+          return found ? json(200, Object.assign({}, found)) : json(404, { message: "ไม่พบนักศึกษารหัส " + id });
+        }
+        if (["POST", "PUT", "DELETE"].indexOf(method) !== -1) {
+          const who = auth();
+          if (who.status) return who;
+          if (who.role !== "teacher") return json(403, { message: "สิทธิ์ไม่เพียงพอ (เฉพาะครูเท่านั้น)" });
+          if (method === "POST" && id === undefined) {
+            const errors = validateStudent(body);
+            if (Object.keys(errors).length > 0) return json(400, { message: "ข้อมูลไม่ถูกต้อง", errors });
+            const created = { id: nextStudentId++, name: body.name.trim(), score: body.score };
+            students.push(created);
+            return json(201, Object.assign({}, created));
+          }
+          if (id !== undefined) {
+            const index = students.findIndex((x) => String(x.id) === id);
+            if (method === "PUT") {
+              const errors = validateStudent(body);
+              if (Object.keys(errors).length > 0) return json(400, { message: "ข้อมูลไม่ถูกต้อง", errors });
+              if (index === -1) return json(404, { message: "ไม่พบนักศึกษารหัส " + id });
+              students[index] = { id: Number(id), name: body.name.trim(), score: body.score };
+              return json(200, Object.assign({}, students[index]));
+            }
+            if (method === "DELETE") {
+              if (index === -1) return json(404, { message: "ไม่พบนักศึกษารหัส " + id });
+              students.splice(index, 1);
+              return json(204, null);
+            }
+          }
+        }
+      }
+      return json(404, { message: "ไม่พบเส้นทาง " + method + " " + path });
+    }
+
+    // fetch จำลอง: รับพารามิเตอร์แบบเดียวกับ fetch จริง และคืน Response จริงของเบราว์เซอร์
+    return function fetch(input, init) {
+      init = init || {};
+      const req = typeof input === "object" && input !== null && "url" in input && !(input instanceof URL) ? input : null;
+      const method = String(init.method || (req && req.method) || "GET").toUpperCase();
+      const signal = init.signal || (req && req.signal);
+      let url;
+      try {
+        url = new URL(req ? req.url : String(input), API_ORIGIN + "/");
+      } catch (e) {
+        return Promise.reject(new TypeError("Failed to fetch"));
+      }
+      const headers = new Headers((req && req.headers) || undefined);
+      new Headers(init.headers || undefined).forEach((v, k) => headers.set(k, v));
+      const bodyPromise = init.body != null ? Promise.resolve(String(init.body)) : req ? req.text() : Promise.resolve(null);
+      const started = Date.now();
+      return new Promise((resolve, reject) => {
+        const abortError = () => new DOMException("signal is aborted without reason", "AbortError");
+        if (signal && signal.aborted) return reject(abortError());
+        const timer = setTimeout(async () => {
+          if (signal) signal.removeEventListener("abort", onAbort);
+          if (url.origin !== API_ORIGIN) {
+            log("net-err", "🌐 " + method + " " + url.href + " → เชื่อมต่อไม่ได้ (API จำลองอยู่ที่ " + API_ORIGIN + " เท่านั้น)");
+            return reject(new TypeError("Failed to fetch"));
+          }
+          const result = handle(method, url, headers, await bodyPromise);
+          log(result.status < 400 ? "net" : "net-err", "🌐 " + method + " " + url.pathname + url.search + " → " + result.status + " " + STATUS_TEXT[result.status] + " (" + (Date.now() - started) + " ms)");
+          const init2 = { status: result.status, statusText: STATUS_TEXT[result.status] };
+          if (result.status === 204) return resolve(new Response(null, init2));
+          init2.headers = { "Content-Type": "application/json; charset=utf-8" };
+          resolve(new Response(JSON.stringify(result.data), init2));
+        }, 300);
+        function onAbort() {
+          clearTimeout(timer);
+          log("net-err", "🌐 " + method + " " + url.pathname + url.search + " → ยกเลิกแล้ว (AbortController)");
+          reject(abortError());
+        }
+        if (signal) signal.addEventListener("abort", onAbort, { once: true });
+      });
+    };
   }
 
   const AsyncFunction = Object.getPrototypeOf(async function () {}).constructor;
@@ -243,6 +446,7 @@
 
   windows.forEach((win) => {
     const isReact = win.getAttribute("data-run-ts") === "react";
+    const useApi = win.hasAttribute("data-mock-api");
     const pre = win.querySelector("pre");
     const header = win.querySelector(".code-header");
     const copyBtn = header.querySelector(".copy-icon-btn");
@@ -298,6 +502,9 @@
 
     function write(kind, text) {
       output.hidden = false;
+      // ข้อความแรกที่เกิดขึ้นจริง (เช่น หลังคลิกในหน้าจอ) แทนที่ข้อความ "ยังไม่มีข้อความ"
+      const placeholder = output.querySelector(".run-line.placeholder");
+      if (placeholder && !kind.includes("placeholder")) placeholder.remove();
       const line = document.createElement("div");
       line.className = "run-line " + kind;
       line.textContent = text;
@@ -388,12 +595,12 @@
         if (!window.ts || (isReact && !window.LessonReact)) {
           write("muted", isReact ? "⏳ กำลังโหลดตัวตรวจ TypeScript และ React (ครั้งแรกเท่านั้น ประมาณ 4 MB)..." : "⏳ กำลังโหลดตัวตรวจ TypeScript (ครั้งแรกเท่านั้น ประมาณ 2 MB)...");
         }
-        const [libFiles, reactFiles] = await Promise.all([loadTypeScript(), isReact ? loadReact() : Promise.resolve(null)]);
+        const [libFiles, reactFiles] = await Promise.all([loadTypeScript(), isReact ? loadReact() : useApi ? loadTypes() : Promise.resolve(null)]);
         output.textContent = "";
         const ts = window.ts;
 
         if (withTypeCheck) {
-          const errors = check(ts, libFiles, code, reactFiles);
+          const errors = check(ts, libFiles, code, reactFiles, isReact);
           if (errors.length > 0) {
             title("ผลการตรวจ Type (TypeScript " + ts.version + ")");
             errors.forEach((e) => write("type-err", (e.line ? "บรรทัด " + e.line + ": " : "") + e.message + " (TS" + e.code + ")"));
@@ -414,13 +621,21 @@
           };
           const exportsObj = {};
           const moduleObj = { exports: exportsObj };
-          new Function("require", "exports", "module", "console", transpile(ts, code, true))(requireFn, exportsObj, moduleObj, fakeConsole);
+          if (useApi) {
+            new Function("require", "exports", "module", "console", "fetch", transpile(ts, code, true))(requireFn, exportsObj, moduleObj, fakeConsole, createMockApi(write));
+          } else {
+            new Function("require", "exports", "module", "console", transpile(ts, code, true))(requireFn, exportsObj, moduleObj, fakeConsole);
+          }
           mount(moduleObj.exports);
           setTimeout(() => {
-            if (output.querySelectorAll(".run-line").length === 0) write("muted", "(ยังไม่มีข้อความใน Console — ลองคลิกหรือพิมพ์ในกรอบหน้าจอด้านบน)");
+            if (output.querySelectorAll(".run-line").length === 0) write("muted placeholder", "(ยังไม่มีข้อความใน Console — ลองคลิกหรือพิมพ์ในกรอบหน้าจอด้านบน)");
           }, 300);
         } else {
-          await new AsyncFunction("console", transpile(ts, code, false))(fakeConsole);
+          if (useApi) {
+            await new AsyncFunction("console", "fetch", transpile(ts, code, false))(fakeConsole, createMockApi(write));
+          } else {
+            await new AsyncFunction("console", transpile(ts, code, false))(fakeConsole);
+          }
           if (output.querySelectorAll(".run-line").length === 0) write("muted", "(โค้ดทำงานแล้ว แต่ไม่มีคำสั่ง console.log)");
         }
       } catch (error) {
