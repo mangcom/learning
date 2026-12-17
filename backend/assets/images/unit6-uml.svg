@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="330" viewBox="0 0 860 330" font-family="Tahoma, 'Leelawadee UI', 'Noto Sans Thai', Sarabun, sans-serif">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker>
+    <marker id="g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#16a34a"/></marker>
+    <marker id="r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#dc2626"/></marker>
+    <marker id="b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#2563eb"/></marker>
+    <marker id="o" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#ea580c"/></marker>
+  </defs>
+  <rect width="860" height="330" rx="12" fill="#ffffff"/>
+  <text x="430" y="32" text-anchor="middle" font-size="18" font-weight="bold" fill="#0f172a">จาก Class Diagram เป็นเส้นทาง API</text>
+  <rect x="30" y="80" width="180" height="120" rx="4" fill="#ffffff" stroke="#334155" stroke-width="1.5"/>
+  <rect x="30" y="80" width="180" height="30" rx="4" fill="#e2e8f0" stroke="#334155" stroke-width="1.5"/>
+  <text x="120" y="100" text-anchor="middle" font-size="14" font-weight="bold" fill="#0f172a">Student</text>
+  <text x="42" y="134" font-size="12.5" font-family="Consolas, 'Courier New', monospace" fill="#334155">id: number</text>
+  <text x="42" y="158" font-size="12.5" font-family="Consolas, 'Courier New', monospace" fill="#334155">name: string</text>
+  <text x="42" y="182" font-size="12.5" font-family="Consolas, 'Courier New', monospace" fill="#334155">score: number</text>
+  <rect x="290" y="80" width="180" height="120" rx="4" fill="#ffffff" stroke="#334155" stroke-width="1.5"/>
+  <rect x="290" y="80" width="180" height="30" rx="4" fill="#e2e8f0" stroke="#334155" stroke-width="1.5"/>
+  <text x="380" y="100" text-anchor="middle" font-size="14" font-weight="bold" fill="#0f172a">Attendance</text>
+  <text x="302" y="134" font-size="12.5" font-family="Consolas, 'Courier New', monospace" fill="#334155">id: number</text>
+  <text x="302" y="158" font-size="12.5" font-family="Consolas, 'Courier New', monospace" fill="#334155">date: string</text>
+  <text x="302" y="182" font-size="12.5" font-family="Consolas, 'Courier New', monospace" fill="#334155">status: string</text>
+  <rect x="210" y="139" width="80" height="2" rx="0" fill="#334155" stroke="#334155" stroke-width="1.5"/>
+  <text x="218" y="132" font-size="13" font-weight="bold" fill="#0f172a">1</text>
+  <text x="282" y="132" text-anchor="end" font-size="16" font-weight="bold" fill="#0f172a">*</text>
+  <line x1="490" y1="140" x2="536" y2="140" stroke="#2563eb" stroke-width="2" marker-end="url(#b)"/>
+  <rect x="545" y="76" width="275" height="38" rx="6" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="557" y="100" font-size="13" font-weight="bold" font-family="Consolas, 'Courier New', monospace" fill="#1e3a8a">/api/students</text>
+  <rect x="545" y="124" width="275" height="38" rx="6" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="557" y="148" font-size="13" font-weight="bold" font-family="Consolas, 'Courier New', monospace" fill="#1e3a8a">/api/students/{id}</text>
+  <rect x="545" y="172" width="275" height="38" rx="6" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.5"/>
+  <text x="557" y="196" font-size="13" font-weight="bold" font-family="Consolas, 'Courier New', monospace" fill="#14532d">/api/students/{id}/attendances</text>
+  <rect x="30" y="236" width="790" height="68" rx="8" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.5"/>
+  <text x="50" y="262" font-size="13" font-weight="bold" fill="#0f172a">Student 1 คน มี Attendance ได้หลายรายการ (1 ต่อ *)</text>
+  <text x="50" y="286" font-size="12.5" fill="#475569">Attendance อยู่โดยไม่มี Student ไม่ได้ จึงซ้อนอยู่ใต้ /students/{id}</text>
+</svg>

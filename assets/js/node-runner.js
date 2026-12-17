@@ -746,6 +746,8 @@
       const value = list ? (origin.includes(asked) ? asked : null) : origin === true ? asked : origin;
       if (value) res.setHeader("Access-Control-Allow-Origin", value);
       if (value && value !== "*") res.setHeader("Vary", "Origin");
+      const expose = options && options.exposedHeaders;
+      if (expose && req.method !== "OPTIONS") res.setHeader("Access-Control-Expose-Headers", [].concat(expose).join(","));
       if (req.method === "OPTIONS") {
         res.setHeader("Access-Control-Allow-Methods", "GET,HEAD,PUT,PATCH,POST,DELETE");
         const wanted = req.headers["access-control-request-headers"];
