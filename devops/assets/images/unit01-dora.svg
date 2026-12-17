@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="250" viewBox="0 0 860 250" font-family="Tahoma, 'Leelawadee UI', 'Noto Sans Thai', Sarabun, sans-serif">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker>
+    <marker id="g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#16a34a"/></marker>
+    <marker id="r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#dc2626"/></marker>
+    <marker id="b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#2563eb"/></marker>
+    <marker id="o" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#ea580c"/></marker>
+  </defs>
+  <rect width="860" height="250" rx="12" fill="#ffffff"/>
+  <text x="430" y="32" text-anchor="middle" font-size="18" font-weight="bold" fill="#0f172a">ตัวชี้วัด DORA บนเส้นเวลาของการเปลี่ยนแปลง 1 ครั้ง</text>
+  <line x1="40" y1="130" x2="830" y2="130" stroke="#475569" stroke-width="2" marker-end="url(#a)"/>
+  <circle cx="90" cy="130" r="9" fill="#4338ca"/>
+  <text x="90" y="162" text-anchor="middle" font-size="14" font-weight="bold" fill="#4338ca">commit</text>
+  <circle cx="330" cy="130" r="9" fill="#15803d"/>
+  <text x="330" y="162" text-anchor="middle" font-size="14" font-weight="bold" fill="#15803d">deploy</text>
+  <circle cx="430" cy="130" r="9" fill="#b91c1c"/>
+  <text x="430" y="162" text-anchor="middle" font-size="14" font-weight="bold" fill="#b91c1c">ล้มเหลว</text>
+  <circle cx="640" cy="130" r="9" fill="#15803d"/>
+  <text x="640" y="162" text-anchor="middle" font-size="14" font-weight="bold" fill="#15803d">กู้คืนแล้ว</text>
+  <line x1="96" y1="92" x2="324" y2="92" stroke="#2563eb" stroke-width="2" marker-end="url(#b)"/>
+  <text x="210" y="80" text-anchor="middle" font-size="14" font-weight="bold" fill="#1d4ed8">Change lead time</text>
+  <line x1="336" y1="92" x2="634" y2="92" stroke="#ea580c" stroke-width="2" marker-end="url(#o)"/>
+  <text x="485" y="80" text-anchor="middle" font-size="14" font-weight="bold" fill="#b45309">Failed deployment recovery time</text>
+  <text x="430" y="200" text-anchor="middle" font-size="13" fill="#334155">นับทุกครั้งที่ deploy ในช่วงเวลา → Deployment frequency</text>
+  <text x="430" y="224" text-anchor="middle" font-size="13" fill="#334155">สัดส่วนที่ล้มเหลว → Change fail rate   |   สัดส่วนที่ทำนอกแผนเพื่อแก้ปัญหา → Deployment rework rate</text>
+</svg>
