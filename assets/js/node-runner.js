@@ -22,6 +22,10 @@
 .nr-line.err { color: #fca5a5; }
 .nr-line.warn { color: #fde68a; }
 .nr-line.muted { color: #94a3b8; font-style: italic; }
+.nr-files { background: #f8fafc; border-top: 2px solid #16a34a; padding: 10px 16px; color: #0f172a; font-size: 0.85rem; }
+.nr-files .nr-h { display: block; color: #14532d; font-size: 0.82rem; margin-bottom: 4px; }
+.nr-files summary { cursor: pointer; font-family: Consolas, "Courier New", monospace; padding: 6px 12px; margin-bottom: 4px; }
+.nr-files .nr-file { font-family: Consolas, "Courier New", monospace; white-space: pre-wrap; overflow-wrap: anywhere; background: #fff; border: 1px solid #cbd5e1; border-radius: 6px; padding: 8px 12px; margin: 4px 0 8px; }
 .nr-client { background: #f1f5f9; border-top: 2px solid #16a34a; padding: 12px 16px; font-family: Sarabun, sans-serif; color: #0f172a; font-size: 0.9rem; }
 .nr-client strong.nr-h { display: block; font-size: 0.85rem; color: #14532d; margin-bottom: 8px; }
 .nr-presets { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; }
@@ -76,6 +80,7 @@
     if (v instanceof Error) return depth === 0 ? v.name + ": " + v.message : "[" + v.name + ": " + v.message + "]";
     if (v instanceof Date) return isNaN(v) ? "Invalid Date" : v.toISOString();
     if (v instanceof RegExp) return String(v);
+    if (v instanceof Buffer) return "<Buffer" + Array.from(v.slice(0, 50), (x) => " " + x.toString(16).padStart(2, "0")).join("") + (v.length > 50 ? " ... " + (v.length - 50) + " more byte" + (v.length > 51 ? "s" : "") : "") + ">";
     if (v instanceof Promise) return "Promise { <pending> }";
     const isArr = Array.isArray(v);
     if (depth <= 2 && (Object.keys(v).length || v.size)) lastDepth = depth;
@@ -157,6 +162,165 @@
       args = args.slice(i);
     }
     return head.concat(args.map((a) => (typeof a === "string" ? a : inspect(a)))).join(" ");
+  }
+
+  // ---------- Buffer แบบย่อ ----------
+  const Buffer = class Buffer extends Uint8Array {
+    static from(v, enc) {
+      let bytes = v;
+      if (typeof v === "string") {
+        if (enc === "base64" || enc === "base64url") bytes = Array.from(atob(v.replace(/-/g, "+").replace(/_/g, "/").replace(/=+$/, "")), (c) => c.charCodeAt(0));
+        else if (enc === "hex") bytes = (v.match(/../g) || []).map((h) => parseInt(h, 16));
+        else bytes = new TextEncoder().encode(v);
+      }
+      const b = new Buffer(bytes.length);
+      b.set(bytes);
+      return b;
+    }
+    static byteLength(v) { return Buffer.from(v).length; }
+    static isBuffer(v) { return v instanceof Buffer; }
+    static concat(list) { return Buffer.from(list.flatMap((b) => Array.from(b))); }
+    toString(enc) {
+      if (enc === "hex") return Array.from(this, (x) => x.toString(16).padStart(2, "0")).join("");
+      const b64 = () => btoa(Array.from(this, (x) => String.fromCharCode(x)).join(""));
+      if (enc === "base64") return b64();
+      if (enc === "base64url") return b64().replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+      return new TextDecoder().decode(this);
+    }
+    toJSON() { return { type: "Buffer", data: Array.from(this) }; }
+  };
+
+  // ---------- node:path (แบบ Linux) ----------
+  const path = {
+    sep: "/",
+    isAbsolute: (p) => p[0] === "/",
+    normalize(p) {
+      if (p === "") return ".";
+      const abs = p[0] === "/";
+      const out = [];
+      p.split("/").forEach((x) => {
+        if (x === "" || x === ".") return;
+        if (x === ".." && out.length && out[out.length - 1] !== "..") out.pop();
+        else if (x !== ".." || !abs) out.push(x);
+      });
+      const body = out.join("/");
+      return (abs ? "/" : "") + body + (p.endsWith("/") && body ? "/" : "") || ".";
+    },
+    join: (...p) => path.normalize(p.filter(Boolean).join("/")),
+    resolve(...p) {
+      let full = "";
+      for (let i = p.length - 1; i >= 0 && full[0] !== "/"; i--) if (p[i]) full = p[i] + (full ? "/" + full : "");
+      if (full[0] !== "/") full = "/app" + (full ? "/" + full : "");
+      return path.normalize(full).replace(/(.)\/$/, "$1");
+    },
+    basename(p, ext) { const b = p.replace(/\/+$/, "").split("/").pop(); return ext && b !== ext && b.endsWith(ext) ? b.slice(0, -ext.length) : b; },
+    extname: (p) => (/[^/](\.[^./]*)$/.exec(p) || ["", ""])[1],
+    dirname(p) { const t = p.replace(/\/+$/, ""); const i = t.lastIndexOf("/"); return i < 0 ? "." : i === 0 ? "/" : t.slice(0, i); },
+    relative(a, b) {
+      const x = path.resolve(a).split("/").filter(Boolean);
+      const y = path.resolve(b).split("/").filter(Boolean);
+      let i = 0;
+      while (i < x.length && x[i] === y[i]) i++;
+      return x.slice(i).map(() => "..").concat(y.slice(i)).join("/");
+    },
+    parse(p) { const base = path.basename(p); const ext = path.extname(p); const dir = p.includes("/") ? path.dirname(p) : ""; return { root: p[0] === "/" ? "/" : "", dir, base, ext, name: path.basename(base, ext) }; },
+  };
+
+  // ---------- node:fs ในหน่วยความจำ (files = { เส้นทางเต็ม: เนื้อหา }) ----------
+  function createFs(getFiles, changed, later) {
+    const dirs = new Set(["/", "/app"]);
+    const MSG = { ENOENT: ["no such file or directory", -2], EISDIR: ["illegal operation on a directory", -21], EEXIST: ["file already exists", -17], ENOTEMPTY: ["directory not empty", -39] };
+    const fail = (code, syscall, p, dest) => {
+      const e = new Error(code + ": " + MSG[code][0] + ", " + syscall + (p === undefined ? "" : " '" + p + "'") + (dest === undefined ? "" : " -> '" + dest + "'"));
+      Object.assign(e, { errno: MSG[code][1], code, syscall });
+      if (p !== undefined) e.path = p;
+      if (dest !== undefined) e.dest = dest;
+      return e;
+    };
+    const isDir = (f) => dirs.has(f) || Object.keys(getFiles()).some((k) => k.startsWith(f === "/" ? "/" : f + "/"));
+    const enc = (o) => (typeof o === "string" ? o : o && o.encoding);
+    const text = (d) => {
+      if (typeof d === "string") return d;
+      if (d instanceof Uint8Array) return Buffer.from(d).toString();
+      const e = new TypeError('The "data" argument must be of type string or an instance of Buffer, TypedArray, or DataView. Received ' + (d === undefined ? "undefined" : d === null ? "null" : typeof d === "object" ? "an instance of " + d.constructor.name : "type " + typeof d + " (" + inspect(d) + ")"));
+      e.code = "ERR_INVALID_ARG_TYPE";
+      throw e;
+    };
+    const put = (p, value, flag) => {
+      const f = path.resolve(String(p));
+      if (!isDir(path.dirname(f))) throw fail("ENOENT", "open", p);
+      if (isDir(f)) throw fail("EISDIR", "open", p);
+      const files = getFiles();
+      if (flag === "wx" && f in files) throw fail("EEXIST", "open", p);
+      files[f] = flag === "a" ? (files[f] || "") + value : value;
+      changed(f, files[f]);
+    };
+    const stat = (p) => {
+      const f = path.resolve(p);
+      const file = f in getFiles();
+      if (!file && !isDir(f)) throw fail("ENOENT", "stat", p);
+      return { size: file ? byteLength(getFiles()[f]) : 4096, isFile: () => file, isDirectory: () => !file };
+    };
+    const ops = {
+      readFile(p, o) {
+        const f = path.resolve(String(p));
+        if (f in getFiles()) return enc(o) ? getFiles()[f] : Buffer.from(getFiles()[f]);
+        throw isDir(f) ? fail("EISDIR", "read") : fail("ENOENT", "open", p);
+      },
+      writeFile(p, d, o) { put(p, text(d), o && o.flag); },
+      appendFile(p, d) { put(p, text(d), "a"); },
+      mkdir(p, o) {
+        const f = path.resolve(p);
+        const deep = o && o.recursive;
+        if (f in getFiles() || (isDir(f) && !deep)) throw fail("EEXIST", "mkdir", p);
+        if (!deep && !isDir(path.dirname(f))) throw fail("ENOENT", "mkdir", p);
+        let first;
+        for (let d = f; !isDir(d); d = path.dirname(d)) { dirs.add(d); first = d; }
+        return deep ? first : undefined;
+      },
+      readdir(p) {
+        const f = path.resolve(p);
+        if (!isDir(f)) throw fail("ENOENT", "scandir", p);
+        const base = f === "/" ? "/" : f + "/";
+        return Array.from(new Set(Object.keys(getFiles()).concat(Array.from(dirs)).filter((k) => k.startsWith(base) && k !== base).map((k) => k.slice(base.length).split("/")[0]))).sort();
+      },
+      stat,
+      access(p) { const f = path.resolve(p); if (!(f in getFiles()) && !isDir(f)) throw fail("ENOENT", "access", p); },
+      unlink(p) { const f = path.resolve(p); if (!(f in getFiles())) throw fail("ENOENT", "unlink", p); delete getFiles()[f]; changed(f, null); },
+      rename(a, b) {
+        const x = path.resolve(a);
+        const y = path.resolve(b);
+        const files = getFiles();
+        if (!(x in files) || !isDir(path.dirname(y))) throw fail("ENOENT", "rename", a, b);
+        files[y] = files[x];
+        delete files[x];
+        changed(x, null);
+        changed(y, files[y]);
+      },
+      copyFile(a, b) {
+        const x = path.resolve(a);
+        if (!(x in getFiles())) throw fail("ENOENT", "copyfile", a, b);
+        put(b, getFiles()[x]);
+      },
+      rm(p, o) {
+        const f = path.resolve(p);
+        if (!(f in getFiles()) && !isDir(f)) { if (o && o.force) return; throw fail("ENOENT", "lstat", p); }
+        if (isDir(f) && !(o && o.recursive)) throw Object.assign(new Error("Path is a directory: rm returned EISDIR (is a directory) " + p), { name: "SystemError", code: "ERR_FS_EISDIR" });
+        Object.keys(getFiles()).filter((k) => k === f || k.startsWith(f + "/")).forEach((k) => { delete getFiles()[k]; changed(k, null); });
+        dirs.forEach((d) => (d === f || d.startsWith(f + "/")) && dirs.delete(d));
+      },
+    };
+    const fs = { promises: {}, existsSync: (p) => { try { ops.access(p); return true; } catch (e) { return false; } } };
+    Object.entries(ops).forEach(([name, op]) => {
+      fs[name + "Sync"] = op;
+      fs.promises[name] = (...a) => new Promise((ok, no) => later(() => { let v; try { v = op(...a); } catch (e) { return no(e); } ok(v); }));
+      fs[name] = (...a) => {
+        const cb = a.pop();
+        if (typeof cb !== "function") throw Object.assign(new TypeError('The "cb" argument must be of type function. Received undefined'), { code: "ERR_INVALID_ARG_TYPE" });
+        later(() => { let v; try { v = op(...a); } catch (e) { return cb(e); } cb(null, v); });
+      };
+    });
+    return fs;
   }
 
   // ---------- EventEmitter แบบย่อ ----------
@@ -629,7 +793,20 @@
 
     const started = performance.now();
     const process_ = {
-      env: { NODE_ENV: undefined },
+      // ค่าใน process.env เป็นข้อความเสมอ
+      env: new Proxy({ PATH: "/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin" }, { set: (o, k, v) => ((o[k] = String(v)), true) }),
+      exitCode: undefined,
+      memoryUsage: () => ({ rss: 48e6, heapTotal: 6e6, heapUsed: 4e6, external: 1e6, arrayBuffers: 1e4 }),
+      stdout: { write: (t) => { if (alive) ui.write("log", String(t).replace(/\n$/, "")); return true; } },
+      // อ่านไฟล์ .env โดยไม่ทับค่าที่มีอยู่แล้ว
+      loadEnvFile(file = ".env") {
+        let text;
+        try { text = fs.readFileSync(file, "utf8"); } catch (e) { e.message = "ENOENT: no such file or directory, open '" + file + "'"; throw e; }
+        text.split("\n").forEach((line) => {
+          const m = /^\s*(?:export\s+)?([\w.]+)\s*=\s*(?:"([^"]*)"|'([^']*)'|([^#]*))/.exec(line);
+          if (m && !(m[1] in process_.env)) process_.env[m[1]] = m[2] ?? m[3] ?? m[4].trim();
+        });
+      },
       argv: ["/usr/local/bin/node", "/app/server.js"],
       version: "v22.24.0",
       versions: { node: "22.24.0" },
@@ -644,7 +821,6 @@
       },
       on: () => process_,
     };
-    delete process_.env.NODE_ENV;
 
     function listen(handler, port, cb) {
       port = Number(port) || 3000;
@@ -697,16 +873,15 @@
       STATUS_CODES: STATUS,
       createServer: (handler) => ({ listen: (port, ...rest) => listen((req, res) => handler(req, res), port, rest.find((x) => typeof x === "function")) }),
     };
-    const path = {
-      sep: "/",
-      join: (...p) => new URL("file:///" + p.join("/")).pathname.replace(/^\/(?=.)/, p[0] && p[0][0] === "/" ? "/" : "").replace(/\/{2,}/g, "/"),
-      basename: (p, ext) => { const b = p.split("/").pop(); return ext && b.endsWith(ext) ? b.slice(0, -ext.length) : b; },
-      extname: (p) => (/(?:[^/])(\.[^./]*)$/.exec(p) || ["", ""])[1],
-      dirname: (p) => p.replace(/\/[^/]*$/, "") || "/",
+    const fs = createFs(() => files, (f, text) => ui.fileChanged(f.replace(/^\/app\//, ""), text), (fn) => timers.add(setTimeout(guard(fn), 2)));
+    const os = {
+      EOL: "\n", platform: () => "linux", type: () => "Linux", arch: () => "x64", hostname: () => "score-api", release: () => "6.6.0", homedir: () => "/root", tmpdir: () => "/tmp",
+      cpus: () => Array.from({ length: navigator.hardwareConcurrency || 4 }, () => ({ model: "cpu", speed: 0 })),
+      totalmem: () => 8 * 1024 ** 3, freemem: () => 4 * 1024 ** 3, uptime: () => process_.uptime() + 3600,
     };
-    const modules = { http: () => http, path: () => path, express: () => createExpress(env), cors: () => cors, process: () => process_ };
+    const modules = { http: () => http, path: () => path, fs: () => fs, "fs/promises": () => fs.promises, os: () => os, buffer: () => ({ Buffer }), events: () => Object.assign(Emitter, { EventEmitter: Emitter }), express: () => createExpress(env), cors: () => cors, process: () => process_ };
     const cache = {};
-    const paramNames = ["require", "module", "exports", "console", "process", "setTimeout", "setInterval", "setImmediate", "fetch", "__filename", "__dirname", "window", "document"];
+    const paramNames = ["require", "module", "exports", "console", "process", "setTimeout", "setInterval", "setImmediate", "fetch", "Buffer", "__filename", "__dirname", "window", "document"];
     const fileCache = {};
     let files = {};
     function notFound(name, hint) {
@@ -727,13 +902,13 @@
       };
       const setT = (make) => (fn, ms, ...a) => { const id = make(guard(() => fn(...a)), ms); timers.add(id); return id; };
       const fn = new Function(...paramNames, files[file] + "\n"); // Syntax Error จะเกิดที่บรรทัดนี้ ก่อนเริ่มทำงาน
-      fn(req, mod, mod.exports, console_, process_, setT((f, ms) => setTimeout(f, ms)), setT((f, ms) => setInterval(f, ms)), (f, ...a) => setT((g) => setTimeout(g, 0))(f, 0, ...a), fetch_, file, dir, undefined, undefined);
+      fn(req, mod, mod.exports, console_, process_, setT((f, ms) => setTimeout(f, ms)), setT((f, ms) => setInterval(f, ms)), (f, ...a) => setT((g) => setTimeout(g, 0))(f, 0, ...a), fetch_, Buffer, file, dir, undefined, undefined);
       return mod.exports;
     }
 
     function require_(name) {
       const key = String(name).replace(/^node:/, "");
-      if (!modules[key]) throw notFound(name, " — หน้าเว็บนี้จำลองเฉพาะ express, cors, node:http และ node:path โมดูลอื่นให้ทดลองในโปรเจกต์จริง");
+      if (!modules[key]) throw notFound(name, " — หน้าเว็บนี้จำลองเฉพาะ express, cors และโมดูล http, path, fs, os, events ของ Node.js โมดูลอื่นให้ทดลองในโปรเจกต์จริง");
       return cache[key] || (cache[key] = modules[key]());
     }
 
@@ -757,7 +932,7 @@
     const parts = code.split(/^\/\/ =+ ไฟล์: (\S+) =+[ \t]*$/m);
     if (parts.length === 1) return [["/app/server.js", code]];
     const list = [];
-    for (let i = 1; i < parts.length; i += 2) list.push(["/app/" + parts[i], parts[i + 1]]);
+    for (let i = 1; i < parts.length; i += 2) list.push(["/app/" + parts[i], parts[i + 1].replace(/^\n/, "").replace(/\n*$/, "\n")]);
     return list;
   }
 
@@ -821,7 +996,9 @@
     out.hidden = true;
     const client = el("div", "nr-client");
     client.hidden = true;
-    win.append(out, client);
+    const filesBox = el("div", "nr-files");
+    filesBox.hidden = true;
+    win.append(out, filesBox, client);
 
     let runtime = null;
     let port = 4000;
@@ -921,6 +1098,20 @@
         if (list[0]) setTimeout(send, 0);
       },
       serverStopped() {},
+      // แสดงไฟล์ที่โปรแกรมเขียน คลิกเพื่อดูเนื้อหา
+      fileChanged(name, text) {
+        filesBox.hidden = false;
+        if (!filesBox.firstChild) filesBox.appendChild(el("strong", "nr-h", "📁 ไฟล์ที่โปรแกรมเขียน (อยู่ในหน้านี้เท่านั้น หายเมื่อรันใหม่)"));
+        let item = Array.from(filesBox.querySelectorAll("details")).find((d) => d.dataset.name === name);
+        if (text === null) return void (item && item.remove());
+        if (!item) {
+          item = el("details");
+          item.dataset.name = name;
+          item.append(el("summary", "", name), el("div", "nr-file"));
+          filesBox.appendChild(item);
+        }
+        item.lastChild.textContent = text;
+      },
     };
 
     function stop() {
@@ -928,6 +1119,8 @@
       runtime = null;
       client.hidden = true;
       resBox.hidden = true;
+      filesBox.hidden = true;
+      filesBox.textContent = "";
     }
 
     runBtn.addEventListener("click", () => {

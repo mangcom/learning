@@ -80,7 +80,7 @@ $active_nav = "backend"; // เปิดสถานะเมนูที่ว�
                             <span class="unit-badge" style="background:#f1f5f9; padding:3px 10px; border-radius:15px; font-size:0.8rem; font-weight:700;">หน่วยที่ 3</span>
                             <span style="font-size:0.8rem; color:#64748b; margin-left:10px; font-weight:600;">สัปดาห์ที่ 3 (5 ชม.)</span>
                             <h4 style="margin:8px 0 5px 0; color:#0f172a;">Node.js Fundamentals & Core Modules</h4>
-                            <p style="font-size:0.85rem; color:#475569; margin:0;">การทำงานแบบ Non-blocking I/O และระบบจัดการไฟล์ภายใน (fs module) ควบคุมผ่านระบบ npm</p>
+                            <p style="font-size:0.85rem; color:#475569; margin:0;">Event Loop, อ่านเขียนไฟล์ด้วย fs/promises, npm และค่าตั้งค่าใน .env พร้อมทำให้ Score API เก็บข้อมูลลงไฟล์</p>
                         </div>
                         <a href="unit3.php" class="btn-enter-unit" style="width:auto; white-space:nowrap; margin-left:20px;">ดูเนื้อหา ➔</a>
                     </div>

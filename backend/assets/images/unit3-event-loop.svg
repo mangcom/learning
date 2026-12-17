@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="390" viewBox="0 0 860 390" font-family="Tahoma, 'Leelawadee UI', 'Noto Sans Thai', Sarabun, sans-serif">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker>
+    <marker id="g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#16a34a"/></marker>
+    <marker id="r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#dc2626"/></marker>
+    <marker id="b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#2563eb"/></marker>
+    <marker id="o" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#ea580c"/></marker>
+  </defs>
+  <rect width="860" height="390" rx="12" fill="#ffffff"/>
+  <text x="430" y="32" text-anchor="middle" font-size="18" font-weight="bold" fill="#0f172a">Event Loop: ฝากงานรอไว้ แล้วทำอย่างอื่นต่อ</text>
+  <rect x="40" y="80" width="250" height="90" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="165.0" y="119.0" text-anchor="middle" font-size="14.5" font-weight="bold" fill="#1e3a8a">โค้ดของเรา (เธรดเดียว)</text>
+  <text x="165.0" y="143.0" text-anchor="middle" font-size="12.5" fill="#334155">ทำได้ทีละอย่าง</text>
+  <rect x="570" y="80" width="250" height="90" rx="10" fill="#fff7ed" stroke="#ea580c" stroke-width="1.5"/>
+  <text x="695.0" y="119.0" text-anchor="middle" font-size="14.5" font-weight="bold" fill="#9a3412">ระบบปฏิบัติการ / libuv</text>
+  <text x="695.0" y="143.0" text-anchor="middle" font-size="12.5" fill="#334155">อ่านไฟล์ เครือข่าย จับเวลา</text>
+  <rect x="570" y="250" width="250" height="90" rx="10" fill="#faf5ff" stroke="#9333ea" stroke-width="1.5"/>
+  <text x="695.0" y="289.0" text-anchor="middle" font-size="14.5" font-weight="bold" fill="#581c87">คิวงานที่เสร็จแล้ว</text>
+  <text x="695.0" y="313.0" text-anchor="middle" font-size="12.5" fill="#334155">Promise ทำก่อน งานอื่นทำทีหลัง</text>
+  <rect x="40" y="250" width="250" height="90" rx="10" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.5"/>
+  <text x="165.0" y="289.0" text-anchor="middle" font-size="14.5" font-weight="bold" fill="#14532d">Event Loop</text>
+  <text x="165.0" y="313.0" text-anchor="middle" font-size="12.5" fill="#334155">เธรดว่างเมื่อไร หยิบงานถัดไป</text>
+  <line x1="294" y1="125" x2="566" y2="125" stroke="#2563eb" stroke-width="2" marker-end="url(#b)"/>
+  <text x="430" y="114" text-anchor="middle" font-size="13" font-weight="bold" fill="#0f172a">1. ฝากงานที่ต้องรอ</text>
+  <line x1="695" y1="174" x2="695" y2="246" stroke="#ea580c" stroke-width="2" marker-end="url(#o)"/>
+  <text x="708" y="215" font-size="13" font-weight="bold" fill="#0f172a">2. เสร็จแล้วเข้าคิว</text>
+  <line x1="566" y1="295" x2="294" y2="295" stroke="#475569" stroke-width="2" marker-end="url(#a)"/>
+  <text x="430" y="284" text-anchor="middle" font-size="13" font-weight="bold" fill="#0f172a">3. หยิบทีละงาน</text>
+  <line x1="165" y1="246" x2="165" y2="174" stroke="#16a34a" stroke-width="2" marker-end="url(#g)"/>
+  <text x="178" y="215" font-size="13" font-weight="bold" fill="#0f172a">4. ทำฟังก์ชันที่รออยู่</text>
+  <text x="430" y="372" text-anchor="middle" font-size="13" fill="#475569">ระหว่างข้อ 1 ถึง 2 เธรดว่าง จึงรับคำขออื่นได้</text>
+</svg>
