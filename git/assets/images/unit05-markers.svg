@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="290" viewBox="0 0 860 290" font-family="Tahoma, 'Leelawadee UI', 'Noto Sans Thai', Sarabun, sans-serif">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker>
+    <marker id="g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#16a34a"/></marker>
+    <marker id="r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#dc2626"/></marker>
+    <marker id="b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#2563eb"/></marker>
+    <marker id="o" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#ea580c"/></marker>
+  </defs>
+  <rect width="860" height="290" rx="12" fill="#ffffff"/>
+  <text x="430" y="32" text-anchor="middle" font-size="18" font-weight="bold" fill="#0f172a">เครื่องหมาย 3 เส้น แบ่งไฟล์เป็น 2 ฝั่ง</text>
+  <rect x="20" y="50" width="500" height="222" rx="10" fill="#0f172a" stroke="#0f172a" stroke-width="1.5"/>
+  <rect x="30" y="92" width="480" height="50" rx="4" fill="#14532d" stroke="#14532d" stroke-width="1.5"/>
+  <rect x="30" y="174" width="480" height="50" rx="4" fill="#1e3a8a" stroke="#1e3a8a" stroke-width="1.5"/>
+  <text x="40" y="82" font-size="14.5" font-weight="bold" font-family="Consolas, 'Courier New', monospace" fill="#fbbf24">&lt;&lt;&lt;&lt;&lt;&lt;&lt; HEAD</text>
+  <text x="40" y="123" font-size="14.5" font-family="Consolas, 'Courier New', monospace" fill="#fff">  &lt;p&gt;โทร 02-000-1234&lt;/p&gt;</text>
+  <text x="40" y="164" font-size="14.5" font-weight="bold" font-family="Consolas, 'Courier New', monospace" fill="#fbbf24">=======</text>
+  <text x="40" y="205" font-size="14.5" font-family="Consolas, 'Courier New', monospace" fill="#fff">  &lt;p&gt;โทร 02-000-9999&lt;/p&gt;</text>
+  <text x="40" y="250" font-size="14.5" font-weight="bold" font-family="Consolas, 'Courier New', monospace" fill="#fbbf24">&gt;&gt;&gt;&gt;&gt;&gt;&gt; fix/phone</text>
+  <line x1="590" y1="117" x2="526" y2="117" stroke="#475569" stroke-width="2" marker-end="url(#a)"/>
+  <text x="600" y="112" font-size="14" font-weight="bold" fill="#15803d">ของกิ่งที่เรายืนอยู่</text>
+  <text x="600" y="132" font-size="12.5" fill="#334155">VS Code เรียก Current Change</text>
+  <line x1="590" y1="199" x2="526" y2="199" stroke="#475569" stroke-width="2" marker-end="url(#a)"/>
+  <text x="600" y="194" font-size="14" font-weight="bold" fill="#1d4ed8">ของกิ่งที่นำเข้ามา</text>
+  <text x="600" y="214" font-size="12.5" fill="#334155">VS Code เรียก Incoming Change</text>
+  <text x="600" y="160" font-size="12.5" fill="#b45309">เส้นแบ่งกลาง</text>
+  <text x="600" y="252" font-size="12.5" fill="#b45309">ชื่อกิ่งที่นำเข้ามา</text>
+</svg>

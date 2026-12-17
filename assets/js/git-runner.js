@@ -469,7 +469,7 @@
         if (target.has(p)) r.index.set(p, target.get(p)); else r.index.delete(p);
       }
     }
-    const clearMerge = (r) => { r.mergeHead = null; r.mergeMsg = null; r.unmerged.clear(); r.kind.clear(); };
+    const clearMerge = (r) => { r.mergeHead = null; r.mergeMsg = null; r.clashed = []; r.unmerged.clear(); r.kind.clear(); };
 
     // ----- log -----
     function decorate(r, hash) {
@@ -674,7 +674,7 @@
       const msg = message || (r.tags.has(name) && !r.branches.has(name) ? `Merge tag '${name}'` : r.branches.has(name) ? `Merge branch '${name}'` : `Merge commit '${name}'`) + into;
       if (clash.size) {
         for (const p of clash.keys()) { r.unmerged.add(p); r.index.delete(p); r.kind.set(p, added.get(p)); }
-        r.mergeHead = theirs; r.mergeMsg = msg;
+        r.mergeHead = theirs; r.mergeMsg = msg; r.clashed = [...r.unmerged].sort(byBytes);
         return say("Automatic merge failed; fix conflicts and then commit the result.");
       }
       addCommit(r, result, [ours, theirs], msg);
@@ -689,7 +689,7 @@
         const root = name && args[b + 1] !== name ? abs(name) : cwd;
         makeDirs(root);
         if (repos.has(root)) return say(`Reinitialized existing Git repository in ${root}/.git/`);
-        repos.set(root, { root, commits: new Map(), branches: new Map(), tags: new Map(), head: { ref: b >= 0 ? args[b + 1] : config("init.defaultBranch") || "master" }, index: new Map(), config: new Map(), mergeHead: null, mergeMsg: null, unmerged: new Set(), kind: new Map() });
+        repos.set(root, { root, commits: new Map(), branches: new Map(), tags: new Map(), head: { ref: b >= 0 ? args[b + 1] : config("init.defaultBranch") || "master" }, index: new Map(), config: new Map(), mergeHead: null, mergeMsg: null, clashed: [], unmerged: new Set(), kind: new Map() });
         say(`Initialized empty Git repository in ${root}/.git/`);
       },
       config(args) {
@@ -745,7 +745,7 @@
         const list = compare(before, r.index);
         if (!list.length && !r.mergeHead && !empty && !old) return status([]);
         let message = msgs.join("\n\n").trim();
-        if (!message && r.mergeMsg) message = r.mergeMsg;
+        if (!message && r.mergeMsg) message = r.mergeMsg + (noEdit && r.clashed.length ? `\n\n# Conflicts:\n${r.clashed.map((p) => "#\t" + p).join("\n")}` : "");
         if (!message && old && noEdit) message = old.message;
         if (!message && msgs.length) fail("Aborting commit due to empty commit message.");
         if (!message) { note('ในเครื่องจริง Git จะเปิดโปรแกรมแก้ข้อความให้พิมพ์ ที่นี่ให้ใช้ git commit -m "ข้อความ"'); return; }
@@ -758,7 +758,7 @@
       log,
       diff(args) {
         const r = getRepo();
-        let cached = false, stats = false, names = false, paths = null;
+        let cached = false, stats = false, names = false, check = false, paths = null;
         const revs = [];
         for (let i = 0; i < args.length; i++) {
           const a = args[i];
@@ -766,6 +766,7 @@
           if (a === "--staged" || a === "--cached") cached = true;
           else if (a === "--stat") stats = true;
           else if (a === "--name-only") names = true;
+          else if (a === "--check") check = true;
           else if (a.startsWith("-")) fail(`error: invalid option: ${a}`);
           else if (/^[^.]*\.\.[^.]*$/.test(a)) revs.push(...a.split("..").map((x) => x || "HEAD"));
           else if (resolve(r, a)) revs.push(a);
@@ -778,6 +779,13 @@
         else if (cached) list = compare(treeOf(r, revs.length ? need(r, revs[0]) : headHash(r)), r.index).filter((d) => !r.unmerged.has(d.path));
         else list = compare(revs.length ? treeOf(r, need(r, revs[0])) : r.index, tracked, revs.length > 0);
         if (paths) list = list.filter((d) => paths.some((p) => pick(r, p, [d.path]).length));
+        if (check) {
+          // ตรวจเฉพาะเครื่องหมาย Conflict ที่ลืมลบ
+          const after = cached ? r.index : revs.length > 1 ? treeOf(r, need(r, revs[1])) : work;
+          const look = new Set([...list.map((d) => d.path), ...(cached || revs.length ? [] : r.unmerged)]);
+          for (const p of [...look].sort(byBytes)) (after.get(p) || "").split("\n").forEach((l, i) => { if (/^(<{7}|={7}|>{7})(\s|$)/.test(l)) say(`${p}:${i + 1}: leftover conflict marker`); });
+          return;
+        }
         if (cached) for (const p of r.unmerged) say(`* Unmerged path ${p}`);
         if (!cached && !revs.length && r.unmerged.size) note(`ไฟล์ที่ยังชนกัน: ${[...r.unmerged].join(", ")} เปิดดูด้วย cat แล้วแก้ก่อน`);
         if (names) list.forEach((d) => say(d.path)); else if (stats) stat(list, false); else printDiff(list);
@@ -793,7 +801,7 @@
         if (!headHash(r) && spec === "HEAD") fail(`fatal: your current branch '${r.head.ref}' does not have any commits yet`);
         const c = r.commits.get(need(r, spec));
         if (args.includes("--oneline")) say(short(c.hash) + decorate(r, c.hash) + " " + c.message.split("\n")[0]); else header(r, c).forEach((l) => say(l));
-        if (c.parents.length > 1) return;
+        if (c.parents.length > 1 && !args.includes("--stat")) return;
         if (!args.includes("--oneline")) say("");
         const list = compare(treeOf(r, c.parents[0]), c.tree);
         if (args.includes("--stat")) stat(list, false); else printDiff(list);
