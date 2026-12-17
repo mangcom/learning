@@ -5,6 +5,8 @@
 // - บรรทัด // ===== ไฟล์: src/lib/grade.js ===== แบ่งกล่องเดียวเป็นหลายไฟล์ เรียกกันด้วย require("./lib/grade") ได้ ไฟล์สุดท้ายคือไฟล์ที่รัน
 // - require("pg") ต่อกับ PGlite = PostgreSQL ตัวจริงที่คอมไพล์เป็น WebAssembly ทำงานในเบราว์เซอร์ โหลดเมื่อใช้ครั้งแรก
 //   ไฟล์ db/*.sql ในกล่องถูกรันตามลำดับชื่อก่อนคำสั่งแรก ข้อมูลเริ่มใหม่ทุกครั้งที่กด Run
+// - require("bcryptjs") โหลดแพ็กเกจจริงเมื่อใช้ครั้งแรก ส่วน jsonwebtoken (HS256), express-rate-limit และ crypto จำลองเฉพาะส่วนที่บทเรียนใช้
+// - คำขอที่ได้ JSON มีช่อง token จะจำค่าไว้ แล้วแทน {{token}} ใน Header ของคำขอถัดไป แบบเดียวกับตัวแปรของ Postman
 // - บรรทัดคอมเมนต์ // 📮 GET /path {"json":"body"} [Header: ค่า] จะกลายเป็นปุ่มคำขอสำเร็จรูป
 (function () {
   const windows = Array.from(document.querySelectorAll(".code-window[data-run-node]"));
@@ -766,6 +768,154 @@
   class ExitSignal extends Error {}
 
   // ---------- หนึ่งรอบการรันของกล่องหนึ่งกล่อง ----------
+  // ----- crypto, JWT, bcrypt และ Rate Limit -----
+  const SHA_K = [];
+  const SHA_H = [];
+  for (let n = 2; SHA_K.length < 64; n++) {
+    let prime = true;
+    for (let d = 2; d * d <= n; d++) if (n % d === 0) { prime = false; break; }
+    if (!prime) continue;
+    const frac = (x) => ((x - Math.floor(x)) * 4294967296) | 0;
+    if (SHA_H.length < 8) SHA_H.push(frac(Math.sqrt(n)));
+    SHA_K.push(frac(Math.cbrt(n)));
+  }
+  // SHA-256 แบบทำงานทันที เพราะ jwt.sign() ไม่ได้คืน Promise
+  function sha256(data) {
+    const size = (((data.length + 8) >> 6) + 1) << 6;
+    const m = new Uint8Array(size);
+    m.set(data);
+    m[data.length] = 0x80;
+    const view = new DataView(m.buffer);
+    view.setUint32(size - 4, data.length * 8);
+    const h = SHA_H.slice();
+    const w = new Int32Array(64);
+    const rot = (x, n) => (x >>> n) | (x << (32 - n));
+    for (let off = 0; off < size; off += 64) {
+      for (let i = 0; i < 64; i++) {
+        if (i < 16) w[i] = view.getInt32(off + i * 4);
+        else w[i] = (w[i - 16] + w[i - 7] + (rot(w[i - 15], 7) ^ rot(w[i - 15], 18) ^ (w[i - 15] >>> 3)) + (rot(w[i - 2], 17) ^ rot(w[i - 2], 19) ^ (w[i - 2] >>> 10))) | 0;
+      }
+      let [a, b, c, d, e, f, g, k] = h;
+      for (let i = 0; i < 64; i++) {
+        const t1 = (k + (rot(e, 6) ^ rot(e, 11) ^ rot(e, 25)) + ((e & f) ^ (~e & g)) + SHA_K[i] + w[i]) | 0;
+        const t2 = ((rot(a, 2) ^ rot(a, 13) ^ rot(a, 22)) + ((a & b) ^ (a & c) ^ (b & c))) | 0;
+        k = g; g = f; f = e; e = (d + t1) | 0; d = c; c = b; b = a; a = (t1 + t2) | 0;
+      }
+      [a, b, c, d, e, f, g, k].forEach((x, i) => (h[i] = (h[i] + x) | 0));
+    }
+    return Buffer.from(h.flatMap((x) => [x >>> 24, (x >>> 16) & 255, (x >>> 8) & 255, x & 255]));
+  }
+  function hmac256(key, data) {
+    let k = Buffer.from(key);
+    if (k.length > 64) k = sha256(k);
+    const pad = (byte) => Array.from({ length: 64 }, (_, i) => (k[i] || 0) ^ byte);
+    return sha256(Buffer.concat([Buffer.from(pad(0x5c)), sha256(Buffer.concat([Buffer.from(pad(0x36)), Buffer.from(data)]))]));
+  }
+  function hasher(name, finish) {
+    if (String(name).toLowerCase() !== "sha256") throw new Error("หน้าเว็บนี้รองรับเฉพาะ sha256");
+    const parts = [];
+    const h = { update: (d) => (parts.push(Buffer.from(d)), h), digest: (enc) => { const r = finish(Buffer.concat(parts)); return enc ? r.toString(enc) : r; } };
+    return h;
+  }
+  const crypto_ = {
+    randomBytes: (n) => Buffer.from(Array.from(crypto.getRandomValues(new Uint8Array(n)))),
+    randomInt: (min, max) => (max === undefined ? Math.floor(Math.random() * min) : min + Math.floor(Math.random() * (max - min))),
+    randomUUID: () => "10000000-1000-4000-8000-100000000000".replace(/[018]/g, (c) => (+c ^ (crypto.getRandomValues(new Uint8Array(1))[0] & (15 >> (+c / 4)))).toString(16)),
+    createHash: (name) => hasher(name, sha256),
+    createHmac: (name, key) => hasher(name, (d) => hmac256(key, d)),
+    timingSafeEqual(a, b) {
+      if (a.length !== b.length) throw new RangeError("Input buffers must have the same byte length");
+      return a.every((x, i) => x === b[i]);
+    },
+  };
+
+  class JsonWebTokenError extends Error {
+    constructor(message) { super(message); this.name = "JsonWebTokenError"; }
+  }
+  class TokenExpiredError extends JsonWebTokenError {
+    constructor(message, expiredAt) { super(message); this.name = "TokenExpiredError"; this.expiredAt = expiredAt; }
+  }
+  function seconds(v) {
+    if (typeof v === "number") return v;
+    const m = /^(-?[\d.]+)\s*(ms|s|m|h|d|w)?$/.exec(v);
+    if (!m) throw new Error('"expiresIn" should be a number of seconds or string representing a timespan eg: "1d", "20h", 60');
+    return Math.floor(m[1] * { ms: 0.001, s: 1, m: 60, h: 3600, d: 86400, w: 604800 }[m[2] || "ms"]);
+  }
+  const jwt_ = {
+    JsonWebTokenError,
+    TokenExpiredError,
+    sign(payload, secret, options = {}) {
+      if (!secret) throw new Error("secretOrPrivateKey must have a value");
+      const now = payload.iat ?? Math.floor(Date.now() / 1000);
+      const claims = { ...payload, iat: now };
+      if (options.expiresIn !== undefined) claims.exp = now + seconds(options.expiresIn);
+      const part = (o) => Buffer.from(JSON.stringify(o)).toString("base64url");
+      const data = part({ alg: "HS256", typ: "JWT" }) + "." + part(claims);
+      return data + "." + hmac256(secret, data).toString("base64url");
+    },
+    decode(token) {
+      try { return JSON.parse(Buffer.from(String(token).split(".")[1], "base64url").toString()); } catch (e) { return null; }
+    },
+    verify(token, secret, options = {}) {
+      if (!token) throw new JsonWebTokenError("jwt must be provided");
+      if (typeof token !== "string") throw new JsonWebTokenError("jwt must be a string");
+      const parts = token.split(".");
+      if (parts.length !== 3) throw new JsonWebTokenError("jwt malformed");
+      let head;
+      try { head = JSON.parse(Buffer.from(parts[0], "base64url").toString()); } catch (e) { throw new JsonWebTokenError("invalid token"); }
+      const claims = jwt_.decode(token);
+      if (!claims) throw new JsonWebTokenError("invalid token");
+      if (!parts[2]) throw new JsonWebTokenError("jwt signature is required");
+      if (!(options.algorithms || ["HS256"]).includes(head.alg)) throw new JsonWebTokenError("invalid algorithm");
+      if (hmac256(secret, parts[0] + "." + parts[1]).toString("base64url") !== parts[2]) throw new JsonWebTokenError("invalid signature");
+      if (claims.exp !== undefined && Math.floor(Date.now() / 1000) >= claims.exp) throw new TokenExpiredError("jwt expired", new Date(claims.exp * 1000));
+      return claims;
+    },
+  };
+
+  const BCRYPT_URL = "https://cdn.jsdelivr.net/npm/bcryptjs@3.0.3/+esm";
+  let bcryptPromise = null;
+  function loadBcrypt() {
+    if (!bcryptPromise) {
+      bcryptPromise = import(BCRYPT_URL).then((m) => m.default);
+      bcryptPromise.catch(() => (bcryptPromise = null));
+    }
+    return bcryptPromise;
+  }
+  const noSync = (name) => () => { throw new Error(name + " ใช้ในหน้าเว็บนี้ไม่ได้ ให้ใช้ await bcrypt." + name.replace("Sync", "") + "(...)"); };
+  const bcrypt_ = {
+    genSalt: (n) => loadBcrypt().then((b) => b.genSalt(n)),
+    hash: (text, salt) => loadBcrypt().then((b) => b.hash(text, salt)),
+    compare: (text, hash) => loadBcrypt().then((b) => b.compare(text, hash)),
+    hashSync: noSync("hashSync"),
+    compareSync: noSync("compareSync"),
+    genSaltSync: noSync("genSaltSync"),
+    getRounds: (hash) => Number(hash.split("$")[2]),
+  };
+
+  function rateLimit(options = {}) {
+    const { windowMs = 60000, limit = 5, skipSuccessfulRequests = false, message = "Too many requests, please try again later.", statusCode = 429 } = options;
+    const hits = new Map();
+    return (req, res, next) => {
+      const key = options.keyGenerator ? options.keyGenerator(req, res) : req.ip;
+      const now = Date.now();
+      let hit = hits.get(key);
+      if (!hit || now >= hit.reset) hits.set(key, (hit = { count: 0, reset: now + windowMs }));
+      hit.count++;
+      const wait = Math.ceil((hit.reset - now) / 1000);
+      if (options.standardHeaders) res.set({ "RateLimit-Policy": limit + ";w=" + Math.ceil(windowMs / 1000), "RateLimit-Limit": String(limit), "RateLimit-Remaining": String(Math.max(0, limit - hit.count)), "RateLimit-Reset": String(wait) });
+      if (hit.count > limit) {
+        res.set("Retry-After", String(wait));
+        if (options.handler) return options.handler(req, res, next, options);
+        return res.status(statusCode).send(message);
+      }
+      // ค่าเริ่มต้นของแพ็กเกจจริง: ตอบต่ำกว่า 400 คือสำเร็จ
+      if (skipSuccessfulRequests) res.on("finish", () => { if (res.statusCode < 400) hit.count--; });
+      next();
+    };
+  }
+  const rateLimit_ = Object.assign(rateLimit, { rateLimit, default: rateLimit, ipKeyGenerator: (ip) => ip });
+
   // ----- PostgreSQL ในเบราว์เซอร์ (ใช้ร่วมกันทั้งหน้า แยก Schema ตามการกด Run แต่ละครั้ง) -----
   const PGLITE_URL = "https://cdn.jsdelivr.net/npm/@electric-sql/pglite@0.5.17/dist/index.js";
   let pgPromise = null;
@@ -1075,7 +1225,7 @@
       cpus: () => Array.from({ length: navigator.hardwareConcurrency || 4 }, () => ({ model: "cpu", speed: 0 })),
       totalmem: () => 8 * 1024 ** 3, freemem: () => 4 * 1024 ** 3, uptime: () => process_.uptime() + 3600,
     };
-    const modules = { http: () => http, path: () => path, fs: () => fs, "fs/promises": () => fs.promises, os: () => os, buffer: () => ({ Buffer }), events: () => Object.assign(Emitter, { EventEmitter: Emitter }), express: () => createExpress(env), cors: () => cors, process: () => process_, pg: () => {
+    const modules = { http: () => http, path: () => path, fs: () => fs, "fs/promises": () => fs.promises, os: () => os, buffer: () => ({ Buffer }), events: () => Object.assign(Emitter, { EventEmitter: Emitter }), express: () => createExpress(env), cors: () => cors, process: () => process_, crypto: () => crypto_, jsonwebtoken: () => jwt_, "express-rate-limit": () => rateLimit_, bcryptjs: () => (loadBcrypt().catch(() => { if (alive) ui.write("err", "❌ โหลด bcryptjs ไม่สำเร็จ ตรวจการเชื่อมต่ออินเทอร์เน็ตแล้วกด Run ใหม่"); }), bcrypt_), pg: () => {
       ui.loadingDb();
       loadPg().then(() => ui.dbReady(), () => { if (alive) ui.write("err", "❌ โหลด PostgreSQL สำหรับหน้าเว็บไม่สำเร็จ ตรวจการเชื่อมต่ออินเทอร์เน็ตแล้วกด Run ใหม่"); });
       return createPg({
@@ -1112,7 +1262,7 @@
 
     function require_(name) {
       const key = String(name).replace(/^node:/, "");
-      if (!modules[key]) throw notFound(name, " — หน้าเว็บนี้จำลองเฉพาะ express, cors, pg และโมดูล http, path, fs, os, events ของ Node.js โมดูลอื่นให้ทดลองในโปรเจกต์จริง");
+      if (!modules[key]) throw notFound(name, " — หน้าเว็บนี้จำลองเฉพาะ express, cors, pg, bcryptjs, jsonwebtoken, express-rate-limit และโมดูล http, path, fs, os, events, crypto ของ Node.js โมดูลอื่นให้ทดลองในโปรเจกต์จริง");
       return cache[key] || (cache[key] = modules[key]());
     }
 
@@ -1240,13 +1390,14 @@
     resBox.hidden = true;
     client.append(el("strong", "nr-h", "📮 ส่งคำขอไปยังเซิร์ฟเวอร์ (ใช้แบบเดียวกับ Postman)"), presetsBox, form, fields, resBox);
 
+    let token = "";   // Token ล่าสุดที่เซิร์ฟเวอร์ออกให้ ใช้แทน {{token}}
     async function send() {
       const rt = runtime;
       if (!rt) return;
       const headers = {};
       headInput.value.split("\n").forEach((line) => {
         const i = line.indexOf(":");
-        if (i > 0) headers[line.slice(0, i).trim()] = line.slice(i + 1).trim();
+        if (i > 0) headers[line.slice(0, i).trim()] = line.slice(i + 1).trim().replace(/\{\{token\}\}/g, (all) => token || all);
       });
       const hasBody = method.value !== "GET" && bodyInput.value.trim() !== "";
       if (hasBody && !Object.keys(headers).some((k) => k.toLowerCase() === "content-type")) headers["Content-Type"] = "application/json";
@@ -1272,7 +1423,11 @@
       resBox.appendChild(el("div", "nr-res-headers", r.headers.map(([k, v]) => k + ": " + v).join("\n") || "(ไม่มี Header)"));
       let text = r.body;
       if (r.headers.some(([k, v]) => k.toLowerCase() === "content-type" && String(v).includes("json"))) {
-        try { text = JSON.stringify(JSON.parse(text), null, 2); } catch (e) { /* แสดงตามที่ได้รับ */ }
+        try {
+          const data = JSON.parse(text);
+          if (data && typeof data.token === "string") token = data.token;
+          text = JSON.stringify(data, null, 2);
+        } catch (e) { /* แสดงตามที่ได้รับ */ }
       }
       resBox.appendChild(el("div", "nr-res-body", text || "(ไม่มี Body)"));
     }
@@ -1293,7 +1448,7 @@
         const list = parsePresets(pre.innerText);
         presetsBox.textContent = "";
         list.forEach((item) => {
-          const b = el("button", "", item.method + " " + item.path + (item.body ? " " + item.body : ""));
+          const b = el("button", "", item.method + " " + item.path + (item.body ? " " + item.body : "") + (item.headers ? " [" + item.headers + "]" : ""));
           b.addEventListener("click", () => { fill(item); send(); });
           presetsBox.appendChild(b);
         });
@@ -1328,6 +1483,7 @@
     function stop() {
       if (runtime) runtime.stop();
       runtime = null;
+      token = "";
       client.hidden = true;
       resBox.hidden = true;
       filesBox.hidden = true;

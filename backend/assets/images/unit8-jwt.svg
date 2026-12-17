@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="300" viewBox="0 0 860 300" font-family="Tahoma, 'Leelawadee UI', 'Noto Sans Thai', Sarabun, sans-serif">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker>
+    <marker id="g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#16a34a"/></marker>
+    <marker id="r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#dc2626"/></marker>
+    <marker id="b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#2563eb"/></marker>
+    <marker id="o" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#ea580c"/></marker>
+  </defs>
+  <rect width="860" height="300" rx="12" fill="#ffffff"/>
+  <text x="430" y="32" text-anchor="middle" font-size="18" font-weight="bold" fill="#0f172a">JWT = Header . Payload . Signature</text>
+  <rect x="24" y="62" width="220" height="128" rx="10" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.5"/>
+  <text x="134.0" y="88" text-anchor="middle" font-size="15" font-weight="bold" fill="#334155">Header</text>
+  <text x="38" y="116" font-size="12.5" font-family="Consolas, 'Courier New', monospace" fill="#0f172a">{ "alg": "HS256",</text>
+  <text x="38" y="136" font-size="12.5" font-family="Consolas, 'Courier New', monospace" fill="#0f172a">  "typ": "JWT" }</text>
+  <text x="134.0" y="174" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#334155">วิธีที่ใช้เซ็น</text>
+  <rect x="264" y="62" width="290" height="128" rx="10" fill="#fff7ed" stroke="#ea580c" stroke-width="1.5"/>
+  <text x="409.0" y="88" text-anchor="middle" font-size="15" font-weight="bold" fill="#9a3412">Payload</text>
+  <text x="278" y="116" font-size="12.5" font-family="Consolas, 'Courier New', monospace" fill="#0f172a">{ "sub": 1, "role": "teacher",</text>
+  <text x="278" y="136" font-size="12.5" font-family="Consolas, 'Courier New', monospace" fill="#0f172a">  "iat": …, "exp": … }</text>
+  <text x="409.0" y="174" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#9a3412">ใครก็อ่านได้ ห้ามใส่ความลับ</text>
+  <rect x="574" y="62" width="262" height="128" rx="10" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.5"/>
+  <text x="705.0" y="88" text-anchor="middle" font-size="15" font-weight="bold" fill="#14532d">Signature</text>
+  <text x="588" y="116" font-size="12.5" font-family="Consolas, 'Courier New', monospace" fill="#0f172a">HMAC-SHA256(</text>
+  <text x="588" y="136" font-size="12.5" font-family="Consolas, 'Courier New', monospace" fill="#0f172a">  Header.Payload, JWT_SECRET)</text>
+  <text x="705.0" y="174" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#14532d">สร้างได้เฉพาะผู้มีกุญแจ</text>
+  <text x="254" y="130" text-anchor="middle" font-size="26" font-weight="bold" fill="#0f172a">.</text>
+  <text x="564" y="130" text-anchor="middle" font-size="26" font-weight="bold" fill="#0f172a">.</text>
+  <rect x="24" y="212" width="812" height="64" rx="8" fill="#fef2f2" stroke="#dc2626" stroke-width="1.5"/>
+  <text x="430" y="238" text-anchor="middle" font-size="14" font-weight="bold" fill="#991b1b">แก้ Payload แม้ตัวอักษรเดียว ลายเซ็นจะไม่ตรง เซิร์ฟเวอร์ตอบ 401</text>
+  <text x="430" y="262" text-anchor="middle" font-size="12.5" fill="#334155">JWT ป้องกันการแก้ไข แต่ไม่ได้ปิดบังข้อมูล</text>
+</svg>
