@@ -304,7 +304,7 @@ WHERE CASE WHEN score &gt;= 80 THEN 4      -- ต้องเขียนเก�
            ELSE 0 END &gt;= 3
 ORDER BY score DESC;</pre>
 </div>
-                <p class="w3-ref">📚 อ่านเพิ่มเติม: <a href="https://www.w3schools.com/sql/sql_stored_procedures.asp" target="_blank" rel="noopener">W3Schools — SQL Stored Procedures</a> · <a href="https://www.postgresql.org/docs/18/plpgsql-overview.html" target="_blank" rel="noopener">PostgreSQL 18 — PL/pgSQL Overview</a> · <a href="https://dev.mysql.com/doc/refman/8.4/en/stored-routines.html" target="_blank" rel="noopener">MySQL 8.4 — Using Stored Routines</a></p>
+                <p class="w3-ref">📚 อ่านเพิ่มเติม: <a href="https://www.postgresql.org/docs/18/xproc.html" target="_blank" rel="noopener">PostgreSQL 18 — User-Defined Procedures</a> · <a href="https://www.postgresql.org/docs/18/plpgsql-overview.html" target="_blank" rel="noopener">PostgreSQL 18 — PL/pgSQL Overview</a> · <a href="https://dev.mysql.com/doc/refman/8.4/en/stored-routines.html" target="_blank" rel="noopener">MySQL 8.4 — Using Stored Routines</a></p>
 
                 <!-- ===================== 4.2 ===================== -->
                 <h4 class="topic-title" id="topic-4-2">เรื่องที่ 4.2: การสร้างและใช้งาน Function</h4>

@@ -226,7 +226,7 @@ $active_nav = "database"; // เปิดสถานะเมนูที่ว
                     <tr><td>ความเร็วเมื่อคำสั่งซับซ้อน</td><td>-</td><td>ช้า (คำนวณทุกครั้ง)</td><td>เร็ว</td></tr>
                     <tr><td>ใช้พื้นที่ดิสก์</td><td>✔</td><td>แทบไม่ใช้</td><td>✔</td></tr>
                 </table>
-                <p class="w3-ref">📚 อ่านเพิ่มเติม: <a href="https://www.w3schools.com/sql/sql_view.asp" target="_blank" rel="noopener">SQL Views</a> · <a href="https://www.w3schools.com/postgresql/index.php" target="_blank" rel="noopener">PostgreSQL Tutorial</a> · <a href="https://www.w3schools.com/mysql/mysql_view.asp" target="_blank" rel="noopener">MySQL Views</a></p>
+                <p class="w3-ref">📚 อ่านเพิ่มเติม: <a href="https://www.postgresql.org/docs/18/tutorial-views.html" target="_blank" rel="noopener">PostgreSQL 18 — Views</a> · <a href="https://www.postgresql.org/docs/18/rules-views.html" target="_blank" rel="noopener">Views and the Rule System</a> · <a href="https://dev.mysql.com/doc/refman/8.4/en/views.html" target="_blank" rel="noopener">MySQL 8.4 — Using Views</a></p>
 
                 <!-- ===================== 3.2 ===================== -->
                 <h4 class="topic-title" id="topic-3-2">เรื่องที่ 3.2: ไวยากรณ์และการสร้าง View</h4>
@@ -385,7 +385,7 @@ FROM pg_views
 WHERE schemaname = 'public'
 ORDER BY viewname;</pre>
 </div>
-                <p class="w3-ref">📚 อ่านเพิ่มเติม: <a href="https://www.w3schools.com/sql/sql_view.asp" target="_blank" rel="noopener">W3Schools — SQL CREATE VIEW / Updating / Dropping a View</a> · <a href="https://www.postgresql.org/docs/18/sql-createview.html" target="_blank" rel="noopener">PostgreSQL 18 — CREATE VIEW</a> · <a href="https://www.postgresql.org/docs/18/sql-alterview.html" target="_blank" rel="noopener">ALTER VIEW</a></p>
+                <p class="w3-ref">📚 อ่านเพิ่มเติม: <a href="https://www.postgresql.org/docs/18/sql-createview.html" target="_blank" rel="noopener">PostgreSQL 18 — CREATE VIEW</a> · <a href="https://www.postgresql.org/docs/18/sql-alterview.html" target="_blank" rel="noopener">ALTER VIEW</a></p>
 
                 <!-- ===================== 3.4 ===================== -->
                 <h4 class="topic-title" id="topic-3-4">เรื่องที่ 3.4: View ที่แก้ไขข้อมูลได้ (Updatable View) และ WITH CHECK OPTION</h4>

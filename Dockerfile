@@ -1,4 +1,4 @@
-FROM php:8.2-apache
+FROM php:8.4-apache
 
 # git is required by the admin sync panel (admin/sync.php) to check/pull updates from GitHub
 RUN apt-get update \
