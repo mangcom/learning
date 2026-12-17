@@ -402,7 +402,7 @@
         for (const p of s.untracked) say(`?? ${fromCwd(r, p)}`);
         return;
       }
-      say(r.head.ref ? `On branch ${r.head.ref}` : `HEAD detached at ${short(r.head.hash)}`);
+      say(r.head.ref ? `On branch ${r.head.ref}` : `HEAD detached ${r.head.name === short(r.head.hash) || r.tags.get(r.head.name) === r.head.hash ? "at" : "from"} ${r.head.name}`);
       if (r.mergeHead) {
         if (r.unmerged.size) say('You have unmerged paths.\n  (fix conflicts and run "git commit")\n  (use "git merge --abort" to abort the merge)\n');
         else say('All conflicts fixed but you are still merging.\n  (use "git commit" to conclude merge)\n');
@@ -874,7 +874,7 @@
         }
         if (names.length) return void makeBranch(r, names[0], names[1]);
         const list = [...r.branches.keys()].sort(byBytes).filter((n) => (flag !== "--merged" || ancestors(r, head).has(r.branches.get(n))) && (flag !== "--no-merged" || !ancestors(r, head).has(r.branches.get(n))));
-        const detached = `(HEAD detached at ${head ? short(head) : ""})`, wide = Math.max(0, ...list.map((n) => n.length), r.head.ref ? 0 : detached.length);
+        const detached = `(HEAD detached at ${r.head.name})`, wide = Math.max(0, ...list.map((n) => n.length), r.head.ref ? 0 : detached.length);
         const row = (n, h, mark) => say(`${mark} ${flag === "-v" ? n.padEnd(wide) + " " + short(h) + " " + r.commits.get(h).message.split("\n")[0] : n}`);
         if (!r.head.ref) row(detached, head, "*");
         for (const n of list) row(n, r.branches.get(n), n === r.head.ref ? "*" : " ");
@@ -1000,7 +1000,7 @@
       const hash = need(r, name);
       moveTo(r, treeOf(r, hash), "checkout");
       r.prev = r.head.ref || r.head.hash;
-      r.head = { hash };
+      r.head = { hash, name: r.tags.has(name) ? name : short(hash) };
       warn2(`HEAD is now at ${short(hash)} ${r.commits.get(hash).message.split("\n")[0]}`);
       note("(ตอนนี้ดูรุ่นเก่าอยู่ ยังไม่ได้อยู่บน Branch ใด กลับด้วย git switch main)");
     }
