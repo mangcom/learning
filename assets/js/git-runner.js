@@ -551,7 +551,7 @@
         else if (a.startsWith("--author=")) author = a.slice(9);
         else if (a.startsWith("--grep=")) grep = a.slice(7);
         else if (a.startsWith("-")) fail(`fatal: unrecognized argument: ${a}`);
-        else if (/^[^.]*\.\.[^.]*$/.test(a)) { const [x, y] = a.split(".."); minus = ancestors(r, need(r, x || "HEAD")); revs.push(y || "HEAD"); }
+        else if (/^(|.*[^.])\.\.([^./].*)?$/.test(a)) { const [x, y] = a.split(".."); minus = ancestors(r, need(r, x || "HEAD")); revs.push(y || "HEAD"); }
         else if (resolve(r, a)) revs.push(a);
         else if (files.has(abs(a)) || [...r.index.keys()].some((p) => r.root + "/" + p === abs(a))) (paths = paths || []).push(a);
         else need(r, a);
@@ -796,7 +796,7 @@
           else if (a === "--check") check = true;
           else if (a.startsWith("-")) fail(`error: invalid option: ${a}`);
           else if (/^[^.]*\.\.\.[^.]*$/.test(a)) { const [x, y] = a.split("...").map((z) => need(r, z || "HEAD")); revs.push(mergeBase(r, x, y), y); }
-          else if (/^[^.]*\.\.[^.]*$/.test(a)) revs.push(...a.split("..").map((x) => x || "HEAD"));
+          else if (/^(|.*[^.])\.\.([^./].*)?$/.test(a)) revs.push(...a.split("..").map((x) => x || "HEAD"));
           else if (resolve(r, a)) revs.push(a);
           else if (files.has(abs(a)) || isDir(abs(a)) || r.index.has(abs(a).slice(r.root.length + 1))) (paths = paths || []).push(a);
           else need(r, a);
