@@ -107,7 +107,7 @@ $active_nav = "backend"; // เปิดสถานะเมนูที่ว�
         <div class="container">
             <a href="index.php" class="back-link">⬅ กลับสู่หน้าหลักวิชา</a>
             <h2>หน่วยที่ 7: Database Integration (SQL & NoSQL)</h2>
-            <p>สัปดาห์ที่ 10-11 | เวลาเรียนรวม 10 ชั่วโมง (ทฤษฎี 2 ชม. ปฏิบัติ 8 ชม.)</p>
+            <p>สัปดาห์ที่ 9-10 | เวลาเรียนรวม 10 ชั่วโมง (ทฤษฎี 2 ชม. ปฏิบัติ 8 ชม.)</p>
         </div>
     </div>
 
@@ -183,10 +183,12 @@ app.use(express.json());
 
 // 1. ตั้งค่าการเชื่อมต่อฐานข้อมูล (Connection Pool)
 const pool = mysql.createPool({
-    host: 'localhost',
-    user: 'root',
-    password: '',
-    database: 'company_db',
+    // อ่านค่าจากไฟล์ .env (รันด้วย node --env-file=.env mysql-api.js) ไม่เขียนรหัสผ่านไว้ในโค้ด
+    // และใช้บัญชีที่มีสิทธิ์เฉพาะฐานข้อมูลนี้ ไม่ใช้ root
+    host: process.env.DB_HOST,
+    user: process.env.DB_USER,
+    password: process.env.DB_PASSWORD,
+    database: process.env.DB_NAME,
     waitForConnections: true,
     connectionLimit: 10, // จัดการคิวการเชื่อมต่อพร้อมกัน 10 เครื่อง
 });
@@ -202,7 +204,8 @@ app.get('/api/employees', async (req, res) => {
         const [rows] = await pool.query('SELECT * FROM employees');
         res.status(200).json({ status: "success", data: rows });
     } catch (error) {
-        res.status(500).json({ status: "error", message: error.message });
+        console.error(error); // รายละเอียดเก็บไว้ที่เซิร์ฟเวอร์ ไม่ส่งให้ผู้ใช้
+        res.status(500).json({ status: "error", message: "เกิดข้อผิดพลาดที่เซิร์ฟเวอร์" });
     }
 });
 
@@ -220,7 +223,8 @@ app.post('/api/employees', async (req, res) => {
             insertId: result.insertId 
         });
     } catch (error) {
-        res.status(500).json({ status: "error", message: error.message });
+        console.error(error); // รายละเอียดเก็บไว้ที่เซิร์ฟเวอร์ ไม่ส่งให้ผู้ใช้
+        res.status(500).json({ status: "error", message: "เกิดข้อผิดพลาดที่เซิร์ฟเวอร์" });
     }
 });
 
@@ -237,7 +241,8 @@ app.put('/api/employees/:id', async (req, res) => {
         }
         res.status(200).json({ status: "success", message: "อัปเดตข้อมูลสำเร็จ" });
     } catch (error) {
-        res.status(500).json({ status: "error", message: error.message });
+        console.error(error); // รายละเอียดเก็บไว้ที่เซิร์ฟเวอร์ ไม่ส่งให้ผู้ใช้
+        res.status(500).json({ status: "error", message: "เกิดข้อผิดพลาดที่เซิร์ฟเวอร์" });
     }
 });
 
@@ -249,7 +254,8 @@ app.delete('/api/employees/:id', async (req, res) => {
         
         res.status(204).send(); // 204 คือสำเร็จแต่ไม่มีข้อมูลส่งกลับ
     } catch (error) {
-        res.status(500).json({ status: "error", message: error.message });
+        console.error(error); // รายละเอียดเก็บไว้ที่เซิร์ฟเวอร์ ไม่ส่งให้ผู้ใช้
+        res.status(500).json({ status: "error", message: "เกิดข้อผิดพลาดที่เซิร์ฟเวอร์" });
     }
 });
 

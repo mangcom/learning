@@ -74,7 +74,7 @@ $active_nav = "backend"; // เปิดสถานะเมนูที่ว�
                 <span>กลับสู่หน้าหลักวิชา</span>
             </a>
             <h2>หน่วยที่ 8: User Authentication & Security (JWT)</h2>
-            <p>สัปดาห์ที่ 12-13 | เวลาเรียนรวม 10 ชั่วโมง (ทฤษฎี 2 ชม. ปฏิบัติ 8 ชม.)</p>
+            <p>สัปดาห์ที่ 11-12 | เวลาเรียนรวม 10 ชั่วโมง (ทฤษฎี 2 ชม. ปฏิบัติ 8 ชม.)</p>
         </div>
     </div>
 
@@ -141,6 +141,10 @@ $active_nav = "backend"; // เปิดสถานะเมนูที่ว�
                         <pre><code>npm init -y
 npm install express bcryptjs jsonwebtoken</code></pre>
                     </div>
+                    <p>สร้างไฟล์ <code class="inline-code">.env</code> เก็บรหัสลับ (เปลี่ยนเป็นค่าสุ่มของตนเอง และเพิ่ม <code class="inline-code">.env</code> ใน <code class="inline-code">.gitignore</code>):</p>
+                    <div class="code-window" style="margin: 5px 0 15px 0;">
+                        <pre><code>JWT_SECRET=เปลี่ยนเป็นค่าสุ่มที่ยาวอย่างน้อย32ตัวอักษร</code></pre>
+                    </div>
 
                     <p><span class="step-badge">ขั้นตอนที่ 2</span> สร้างไฟล์ <strong><code class="inline-code">auth-server.js</code></strong> และเขียนโค้ดระบบหลังบ้านดังนี้ (โค้ดชุดนี้ครอบคลุม Register, Login และการสร้าง Custom Middleware แล้ว):</p>
                 </div>
@@ -157,8 +161,12 @@ const jwt = require('jsonwebtoken');
 const app = express();
 app.use(express.json());
 
-// รหัสลับของเซิร์ฟเวอร์ (ในงานจริงต้องเก็บในไฟล์ .env ห้ามนำมาเปิดเผยในโค้ดเด็ดขาด!)
-const SECRET_KEY = "my_super_secret_key_bangna"; 
+// รหัสลับของเซิร์ฟเวอร์ อ่านจากไฟล์ .env ห้ามเขียนไว้ในโค้ด
+const SECRET_KEY = process.env.JWT_SECRET;
+if (!SECRET_KEY) {
+    console.error("✗ ยังไม่ได้ตั้งค่า JWT_SECRET ในไฟล์ .env");
+    process.exit(1);
+}
 
 // จำลองฐานข้อมูล (เพื่อความเข้าใจง่ายใน Lab นี้ เราจะใช้ Array แทน DB จริง)
 const usersDB = [];
@@ -172,7 +180,7 @@ app.post('/api/register', async (req, res) => {
 
         // เช็กว่ามี user นี้หรือยัง
         const userExists = usersDB.find(u => u.username === username);
-        if (userExists) return res.status(400).json({ message: "ชื่อผู้ใช้นี้ถูกใช้งานแล้ว!" });
+        if (userExists) return res.status(409).json({ message: "ชื่อผู้ใช้นี้ถูกใช้แล้ว" });
 
         // 🟢 สร้าง Salt และเข้ารหัสผ่าน (Hashing)
         const salt = await bcrypt.genSalt(10); 
@@ -184,7 +192,8 @@ app.post('/api/register', async (req, res) => {
 
         res.status(201).json({ message: "สมัครสมาชิกสำเร็จ!", user: { id: newUser.id, username } });
     } catch (err) {
-        res.status(500).json({ message: "Server Error", error: err.message });
+        console.error(err);
+        res.status(500).json({ message: "เกิดข้อผิดพลาดที่เซิร์ฟเวอร์" });
     }
 });
 
@@ -197,11 +206,11 @@ app.post('/api/login', async (req, res) => {
 
         // 1. ค้นหา User ในระบบ
         const user = usersDB.find(u => u.username === username);
-        if (!user) return res.status(400).json({ message: "ไม่พบชื่อผู้ใช้นี้ในระบบ" });
 
         // 2. 🟢 นำรหัสผ่านที่กรอกมา เทียบกับรหัสแฮชในฐานข้อมูล
-        const isMatch = await bcrypt.compare(password, user.password);
-        if (!isMatch) return res.status(401).json({ message: "รหัสผ่านไม่ถูกต้อง!" });
+        // ตอบข้อความเดียวกันทั้ง "ไม่พบผู้ใช้" และ "รหัสผิด" เพื่อไม่บอกใบ้ว่าชื่อผู้ใช้ใดมีอยู่จริง
+        const isMatch = user && await bcrypt.compare(password, user.password);
+        if (!isMatch) return res.status(401).json({ message: "ชื่อผู้ใช้หรือรหัสผ่านไม่ถูกต้อง" });
 
         // 3. 🟢 ถ้ารหัสถูก ให้สร้างตั๋ว JWT
         const payload = { id: user.id, username: user.username, role: "member" };
@@ -211,7 +220,8 @@ app.post('/api/login', async (req, res) => {
 
         res.status(200).json({ message: "ล็อกอินสำเร็จ", token: token });
     } catch (err) {
-        res.status(500).json({ message: "Server Error" });
+        console.error(err);
+        res.status(500).json({ message: "เกิดข้อผิดพลาดที่เซิร์ฟเวอร์" });
     }
 });
 
@@ -224,7 +234,7 @@ const verifyToken = (req, res, next) => {
     
     // รูปแบบมาตรฐานคือ "Bearer <token>"
     if (!authHeader || !authHeader.startsWith('Bearer ')) {
-        return res.status(403).json({ message: "ปฏิเสธการเข้าถึง: ไม่พบ Token" });
+        return res.status(401).json({ message: "กรุณาเข้าสู่ระบบ (ไม่พบ Token)" }); // 401 = ยังไม่ยืนยันตัวตน
     }
 
     const token = authHeader.split(' ')[1]; // ตัดคำว่า Bearer ออก เอาแค่ Token ตัวอักษรยาวๆ
@@ -254,7 +264,8 @@ app.listen(4000, () => console.log('🚀 Auth Server รันแล้วที
                 </div>
 
                 <div style="margin-top: 25px; line-height: 1.8;">
-                    <h4>🧪 ขั้นตอนที่ 3: วิธีการทดสอบผ่าน Postman (สำคัญมาก)</h4>
+                    <p>รันเซิร์ฟเวอร์โดยให้ Node.js อ่านไฟล์ .env: <code class="inline-code">node --env-file=.env auth-server.js</code></p>
+                <h4>🧪 ขั้นตอนที่ 3: วิธีการทดสอบผ่าน Postman (สำคัญมาก)</h4>
                     <p>ระบบ Auth จะต้องยิงทดสอบตามลำดับขั้นตอนดังนี้:</p>
                     <ul style="margin-left: 20px;">
                         <li><strong>Step 1: Register</strong> <br>ยิง <code class="inline-code" style="color:#3b82f6;">POST http://localhost:4000/api/register</code> <br>ส่ง Body (JSON) `{"username": "admin", "password": "123"}`</li>

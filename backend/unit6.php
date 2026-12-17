@@ -144,7 +144,7 @@ $active_nav = "backend"; // เปิดสถานะเมนูที่ว�
                 <span>กลับสู่หน้าหลักวิชา</span>
             </a>
             <h2>หน่วยที่ 6: RESTful API Design Best Practices & Documentation</h2>
-            <p>สัปดาห์ที่ 8-9 | เวลาเรียนรวม 10 ชั่วโมง (ทฤษฎี 2 ชม. ปฏิบัติ 8 ชม.)</p>
+            <p>สัปดาห์ที่ 8 | เวลาเรียน 5 ชั่วโมง (ทฤษฎี 1 ชม. ปฏิบัติ 4 ชม.)</p>
         </div>
     </div>
 
@@ -296,6 +296,7 @@ app.use('/api-docs', swaggerUi.serve, swaggerUi.setup(swaggerDocs));</code></pre
 
                 <br>
                 <h4>3.2 การเขียน JSDoc Comment เหนือ Endpoint</h4>
+                <p><strong>ข้อควรระวัง:</strong> YAML ใช้การย่อหน้าบอกว่าข้อมูลใดอยู่ภายใต้ข้อมูลใด ต้องย่อหน้าด้วยช่องว่างให้ตรงตามตัวอย่าง (ห้ามใช้ Tab) ถ้าย่อหน้าผิด จะเกิด Error ชื่อ <code class="inline-code">YAMLSemanticError</code> และหน้าคู่มือจะว่างเปล่า</p>
                 <p>Swagger จะอ่านคอมเมนต์ที่มีรูปแบบพิเศษ (คล้ายภาษา YAML) ที่อยู่ด้านบนของแต่ละ Route เพื่อนำไปวาดหน้า UI:</p>
 
                 <div class="code-window">
@@ -306,14 +307,14 @@ app.use('/api-docs', swaggerUi.serve, swaggerUi.setup(swaggerDocs));</code></pre
                     <pre><code>/**
  * @swagger
  * /api/students:
- * get:
- * summary: ดึงรายชื่อนักศึกษาทั้งหมด
- * tags: [Students]
- * responses:
- * 200:
- * description: สำเร็จ ส่งกลับอาร์เรย์ข้อมูลนักศึกษา
- * 500:
- * description: เซิร์ฟเวอร์ขัดข้อง
+ *   get:
+ *     summary: ดึงรายชื่อนักศึกษาทั้งหมด
+ *     tags: [Students]
+ *     responses:
+ *       200:
+ *         description: สำเร็จ ส่งกลับอาร์เรย์ข้อมูลนักศึกษา
+ *       500:
+ *         description: เซิร์ฟเวอร์ขัดข้อง
  */
 app.get('/api/students', (req, res) => {
     res.status(200).json([{ id: 1, name: "สมชาย" }, { id: 2, name: "สมหญิง" }]);
@@ -371,12 +372,12 @@ let books = [
 /**
  * @swagger
  * /api/books:
- * get:
- * summary: ดูรายชื่อหนังสือทั้งหมด
- * tags: [Books]
- * responses:
- * 200:
- * description: สำเร็จ
+ *   get:
+ *     summary: ดูรายชื่อหนังสือทั้งหมด
+ *     tags: [Books]
+ *     responses:
+ *       200:
+ *         description: สำเร็จ
  */
 app.get('/api/books', (req, res) => {
     res.status(200).json({ status: "success", data: books });
@@ -385,23 +386,23 @@ app.get('/api/books', (req, res) => {
 /**
  * @swagger
  * /api/books:
- * post:
- * summary: เพิ่มหนังสือเล่มใหม่
- * tags: [Books]
- * requestBody:
- * required: true
- * content:
- * application/json:
- * schema:
- * type: object
- * properties:
- * title: { type: string }
- * author: { type: string }
- * responses:
- * 201:
- * description: สร้างหนังสือใหม่สำเร็จ
- * 400:
- * description: ข้อมูลที่ส่งมาไม่ครบถ้วน
+ *   post:
+ *     summary: เพิ่มหนังสือเล่มใหม่
+ *     tags: [Books]
+ *     requestBody:
+ *       required: true
+ *       content:
+ *         application/json:
+ *           schema:
+ *             type: object
+ *             properties:
+ *               title: { type: string }
+ *               author: { type: string }
+ *     responses:
+ *       201:
+ *         description: สร้างหนังสือใหม่สำเร็จ
+ *       400:
+ *         description: ข้อมูลที่ส่งมาไม่ครบถ้วน
  */
 app.post('/api/books', (req, res) => {
     const { title, author } = req.body;

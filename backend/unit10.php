@@ -77,7 +77,7 @@ $active_nav = "backend"; // เปิดสถานะเมนูที่ว�
                 <span>กลับสู่หน้าหลักวิชา</span>
             </a>
             <h2>หน่วยที่ 10: Project Documentation & Deployment</h2>
-            <p>สัปดาห์ที่ 16-17 | เวลาเรียนรวม 10 ชั่วโมง (ทฤษฎี 2 ชม. ปฏิบัติ 8 ชม.)</p>
+            <p>สัปดาห์ที่ 15 | เวลาเรียน 5 ชั่วโมง (ทฤษฎี 1 ชม. ปฏิบัติ 4 ชม.)</p>
         </div>
     </div>
 
@@ -104,7 +104,7 @@ $active_nav = "backend"; // เปิดสถานะเมนูที่ว�
                     </div>
                     <div class="checklist-item">
                         <span class="checklist-icon">✅</span>
-                        <div><strong>2. Prerequisites:</strong> สิ่งที่ต้องติดตั้งก่อนใช้งาน (เช่น Node.js v18+, MySQL 8.0)</div>
+                        <div><strong>2. Prerequisites:</strong> สิ่งที่ต้องติดตั้งก่อนใช้งาน (เช่น Docker Desktop, Node.js 22, PostgreSQL 18)</div>
                     </div>
                     <div class="checklist-item">
                         <span class="checklist-icon">✅</span>
@@ -131,11 +131,11 @@ $active_nav = "backend"; // เปิดสถานะเมนูที่ว�
                 <p>รหัสผ่าน Database, JWT Secret, และ Port ต่างๆ <strong>ห้าม</strong> เขียนฝังไว้ในโค้ดโดยตรง (Hardcode) เพราะหากใครเห็นโค้ดของเราก็จะเข้าถึงฐานข้อมูลได้ทันที เราจะแยกข้อมูลพวกนี้ไปไว้ในไฟล์ <code class="inline-code">.env</code></p>
                 <div class="code-window" style="margin-bottom: 15px;">
                     <div class="code-header"><span>.env</span><button class="copy-icon-btn" onclick="copyCode(this)">📋 คัดลอก</button></div>
-                    <pre><code>PORT=5000
+                    <pre><code>PORT=4000
 DB_HOST=localhost
-DB_USER=root
-DB_PASS=my_secure_password
-JWT_SECRET=super_secret_key_123</code></pre>
+DB_USER=score_app
+DB_PASSWORD=เปลี่ยนเป็นรหัสผ่านของตนเอง
+JWT_SECRET=เปลี่ยนเป็นค่าสุ่มที่ยาวอย่างน้อย32ตัวอักษร</code></pre>
                 </div>
 
                 <h4>2.2 การจัดการ CORS (Cross-Origin Resource Sharing)</h4>
@@ -182,7 +182,8 @@ npm install -g pm2</code></pre>
                     <p><span class="step-badge">ขั้นตอนที่ 2</span> สร้างไฟล์ <code class="inline-code">.env</code> และกำหนดตัวแปรดังนี้:</p>
                     <div class="code-window" style="margin: 5px 0 15px 0;">
                         <pre><code>PORT=8000
-NODE_ENV=production</code></pre>
+NODE_ENV=production
+CORS_ORIGIN=http://localhost:3000</code></pre>
                     </div>
 
                     <p><span class="step-badge">ขั้นตอนที่ 3</span> ปรับปรุงไฟล์ <strong><code class="inline-code">app.js</code></strong> เพื่อเรียกใช้งาน Environment Variables และ CORS</p>
@@ -201,8 +202,8 @@ const cors = require('cors');
 
 const app = express();
 
-// 2. ตั้งค่า CORS ให้อนุญาตเฉพาะ Domain ที่กำหนด (ในที่นี้จำลองว่าให้เข้าได้ทุกที่ด้วยเงื่อนไขพื้นฐาน)
-app.use(cors()); 
+// 2. ตั้งค่า CORS ให้อนุญาตเฉพาะเว็บที่กำหนดใน .env (ถ้าใช้ cors() เฉย ๆ จะอนุญาตทุกเว็บ)
+app.use(cors({ origin: process.env.CORS_ORIGIN }));
 app.use(express.json());
 
 // 3. ดึงค่า PORT จาก .env ถ้าไม่มีให้ใช้ 3000 เป็นค่าเริ่มต้น
@@ -241,10 +242,10 @@ app.listen(PORT, () => {
                 <ul style="margin-left: 20px; line-height: 1.8;">
                     <li>ให้นักศึกษานำโปรเจกต์ที่สมบูรณ์ที่สุดจากใบงานก่อนหน้า (เช่น ระบบจัดการสินค้าที่มี Database และ JWT) มาดำเนินการดังนี้:</li>
                     <li>1. ย้ายค่าตัวแปรการเชื่อมต่อ Database และรหัสลับ JWT ทั้งหมดไปไว้ในไฟล์ <strong><code class="inline-code">.env</code></strong> และแก้ไขโค้ดให้เรียกผ่าน <code class="inline-code">process.env</code></li>
-                    <li>2. เปิดใช้งาน <strong>CORS</strong> ในไฟล์หลัก</li>
+                    <li>2. เปิดใช้งาน <strong>CORS</strong> ในไฟล์หลัก โดยอนุญาตเฉพาะที่อยู่ของ Front-End จาก <code class="inline-code">CORS_ORIGIN</code></li>
                     <li>3. สร้างไฟล์ <strong><code class="inline-code">README.md</code></strong> อธิบายวิธีการรันโปรเจกต์ของตนเองให้ครบถ้วนตามหลักการ</li>
                     <li>4. สั่งรันโปรเจกต์ด้วย <strong>PM2</strong> </li>
-                    <li><strong>วิธีการส่งงาน:</strong> บีบอัดไฟล์โปรเจกต์ทั้งหมด (<strong>ห้าม</strong> แนบโฟลเดอร์ <code class="inline-code">node_modules</code> มาเด็ดขาด แต่<strong>ต้อง</strong>แนบไฟล์ <code class="inline-code">.env</code> มาเพื่อให้ตรวจได้) พร้อมกับแนบรูปภาพหน้าจอขณะใช้คำสั่ง <code class="inline-code">pm2 list</code> ที่แสดงสถานะว่าโปรเจกต์กำลัง Online อยู่</li>
+                    <li><strong>วิธีการส่งงาน:</strong> บีบอัดไฟล์โปรเจกต์ทั้งหมด (<strong>ห้าม</strong> แนบโฟลเดอร์ <code class="inline-code">node_modules</code> มาเด็ดขาด และ<strong>ห้าม</strong>แนบไฟล์ <code class="inline-code">.env</code> ที่มีรหัสผ่านจริง ให้แนบไฟล์ <code class="inline-code">.env.example</code> ที่มีชื่อตัวแปรครบและใส่ค่าตัวอย่างแทน) พร้อมกับแนบรูปภาพหน้าจอขณะใช้คำสั่ง <code class="inline-code">pm2 list</code> ที่แสดงสถานะว่าโปรเจกต์กำลัง Online อยู่</li>
                 </ul>
 
                 <br>

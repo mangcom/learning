@@ -90,7 +90,7 @@ $active_nav = "backend"; // เปิดสถานะเมนูที่ว�
         <div class="container">
             <a href="index.php" class="back-link">⬅ กลับสู่หน้าหลักวิชา</a>
             <h2>หน่วยที่ 5: Middleware & Request Data Parsing</h2>
-            <p>สัปดาห์ที่ 5-6 | เวลาเรียนรวม 10 ชั่วโมง (ทฤษฎี 2 ชม. ปฏิบัติ 8 ชม.)</p>
+            <p>สัปดาห์ที่ 6-7 | เวลาเรียนรวม 10 ชั่วโมง (ทฤษฎี 2 ชม. ปฏิบัติ 8 ชม.)</p>
         </div>
     </div>
 
@@ -107,7 +107,7 @@ $active_nav = "backend"; // เปิดสถานะเมนูที่ว�
             </section>
 
             <div style="text-align: center; margin: 40px 0 20px 0;">
-                <span class="week-badge" style="font-size: 1rem; padding: 6px 20px;">📅 สัปดาห์ที่ 5: เจาะลึกสถาปัตยกรรม Middleware และการสร้าง Custom Middleware</span>
+                <span class="week-badge" style="font-size: 1rem; padding: 6px 20px;">📅 สัปดาห์ที่ 6: เจาะลึกสถาปัตยกรรม Middleware และการสร้าง Custom Middleware</span>
             </div>
 
             <section class="lesson-section">
@@ -181,16 +181,22 @@ app.get('/dashboard', (req, res) => {
                         <span>javascript (Specific Route Middleware)</span>
                         <button class="copy-icon-btn" onclick="copyCode(this)">📋 คัดลอก</button>
                     </div>
-                    <pre><code>// ฟังก์ชันเช็กสิทธิ์แอดมินผ่าน Query String ลิงก์
+                    <pre><code>// ตรวจรหัสลับจาก Header x-admin-key เทียบกับค่าที่ตั้งไว้บนเซิร์ฟเวอร์
+// ห้ามเชื่อค่าที่ผู้ใช้บอกสิทธิ์ของตัวเอง เช่น /admin/setting?role=admin เพราะใครก็พิมพ์ได้
+// (ระบบจริงใช้ Token จากการเข้าสู่ระบบ จะเรียนในหน่วยที่ 8)
+const ADMIN_KEY = process.env.ADMIN_KEY;
+
 const adminGuard = (req, res, next) => {
-    const userRole = req.query.role; // สมมติเรียก: /admin/setting?role=admin
-    
-    if (userRole === 'admin') {
-        next(); // ผ่านด่านได้ ยอมให้ไปทำคำสั่งในบรรทัดถัดไป
-    } else {
-        // ทำลายวงจรทันที ส่งสเตตัส 403 (Forbidden) บล็อกไม่ให้เข้าระบบ
-        res.status(403).send('❌ ปฏิเสธการเข้าถึง: หน้านี้เข้าใช้งานได้เฉพาะสิทธิ์ Admin เท่านั้น!');
+    const key = req.get('x-admin-key');
+
+    if (!key) {
+        return res.status(401).json({ message: 'กรุณายืนยันตัวตน (ไม่พบ Header x-admin-key)' });
     }
+    if (!ADMIN_KEY || key !== ADMIN_KEY) {
+        // จบการทำงานทันที ส่งสเตตัส 403 (Forbidden) ไม่เรียก next()
+        return res.status(403).json({ message: 'สิทธิ์ไม่เพียงพอ (เฉพาะผู้ดูแลระบบ)' });
+    }
+    next(); // ผ่านการตรวจ ไปทำงานต่อที่ Route ปลายทาง
 };
 
 // นำไปแปะดักทางเข้าเฉพาะ Route ลับ
@@ -203,7 +209,7 @@ app.get('/admin/setting', adminGuard, (req, res) => {
             <hr style="margin: 50px 0; border: 0; border-top: 2px solid #cbd5e1;">
 
             <div style="text-align: center; margin: 20px 0;">
-                <span class="week-badge" style="font-size: 1rem; padding: 6px 20px; background-color: #fef3c7; color: #92400e;">📅 สัปดาห์ที่ 6: กระบวนการ Parse ข้อมูลบอดี้ และการรับส่งข้อมูล POST Method</span>
+                <span class="week-badge" style="font-size: 1rem; padding: 6px 20px; background-color: #fef3c7; color: #92400e;">📅 สัปดาห์ที่ 7: กระบวนการ Parse ข้อมูลบอดี้ และการรับส่งข้อมูล POST Method</span>
             </div>
 
             <section class="lesson-section">

@@ -97,7 +97,7 @@ $active_nav = "backend"; // เปิดสถานะเมนูที่ว�
                 <span>กลับสู่หน้าหลักวิชา</span>
             </a>
             <h2>หน่วยที่ 9: Integration Testing & Error Logging</h2>
-            <p>สัปดาห์ที่ 14-15 | เวลาเรียนรวม 10 ชั่วโมง (ทฤษฎี 2 ชม. ปฏิบัติ 8 ชม.)</p>
+            <p>สัปดาห์ที่ 13-14 | เวลาเรียนรวม 10 ชั่วโมง (ทฤษฎี 2 ชม. ปฏิบัติ 8 ชม.)</p>
         </div>
     </div>
 
@@ -139,10 +139,17 @@ $active_nav = "backend"; // เปิดสถานะเมนูที่ว�
                 <h3>🧪 2. ทฤษฎีการทดสอบระบบแบบบูรณาการ (Integration Testing)</h3>
                 <p>การทดสอบซอฟต์แวร์มีหลายระดับ ในวงการมักเปรียบเทียบเป็น <strong>Testing Pyramid</strong> ดังนี้:</p>
 
-
-
-                [Image of Software Testing Pyramid]
-
+                <div class="image-container">
+                    <div>
+                        <figure class="custom-image-box" style="max-width: 860px;">
+                            <img src="assets/images/unit9-testing-pyramid.svg" alt="ปิรามิดการทดสอบ 3 ชั้น ฐานกว้างสุดคือ Unit Test เร็วและมีจำนวนมาก ชั้นกลางคือ Integration Test ทดสอบหลายส่วนร่วมกัน เป็นเนื้อหาหลักของหน่วยนี้ ยอดคือ E2E Test ช้าและมีจำนวนน้อย" class="responsive-img">
+                            <figcaption class="image-caption">
+                                <strong>รูปที่ 9.1:</strong> ปิรามิดการทดสอบ (Testing Pyramid)
+                                <span class="image-source">🔗 แหล่งอ้างอิงภาพ: ภาพประกอบจัดทำขึ้นสำหรับบทเรียนนี้</span>
+                            </figcaption>
+                        </figure>
+                    </div>
+                </div>
 
                 <ul style="margin-left: 20px; line-height: 1.8;">
                     <li><strong>Unit Testing (ฐานพีระมิด):</strong> ทดสอบฟังก์ชันย่อยทีละตัว (เช่น ฟังก์ชันบวกเลข) ทำได้เร็วและเยอะที่สุด</li>
@@ -232,9 +239,34 @@ app.get('/api/error', (req, res) => {
     res.status(500).json({ error: "Internal Server Error" });
 });
 
+// ข้อมูลผู้ใช้ (เก็บในหน่วยความจำ) ใช้ในปฏิบัติการที่ 2
+const users = [{ id: 1, name: "Somchai" }];
+
+app.get('/api/users', (req, res) => {
+    res.json(users);
+});
+
+app.post('/api/users', (req, res) => {
+    if (!req.body?.name) return res.status(400).json({ error: "Name is required" });
+    const user = { id: users.length + 1, name: req.body.name };
+    users.push(user);
+    res.status(201).json(user);
+});
+
+module.exports = app; // ส่งออก app โดยยังไม่เปิดพอร์ต เพื่อให้ไฟล์ทดสอบนำไปใช้ได้</code></pre>
+                </div>
+                <p>สร้างไฟล์ <strong><code class="inline-code">server.js</code></strong> แยกไว้สำหรับเปิดพอร์ตเท่านั้น:</p>
+                <div class="code-window">
+                    <div class="code-header">
+                        <span>javascript (server.js)</span>
+                        <button class="copy-icon-btn" onclick="copyCode(this)">📋 คัดลอก</button>
+                    </div>
+                    <pre><code>const app = require('./app');
+const logger = require('./logger');
+
 app.listen(3000, () => logger.info('🚀 Server รันที่พอร์ต 3000'));</code></pre>
                 </div>
-                <p>ลองรัน <code class="inline-code">node app.js</code> แล้วเปิดเบราว์เซอร์เข้าลิงก์ต่างๆ จากนั้นสังเกตว่าจะมีโฟลเดอร์ <code class="inline-code">logs/</code> ถูกสร้างขึ้นอัตโนมัติพร้อมบันทึกประวัติไว้ทั้งหมด!</p>
+                <p>ลองรัน <code class="inline-code">node server.js</code> แล้วเปิดเบราว์เซอร์เข้าลิงก์ต่างๆ จากนั้นสังเกตว่าจะมีโฟลเดอร์ <code class="inline-code">logs/</code> ถูกสร้างขึ้นอัตโนมัติพร้อมบันทึกประวัติไว้ทั้งหมด!</p>
             </section>
 
             <hr style="margin: 40px 0; border: 0; border-top: 1px dashed #cbd5e1;">
@@ -264,20 +296,7 @@ app.listen(3000, () => logger.info('🚀 Server รันที่พอร์�
                         <button class="copy-icon-btn" onclick="copyCode(this)">📋 คัดลอก</button>
                     </div>
                     <pre><code>const request = require('supertest');
-const express = require('express');
-
-// จำลองแอป Express ขนาดเล็กเพื่อทำการทดสอบ
-const app = express();
-app.use(express.json());
-
-app.get('/api/users', (req, res) => {
-    res.status(200).json([{ id: 1, name: "Somchai" }]);
-});
-
-app.post('/api/users', (req, res) => {
-    if (!req.body.name) return res.status(400).json({ error: "Name is required" });
-    res.status(201).json({ id: 2, name: req.body.name });
-});
+const app = require('./app'); // ทดสอบแอปตัวจริง ไม่ใช่แอปที่เขียนจำลองขึ้นในไฟล์ทดสอบ
 
 // =====================================
 // 🧪 เริ่มเขียน Test Suite

@@ -88,7 +88,7 @@ $active_nav = "backend"; // เปิดสถานะเมนูที่ว�
         <div class="container">
             <a href="index.php" class="back-link">⬅ กลับสู่หน้าหลักวิชา</a>
             <h2>หน่วยที่ 4: Express.js Architecture & Routing</h2>
-            <p>สัปดาห์ที่ 4 | เวลาเรียน 5 ชั่วโมง (ทฤษฎี 1 ชม. ปฏิบัติ 4 ชม.)</p>
+            <p>สัปดาห์ที่ 4-5 | เวลาเรียนรวม 10 ชั่วโมง (ทฤษฎี 2 ชม. ปฏิบัติ 8 ชม.)</p>
         </div>
     </div>
 
@@ -327,8 +327,8 @@ app.listen(PORT, () => {
                 <br>
                 <p><strong>คำสั่ง:</strong></p>
                 <ul style="margin-left: 20px; line-height: 1.7;">
-                    <li>ให้นักศึกษาต่อยอดโค้ดไฟล์เดิมของตัวห้องปฏิบัติการ (<code class=\"inline-code\">app.js</code>)</li>
-                    <li>เพิ่มเส้นทางใหม่ขึ้นมา 1 เส้นทาง คือพาร์ท <code class="inline-code">/students/filter</code></li>
+                    <li>ให้นักศึกษาต่อยอดโค้ดไฟล์เดิมของตัวห้องปฏิบัติการ (<code class="inline-code">app.js</code>)</li>
+                    <li>เพิ่มเส้นทางใหม่ขึ้นมา 1 เส้นทาง คือพาร์ท <code class="inline-code">/students/filter</code> โดย<strong>ต้องวางไว้ก่อน</strong> <code class="inline-code">/students/:stdId</code> เพราะ Express ตรวจเส้นทางจากบนลงล่าง ถ้าวางไว้ทีหลัง คำว่า <code class="inline-code">filter</code> จะถูกมองเป็นค่าของ <code class="inline-code">:stdId</code> และได้ 404</li>
                     <li>ให้ระบบความสามารถในการรับค่า Query String ตัวแปรชื่อว่า <code class="inline-code">minGpa</code></li>
                     <li>เมื่อผู้ใช้เรียกใช้ลิงก์ เช่น <code class="inline-code">/students/filter?minGpa=3.00</code> ตัวเซิร์ฟเวอร์จะต้องคำนวณและคืนค่ากลับมาเฉพาะข้อมูลวัตถุนักศึกษาที่มีเกรดเฉลี่ย<strong>มากกว่าหรือเท่ากับ</strong>เกรดที่ระบุเท่านั้นลงบนหน้าจอเบราว์เซอร์</li>
                 </ul>
