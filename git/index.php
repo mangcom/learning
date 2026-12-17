@@ -395,7 +395,7 @@ $active_nav = "git"; // เปิดสถานะเมนูที่วิ�
                     </div>
                     <div style="margin-bottom: 15px;"><span class="content-tag tag-output">สิ่งส่งมอบ</span> <strong style="font-size: 0.9rem; color: #b45309;">ระบบที่เพื่อนเปิดได้ด้วยคำสั่งเดียว</strong></div>
                     <div style="text-align: right;">
-                        <span style="font-size:0.85rem; color:#64748b;">🕒 กำลังจัดทำ</span>
+                        <a href="unit10.php" class="btn-study">เข้าสู่เนื้อหาหน่วยที่ 10 ➔</a>
                     </div>
                 </div>
 

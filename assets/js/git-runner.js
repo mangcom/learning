@@ -1452,7 +1452,7 @@
     function refresh() {
       ps.textContent = promptText();
       files.replaceChildren(...git.files().map((f) => { const b = el("button", "", f.name); b.type = "button"; b.setAttribute("aria-pressed", String(f.path === editing)); b.onclick = () => { openFile(f.path === editing ? null : f.path); refresh(); }; return b; }));
-      if (dock) dock.draw();
+      if (dock) { dock.draw(); dock.box.hidden = !!git.view() && !git.docker.images().length && !git.docker.containers().length; }  // กล่องที่ใช้แต่ Git
       if (!files.firstChild) files.append(el("span", "", "(ยังไม่มีไฟล์)"));
       const v = git.view(), word = { A: "ไฟล์ใหม่ ", M: "แก้ไข ", D: "ลบ ", R: "เปลี่ยนชื่อ " };
       zones.hidden = !v;
