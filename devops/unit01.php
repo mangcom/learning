@@ -175,7 +175,7 @@ $active_nav = "devops";
 <div class="image-container">
     <div>
         <figure class="custom-image-box" style="max-width: 860px;">
-            <img src="assets/images/unit01-system.svg" alt="เครื่องในห้องเรียนส่งงานเข้า VM กลางที่มี GitLab, Runner, Registry และ DNS จากนั้นส่งต่อไป VM Staging และ VM Production ทั้งหมดอยู่ในเครือข่ายภายในบน Proxmox ส่วนอินเทอร์เน็ตใช้ดึงของ" class="responsive-img">
+            <img src="assets/images/unit01-system.svg" alt="เครื่องในห้องเรียนส่งงานเข้า VM tools ของทีมที่มี GitLab, Runner, Registry และ DNS จากนั้นส่งต่อไป VM Staging และ VM Production ทั้งหมดอยู่ในเครือข่ายภายในบน Proxmox ส่วนอินเทอร์เน็ตใช้ดึงของ" class="responsive-img">
             <figcaption class="image-caption">
                 <strong>รูปที่ 1.3:</strong> ระบบที่จะสร้างทีละหน่วย
                 <span class="image-source">🔗 แหล่งอ้างอิงภาพ: ภาพประกอบจัดทำขึ้นสำหรับบทเรียนนี้</span>
@@ -405,7 +405,7 @@ COPY index.html style.css /usr/share/nginx/html/</pre>
                     <div class="step-num">ขั้นตอนที่ 8</div>
                     <div class="step-detail">
                         <strong>สร้างบ้านของทีมบน GitLab (45 นาที)</strong>
-                        <p>เปิด GitLab ของวิทยาลัยตามที่อยู่ที่ครูแจ้ง เช่น <code class="inline-code">https://gitlab.vecskill.ovec</code> ถ้ายังไม่พร้อมให้ใช้ <code class="inline-code">gitlab.com</code> ไปก่อน เมนูอาจต่างเล็กน้อยตามรุ่น</p>
+                        <p>เปิด GitLab ของวิทยาลัยตามที่อยู่ที่ครูแจ้ง เช่น <code class="inline-code">https://gitlab.vecskill.ovec</code> ถ้ายังไม่พร้อมให้ใช้ <code class="inline-code">gitlab.com</code> ไปก่อน ในหน่วยที่ 3 แต่ละทีมจะติดตั้ง GitLab ของตนเองแล้วย้ายงานไป เมนูอาจต่างเล็กน้อยตามรุ่น</p>
                         <ol style="margin-left: 20px; line-height: 1.8;">
                             <li><strong>หัวหน้าทีมสร้าง Group:</strong> ปุ่ม <strong>+</strong> มุมบน → New group → Create group ตั้งเป็น Private</li>
                             <li><strong>เชิญสมาชิกและครู:</strong> Manage → Members → Invite members สมาชิกเป็น Developer ครูเป็น Reporter</li>

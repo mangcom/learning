@@ -69,16 +69,15 @@ $active_nav = "devops"; // เปิดสถานะเมนูที่ว�
                             <span class="unit-badge" style="background:#f3e8ff; color: #6b21a8; padding:3px 10px; border-radius:15px; font-size:0.8rem; font-weight:700;">สัปดาห์ที่ 2</span>
                             <h4 style="margin:8px 0 5px 0; color:#0f172a;">หน่วยที่ 2: สภาพแวดล้อม Production</h4>
                             <p style="font-size:0.85rem; color:#475569; margin:0;"><strong>ทฤษฎี:</strong> แยก Dev/Staging/Production, เครือข่าย Public/Private, DNS, TLS, สิทธิ์ขั้นต่ำ<br><strong>ปฏิบัติ:</strong> เตรียม VM บน VMware และ Proxmox, SSH Key, Firewall, Reverse Proxy</p>
-                            <p style="font-size:0.82rem; color:#475569; margin:8px 0 0;">บทเรียนเดิม: <a href="unit3.php">Linux</a></p>
                         </div>
-                        <span style="white-space:nowrap; margin-left:20px; font-size:0.85rem; color:#64748b;">🕒 กำลังจัดทำ</span>
+                        <a href="unit02.php" class="btn-enter-unit" style="width:auto; white-space:nowrap; margin-left:20px; background: #7c3aed; color: #fff; padding: 8px 16px; border-radius: 6px; text-decoration: none; font-size: 0.9rem; font-weight: 600;">ดูบทเรียน ➔</a>
                     </div>
 
                     <div class="unit-card-horizontal" style="background:#fff; border:1px solid #e2e8f0; padding:20px; border-radius:10px; display:flex; justify-content:space-between; align-items:center;">
                         <div>
                             <span class="unit-badge" style="background:#f3e8ff; color: #6b21a8; padding:3px 10px; border-radius:15px; font-size:0.8rem; font-weight:700;">สัปดาห์ที่ 3</span>
                             <h4 style="margin:8px 0 5px 0; color:#0f172a;">หน่วยที่ 3: Source Control และสิทธิ์การเข้าถึง</h4>
-                            <p style="font-size:0.85rem; color:#475569; margin:0;"><strong>ทฤษฎี:</strong> Trunk-based, Merge Request, Protected branch, Deploy key และ Token<br><strong>ปฏิบัติ:</strong> ตั้งกติกา Project ส่วนตัวบน GitLab แล้วเทียบกับ GitHub</p>
+                            <p style="font-size:0.85rem; color:#475569; margin:0;"><strong>ทฤษฎี:</strong> Trunk-based, Merge Request, Protected branch, Deploy key และ Token<br><strong>ปฏิบัติ:</strong> ติดตั้ง GitLab ของทีม, ตั้งกติกา Project ส่วนตัว แล้วเทียบกับ GitHub</p>
                             <p style="font-size:0.82rem; color:#475569; margin:8px 0 0;">บทเรียนเดิม: <a href="unit4.php">Git</a> · <a href="unit5.php">Git Workflow</a></p>
                         </div>
                         <span style="white-space:nowrap; margin-left:20px; font-size:0.85rem; color:#64748b;">🕒 กำลังจัดทำ</span>

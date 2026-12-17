@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="390" viewBox="0 0 860 390" font-family="Tahoma, 'Leelawadee UI', 'Noto Sans Thai', Sarabun, sans-serif">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker>
+    <marker id="g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#16a34a"/></marker>
+    <marker id="r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#dc2626"/></marker>
+    <marker id="b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#2563eb"/></marker>
+    <marker id="o" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#ea580c"/></marker>
+  </defs>
+  <rect width="860" height="390" rx="12" fill="#ffffff"/>
+  <text x="430" y="32" text-anchor="middle" font-size="18" font-weight="bold" fill="#0f172a">เครือข่ายของทีมที่ 1</text>
+  <rect x="20" y="56" width="190" height="70" rx="10" fill="#f8fafc" stroke="#64748b" stroke-width="1.5"/>
+  <text x="115" y="86" text-anchor="middle" font-size="14" font-weight="bold" fill="#334155">อินเทอร์เน็ต</text>
+  <text x="115" y="108" text-anchor="middle" font-size="12" fill="#475569">เข้ามาเองไม่ได้</text>
+  <rect x="20" y="250" width="190" height="90" rx="10" fill="#eef2ff" stroke="#4338ca" stroke-width="1.5"/>
+  <text x="115" y="282" text-anchor="middle" font-size="14" font-weight="bold" fill="#4338ca">PC ห้องเรียน</text>
+  <text x="115" y="306" text-anchor="middle" font-size="12" fill="#334155">เบราว์เซอร์ และ SSH</text>
+  <rect x="250" y="50" width="590" height="326" rx="12" fill="#fafafa" stroke="#0f766e" stroke-width="2" stroke-dasharray="8 5"/>
+  <text x="545" y="76" text-anchor="middle" font-size="14" font-weight="bold" font-family="Consolas, 'Courier New', monospace" fill="#0f766e">Private 10.20.30.0/25</text>
+  <rect x="280" y="130" width="220" height="140" rx="10" fill="#fff7ed" stroke="#b45309" stroke-width="1.5"/>
+  <text x="390" y="158" text-anchor="middle" font-size="16" font-weight="bold" fill="#b45309">tools</text>
+  <text x="390" y="180" text-anchor="middle" font-size="13" font-family="Consolas, 'Courier New', monospace" fill="#334155">10.20.30.11</text>
+  <text x="390" y="208" text-anchor="middle" font-size="13" fill="#334155">DNS, CA</text>
+  <text x="390" y="230" text-anchor="middle" font-size="13" fill="#334155">GitLab, Registry</text>
+  <text x="390" y="254" text-anchor="middle" font-size="12" fill="#475569">ทางผ่านสู่ Production</text>
+  <rect x="620" y="96" width="200" height="104" rx="10" fill="#f0fdf4" stroke="#15803d" stroke-width="1.5"/>
+  <text x="720" y="126" text-anchor="middle" font-size="16" font-weight="bold" fill="#15803d">staging</text>
+  <text x="720" y="150" text-anchor="middle" font-size="13" font-family="Consolas, 'Courier New', monospace" fill="#334155">10.20.30.12</text>
+  <text x="720" y="176" text-anchor="middle" font-size="12" fill="#475569">Caddy → แอป</text>
+  <rect x="620" y="250" width="200" height="104" rx="10" fill="#fef2f2" stroke="#b91c1c" stroke-width="1.5"/>
+  <text x="720" y="280" text-anchor="middle" font-size="16" font-weight="bold" fill="#b91c1c">production</text>
+  <text x="720" y="304" text-anchor="middle" font-size="13" font-family="Consolas, 'Courier New', monospace" fill="#334155">10.20.30.13</text>
+  <text x="720" y="330" text-anchor="middle" font-size="12" fill="#475569">Caddy → แอป</text>
+  <line x1="276" y1="160" x2="180" y2="130" stroke="#475569" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#a)"/>
+  <text x="152" y="160" text-anchor="middle" font-size="12" fill="#475569">ออกไปดึงของได้</text>
+  <line x1="214" y1="270" x2="276" y2="230" stroke="#2563eb" stroke-width="2" marker-end="url(#b)"/>
+  <line x1="504" y1="175" x2="616" y2="150" stroke="#475569" stroke-width="2" marker-end="url(#a)"/>
+  <line x1="504" y1="235" x2="616" y2="276" stroke="#dc2626" stroke-width="2" marker-end="url(#r)"/>
+  <text x="566" y="240" text-anchor="middle" font-size="12" font-weight="bold" fill="#b91c1c">SSH</text>
+  <path d="M214,318 C350,352 500,352 614,330" stroke="#2563eb" stroke-width="2" fill="none" marker-end="url(#b)"/>
+  <text x="420" y="364" text-anchor="middle" font-size="12" font-weight="bold" fill="#1d4ed8">HTTPS</text>
+</svg>

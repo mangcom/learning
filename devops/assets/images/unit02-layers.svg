@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="236" viewBox="0 0 860 236" font-family="Tahoma, 'Leelawadee UI', 'Noto Sans Thai', Sarabun, sans-serif">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker>
+    <marker id="g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#16a34a"/></marker>
+    <marker id="r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#dc2626"/></marker>
+    <marker id="b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#2563eb"/></marker>
+    <marker id="o" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#ea580c"/></marker>
+  </defs>
+  <rect width="860" height="236" rx="12" fill="#ffffff"/>
+  <text x="430" y="32" text-anchor="middle" font-size="18" font-weight="bold" fill="#0f172a">เปิด https://app.team1.vecskill.ovec เกิดอะไรขึ้น</text>
+  <rect x="16" y="60" width="148" height="150" rx="10" fill="#fff" stroke="#4338ca" stroke-width="2"/>
+  <text x="90" y="96" text-anchor="middle" font-size="24" font-weight="bold" fill="#4338ca">1</text>
+  <text x="90" y="126" text-anchor="middle" font-size="16" font-weight="bold" fill="#4338ca">ชื่อ</text>
+  <text x="90" y="156" text-anchor="middle" font-size="13" fill="#334155">DNS ตอบ IP</text>
+  <text x="90" y="180" text-anchor="middle" font-size="12" fill="#475569">10.20.30.13</text>
+  <rect x="186" y="60" width="148" height="150" rx="10" fill="#fff" stroke="#0f766e" stroke-width="2"/>
+  <text x="260" y="96" text-anchor="middle" font-size="24" font-weight="bold" fill="#0f766e">2</text>
+  <text x="260" y="126" text-anchor="middle" font-size="16" font-weight="bold" fill="#0f766e">เส้นทาง</text>
+  <text x="260" y="156" text-anchor="middle" font-size="13" fill="#334155">ไปถึงเครื่อง</text>
+  <text x="260" y="180" text-anchor="middle" font-size="12" fill="#475569">อยู่วงเดียวกัน</text>
+  <line x1="166" y1="135" x2="183" y2="135" stroke="#475569" stroke-width="2" marker-end="url(#a)"/>
+  <rect x="356" y="60" width="148" height="150" rx="10" fill="#fff" stroke="#b45309" stroke-width="2"/>
+  <text x="430" y="96" text-anchor="middle" font-size="24" font-weight="bold" fill="#b45309">3</text>
+  <text x="430" y="126" text-anchor="middle" font-size="16" font-weight="bold" fill="#b45309">พอร์ต</text>
+  <text x="430" y="156" text-anchor="middle" font-size="13" fill="#334155">Firewall ยอม</text>
+  <text x="430" y="180" text-anchor="middle" font-size="12" fill="#475569">มีโปรแกรมรอรับ</text>
+  <line x1="336" y1="135" x2="353" y2="135" stroke="#475569" stroke-width="2" marker-end="url(#a)"/>
+  <rect x="526" y="60" width="148" height="150" rx="10" fill="#fff" stroke="#7c3aed" stroke-width="2"/>
+  <text x="600" y="96" text-anchor="middle" font-size="24" font-weight="bold" fill="#7c3aed">4</text>
+  <text x="600" y="126" text-anchor="middle" font-size="16" font-weight="bold" fill="#7c3aed">ใบรับรอง</text>
+  <text x="600" y="156" text-anchor="middle" font-size="13" fill="#334155">CA ที่เชื่อถือ</text>
+  <text x="600" y="180" text-anchor="middle" font-size="12" fill="#475569">ชื่อตรง ไม่หมดอายุ</text>
+  <line x1="506" y1="135" x2="523" y2="135" stroke="#475569" stroke-width="2" marker-end="url(#a)"/>
+  <rect x="696" y="60" width="148" height="150" rx="10" fill="#fff" stroke="#15803d" stroke-width="2"/>
+  <text x="770" y="96" text-anchor="middle" font-size="24" font-weight="bold" fill="#15803d">5</text>
+  <text x="770" y="126" text-anchor="middle" font-size="16" font-weight="bold" fill="#15803d">แอป</text>
+  <text x="770" y="156" text-anchor="middle" font-size="13" fill="#334155">Proxy ส่งต่อ</text>
+  <text x="770" y="180" text-anchor="middle" font-size="12" fill="#475569">ได้หน้าเว็บ</text>
+  <line x1="676" y1="135" x2="693" y2="135" stroke="#475569" stroke-width="2" marker-end="url(#a)"/>
+</svg>

@@ -20,7 +20,7 @@
   <rect x="310" y="50" width="530" height="334" rx="12" fill="#fafafa" stroke="#0f766e" stroke-width="2" stroke-dasharray="8 5"/>
   <text x="575" y="74" text-anchor="middle" font-size="14" font-weight="bold" fill="#0f766e">เครือข่ายภายใน (Private IP) บน Proxmox</text>
   <rect x="340" y="92" width="220" height="270" rx="10" fill="#fff7ed" stroke="#b45309" stroke-width="1.5"/>
-  <text x="450" y="118" text-anchor="middle" font-size="15" font-weight="bold" fill="#b45309">VM กลาง</text>
+  <text x="450" y="118" text-anchor="middle" font-size="15" font-weight="bold" fill="#b45309">VM tools ของทีม</text>
   <rect x="356" y="134" width="188" height="42" rx="6" fill="#fff" stroke="#fdba74" stroke-width="1.5"/>
   <text x="450" y="160" text-anchor="middle" font-size="13" fill="#334155">GitLab</text>
   <rect x="356" y="188" width="188" height="42" rx="6" fill="#fff" stroke="#fdba74" stroke-width="1.5"/>

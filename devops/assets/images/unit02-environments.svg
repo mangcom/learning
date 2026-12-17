@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="250" viewBox="0 0 860 250" font-family="Tahoma, 'Leelawadee UI', 'Noto Sans Thai', Sarabun, sans-serif">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker>
+    <marker id="g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#16a34a"/></marker>
+    <marker id="r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#dc2626"/></marker>
+    <marker id="b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#2563eb"/></marker>
+    <marker id="o" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#ea580c"/></marker>
+  </defs>
+  <rect width="860" height="250" rx="12" fill="#ffffff"/>
+  <text x="430" y="32" text-anchor="middle" font-size="18" font-weight="bold" fill="#0f172a">ของชิ้นเดียวกัน เดินทางผ่านสามสภาพแวดล้อม</text>
+  <rect x="20" y="56" width="240" height="120" rx="10" fill="#eef2ff" stroke="#4338ca" stroke-width="1.5"/>
+  <text x="140" y="88" text-anchor="middle" font-size="17" font-weight="bold" fill="#4338ca">Development</text>
+  <text x="140" y="118" text-anchor="middle" font-size="13" fill="#334155">เครื่องนักพัฒนา</text>
+  <text x="140" y="144" text-anchor="middle" font-size="13" fill="#475569">พังได้ ลองได้เต็มที่</text>
+  <rect x="310" y="56" width="240" height="120" rx="10" fill="#fff7ed" stroke="#b45309" stroke-width="1.5"/>
+  <text x="430" y="88" text-anchor="middle" font-size="17" font-weight="bold" fill="#b45309">Staging</text>
+  <text x="430" y="118" text-anchor="middle" font-size="13" fill="#334155">เหมือน Production</text>
+  <text x="430" y="144" text-anchor="middle" font-size="13" fill="#475569">ซ้อมใหญ่ก่อนขึ้นจริง</text>
+  <line x1="264" y1="116" x2="305" y2="116" stroke="#16a34a" stroke-width="2" marker-end="url(#g)"/>
+  <rect x="600" y="56" width="240" height="120" rx="10" fill="#f0fdf4" stroke="#15803d" stroke-width="1.5"/>
+  <text x="720" y="88" text-anchor="middle" font-size="17" font-weight="bold" fill="#15803d">Production</text>
+  <text x="720" y="118" text-anchor="middle" font-size="13" fill="#334155">ผู้ใช้จริง ข้อมูลจริง</text>
+  <text x="720" y="144" text-anchor="middle" font-size="13" fill="#475569">เปลี่ยนผ่านกระบวนการเท่านั้น</text>
+  <line x1="554" y1="116" x2="595" y2="116" stroke="#16a34a" stroke-width="2" marker-end="url(#g)"/>
+  <text x="430" y="206" text-anchor="middle" font-size="14" font-weight="bold" fill="#0f172a">สิ่งที่เหมือนกัน: Image และวิธีติดตั้ง</text>
+  <text x="430" y="230" text-anchor="middle" font-size="14" fill="#0f172a">สิ่งที่ต่างกัน: ค่าตั้ง เช่น ชื่อเว็บ รหัสผ่าน และฐานข้อมูล</text>
+</svg>
