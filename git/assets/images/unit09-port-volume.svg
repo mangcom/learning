@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="290" viewBox="0 0 860 290" font-family="Tahoma, 'Leelawadee UI', 'Noto Sans Thai', Sarabun, sans-serif">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker>
+    <marker id="g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#16a34a"/></marker>
+    <marker id="r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#dc2626"/></marker>
+    <marker id="b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#2563eb"/></marker>
+    <marker id="o" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#ea580c"/></marker>
+  </defs>
+  <rect width="860" height="290" rx="12" fill="#ffffff"/>
+  <text x="430" y="32" text-anchor="middle" font-size="18" font-weight="bold" fill="#0f172a">docker run -p 8080:80 -v โฟลเดอร์:/usr/share/nginx/html</text>
+  <rect x="20" y="50" width="400" height="216" rx="12" fill="#f8fafc" stroke="#475569" stroke-width="1.5"/>
+  <text x="220" y="76" text-anchor="middle" font-size="14.5" font-weight="bold" fill="#334155">เครื่องของเรา</text>
+  <rect x="50" y="94" width="340" height="56" rx="8" fill="#fff" stroke="#0369a1" stroke-width="1.5"/>
+  <text x="220" y="118" text-anchor="middle" font-size="14" font-weight="bold" fill="#0369a1">🌐 เบราว์เซอร์</text>
+  <text x="220" y="138" text-anchor="middle" font-size="12.5" font-family="Consolas, 'Courier New', monospace" fill="#334155">http://localhost:8080</text>
+  <rect x="50" y="188" width="340" height="56" rx="8" fill="#fff" stroke="#b45309" stroke-width="1.5"/>
+  <text x="220" y="212" text-anchor="middle" font-size="14" font-weight="bold" fill="#b45309">📁 team-web</text>
+  <text x="220" y="232" text-anchor="middle" font-size="12.5" font-family="Consolas, 'Courier New', monospace" fill="#334155">index.html  about.html</text>
+  <rect x="560" y="50" width="280" height="216" rx="12" fill="#f0fdf4" stroke="#15803d" stroke-width="1.5"/>
+  <text x="700" y="76" text-anchor="middle" font-size="14.5" font-weight="bold" fill="#15803d">🚢 Container</text>
+  <rect x="590" y="94" width="220" height="56" rx="8" fill="#fff" stroke="#15803d" stroke-width="1.5"/>
+  <text x="700" y="118" text-anchor="middle" font-size="14" font-weight="bold" fill="#15803d">nginx</text>
+  <text x="700" y="138" text-anchor="middle" font-size="12.5" fill="#334155">รอที่พอร์ต 80</text>
+  <rect x="590" y="188" width="220" height="56" rx="8" fill="#fff" stroke="#15803d" stroke-width="1.5"/>
+  <text x="700" y="221" text-anchor="middle" font-size="12.5" font-family="Consolas, 'Courier New', monospace" fill="#334155">/usr/share/nginx/html</text>
+  <line x1="390" y1="122" x2="586" y2="122" stroke="#475569" stroke-width="2" marker-end="url(#a)"/>
+  <text x="490" y="110" text-anchor="middle" font-size="13" font-weight="bold" font-family="Consolas, 'Courier New', monospace" fill="#0369a1">-p 8080:80</text>
+  <line x1="390" y1="216" x2="586" y2="216" stroke="#475569" stroke-width="2" marker-end="url(#a)"/>
+  <text x="490" y="204" text-anchor="middle" font-size="13" font-weight="bold" font-family="Consolas, 'Courier New', monospace" fill="#b45309">-v (Volume)</text>
+</svg>

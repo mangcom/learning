@@ -1262,6 +1262,8 @@
       end();
       return parts.filter((p) => p.length);
     }
+    // คำสั่ง docker มีเฉพาะหน้าที่โหลด docker-runner.js ก่อน
+    const docker = options.docker ? options.docker({ files, cwd: () => cwd, say, note, fail }) : null;
     function one(words) {
       const at = words.findIndex((w) => w.op);
       let target = null;
@@ -1277,6 +1279,7 @@
         if (!Object.hasOwn(commands, cmd)) fail(`git: '${cmd}' is not a git command. See 'git --help'.`);
         commands[cmd](args.slice(1));
       } else if (Object.hasOwn(shell, name)) shell[name](args);
+      else if (docker && Object.hasOwn(docker.shell, name)) docker.shell[name](args);
       else fail(`bash: ${name}: command not found`);
       if (target) {
         const text = out.filter((l) => l.kind !== "muted").map((l) => l.text + "\n").join("");
@@ -1301,6 +1304,7 @@
       prompt() { const r = repos.get(rootOf()); return { dir: cwd.replace(HOME, "~"), branch: r ? (r.head.ref || short(r.head.hash)) + (r.mergeHead ? "|MERGING" : "") : null }; },
       files: () => [...files].filter(([p]) => p.startsWith(cwd + "/")).map(([p, text]) => ({ path: p, name: p.slice(cwd.length + 1), text })).sort((a, b) => a.name.localeCompare(b.name)),
       write: (path, text) => files.set(path, text),
+      docker,
       view() {
         const r = repos.get(rootOf());
         if (!r) return null;
@@ -1423,7 +1427,9 @@
     term.hidden = panels.hidden = true;
     win.append(term, panels);
 
-    let git = null, history = [], at = 0, editing = null;
+    const sim = window.DockerSim;
+    if (sim) { term.firstChild.textContent = "Terminal — จำลอง Docker ในหน้าเว็บ"; input.placeholder = "พิมพ์คำสั่งต่อ เช่น docker ps"; pre.setAttribute("aria-label", "คำสั่ง Docker แก้ไขได้"); }
+    let git = null, history = [], at = 0, editing = null, dock = null;
     const promptText = () => { const p = git.prompt(); return p.dir + (p.branch ? ` (${p.branch})` : "") + " $"; };
     const add = (kind, text) => lines.append(el("div", "gr-line " + kind, text));
     function openFile(path) {
@@ -1446,6 +1452,7 @@
     function refresh() {
       ps.textContent = promptText();
       files.replaceChildren(...git.files().map((f) => { const b = el("button", "", f.name); b.type = "button"; b.setAttribute("aria-pressed", String(f.path === editing)); b.onclick = () => { openFile(f.path === editing ? null : f.path); refresh(); }; return b; }));
+      if (dock) dock.draw();
       if (!files.firstChild) files.append(el("span", "", "(ยังไม่มีไฟล์)"));
       const v = git.view(), word = { A: "ไฟล์ใหม่ ", M: "แก้ไข ", D: "ลบ ", R: "เปลี่ยนชื่อ " };
       zones.hidden = !v;
@@ -1467,7 +1474,9 @@
       if (r.open) openFile(r.open); else if (editing) openFile(editing);
     }
     function start() {
-      git = createGit({ dir: win.dataset.dir });
+      git = createGit({ dir: win.dataset.dir, docker: sim && sim.createDocker });
+      if (dock) dock.box.remove();
+      if (sim) { dock = sim.panel(git.docker, zone); panels.append(dock.box); }
       for (const l of setup.split("\n")) if (l.trim()) git.run(l);
       lines.replaceChildren(); edit.replaceChildren(); editing = null; history = []; at = 0;
       term.hidden = panels.hidden = false;
