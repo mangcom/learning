@@ -7,6 +7,7 @@
 //   ไฟล์ db/*.sql ในกล่องถูกรันตามลำดับชื่อก่อนคำสั่งแรก ข้อมูลเริ่มใหม่ทุกครั้งที่กด Run
 // - require("bcryptjs") โหลดแพ็กเกจจริงเมื่อใช้ครั้งแรก ส่วน jsonwebtoken (HS256), express-rate-limit และ crypto จำลองเฉพาะส่วนที่บทเรียนใช้
 // - คำขอที่ได้ JSON มีช่อง token จะจำค่าไว้ แล้วแทน {{token}} ใน Header ของคำขอถัดไป แบบเดียวกับตัวแปรของ Postman
+// - ถ้ามีไฟล์ชื่อลงท้าย .test.js จะรันเทสต์แทนการเปิดเซิร์ฟเวอร์ จำลอง describe, it, expect, vi ของ Vitest และ supertest เฉพาะส่วนที่บทเรียนใช้
 // - บรรทัดคอมเมนต์ // 📮 GET /path {"json":"body"} [Header: ค่า] จะกลายเป็นปุ่มคำขอสำเร็จรูป
 (function () {
   const windows = Array.from(document.querySelectorAll(".code-window[data-run-node]"));
@@ -25,6 +26,7 @@
 .nr-out .nr-line { font-family: Consolas, "Courier New", monospace; line-height: 1.5; }
 .nr-line.err { color: #fca5a5; }
 .nr-line.warn { color: #fde68a; }
+.nr-line.ok { color: #86efac; }
 .nr-line.muted { color: #94a3b8; font-style: italic; }
 .nr-db { font-family: Sarabun, sans-serif; color: #93c5fd; }
 .nr-files { background: #f8fafc; border-top: 2px solid #16a34a; padding: 10px 16px; color: #0f172a; font-size: 0.85rem; }
@@ -916,6 +918,282 @@
   }
   const rateLimit_ = Object.assign(rateLimit, { rateLimit, default: rateLimit, ipKeyGenerator: (ip) => ip });
 
+  // ----- Vitest และ Supertest แบบย่อ -----
+  function deepEqual(a, b, partial) {
+    if (Object.is(a, b)) return true;
+    if (typeof a !== "object" || typeof b !== "object" || a === null || b === null) return false;
+    if (a instanceof Date && b instanceof Date) return a.getTime() === b.getTime();
+    if (Array.isArray(a) !== Array.isArray(b)) return false;
+    if (Array.isArray(a) && a.length !== b.length) return false;
+    const keys = (o) => Object.keys(o).filter((k) => o[k] !== undefined);
+    if (!partial && keys(a).length !== keys(b).length) return false;
+    return keys(b).every((k) => deepEqual(a[k], b[k], partial));
+  }
+
+  class AssertionError extends Error {
+    constructor(message, diff) {
+      super(message);
+      this.name = "AssertionError";
+      this.diff = diff;
+    }
+  }
+
+  function createVitest(write, isAlive) {
+    const show = (v) => (v && v.mock ? '"vi.fn()"' : typeof v === "function" ? "[Function" + (v.name ? " " + v.name : "") + "]" : inspect(v).replace(/\s*\n\s*/g, " "));
+    const spies = [];
+    function makeMock(impl) {
+      const queue = [];
+      const fn = function (...args) {
+        fn.mock.calls.push(args);
+        const use = queue.length ? queue.shift() : impl;
+        return use ? use.apply(this, args) : undefined;
+      };
+      fn.mock = { calls: [] };
+      const set = (f) => ((impl = f), fn);
+      const once = (f) => (queue.push(f), fn);
+      return Object.assign(fn, {
+        mockImplementation: set, mockImplementationOnce: once,
+        mockReturnValue: (v) => set(() => v), mockReturnValueOnce: (v) => once(() => v),
+        mockResolvedValue: (v) => set(async () => v), mockResolvedValueOnce: (v) => once(async () => v),
+        mockRejectedValue: (e) => set(async () => { throw e; }), mockRejectedValueOnce: (e) => once(async () => { throw e; }),
+      });
+    }
+    const vi = {
+      fn: (impl) => makeMock(impl),
+      spyOn(object, name) {
+        const own = Object.getOwnPropertyDescriptor(object, name);
+        const original = object[name];
+        const mock = makeMock(original);
+        object[name] = mock;
+        spies.push(() => { if (own) Object.defineProperty(object, name, own); else delete object[name]; });
+        return mock;
+      },
+      restoreAllMocks: () => spies.splice(0).reverse().forEach((restore) => restore()),
+    };
+
+    // แต่ละตัวคืน [ผ่านหรือไม่, ข้อความหลังคำว่า expected ..., ค่าที่คาดไว้]
+    const MATCHERS = {
+      toBe: (a, b) => [Object.is(a, b), "to be " + show(b) + " // Object.is equality", b],
+      toEqual: (a, b) => [deepEqual(a, b), "to deeply equal " + show(b), b],
+      toStrictEqual: (a, b) => [deepEqual(a, b), "to strictly equal " + show(b), b],
+      toMatchObject: (a, b) => [deepEqual(a, b, true), "to match object " + show(b), b],
+      toBeNull: (a) => [a === null, "to be null", null],
+      toBeUndefined: (a) => [a === undefined, "to be undefined"],
+      toBeDefined: (a) => [a !== undefined, "to be defined"],
+      toBeTruthy: (a) => [Boolean(a), "to be truthy"],
+      toBeFalsy: (a) => [!a, "to be falsy"],
+      toBeGreaterThan: (a, b) => [a > b, "to be greater than " + b],
+      toBeGreaterThanOrEqual: (a, b) => [a >= b, "to be greater than or equal to " + b],
+      toBeLessThan: (a, b) => [a < b, "to be less than " + b],
+      toBeLessThanOrEqual: (a, b) => [a <= b, "to be less than or equal to " + b],
+      toBeCloseTo: (a, b, digits = 2) => [Math.abs(a - b) < 10 ** -digits / 2, "to be close to " + b],
+      toContain: (a, b) => [a.includes(b), (typeof a === "string" ? "to contain " : "to include ") + show(b)],
+      toMatch: (a, b) => [typeof b === "string" ? a.includes(b) : b.test(a), "to match " + show(b)],
+      toHaveLength: (a, b) => [a.length === b, "to have a length of " + b + " but got " + a.length, b],
+      toHaveProperty: (a, path) => [String(path).split(".").every((k) => (a !== null && a !== undefined && k in Object(a) ? ((a = a[k]), true) : false)), "to have property " + show(path).replace(/'/g, '"')],
+      toHaveBeenCalled: (a) => [a.mock.calls.length > 0, "to be called at least once"],
+      toHaveBeenCalledTimes: (a, n) => [a.mock.calls.length === n, "to be called " + n + " times, but got " + a.mock.calls.length + " times"],
+      toHaveBeenCalledWith: (a, ...args) => [a.mock.calls.some((c) => deepEqual(c, args)), "to be called with arguments: " + show(args)],
+    };
+    function checkThrow(error, thrown, want, not, target) {
+      let ok = thrown;
+      if (thrown && typeof want === "string") ok = String(error.message).includes(want);
+      else if (thrown && want instanceof RegExp) ok = want.test(error.message);
+      else if (thrown && typeof want === "function") ok = error instanceof want || error.name === want.name;
+      if (ok !== not) return;
+      if (!thrown) throw new AssertionError("expected " + show(target) + " to throw an error");
+      throw new AssertionError("expected error " + (not ? "not " : "") + "to match " + show(want) + ", got " + error.name + ": " + error.message);
+    }
+    function expect(actual) {
+      const build = (not) => {
+        const o = {};
+        Object.entries(MATCHERS).forEach(([name, test]) => {
+          o[name] = (...args) => {
+            const [ok, text, want] = test(actual, ...args);
+            if (ok !== not) return;
+            throw new AssertionError("expected " + show(actual) + " " + (not ? "not " : "") + text, not || !/^to(Be|Equal|StrictEqual|MatchObject)$/.test(name) ? null : [want, actual]);
+          };
+        });
+        o.toThrow = o.toThrowError = (want) => {
+          let error;
+          let thrown = false;
+          try { actual(); } catch (e) { thrown = true; error = e; }
+          checkThrow(error, thrown, want, not, actual);
+        };
+        return o;
+      };
+      const later = (pick) => new Proxy({}, { get: (_, name) => async (...args) => {
+        if (pick === "resolves") return expect(await actual)[name](...args);
+        let error;
+        let thrown = false;
+        try { await (typeof actual === "function" ? actual() : actual); } catch (e) { thrown = true; error = e; }
+        if (!thrown) throw new AssertionError("promise resolved instead of rejecting");
+        return /^toThrow/.test(name) ? checkThrow(error, true, args[0], false) : expect(error)[name](...args);
+      } });
+      return Object.assign(build(false), { not: build(true), resolves: later("resolves"), rejects: later("rejects") });
+    }
+
+    let suite = null;
+    const newSuite = (name, parent) => ({ name, parent, items: [], beforeEach: [], afterEach: [], beforeAll: [], afterAll: [] });
+    // %s, %i, %j ในชื่อเทสต์ถูกแทนด้วยข้อมูลของแต่ละชุด
+    function title(name, args) {
+      let i = 0;
+      return name.replace(/%([sdifjo%])/g, (all, t) => (t === "%" ? "%" : i >= args.length ? all : t === "j" ? JSON.stringify(args[i++]) : t === "i" ? String(parseInt(args[i++], 10)) : String(args[i++])));
+    }
+    const withEach = (add) => Object.assign(add, {
+      each: (rows) => (name, fn) => rows.forEach((row) => { const args = Array.isArray(row) ? row : [row]; add(title(name, args), () => fn(...args)); }),
+    });
+    const it = withEach((name, fn) => { suite.items.push({ name, fn }); });
+    it.skip = (name) => { suite.items.push({ name, skip: true }); };
+    const describe = withEach((name, fn) => {
+      const child = newSuite(name, suite);
+      suite.items.push(child);
+      suite = child;
+      try { fn(); } finally { suite = child.parent; }
+    });
+    const hook = (kind) => (fn) => { suite[kind].push(fn); };
+    const globals = { describe, it, test: it, expect, vi, beforeEach: hook("beforeEach"), afterEach: hook("afterEach"), beforeAll: hook("beforeAll"), afterAll: hook("afterAll") };
+
+    const ms = (t) => Math.max(1, Math.round(performance.now() - t)) + "ms";
+    const limit = (value) => {
+      let timer;
+      const late = new Promise((_, fail) => { timer = setTimeout(() => fail(new Error("Test timed out in 5000ms.")), 5000); });
+      return Promise.race([value, late]).finally(() => clearTimeout(timer));
+    };
+    async function runTest(test, chain) {
+      const t0 = performance.now();
+      try {
+        for (const s of chain) for (const fn of s.beforeEach) await fn();
+        await limit(Promise.resolve().then(() => test.fn()));
+      } catch (e) {
+        test.error = e;
+      }
+      try {
+        for (const s of chain.slice().reverse()) for (const fn of s.afterEach) await fn();
+      } catch (e) {
+        test.error = test.error || e;
+      }
+      test.time = ms(t0);
+    }
+    async function runSuite(s, chain) {
+      chain = chain.concat(s);
+      for (const fn of s.beforeAll) await fn();
+      for (const item of s.items) {
+        if (!isAlive()) return;
+        if (item.items) await runSuite(item, chain);
+        else if (!item.skip) await runTest(item, chain);
+      }
+      for (const fn of s.afterAll) await fn();
+    }
+    const leaves = (s) => s.items.flatMap((i) => (i.items ? leaves(i) : [i]));
+    function print(s, indent) {
+      s.items.forEach((i) => {
+        const list = i.items ? leaves(i) : [i];
+        const bad = list.some((t) => t.error);
+        if (i.items) {
+          write(bad ? "warn" : "ok", indent + (bad ? "❯ " : "✓ ") + i.name + " (" + list.length + ")");
+          print(i, indent + "  ");
+        } else {
+          write(bad ? "err" : i.skip ? "muted" : "ok", indent + (bad ? "× " : i.skip ? "↓ " : "✓ ") + i.name + (i.skip ? "" : " " + i.time));
+        }
+      });
+    }
+    async function runFiles(files, load) {
+      const t0 = performance.now();
+      const failed = [];
+      const total = { files: 0, badFiles: 0, tests: 0, skipped: 0 };
+      for (const file of files) {
+        const t1 = performance.now();
+        const root = (suite = newSuite("", null));
+        const name = file.replace(/^\/app\//, "");
+        let broken = null;
+        try {
+          load(file);
+          await runSuite(root, []);
+        } catch (e) {
+          broken = e;   // ไฟล์โหลดไม่ได้ หรือ beforeAll/afterAll ผิดพลาด
+        }
+        if (!isAlive()) return;
+        const list = leaves(root);
+        const bad = list.filter((t) => t.error);
+        total.files++;
+        total.tests += list.length;
+        total.skipped += list.filter((t) => t.skip).length;
+        if (bad.length || broken) total.badFiles++;
+        write(bad.length || broken ? "err" : "ok", (bad.length || broken ? "❯ " : "✓ ") + name + " (" + list.length + (list.length === 1 ? " test" : " tests") + (bad.length ? " | " + bad.length + " failed" : "") + (list.some((t) => t.skip) ? " | " + list.filter((t) => t.skip).length + " skipped" : "") + ") " + ms(t1));
+        print(root, "  ");
+        const path = (s, names) => s.items.forEach((i) => (i.items ? path(i, names.concat(i.name)) : i.error && failed.push([names.concat(i.name).join(" > "), i.error])));
+        path(root, [name]);
+        if (broken) failed.push([name, broken]);
+      }
+      failed.forEach(([name, e]) => {
+        write("err", "\n FAIL  " + name + "\n" + (e instanceof Error ? e.name + ": " + e.message : "Unknown Error: " + inspect(e)));
+        if (e && e.diff) write("log", "- Expected  " + show(e.diff[0]) + "\n+ Received  " + show(e.diff[1]));
+      });
+      const badTests = failed.filter(([, e]) => e).length;
+      const count = (bad, all, skipped) => [bad && bad + " failed", all - bad - skipped && all - bad - skipped + " passed", skipped && skipped + " skipped"].filter(Boolean).join(" | ") + " (" + all + ")";
+      write(total.badFiles ? "err" : "ok", "\nTest Files  " + count(total.badFiles, total.files, 0) + "\n     Tests  " + count(Math.min(badTests, total.tests), total.tests, total.skipped) + "\n  Duration  " + ms(t0));
+    }
+    return { globals, runFiles };
+  }
+
+  // request(app).get("/path").set(...).send(...) ส่งเข้า Express โดยตรง ไม่ต้องเปิดพอร์ต
+  function createSupertest(dispatch) {
+    class Test {
+      constructor(app, method, url) {
+        Object.assign(this, { app, method, url, headers: {}, body: "", checks: [] });
+      }
+      set(name, value) {
+        if (typeof name === "object") Object.entries(name).forEach(([k, v]) => this.set(k, v));
+        else this.headers[name.toLowerCase()] = String(value);
+        return this;
+      }
+      type(t) { return this.set("Content-Type", { json: "application/json", text: "text/plain", form: "application/x-www-form-urlencoded" }[t] || t); }
+      query(q) {
+        const text = typeof q === "string" ? q : new URLSearchParams(q).toString();
+        this.url += (this.url.includes("?") ? "&" : "?") + text;
+        return this;
+      }
+      send(body) {
+        if (typeof body === "string") {
+          this.body = body;
+          if (!this.headers["content-type"]) this.type("form");
+        } else {
+          this.body = JSON.stringify(body);
+          if (!this.headers["content-type"]) this.type("json");
+        }
+        return this;
+      }
+      expect(a, b) {
+        this.checks.push((res) => {
+          if (typeof a === "function") return a(res);
+          if (typeof a === "number") {
+            if (res.status !== a) throw new Error("expected " + a + ' "' + (STATUS[a] || "") + '", got ' + res.status + ' "' + (STATUS[res.status] || "") + '"');
+            if (b !== undefined && !deepEqual(res.body, b)) throw new Error("expected " + inspect(b) + " response body, got " + inspect(res.body));
+          } else if (b !== undefined) {
+            const got = res.headers[String(a).toLowerCase()];
+            if (b instanceof RegExp ? !b.test(got) : got !== String(b)) throw new Error('expected "' + a + '" of "' + b + '", got "' + got + '"');
+          } else if (!deepEqual(res.body, a)) throw new Error("expected " + inspect(a) + " response body, got " + inspect(res.body));
+        });
+        return this;
+      }
+      async run() {
+        const url = new URL("http://127.0.0.1" + this.url);
+        const r = await dispatch(this.app, this.method, url.pathname + url.search, { host: "127.0.0.1", ...this.headers }, this.body);
+        if (!r) throw new Error("เซิร์ฟเวอร์ไม่ตอบกลับภายใน 5 วินาที");
+        const headers = Object.fromEntries(r.headers.map(([k, v]) => [k.toLowerCase(), String(v)]));
+        let body = {};
+        if ((headers["content-type"] || "").includes("json")) body = JSON.parse(r.body);
+        const res = { status: r.status, statusCode: r.status, ok: r.status < 300, headers, text: r.body, body, get: (n) => headers[n.toLowerCase()] };
+        this.checks.forEach((check) => check(res));
+        return res;
+      }
+      then(ok, fail) { return this.run().then(ok, fail); }
+      catch(fail) { return this.run().catch(fail); }
+    }
+    return (app) => Object.fromEntries(METHODS.map((m) => [m.toLowerCase(), (url) => new Test(app, m, url)]));
+  }
+
   // ----- PostgreSQL ในเบราว์เซอร์ (ใช้ร่วมกันทั้งหน้า แยก Schema ตามการกด Run แต่ละครั้ง) -----
   const PGLITE_URL = "https://cdn.jsdelivr.net/npm/@electric-sql/pglite@0.5.17/dist/index.js";
   let pgPromise = null;
@@ -1186,7 +1464,14 @@
       return new Promise((resolve, reject) => {
         const handler = servers.get(port);
         if (!alive || !handler) return reject(Object.assign(new TypeError("fetch failed"), { code: "ECONNREFUSED" }));
-        const h = { host: "localhost:" + port };
+        dispatch(handler, method, path, { host: "localhost:" + port, ...headers }, body).then(resolve, reject);
+      });
+    }
+
+    // ส่งคำขอเข้าฟังก์ชัน (req, res) โดยตรง
+    function dispatch(handler, method, path, headers, body) {
+      return new Promise((resolve, reject) => {
+        const h = {};
         Object.entries(headers || {}).forEach(([k, v]) => (h[k.toLowerCase()] = String(v)));
         if (body) h["content-length"] = String(byteLength(body));
         const timeout = setTimeout(() => resolve(null), 5000);
@@ -1225,7 +1510,7 @@
       cpus: () => Array.from({ length: navigator.hardwareConcurrency || 4 }, () => ({ model: "cpu", speed: 0 })),
       totalmem: () => 8 * 1024 ** 3, freemem: () => 4 * 1024 ** 3, uptime: () => process_.uptime() + 3600,
     };
-    const modules = { http: () => http, path: () => path, fs: () => fs, "fs/promises": () => fs.promises, os: () => os, buffer: () => ({ Buffer }), events: () => Object.assign(Emitter, { EventEmitter: Emitter }), express: () => createExpress(env), cors: () => cors, process: () => process_, crypto: () => crypto_, jsonwebtoken: () => jwt_, "express-rate-limit": () => rateLimit_, bcryptjs: () => (loadBcrypt().catch(() => { if (alive) ui.write("err", "❌ โหลด bcryptjs ไม่สำเร็จ ตรวจการเชื่อมต่ออินเทอร์เน็ตแล้วกด Run ใหม่"); }), bcrypt_), pg: () => {
+    const modules = { http: () => http, path: () => path, fs: () => fs, "fs/promises": () => fs.promises, os: () => os, buffer: () => ({ Buffer }), events: () => Object.assign(Emitter, { EventEmitter: Emitter }), express: () => createExpress(env), cors: () => cors, process: () => process_, crypto: () => crypto_, supertest: () => createSupertest(dispatch), jsonwebtoken: () => jwt_, "express-rate-limit": () => rateLimit_, bcryptjs: () => (loadBcrypt().catch(() => { if (alive) ui.write("err", "❌ โหลด bcryptjs ไม่สำเร็จ ตรวจการเชื่อมต่ออินเทอร์เน็ตแล้วกด Run ใหม่"); }), bcrypt_), pg: () => {
       ui.loadingDb();
       loadPg().then(() => ui.dbReady(), () => { if (alive) ui.write("err", "❌ โหลด PostgreSQL สำหรับหน้าเว็บไม่สำเร็จ ตรวจการเชื่อมต่ออินเทอร์เน็ตแล้วกด Run ใหม่"); });
       return createPg({
@@ -1236,6 +1521,7 @@
     } };
     const cache = {};
     const paramNames = ["require", "module", "exports", "console", "process", "setTimeout", "setInterval", "setImmediate", "fetch", "Buffer", "__filename", "__dirname", "window", "document"];
+    let testGlobals = {};   // describe, it, expect, vi เมื่อรันเทสต์
     const fileCache = {};
     let files = {};
     function notFound(name, hint) {
@@ -1255,14 +1541,14 @@
         return loadFile(hit);
       };
       const setT = (make) => (fn, ms, ...a) => { const id = make(guard(() => fn(...a)), ms); timers.add(id); return id; };
-      const fn = new Function(...paramNames, files[file] + "\n"); // Syntax Error จะเกิดที่บรรทัดนี้ ก่อนเริ่มทำงาน
-      fn(req, mod, mod.exports, console_, process_, setT((f, ms) => setTimeout(f, ms)), setT((f, ms) => setInterval(f, ms)), (f, ...a) => setT((g) => setTimeout(g, 0))(f, 0, ...a), fetch_, Buffer, file, dir, undefined, undefined);
+      const fn = new Function(...paramNames, ...Object.keys(testGlobals), files[file] + "\n"); // Syntax Error จะเกิดที่บรรทัดนี้ ก่อนเริ่มทำงาน
+      fn(req, mod, mod.exports, console_, process_, setT((f, ms) => setTimeout(f, ms)), setT((f, ms) => setInterval(f, ms)), (f, ...a) => setT((g) => setTimeout(g, 0))(f, 0, ...a), fetch_, Buffer, file, dir, undefined, undefined, ...Object.values(testGlobals));
       return mod.exports;
     }
 
     function require_(name) {
       const key = String(name).replace(/^node:/, "");
-      if (!modules[key]) throw notFound(name, " — หน้าเว็บนี้จำลองเฉพาะ express, cors, pg, bcryptjs, jsonwebtoken, express-rate-limit และโมดูล http, path, fs, os, events, crypto ของ Node.js โมดูลอื่นให้ทดลองในโปรเจกต์จริง");
+      if (!modules[key]) throw notFound(name, " — หน้าเว็บนี้จำลองเฉพาะ express, cors, pg, bcryptjs, jsonwebtoken, express-rate-limit, supertest และโมดูล http, path, fs, os, events, crypto ของ Node.js โมดูลอื่นให้ทดลองในโปรเจกต์จริง");
       return cache[key] || (cache[key] = modules[key]());
     }
 
@@ -1274,6 +1560,15 @@
       run(code) {
         const list = splitFiles(code);
         files = Object.fromEntries(list);
+        const tests = list.map(([f]) => f).filter((f) => f.endsWith(".test.js")).sort();
+        if (tests.length) {
+          const vitest = createVitest((kind, text) => { if (alive) ui.write(kind, text); }, () => alive);
+          testGlobals = vitest.globals;
+          process_.env.NODE_ENV = "test";
+          // แต่ละไฟล์โหลดโมดูลใหม่ทั้งหมด แบบเดียวกับ Vitest
+          vitest.runFiles(tests, (f) => { Object.keys(fileCache).forEach((k) => delete fileCache[k]); loadFile(f); }).catch(crash);
+          return;
+        }
         const main = list[list.length - 1][0];
         process_.argv[1] = main;
         guard(() => loadFile(main))();

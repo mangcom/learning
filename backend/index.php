@@ -140,7 +140,7 @@ $active_nav = "backend"; // เปิดสถานะเมนูที่ว�
                             <span class="unit-badge" style="background:#f1f5f9; padding:3px 10px; border-radius:15px; font-size:0.8rem; font-weight:700;">หน่วยที่ 9</span>
                             <span style="font-size:0.8rem; color:#64748b; margin-left:10px; font-weight:600;">สัปดาห์ที่ 13-14 (10 ชม.)</span>
                             <h4 style="margin:8px 0 5px 0; color:#0f172a;">Integration Testing & Error Logging</h4>
-                            <p style="font-size:0.85rem; color:#475569; margin:0;">การหาจุดผิดพลาดตามบันทึกข้อผิดพลาด (Error Log) ดำเนินการและออกแบบการทดสอบระบบแบบ Integration Test</p>
+                            <p style="font-size:0.85rem; color:#475569; margin:0;">เขียนชุดทดสอบอัตโนมัติด้วย Vitest และ Supertest กับ PostgreSQL จริง, บันทึก Log พร้อม Request ID, วัด Coverage และตรวจช่องโหว่ด้วย Trivy</p>
                         </div>
                         <a href="unit9.php" class="btn-enter-unit" style="width:auto; white-space:nowrap; margin-left:20px;">ดูเนื้อหา ➔</a>
                     </div>
