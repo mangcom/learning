@@ -795,6 +795,7 @@
           else if (a === "--name-only") names = true;
           else if (a === "--check") check = true;
           else if (a.startsWith("-")) fail(`error: invalid option: ${a}`);
+          else if (/^[^.]*\.\.\.[^.]*$/.test(a)) { const [x, y] = a.split("...").map((z) => need(r, z || "HEAD")); revs.push(mergeBase(r, x, y), y); }
           else if (/^[^.]*\.\.[^.]*$/.test(a)) revs.push(...a.split("..").map((x) => x || "HEAD"));
           else if (resolve(r, a)) revs.push(a);
           else if (files.has(abs(a)) || isDir(abs(a)) || r.index.has(abs(a).slice(r.root.length + 1))) (paths = paths || []).push(a);
@@ -907,6 +908,10 @@
           if (r.branches.has(from)) { r.branches.set(to, r.branches.get(from)); r.branches.delete(from); } else if (from !== r.head.ref) fail(`fatal: no branch named '${from}'`);
           if (r.head.ref === from) r.head.ref = to;
           return;
+        }
+        if (flag === "-f") {
+          if (names[0] === r.head.ref) fail(`fatal: cannot force update the branch '${names[0]}' used by worktree at '${r.root}'`);
+          return void r.branches.set(names[0], need(r, names[1] || "HEAD"));
         }
         if (flag === "-r" || flag === "-a") {
           if (flag === "-a") for (const n of [...r.branches.keys()].sort(byBytes)) say(`${n === r.head.ref ? "*" : " "} ${n}`);
@@ -1210,9 +1215,30 @@
       cp(args) { const [a, b] = args, p = abs(a || ""); if (!files.has(p)) fail(`cp: cannot stat '${a}': No such file or directory`); writeFile(isDir(abs(b)) ? abs(b) + "/" + a.split("/").pop() : abs(b), files.get(p)); },
       echo: (args) => say(args.join(" ")),
       code(args) { if (!args[0] || args[0] === ".") return note("คลิกชื่อไฟล์ในช่อง “ไฟล์ในโฟลเดอร์” ด้านล่างเพื่อแก้ไข"); const p = abs(args[0]); if (!files.has(p)) writeFile(p, ""); open = p; },
-      help() { note("คำสั่งที่ใช้ได้: ls  cat  echo  mkdir  cd  rm  mv  cp  code  clear  github-new"); note("Git: " + Object.keys(commands).join("  ")); },
+      help() { note("คำสั่งที่ใช้ได้: ls  cat  echo  mkdir  cd  rm  mv  cp  code  clear  github-new  github-merge"); note("Git: " + Object.keys(commands).join("  ")); },
       // แทนการกดปุ่ม New repository ในเว็บ GitHub: github-new https://github.com/ชื่อ/คลัง.git
-      "github-new"(args) { const url = args[0].replace(/\.git$/, ""); servers.set(url, { commits: new Map(), branches: new Map(), tags: new Map() }); note(`(สร้าง Repository ว่างที่ ${url} แล้ว)`); },
+      "github-new"(args) { const url = args[0].replace(/\.git$/, ""); servers.set(url, { commits: new Map(), branches: new Map(), tags: new Map(), prs: 0 }); note(`(สร้าง Repository ว่างที่ ${url} แล้ว)`); },
+      // แทนปุ่ม Merge pull request (และ Delete branch) ในเว็บ GitHub: github-merge feature/x "ชื่อ PR" [--delete]
+      "github-merge"(args) {
+        const [name, title] = args.filter((a) => !a.startsWith("-")), url = (getRepo().remotes.get("origin") || fail("ยังไม่มี Remote ชื่อ origin")).replace(/\.git$/, ""), sv = server(url);
+        if (!sv.branches.has(name)) fail(`บน GitHub ไม่มี Branch ชื่อ ${name} ต้อง git push ก่อน`);
+        const here = cwd, keep = out, r = newRepo("/github-tmp", "main");
+        let ok = false;
+        dirs.add(r.root); cwd = r.root; out = [];
+        r.commits = sv.commits;
+        r.branches.set("main", sv.branches.get("main")); r.branches.set(name, sv.branches.get(name));
+        r.index = new Map(treeOf(r, headHash(r)));
+        for (const [p, text] of r.index) writeWork(r, p, text);
+        const owner = url.split("/").slice(-2)[0];
+        merge(["--no-ff", "-m", `Merge pull request #${sv.prs + 1} from ${owner}/${name}${title ? "\n\n" + title : ""}`, name]);
+        ok = !r.mergeHead;
+        if (ok) { sv.prs++; sv.branches.set("main", headHash(r)); if (args.includes("--delete")) sv.branches.delete(name); }
+        for (const k of [...files.keys()]) if (k.startsWith(r.root + "/")) files.delete(k);
+        for (const k of [...dirs]) if (k === r.root || k.startsWith(r.root + "/")) dirs.delete(k);
+        repos.delete(r.root); cwd = here; out = keep;
+        if (!ok) fail("This branch has conflicts that must be resolved\n(GitHub ไม่ให้กด Merge ต้องแก้ Conflict ใน Branch นี้แล้ว push ก่อน)");
+        note(`(GitHub: รวม Pull Request #${sv.prs} เข้า main แล้ว${args.includes("--delete") ? " และลบ Branch บน GitHub" : ""})`);
+      },
       clear() { out = [{ kind: "clear", text: "" }]; },
     };
     shell.nano = shell.notepad = shell.code;

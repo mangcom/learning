@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="300" viewBox="0 0 860 300" font-family="Tahoma, 'Leelawadee UI', 'Noto Sans Thai', Sarabun, sans-serif">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker>
+    <marker id="g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#16a34a"/></marker>
+    <marker id="r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#dc2626"/></marker>
+    <marker id="b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#2563eb"/></marker>
+    <marker id="o" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#ea580c"/></marker>
+  </defs>
+  <rect width="860" height="300" rx="12" fill="#ffffff"/>
+  <text x="430" y="32" text-anchor="middle" font-size="18" font-weight="bold" fill="#0f172a">เส้นทางของงาน 1 ชิ้น ตั้งแต่แยกกิ่งจนรวม</text>
+  <rect x="20" y="54" width="190" height="70" rx="10" fill="#eef2ff" stroke="#4338ca" stroke-width="1.5"/>
+  <text x="115" y="84" text-anchor="middle" font-size="14.5" font-weight="bold" fill="#4338ca">1. สร้าง Branch</text>
+  <text x="115" y="106" text-anchor="middle" font-size="12" fill="#334155">และ commit งาน</text>
+  <rect x="230" y="54" width="190" height="70" rx="10" fill="#eef2ff" stroke="#4338ca" stroke-width="1.5"/>
+  <text x="325" y="84" text-anchor="middle" font-size="14.5" font-weight="bold" fill="#4338ca">2. push</text>
+  <text x="325" y="106" text-anchor="middle" font-size="12" fill="#334155">ส่งกิ่งขึ้น GitHub</text>
+  <rect x="440" y="54" width="190" height="70" rx="10" fill="#e0f2fe" stroke="#0369a1" stroke-width="1.5"/>
+  <text x="535" y="84" text-anchor="middle" font-size="14.5" font-weight="bold" fill="#0369a1">3. เปิด PR</text>
+  <text x="535" y="106" text-anchor="middle" font-size="12" fill="#334155">บอกว่าทำอะไร ตรวจอย่างไร</text>
+  <rect x="650" y="54" width="190" height="70" rx="10" fill="#fffbeb" stroke="#b45309" stroke-width="1.5"/>
+  <text x="745" y="84" text-anchor="middle" font-size="14.5" font-weight="bold" fill="#b45309">4. เพื่อนตรวจ</text>
+  <text x="745" y="106" text-anchor="middle" font-size="12" fill="#334155">อ่านและให้ความเห็น</text>
+  <rect x="440" y="190" width="190" height="70" rx="10" fill="#fef2f2" stroke="#b91c1c" stroke-width="1.5"/>
+  <text x="535" y="220" text-anchor="middle" font-size="14.5" font-weight="bold" fill="#b91c1c">5. แก้แล้ว push ซ้ำ</text>
+  <text x="535" y="242" text-anchor="middle" font-size="12" fill="#334155">PR เดิมอัปเดตเอง</text>
+  <rect x="650" y="190" width="190" height="70" rx="10" fill="#f0fdf4" stroke="#15803d" stroke-width="1.5"/>
+  <text x="745" y="220" text-anchor="middle" font-size="14.5" font-weight="bold" fill="#15803d">6. Approve → Merge</text>
+  <text x="745" y="242" text-anchor="middle" font-size="12" fill="#334155">งานเข้า main</text>
+  <rect x="20" y="190" width="190" height="70" rx="10" fill="#f8fafc" stroke="#475569" stroke-width="1.5"/>
+  <text x="115" y="220" text-anchor="middle" font-size="14.5" font-weight="bold" fill="#475569">7. เก็บกวาด</text>
+  <text x="115" y="242" text-anchor="middle" font-size="12" fill="#334155">pull แล้วลบกิ่ง</text>
+  <line x1="210" y1="89" x2="228" y2="89" stroke="#475569" stroke-width="2" marker-end="url(#a)"/>
+  <line x1="420" y1="89" x2="438" y2="89" stroke="#475569" stroke-width="2" marker-end="url(#a)"/>
+  <line x1="630" y1="89" x2="648" y2="89" stroke="#475569" stroke-width="2" marker-end="url(#a)"/>
+  <line x1="770" y1="124" x2="770" y2="188" stroke="#475569" stroke-width="2" marker-end="url(#a)"/>
+  <text x="782" y="160" font-size="13" font-weight="bold" fill="#15803d">ผ่าน</text>
+  <line x1="690" y1="124" x2="580" y2="188" stroke="#475569" stroke-width="2" marker-end="url(#a)"/>
+  <text x="560" y="152" text-anchor="middle" font-size="13" font-weight="bold" fill="#b91c1c">ขอให้แก้</text>
+  <line x1="630" y1="206" x2="706" y2="126" stroke="#475569" stroke-width="2" marker-end="url(#a)"/>
+  <path d="M745,262 V284 H115 V268" stroke="#475569" stroke-width="2" fill="none" stroke-dasharray="5 4"/><path d="M109,270 L115,261 L121,270 Z" fill="#475569"/>
+</svg>
