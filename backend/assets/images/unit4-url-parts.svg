@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="330" viewBox="0 0 860 330" font-family="Tahoma, 'Leelawadee UI', 'Noto Sans Thai', Sarabun, sans-serif">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker>
+    <marker id="g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#16a34a"/></marker>
+    <marker id="r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#dc2626"/></marker>
+    <marker id="b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#2563eb"/></marker>
+    <marker id="o" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#ea580c"/></marker>
+  </defs>
+  <rect width="860" height="330" rx="12" fill="#ffffff"/>
+  <text x="430" y="32" text-anchor="middle" font-size="18" font-weight="bold" fill="#0f172a">ค่าที่มากับคำขอ</text>
+  <rect x="40" y="84" width="80" height="42" rx="6" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.5"/>
+  <text x="80.0" y="111" text-anchor="middle" font-size="14" font-weight="bold" font-family="Consolas, 'Courier New', monospace" fill="#334155">GET</text>
+  <line x1="80.0" y1="152" x2="80.0" y2="130" stroke="#475569" stroke-width="2" marker-end="url(#a)"/>
+  <text x="80.0" y="172" text-anchor="middle" font-size="13" font-weight="bold" fill="#334155">Method</text>
+  <text x="80.0" y="192" text-anchor="middle" font-size="12" fill="#334155">ทำอะไร</text>
+  <rect x="135" y="84" width="230" height="42" rx="6" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.5"/>
+  <text x="250.0" y="111" text-anchor="middle" font-size="14" font-weight="bold" font-family="Consolas, 'Courier New', monospace" fill="#334155">localhost:4000</text>
+  <line x1="250.0" y1="152" x2="250.0" y2="130" stroke="#475569" stroke-width="2" marker-end="url(#a)"/>
+  <text x="250.0" y="172" text-anchor="middle" font-size="13" font-weight="bold" fill="#334155">Host และพอร์ต</text>
+  <text x="250.0" y="192" text-anchor="middle" font-size="12" fill="#334155">เครื่องไหน</text>
+  <rect x="380" y="84" width="170" height="42" rx="6" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="465.0" y="111" text-anchor="middle" font-size="14" font-weight="bold" font-family="Consolas, 'Courier New', monospace" fill="#1e3a8a">/api/students</text>
+  <line x1="465.0" y1="152" x2="465.0" y2="130" stroke="#475569" stroke-width="2" marker-end="url(#a)"/>
+  <text x="465.0" y="172" text-anchor="middle" font-size="13" font-weight="bold" fill="#1e3a8a">Path</text>
+  <text x="465.0" y="192" text-anchor="middle" font-size="12" fill="#334155">ข้อมูลกลุ่มไหน</text>
+  <rect x="555" y="84" width="60" height="42" rx="6" fill="#fff7ed" stroke="#ea580c" stroke-width="1.5"/>
+  <text x="585.0" y="111" text-anchor="middle" font-size="14" font-weight="bold" font-family="Consolas, 'Courier New', monospace" fill="#9a3412">/4</text>
+  <line x1="585.0" y1="152" x2="585.0" y2="130" stroke="#475569" stroke-width="2" marker-end="url(#a)"/>
+  <text x="585.0" y="172" text-anchor="middle" font-size="13" font-weight="bold" fill="#9a3412">req.params</text>
+  <text x="585.0" y="192" text-anchor="middle" font-size="12" fill="#334155">รายการไหน</text>
+  <rect x="630" y="84" width="190" height="42" rx="6" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.5"/>
+  <text x="725.0" y="111" text-anchor="middle" font-size="14" font-weight="bold" font-family="Consolas, 'Courier New', monospace" fill="#14532d">?minScore=60</text>
+  <line x1="725.0" y1="152" x2="725.0" y2="130" stroke="#475569" stroke-width="2" marker-end="url(#a)"/>
+  <text x="725.0" y="172" text-anchor="middle" font-size="13" font-weight="bold" fill="#14532d">req.query</text>
+  <text x="725.0" y="192" text-anchor="middle" font-size="12" fill="#334155">กรองอย่างไร</text>
+  <rect x="40" y="226" width="780" height="76" rx="8" fill="#faf5ff" stroke="#9333ea" stroke-width="1.5"/>
+  <text x="60" y="255" font-size="14" font-weight="bold" font-family="Consolas, 'Courier New', monospace" fill="#581c87">req.body</text>
+  <text x="160" y="255" font-size="13" fill="#334155">ส่งแยกจาก URL ใช้กับ POST, PUT และ PATCH เช่น</text>
+  <text x="60" y="284" font-size="14" font-family="Consolas, 'Courier New', monospace" fill="#0f172a">{ "name": "มานี มีนา", "score": 75 }</text>
+</svg>
