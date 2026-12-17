@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="330" viewBox="0 0 860 330" font-family="Tahoma, 'Leelawadee UI', 'Noto Sans Thai', Sarabun, sans-serif">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker>
+    <marker id="g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#16a34a"/></marker>
+    <marker id="r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#dc2626"/></marker>
+    <marker id="b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#2563eb"/></marker>
+    <marker id="o" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#ea580c"/></marker>
+  </defs>
+  <rect width="860" height="330" rx="12" fill="#ffffff"/>
+  <text x="430" y="32" text-anchor="middle" font-size="18" font-weight="bold" fill="#0f172a">ส่งไฟล์กันไปมา เทียบกับใช้ Git</text>
+  <rect x="20" y="52" width="400" height="258" rx="12" fill="#fef2f2" stroke="#fca5a5" stroke-width="1.5"/>
+  <rect x="440" y="52" width="400" height="258" rx="12" fill="#f0fdf4" stroke="#86efac" stroke-width="1.5"/>
+  <text x="220" y="78" text-anchor="middle" font-size="14" font-weight="bold" fill="#991b1b">ส่งไฟล์ทางแชตหรือแฟลชไดรฟ์</text>
+  <text x="640" y="78" text-anchor="middle" font-size="14" font-weight="bold" fill="#14532d">ใช้ Git</text>
+  <rect x="40" y="96" width="165" height="34" rx="6" fill="#fff" stroke="#f87171" stroke-width="1.5"/>
+  <text x="122" y="118" text-anchor="middle" font-size="12" fill="#7f1d1d">web_final.zip</text>
+  <rect x="230" y="112" width="165" height="34" rx="6" fill="#fff" stroke="#f87171" stroke-width="1.5"/>
+  <text x="312" y="134" text-anchor="middle" font-size="12" fill="#7f1d1d">web_final_v2.zip</text>
+  <rect x="50" y="156" width="165" height="34" rx="6" fill="#fff" stroke="#f87171" stroke-width="1.5"/>
+  <text x="132" y="178" text-anchor="middle" font-size="12" fill="#7f1d1d">web_final_ต้นแก้.zip</text>
+  <rect x="236" y="172" width="165" height="34" rx="6" fill="#fff" stroke="#f87171" stroke-width="1.5"/>
+  <text x="318" y="194" text-anchor="middle" font-size="12" fill="#7f1d1d">web_final_จริง.zip</text>
+  <rect x="120" y="218" width="165" height="34" rx="6" fill="#fff" stroke="#f87171" stroke-width="1.5"/>
+  <text x="202" y="240" text-anchor="middle" font-size="12" fill="#7f1d1d">web_final_จริงสุดๆ.zip</text>
+  <text x="220" y="282" text-anchor="middle" font-size="14" font-weight="bold" fill="#991b1b">ไฟล์ไหนล่าสุด? ใครแก้อะไร?</text>
+  <line x1="480" y1="108" x2="480" y2="252" stroke="#16a34a" stroke-width="4"/>
+  <circle cx="480" cy="118" r="9" fill="#16a34a" stroke="#fff" stroke-width="3"/>
+  <text x="504" y="116" font-size="14" font-weight="bold" fill="#14532d">เพิ่มหน้าติดต่อ</text>
+  <text x="504" y="134" font-size="12" fill="#475569">มายด์ · วันนี้ 10:20</text>
+  <circle cx="480" cy="166" r="9" fill="#16a34a" stroke="#fff" stroke-width="3"/>
+  <text x="504" y="164" font-size="14" font-weight="bold" fill="#14532d">แก้สีหัวข้อ</text>
+  <text x="504" y="182" font-size="12" fill="#475569">ต้น · วันนี้ 09:45</text>
+  <circle cx="480" cy="214" r="9" fill="#16a34a" stroke="#fff" stroke-width="3"/>
+  <text x="504" y="212" font-size="14" font-weight="bold" fill="#14532d">สร้างหน้าแรก</text>
+  <text x="504" y="230" font-size="12" fill="#475569">ต้น · เมื่อวาน 14:10</text>
+  <text x="640" y="282" text-anchor="middle" font-size="14" font-weight="bold" fill="#14532d">โฟลเดอร์เดียว มีประวัติครบ ย้อนกลับได้</text>
+</svg>

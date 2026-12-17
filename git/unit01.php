@@ -1,576 +1,395 @@
 <?php
-$base_dir = "../"; // ระยะถอยกลับไปยังโฟลเดอร์หลักที่มี components/navbar.php
-$active_nav = "git"; // แท็กสถานะเมนูที่กำลังเปิดใช้งาน
+$base_dir = "../";
+$active_nav = "git";
 ?>
 <!DOCTYPE html>
 <html lang="th">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>หน่วยที่ 1: แนวคิดการพัฒนาซอฟต์แวร์แบบ DevOps และการทำงานร่วมกัน</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="../assets/css/style.css" />
 
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>หน่วยที่ 1: DevOps และการทำงานเป็นทีม</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../assets/css/style.css?v=<?php echo filemtime(__DIR__ . "/../assets/css/style.css"); ?>">
     <style>
-      :root {
-        --devops-bg: #0f172a;
-        --devops-card: #1e293b;
-        --devops-border: #334155;
-        --devops-primary: #6366f1;
-        --devops-accent: #8b5cf6;
-        --text-main: #f1f5f9;
-        --text-muted: #94a3b8;
-
-        --tag-theory: #2563eb;
-        --tag-practice: #16a34a;
-        --tag-activity: #ea580c;
-        --tag-output: #d97706;
-      }
-
-      body {
-        background-color: var(--devops-bg);
-        color: var(--text-main);
-        font-family: "Sarabun", sans-serif;
-        line-height: 1.6;
-        padding-top: 60px;
-      }
-
-      .container {
-        max-width: 1200px;
-        margin: 0 auto;
-        padding: 0 20px;
-      }
-
-      /* Hero Banner */
-      .unit-hero {
-        background: linear-gradient(135deg, #1e1b4b 0%, #1e293b 100%);
-        border-bottom: 4px solid var(--devops-accent);
-        padding: 40px 0;
-        margin-bottom: 40px;
-      }
-
-      /* Card Styles */
-      .dashboard-card {
-        background: var(--devops-card);
-        border: 1px solid var(--devops-border);
-        border-radius: 12px;
-        padding: 25px;
-        margin-bottom: 30px;
-        box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.2);
-      }
-
-      .card-title {
-        font-size: 1.25rem;
-        font-weight: 700;
-        color: #fff;
-        margin-top: 0;
-        margin-bottom: 20px;
-        display: flex;
-        align-items: center;
-        gap: 10px;
-        border-bottom: 1px solid var(--devops-border);
-        padding-bottom: 12px;
-      }
-
-      /* Teacher Insight Banner */
-      .insight-banner {
-        background: rgba(99, 102, 241, 0.1);
-        border-left: 4px solid var(--devops-primary);
-        padding: 20px;
-        border-radius: 0 8px 8px 0;
-        margin-bottom: 30px;
-      }
-
-      /* Badge Pills */
-      .meta-pill {
-        background: rgba(255, 255, 255, 0.05);
-        border: 1px solid var(--devops-border);
-        padding: 6px 14px;
-        border-radius: 20px;
-        font-size: 0.88rem;
-        font-weight: 500;
-        color: var(--text-main);
-      }
-
-      .type-badge {
-        display: inline-block;
-        font-size: 0.78rem;
-        font-weight: 700;
-        padding: 3px 10px;
-        border-radius: 4px;
-        color: #fff;
-        margin-right: 8px;
-        text-transform: uppercase;
-      }
-
-      /* Layout Grid */
-      .content-grid {
-        display: grid;
-        grid-template-columns: 1fr;
-        gap: 30px;
-      }
-      @media (min-width: 992px) {
-        .content-grid {
-          grid-template-columns: 2.5fr 1.5fr;
-        }
-      }
-
-      /* Topic Block */
-      .topic-block {
-        background: #111827;
-        border: 1px solid var(--devops-border);
-        border-radius: 8px;
-        padding: 20px;
-        margin-bottom: 20px;
-      }
-      .topic-header {
-        color: var(--devops-accent);
-        font-size: 1.1rem;
-        margin-top: 0;
-        margin-bottom: 15px;
-        font-weight: 700;
-      }
-
-      /* Inner sections inside topics */
-      .sub-section {
-        background: rgba(255, 255, 255, 0.02);
-        border: 1px solid rgba(255, 255, 255, 0.05);
-        border-radius: 6px;
-        padding: 12px 16px;
-        margin-top: 10px;
-        font-size: 0.92rem;
-      }
-
-      /* Custom Visual Flowcharts */
-      .flow-container {
-        display: flex;
-        align-items: center;
-        justify-content: space-around;
-        background: #0f172a;
-        padding: 15px;
-        border-radius: 6px;
-        margin: 15px 0;
-        text-align: center;
-        font-weight: 600;
-        font-size: 0.85rem;
-      }
-      .flow-node {
-        background: var(--devops-card);
-        border: 1px solid var(--devops-border);
-        padding: 8px 12px;
-        border-radius: 4px;
-      }
-
-      .lifecycle-grid {
-        display: grid;
-        grid-template-columns: repeat(4, 1fr);
-        gap: 10px;
-        margin: 15px 0;
-        text-align: center;
-      }
-      .lifecycle-node {
-        background: #1e1b4b;
-        border: 1px solid var(--devops-primary);
-        padding: 8px;
-        border-radius: 6px;
-        font-size: 0.85rem;
-      }
-      .lifecycle-node span {
-        display: block;
-        font-size: 0.75rem;
-        color: var(--text-muted);
-      }
-
-      /* Table Design */
-      .custom-table {
-        width: 100%;
-        border-collapse: collapse;
-        font-size: 0.9rem;
-        margin: 15px 0;
-      }
-      .custom-table th,
-      .custom-table td {
-        padding: 12px;
-        text-align: left;
-        border-bottom: 1px solid var(--devops-border);
-      }
-      .custom-table th {
-        background: #0f172a;
-        color: #fff;
-      }
-
-      ul,
-      ol {
-        margin: 5px 0;
-        padding-left: 20px;
-      }
-      li {
-        margin-bottom: 4px;
-      }
+        .read-more { font-size: 0.9rem; color: #475569; background: #f0fdf4; border-left: 4px solid #04aa6d; padding: 8px 12px; border-radius: 6px; margin: 12px 0; }
+        .read-more a { color: #047857; font-weight: 600; }
+        .try-hint { font-size: 0.9rem; color: #1e3a8a; background: #eff6ff; border-left: 4px solid #2563eb; padding: 8px 12px; border-radius: 6px; margin: 12px 0; }
+        .ts-box { font-size: 0.95rem; color: #1e3a8a; background: #f8fafc; border: 1px solid #93c5fd; border-left: 4px solid #3178c6; padding: 12px 16px; border-radius: 6px; margin: 14px 0; }
     </style>
-  </head>
+</head>
 
-  <body>
+<body>
+
     <?php include '../components/navbar.php'; ?>
 
-    <div class="unit-hero">
-      <div class="container">
-        <span style="background: var(--devops-primary); font-size: 0.8rem; font-weight: 700; padding: 4px 10px; border-radius: 4px">UNIT 1 | บทเรียนหลักความรู้พื้นฐาน</span>
-        <h1 style="font-size: 2rem; margin: 15px 0 10px 0; font-weight: 700; color: #fff">หน่วยที่ 1: แนวคิดการพัฒนาซอฟต์แวร์แบบ DevOps และการทำงานร่วมกัน</h1>
-
-        <div style="display: flex; gap: 12px; flex-wrap: wrap; margin-top: 15px">
-          <span class="meta-pill">⏱️ รวมเวลาเรียน: 9 ชั่วโมง</span>
-          <span class="meta-pill">📘 ทฤษฎี: 3 ชั่วโมง</span>
-          <span class="meta-pill">💻 ปฏิบัติ: 6 ชั่วโมง</span>
+    <div class="page-header" style="background-color: var(--secondary); color: var(--white); padding: 40px 0;">
+        <div class="container">
+            <a href="index.php" class="back-link">
+                <span class="arrow-icon">⬅</span>
+                <span>กลับสู่หน้าหลักวิชา</span>
+            </a>
+            <h2>หน่วยที่ 1: DevOps และการทำงานเป็นทีม</h2>
+            <p>สัปดาห์ที่ 1 | เวลาเรียน 3 ชั่วโมง (ทฤษฎี 1 ชม. ปฏิบัติ 2 ชม.)</p>
         </div>
-      </div>
     </div>
 
     <div class="container">
-      <div class="insight-banner">
-        <h4 style="margin: 0 0 8px 0; color: #fff; font-size: 1.05rem">💡 เข็มทิศประจำหน่วยจากครูผู้สอน</h4>
-        <p style="margin: 0; font-size: 0.92rem; color: var(--text-muted)">
-          หน่วยที่ 1 เป็นฐานรากที่สำคัญที่สุดของทั้งรายวิชา นักศึกษามักเข้าใจผิดว่า <span style="color: #fff; font-weight: 600">DevOps = Git + Docker</span> แต่ในโลกการทำงานจริง
-          <strong style="color: #f59e0b">DevOps คือ วัฒนธรรม (Culture) + กระบวนการทำงาน (Process) + เครื่องมือ (Tools)</strong> เราจึงยังไม่เริ่มเขียน Git ทันที แต่จะสร้างความเข้าใจเชิงลึกว่า
-          ทำไมต้องมีกิต? ทำไมองค์กรใหญ่จึงขาด DevOps ไม่ได้? และหากไม่มี Version Control จะพังอย่างไร
-        </p>
-      </div>
+        <div class="single-layout">
 
-      <div class="dashboard-card" style="border-top: 4px solid #10b981">
-        <div class="card-title">🎯 ผลลัพธ์การเรียนรู้ประจำหน่วย (Course Learning Outcomes)</div>
-        <p style="font-size: 0.9rem; color: var(--text-muted); margin-top: -10px; margin-bottom: 15px">เมื่อเรียนจบหน่วยนี้สำเร็จ นักศึกษาจะมีความรู้ความสามารถดังต่อไปนี้:</p>
-        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 12px; font-size: 0.92rem">
-          <div style="background: rgba(16, 185, 129, 0.05); padding: 10px; border-radius: 6px; border-left: 3px solid #10b981">✔️ อธิบายแนวคิด DevOps ได้อย่างถูกต้องตามหลักการ</div>
-          <div style="background: rgba(16, 185, 129, 0.05); padding: 10px; border-radius: 6px; border-left: 3px solid #10b981">✔️ อธิบายความแตกต่างระหว่าง Traditional, Agile และ DevOps ได้</div>
-          <div style="background: rgba(16, 185, 129, 0.05); padding: 10px; border-radius: 6px; border-left: 3px solid #10b981">✔️ วิเคราะห์และชี้จุดปัญหาการทำงานร่วมกันของทีมพัฒนาซอฟต์แวร์ได้</div>
-          <div style="background: rgba(16, 185, 129, 0.05); padding: 10px; border-radius: 6px; border-left: 3px solid #10b981">✔️ อธิบายขั้นตอนในวงจร DevOps Lifecycle ทั้งหมดได้</div>
-          <div style="background: rgba(16, 185, 129, 0.05); padding: 10px; border-radius: 6px; border-left: 3px solid #10b981">✔️ ตระหนักและเห็นความสำคัญของ Version Control & Collaboration Tools</div>
+            <section class="lesson-section">
+                <div class="key-concept-box">
+                    <strong>🎯 สารสำคัญ (Key Concepts)</strong>
+                    <p>เมื่อหลายคนทำงานชิ้นเดียวกัน ปัญหาใหญ่ไม่ใช่การเขียนโค้ด แต่คือ <strong>ไฟล์ไหนล่าสุด ใครแก้อะไร และจะรวมงานกันอย่างไร</strong></p>
+                    <p><strong>DevOps</strong> คือวิธีทำงานที่ให้คนพัฒนา คนทดสอบ และคนดูแลระบบช่วยกันตั้งแต่ต้นจนจบ โดยใช้เครื่องมืออย่าง Git, GitHub และ Docker ช่วย</p>
+                    <p>ตลอดวิชานี้ แต่ละทีมจะทำงานชิ้นเดียวคือ <strong>เว็บแนะนำแผนกวิชา</strong> แล้วเพิ่มความสามารถทีละหน่วย</p>
+                </div>
+            </section>
+
+            <section class="lesson-section">
+                <h3>🎯 จุดประสงค์การเรียนรู้ (Learning Objectives)</h3>
+                <table class="grading-table" style="margin-top: 15px;">
+                    <tr><th width="25%">โดเมนการเรียนรู้</th><th>รายละเอียดจุดประสงค์การเรียนรู้</th></tr>
+                    <tr><td><strong>ด้านความรู้ (Knowledge - K)</strong></td><td>1. อธิบายปัญหาของการส่งไฟล์ไปมาในทีมได้<br>2. อธิบายความหมายและวงจรของ DevOps ได้<br>3. บอกหน้าที่ของ Git, GitHub และ Docker ได้</td></tr>
+                    <tr><td><strong>ด้านทักษะ (Practice - P)</strong></td><td>1. ใช้ Terminal จำลองบันทึกและกู้ไฟล์ด้วย Git ได้<br>2. วางแผนโครงงาน แบ่งบทบาท และเขียนข้อตกลงของทีมได้</td></tr>
+                    <tr><td><strong>ด้านเจตคติ (Attitude - A)</strong></td><td>1. รับฟังความเห็นและรับผิดชอบงานส่วนของตนเอง<br>2. เห็นความสำคัญของการบันทึกประวัติการทำงาน</td></tr>
+                </table>
+            </section>
+
+            <div class="key-concept-box">
+                <strong>🗺️ สารบัญหน่วยที่ 1</strong>
+                <ul style="margin: 10px 0 0 20px; line-height: 1.9;">
+                    <li><a href="#topic-1-1">เรื่องที่ 1.1: ทำไมส่งไฟล์กันไปมาแล้วงานพัง</a></li>
+                    <li><a href="#topic-1-2">เรื่องที่ 1.2: DevOps คืออะไร</a></li>
+                    <li><a href="#topic-1-3">เรื่องที่ 1.3: วงจร DevOps 8 ขั้น</a></li>
+                    <li><a href="#topic-1-4">เรื่องที่ 1.4: เครื่องมือที่จะใช้ในวิชานี้</a></li>
+                    <li><a href="#topic-1-5">เรื่องที่ 1.5: ทำงานพร้อมกันโดยไม่ทับงานเพื่อน</a></li>
+                    <li><a href="#workshop">ปฏิบัติการ: จากส่งไฟล์แบบเดิม สู่แผนงานของทีม (5 ขั้นตอน)</a></li>
+                    <li><a href="#review">คำถามทบทวน</a></li>
+                </ul>
+            </div>
+
+            <div class="key-concept-box" style="border-left-color:#16a34a;">
+                <strong>▶ วิธีใช้ Try it Yourself</strong>
+                <p>กล่องโค้ดที่มีปุ่ม <strong style="color:#15803d;">▶ Try it Yourself</strong> แก้ไขแล้วกดรันได้ในหน้านี้ทันที ถ้าแก้จนสับสนให้กด <strong>↺ เริ่มใหม่</strong></p>
+                <p>กดปุ่มแล้วจะเห็น <strong>Terminal จำลอง</strong> พิมพ์คำสั่งต่อได้เอง คลิกชื่อไฟล์เพื่อแก้ไข และดูเส้น Branch ด้านล่าง ทุกอย่างอยู่ในหน้าเว็บ ไม่กระทบไฟล์ในเครื่อง ลองผิดได้เต็มที่</p>
+            </div>
+
+            <hr style="margin: 40px 0; border: 0; border-top: 1px dashed #cbd5e1;">
+
+            <section class="lesson-section">
+                <h3>📘 3. เนื้อหาทางทฤษฎีเชิงลึก (Theoretical Core)</h3>
+
+                <h4 class="topic-title" id="topic-1-1">เรื่องที่ 1.1: ทำไมส่งไฟล์กันไปมาแล้วงานพัง</h4>
+                <p>ลองนึกถึงงานกลุ่มที่ผ่านมา เพื่อนส่งไฟล์ในแชต เราแก้แล้วส่งกลับ อีกคนแก้จากไฟล์เก่า สุดท้ายไม่รู้ว่าไฟล์ไหนใช้ได้:</p>
+<div class="image-container">
+    <div>
+        <figure class="custom-image-box" style="max-width: 860px;">
+            <img src="assets/images/unit01-files-vs-git.svg" alt="ด้านซ้ายมีไฟล์ชื่อ web_final หลายรุ่นปนกัน ด้านขวาใช้ Git มีประวัติบอกว่าใครแก้อะไรเมื่อไร" class="responsive-img">
+            <figcaption class="image-caption">
+                <strong>รูปที่ 1.1:</strong> งานเดียวกัน ทำงานคนละวิธี
+                <span class="image-source">🔗 แหล่งอ้างอิงภาพ: ภาพประกอบจัดทำขึ้นสำหรับบทเรียนนี้</span>
+            </figcaption>
+        </figure>
+    </div>
+</div>
+                <table class="grading-table" style="margin: 15px 0;">
+                    <tr style="background:#f1f5f9;"><th width="45%">ปัญหา</th><th>ระบบควบคุมเวอร์ชันช่วยอย่างไร</th></tr>
+                    <tr><td>มีไฟล์หลายรุ่น ไม่รู้ว่าอันไหนล่าสุด</td><td>มีโฟลเดอร์เดียว Git เก็บทุกรุ่นไว้ในประวัติ</td></tr>
+                    <tr><td>ไม่รู้ว่าใครแก้บรรทัดไหน</td><td>ทุกการบันทึกมีชื่อ เวลา และเหตุผล</td></tr>
+                    <tr><td>บันทึกทับแล้วของเดิมหาย</td><td>ย้อนกลับไปรุ่นก่อนได้</td></tr>
+                    <tr><td>รวมงานด้วยมือ ตกหล่นบ่อย</td><td>Git ช่วยรวม และเตือนเมื่อแก้จุดเดียวกัน</td></tr>
+                </table>
+                <p>โปรแกรมที่เก็บประวัติของไฟล์แบบนี้เรียกว่า <strong>ระบบควบคุมเวอร์ชัน (Version Control System)</strong> ตัวที่นิยมที่สุดคือ <strong>Git</strong> ลองดูว่ามันช่วยอย่างไรเมื่อมีคนทำไฟล์หาย ยังไม่ต้องจำคำสั่ง แค่สังเกตผล:</p>
+<div class="code-window" data-run-git data-setup="git init
+echo &quot;&lt;h1&gt;แผนกเทคโนโลยีสารสนเทศ&lt;/h1&gt;&quot; &gt; index.html
+echo &quot;&lt;p&gt;เปิดรับสมัครนักเรียนใหม่&lt;/p&gt;&quot; &gt;&gt; index.html
+git add .
+git commit -m &quot;สร้างหน้าแรก&quot;">
+    <div class="code-header">
+        <span class="code-lang">ไฟล์ถูกเขียนทับ แล้วกู้คืนด้วย Git</span>
+        <button class="copy-icon-btn" onclick="copyCode(this)" title="คัดลอกโค้ด"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg></button>
+    </div>
+    <pre># 1) ดูเนื้อหาที่บันทึกไว้แล้ว
+cat index.html
+# 2) เพื่อนเผลอเขียนทับทั้งไฟล์
+echo "อุ๊ย ผิดไฟล์" &gt; index.html
+cat index.html
+# 3) ถาม Git ว่าอะไรเปลี่ยนไป
+git status
+git diff
+# 4) กู้ไฟล์กลับมา
+git restore index.html
+cat index.html</pre>
+</div>
+                <div class="try-hint">🧪 <strong>ลองทำ:</strong> พิมพ์ <code class="inline-code">rm index.html</code> เพื่อลบไฟล์ ใช้ <code class="inline-code">ls</code> ดูว่าหายจริง แล้วกู้คืนด้วย <code class="inline-code">git restore index.html</code></div>
+                <h4 class="topic-title" id="topic-1-2">เรื่องที่ 1.2: DevOps คืออะไร</h4>
+                <p>คำว่า DevOps มาจาก <strong>Dev</strong>elopment (พัฒนา) รวมกับ <strong>Op</strong>eration<strong>s</strong> (ดูแลระบบ) แต่เดิมสองฝ่ายนี้ทำงานแยกกัน ฝ่ายพัฒนาอยากเพิ่มของใหม่เร็ว ๆ ฝ่ายดูแลระบบอยากให้ระบบนิ่ง จึงมักโทษกันเมื่อเกิดปัญหา</p>
+                <table class="grading-table" style="margin: 15px 0;">
+                    <tr style="background:#f1f5f9;"><th width="16%">วิธีทำงาน</th><th width="44%">ทำอย่างไร</th><th>ผลที่ได้</th></tr>
+                    <tr><td><strong>แบบเดิม</strong></td><td>ทำทีละฝ่าย เสร็จแล้วส่งต่อ</td><td>เจอปัญหาตอนท้าย แก้ยาก ส่งงานช้า</td></tr>
+                    <tr><td><strong>Agile</strong></td><td>แบ่งงานเป็นรอบสั้น ๆ ให้ผู้ใช้ดูบ่อย ๆ</td><td>ปรับงานตามผู้ใช้ได้เร็ว แต่การติดตั้งอาจยังช้า</td></tr>
+                    <tr><td><strong>DevOps</strong></td><td>ทุกฝ่ายร่วมกันตั้งแต่วางแผนถึงดูแล และให้เครื่องทำงานซ้ำ ๆ แทน</td><td>ส่งงานได้บ่อย เจอปัญหาเร็ว แก้เร็ว</td></tr>
+                </table>
+                <p><strong>DevOps ไม่ใช่ชื่อโปรแกรม</strong> แต่ประกอบด้วย 3 อย่างที่ต้องไปด้วยกัน คือ <strong>คน</strong> (ร่วมมือกัน) <strong>วิธีทำงาน</strong> (ข้อตกลงที่ทุกคนทำเหมือนกัน) และ <strong>เครื่องมือ</strong> (ช่วยให้เร็วและผิดพลาดน้อย)</p>
+                <h4 class="topic-title" id="topic-1-3">เรื่องที่ 1.3: วงจร DevOps 8 ขั้น</h4>
+<div class="image-container">
+    <div>
+        <figure class="custom-image-box" style="max-width: 860px;">
+            <img src="assets/images/unit01-devops-loop.svg" alt="วงจรรูปเลขแปดแนวนอน ฝั่ง Dev มี Plan Code Build Test ฝั่ง Ops มี Release Deploy Operate Monitor แล้ววนกลับไป Plan" class="responsive-img">
+            <figcaption class="image-caption">
+                <strong>รูปที่ 1.2:</strong> วงจรการทำงานแบบ DevOps
+                <span class="image-source">🔗 แหล่งอ้างอิงภาพ: ภาพประกอบจัดทำขึ้นสำหรับบทเรียนนี้</span>
+            </figcaption>
+        </figure>
+    </div>
+</div>
+                <table class="grading-table" style="margin: 15px 0;">
+                    <tr style="background:#f1f5f9;"><th width="18%">ขั้น</th><th width="58%">ตัวอย่างในเว็บแนะนำแผนก</th><th>เรียนในหน่วยที่</th></tr>
+                    <tr><td>1. Plan</td><td>ตกลงว่าจะมีหน้าใดบ้าง ใครทำ</td><td>8</td></tr>
+                    <tr><td>2. Code</td><td>เขียน HTML และ CSS แล้วบันทึกด้วย Git</td><td>2–7</td></tr>
+                    <tr><td>3. Build</td><td>รวมเว็บเป็น Docker Image</td><td>9–10</td></tr>
+                    <tr><td>4. Test</td><td>ตรวจว่าลิงก์ไม่เสีย หน้าเว็บเปิดได้</td><td>11</td></tr>
+                    <tr><td>5. Release</td><td>ตั้งเลขรุ่น เช่น v1.0.0</td><td>12</td></tr>
+                    <tr><td>6. Deploy</td><td>นำเว็บขึ้นอินเทอร์เน็ต</td><td>11</td></tr>
+                    <tr><td>7. Operate</td><td>ดูแลให้เปิดได้ตลอด</td><td>10</td></tr>
+                    <tr><td>8. Monitor</td><td>รับฟังผู้ใช้ จดสิ่งที่ต้องแก้</td><td>8, 12</td></tr>
+                </table>
+                <h4 class="topic-title" id="topic-1-4">เรื่องที่ 1.4: เครื่องมือที่จะใช้ในวิชานี้</h4>
+                <table class="grading-table" style="margin: 15px 0;">
+                    <tr style="background:#f1f5f9;"><th width="20%">เครื่องมือ</th><th width="50%">หน้าที่</th><th>เปรียบเหมือน</th></tr>
+                    <tr><td><strong>Git</strong></td><td>เก็บประวัติของไฟล์ในเครื่องเรา ใช้ได้โดยไม่ต้องมีอินเทอร์เน็ต</td><td>สมุดจดที่ย้อนดูทุกหน้าได้</td></tr>
+                    <tr><td><strong>GitHub</strong></td><td>เว็บไซต์เก็บงานจาก Git ให้ทีมใช้ร่วมกัน ตรวจงาน และวางแผน</td><td>ห้องทำงานกลางของทีม</td></tr>
+                    <tr><td><strong>Docker</strong></td><td>รวมโปรแกรมกับสิ่งที่ต้องใช้ไว้ใน Container เปิดเครื่องไหนก็เหมือนกัน</td><td>กล่องอาหารที่มีช้อนส้อมครบ</td></tr>
+                    <tr><td><strong>GitHub Actions</strong></td><td>ตรวจงานและนำขึ้นเว็บให้อัตโนมัติ</td><td>ผู้ช่วยที่ตรวจงานทุกครั้ง</td></tr>
+                </table>
+                <div class="error-alert-box"><span class="error-title">⚠️ เข้าใจผิดบ่อย</span> Git กับ GitHub ไม่ใช่สิ่งเดียวกัน Git เป็น<strong>โปรแกรม</strong>ในเครื่อง ส่วน GitHub เป็น<strong>เว็บไซต์</strong>ที่รับฝากงานซึ่งทำด้วย Git</div>
+                <h4 class="topic-title" id="topic-1-5">เรื่องที่ 1.5: ทำงานพร้อมกันโดยไม่ทับงานเพื่อน</h4>
+                <p>จุดเด่นของ Git คือแต่ละคนแยกไปทำงานใน <strong>Branch</strong> (กิ่ง) ของตัวเอง แล้วค่อยรวมกัน ดูตัวอย่างที่ต้นกับมายด์ทำงานพร้อมกัน สังเกตเส้นในช่อง “ประวัติของ Repository” ว่าแยกออกและกลับมารวมกันตรงไหน:</p>
+<div class="code-window" data-run-git data-setup="git init
+git config user.name &quot;ต้น&quot;
+echo &quot;&lt;h1&gt;แผนกเทคโนโลยีสารสนเทศ&lt;/h1&gt;&quot; &gt; index.html
+git add .
+git commit -m &quot;สร้างหน้าแรก&quot;">
+    <div class="code-header">
+        <span class="code-lang">ต้นกับมายด์ทำงานพร้อมกัน แล้วรวมงาน</span>
+        <button class="copy-icon-btn" onclick="copyCode(this)" title="คัดลอกโค้ด"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg></button>
+    </div>
+    <pre># มายด์แยกกิ่งไปทำหน้าติดต่อ
+git switch -c mind-contact
+git config user.name "มายด์"
+echo "&lt;h1&gt;ติดต่อแผนก&lt;/h1&gt;" &gt; contact.html
+git add contact.html
+git commit -m "เพิ่มหน้าติดต่อ"
+
+# ระหว่างนั้น ต้นแก้หน้าแรกในกิ่งหลัก
+git switch main
+git config user.name "ต้น"
+echo "&lt;p&gt;ยินดีต้อนรับ&lt;/p&gt;" &gt;&gt; index.html
+git commit -am "เพิ่มข้อความต้อนรับ"
+
+# รวมงานของมายด์เข้ากิ่งหลัก
+git merge mind-contact
+ls
+git log --oneline --graph</pre>
+</div>
+                <div class="try-hint">🧪 <strong>ลองทำ:</strong> พิมพ์ <code class="inline-code">git blame index.html</code> เพื่อดูว่าใครเขียนแต่ละบรรทัด และ <code class="inline-code">cat contact.html</code> เพื่อดูงานของมายด์</div>
+                <p>เครื่องมือช่วยรวมงานได้ แต่ทีมยังต้อง <strong>คุยกัน</strong> ว่าใครทำส่วนไหน ในวิชานี้แต่ละทีมมี 3–4 คน และมีบทบาทหมุนเวียนกันทุก 4 สัปดาห์:</p>
+                <table class="grading-table" style="margin: 15px 0;">
+                    <tr style="background:#f1f5f9;"><th width="30%">บทบาท</th><th>หน้าที่</th></tr>
+                    <tr><td>หัวหน้าทีม</td><td>แบ่งงาน ติดตามว่าใครติดปัญหา</td></tr>
+                    <tr><td>ผู้ดูแล Repository</td><td>ดูแลกิ่งหลักให้ใช้งานได้เสมอ</td></tr>
+                    <tr><td>ผู้ตรวจงาน</td><td>เปิดดูและทดลองงานเพื่อนก่อนรวม</td></tr>
+                    <tr><td>ผู้ดูแลเอกสาร</td><td>เขียน README และบันทึกข้อตกลง (ทีม 3 คนให้หัวหน้าทีมทำ)</td></tr>
+                </table>
+                <div class="read-more">📖 อ่านเพิ่มเติม: <a href="https://git-scm.com/book/en/v2/Getting-Started-About-Version-Control" target="_blank" rel="noopener">Git: About Version Control</a> · <a href="https://docs.github.com/en/get-started/start-your-journey/about-github-and-git" target="_blank" rel="noopener">GitHub: About GitHub and Git</a></div>
+            </section>
+
+            <hr style="margin: 40px 0; border: 0; border-top: 1px dashed #cbd5e1;">
+
+            <section class="lesson-section" id="workshop">
+                <h3>🛠️ 4. ปฏิบัติการทีละขั้นตอน</h3>
+                <p>แบ่งทีมละ 3–4 คน ทีมนี้จะทำงานด้วยกันตลอดเทอม เวลารวม 2 ชั่วโมง</p>
+                <div class="step-box">
+                    <div class="step-num">ขั้นตอนที่ 1</div>
+                    <div class="step-detail">
+                        <strong>ลองทำงานแบบเดิม (25 นาที)</strong>
+                        <p>ให้คนหนึ่งสร้างไฟล์ <code class="inline-code">index.html</code> ด้วย VS Code หรือ Notepad ตามนี้ แล้วส่งให้ทุกคนในทีมทางแชตหรือแฟลชไดรฟ์:</p>
+<div class="code-window">
+    <div class="code-header">
+        <span class="code-lang">index.html</span>
+        <button class="copy-icon-btn" onclick="copyCode(this)" title="คัดลอกโค้ด"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg></button>
+    </div>
+    <pre>&lt;!DOCTYPE html&gt;
+&lt;html lang="th"&gt;
+&lt;head&gt;
+  &lt;meta charset="utf-8"&gt;
+  &lt;title&gt;แผนกเทคโนโลยีสารสนเทศ&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;h1&gt;แผนกเทคโนโลยีสารสนเทศ&lt;/h1&gt;
+  &lt;p&gt;ข้อความแนะนำแผนก&lt;/p&gt;
+&lt;/body&gt;
+&lt;/html&gt;</pre>
+</div>
+                        <ol style="margin-left: 20px; line-height: 1.8;">
+                            <li>ทุกคนแก้<strong>พร้อมกัน</strong> 5 นาทีโดยไม่คุยกัน คนที่ 1 เปลี่ยนหัวข้อ คนที่ 2 เขียนข้อความแนะนำ คนที่ 3 เพิ่มรายชื่อวิชา คนที่ 4 เปลี่ยนหัวข้อ<strong>เหมือนคนที่ 1</strong></li>
+                            <li>ส่งไฟล์กลับให้คนเดียว แล้วรวมเป็นไฟล์เดียวด้วยมือ จับเวลาไว้</li>
+                            <li>เปิดไฟล์ที่รวมแล้วในเบราว์เซอร์ ตรวจว่างานของใครหายไป</li>
+                        </ol>
+                    </div>
+                </div>
+
+                <div class="step-box">
+                    <div class="step-num">ขั้นตอนที่ 2</div>
+                    <div class="step-detail">
+                        <strong>วิเคราะห์ปัญหาที่เจอ (15 นาที)</strong>
+                        <p>คัดลอกตารางนี้ลงในเอกสารของทีม แล้วเติมจากสิ่งที่<strong>เจอจริง</strong>อย่างน้อย 3 ข้อ:</p>
+                <table class="grading-table" style="margin: 15px 0;">
+                    <tr style="background:#f1f5f9;"><th>ปัญหา</th><th>ผลที่ตามมา</th><th>เครื่องมือหรือข้อตกลงที่ช่วยได้</th></tr>
+                    <tr><td>(ตัวอย่าง) หัวข้อมี 2 แบบ ไม่รู้ใช้ของใคร</td><td>ต้องถามกัน เสียเวลา 5 นาที</td><td>Git เตือนว่าแก้จุดเดียวกัน ให้ทีมเลือก</td></tr>
+                    <tr><td></td><td></td><td></td></tr>
+                    <tr><td></td><td></td><td></td></tr>
+                    <tr><td></td><td></td><td></td></tr>
+                </table>
+                    </div>
+                </div>
+
+                <div class="step-box">
+                    <div class="step-num">ขั้นตอนที่ 3</div>
+                    <div class="step-detail">
+                        <strong>ทำงานเดียวกันด้วย Git ในหน้าเว็บ (30 นาที)</strong>
+                        <p>แต่ละคนทำในเครื่องของตัวเอง กดรันกล่องนี้ก่อน โดยเปลี่ยน <code class="inline-code">ชื่อของฉัน</code> เป็นชื่อเล่นจริง:</p>
+<div class="code-window" data-run-git data-setup="git init
+git config user.name &quot;ครู&quot;
+echo &quot;&lt;h1&gt;แผนกเทคโนโลยีสารสนเทศ&lt;/h1&gt;&quot; &gt; index.html
+echo &quot;&lt;p&gt;ข้อความแนะนำแผนก&lt;/p&gt;&quot; &gt;&gt; index.html
+git add .
+git commit -m &quot;สร้างหน้าแรก&quot;">
+    <div class="code-header">
+        <span class="code-lang">สนามฝึกของฉัน</span>
+        <button class="copy-icon-btn" onclick="copyCode(this)" title="คัดลอกโค้ด"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg></button>
+    </div>
+    <pre>git config user.name "ชื่อของฉัน"
+git log --oneline
+git status</pre>
+</div>
+                        <p>จากนั้นทำต่อใน Terminal จำลองทีละข้อ:</p>
+                        <ol style="margin-left: 20px; line-height: 1.8;">
+                            <li>คลิก <code class="inline-code">index.html</code> ในช่อง “ไฟล์ในโฟลเดอร์” แก้ข้อความแนะนำแผนก แล้วกด <strong>บันทึก</strong></li>
+                            <li>พิมพ์ <code class="inline-code">git diff</code> บรรทัดที่ขึ้นต้นด้วย <code class="inline-code">-</code> คือของเดิม และ <code class="inline-code">+</code> คือของใหม่</li>
+                            <li>พิมพ์ <code class="inline-code">git add index.html</code> แล้วสังเกตว่าไฟล์ย้ายไปอยู่ช่องที่ 2</li>
+                            <li>พิมพ์ <code class="inline-code">git commit -m "แก้ข้อความแนะนำ"</code> ไฟล์ย้ายไปอยู่ช่องที่ 3</li>
+                            <li>พิมพ์ <code class="inline-code">git log</code> ต้องเห็นชื่อของตัวเอง แล้ว<strong>จับภาพหน้าจอ</strong>เก็บไว้ส่งงาน</li>
+                        </ol>
+                        <div class="error-alert-box">
+                            <span class="error-title">⚠️ ปัญหาที่พบบ่อยในขั้นตอนนี้</span>
+                            <ul style="margin: 10px 0 0 20px;">
+                                <li><strong><code class="inline-code">nothing to commit</code></strong> — ยังไม่ได้กดบันทึกไฟล์ หรือแก้แล้วเหมือนเดิม</li>
+                                <li><strong><code class="inline-code">no changes added to commit</code></strong> — ลืมสั่ง <code class="inline-code">git add</code> ก่อน</li>
+                                <li><strong><code class="inline-code">command not found</code></strong> — สะกดผิด หรือลืมเว้นวรรคหลัง <code class="inline-code">git</code></li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="step-box">
+                    <div class="step-num">ขั้นตอนที่ 4</div>
+                    <div class="step-detail">
+                        <strong>ตั้งทีมและวางแผนเว็บ (35 นาที)</strong>
+                        <p>สร้างเอกสารชื่อ <code class="inline-code">team-plan</code> ใน Google Docs หรือ Word หน่วยที่ 2 จะย้ายเข้า Git ใช้โครงนี้:</p>
+<div class="code-window">
+    <div class="code-header">
+        <span class="code-lang">แผนงานของทีม</span>
+        <button class="copy-icon-btn" onclick="copyCode(this)" title="คัดลอกโค้ด"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg></button>
+    </div>
+    <pre>ชื่อทีม:
+สมาชิกและบทบาท
+  1. ................ หัวหน้าทีม
+  2. ................ ผู้ดูแล Repository
+  3. ................ ผู้ตรวจงาน
+  4. ................ ผู้ดูแลเอกสาร
+
+เว็บของเราแนะนำ: แผนก ................
+ผู้ใช้คือใคร: ................
+
+หน้าเว็บที่จะมี                 ผู้รับผิดชอบ
+  index.html    หน้าแรก        ................
+  courses.html  วิชาที่เรียน      ................
+  works.html    ผลงานนักเรียน   ................
+  contact.html  ติดต่อแผนก      ................
+
+ข้อตกลงของทีม (อย่างน้อย 3 ข้อ)
+  1. คุยงานกันทาง ................ และตอบภายใน ................
+  2. ถ้าติดปัญหาเกิน ................ ให้บอกทีม
+  3. ................</pre>
+</div>
+                        <p>ใช้ชื่อไฟล์เป็น<strong>ภาษาอังกฤษตัวพิมพ์เล็ก ไม่เว้นวรรค</strong> เพราะใช้ในที่อยู่เว็บได้ทุกระบบ และอย่าใส่ข้อมูลส่วนตัว เช่น เบอร์โทรหรือเลขบัตรประชาชนของนักเรียน ลงในเว็บ</p>
+                    </div>
+                </div>
+
+                <div class="step-box">
+                    <div class="step-num">ขั้นตอนที่ 5</div>
+                    <div class="step-detail">
+                        <strong>ตรวจความพร้อมของเครื่อง (15 นาที)</strong>
+                        <p>เปิด <strong>PowerShell</strong> แล้วพิมพ์ทีละบรรทัด:</p>
+<div class="code-window">
+    <div class="code-header">
+        <span class="code-lang">PowerShell</span>
+        <button class="copy-icon-btn" onclick="copyCode(this)" title="คัดลอกโค้ด"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg></button>
+    </div>
+    <pre>git --version
+code --version</pre>
+</div>
+                        <p>ถ้าขึ้นเลขรุ่น แสดงว่าพร้อมสำหรับสัปดาห์หน้า ถ้าไม่รู้จักคำสั่ง ให้จดหมายเลขเครื่องแจ้งครู และดาวน์โหลดได้ที่ <a href="https://git-scm.com/downloads" target="_blank" rel="noopener">git-scm.com</a> กับ <a href="https://code.visualstudio.com/" target="_blank" rel="noopener">code.visualstudio.com</a></p>
+                        <p>ก่อนเลิกเรียน แต่ละทีมเล่า 1 นาที: ปัญหาที่หนักที่สุดในขั้นที่ 1 และข้อตกลงที่จะช่วยแก้</p>
+                    </div>
+                </div>
+
+            </section>
+
+            <section class="lesson-section" id="review">
+                <h3>❓ คำถามทบทวน</h3>
+                <p>ตอบในใจก่อน แล้วคลิกเพื่อดูคำตอบ</p>
+                <details style="border:1px solid #cbd5e1; border-radius:6px; padding:10px 14px; margin:8px 0; background:#fff;"><summary style="cursor:pointer; font-weight:600;">DevOps คือชื่อโปรแกรมใช่หรือไม่</summary><p style="margin:8px 0 0;">ไม่ใช่ เป็นวิธีทำงานที่รวมคน วิธีทำงาน และเครื่องมือเข้าด้วยกัน</p></details>
+                <details style="border:1px solid #cbd5e1; border-radius:6px; padding:10px 14px; margin:8px 0; background:#fff;"><summary style="cursor:pointer; font-weight:600;">Git กับ GitHub ต่างกันอย่างไร</summary><p style="margin:8px 0 0;">Git เป็นโปรแกรมเก็บประวัติไฟล์ในเครื่อง GitHub เป็นเว็บไซต์ที่ให้ทีมเก็บและทำงานร่วมกัน</p></details>
+                <details style="border:1px solid #cbd5e1; border-radius:6px; padding:10px 14px; margin:8px 0; background:#fff;"><summary style="cursor:pointer; font-weight:600;">ขั้น Monitor อยู่ท้ายวงจร แล้วทำอะไรต่อ</summary><p style="margin:8px 0 0;">นำสิ่งที่พบไปวางแผนรอบใหม่ในขั้น Plan วงจรจึงไม่สิ้นสุด</p></details>
+                <details style="border:1px solid #cbd5e1; border-radius:6px; padding:10px 14px; margin:8px 0; background:#fff;"><summary style="cursor:pointer; font-weight:600;">ถ้าเพื่อนเขียนทับไฟล์ที่บันทึกใน Git แล้ว ทำอย่างไร</summary><p style="margin:8px 0 0;">ใช้ <code class="inline-code">git restore ชื่อไฟล์</code> เพื่อนำรุ่นที่บันทึกไว้กลับมา</p></details>
+                <details style="border:1px solid #cbd5e1; border-radius:6px; padding:10px 14px; margin:8px 0; background:#fff;"><summary style="cursor:pointer; font-weight:600;">ใช้ Git แล้วยังต้องคุยกันในทีมหรือไม่</summary><p style="margin:8px 0 0;">ต้องคุย Git บอกได้ว่าแก้จุดเดียวกัน แต่ทีมต้องเป็นคนเลือกว่าจะใช้แบบไหน</p></details>
+            </section>
+
+            <hr style="margin: 40px 0; border: 0; border-top: 1px dashed #cbd5e1;">
+
+            <section class="assignment-box">
+                <h3>📝 5. งานที่มอบหมายและเกณฑ์การประเมินผล</h3>
+                <p><strong>ใบงานที่ 1: แผนงานทีมและบทเรียนจากการรวมไฟล์</strong></p>
+                <br>
+                <p><strong>คำสั่ง:</strong> ส่งเอกสารของทีม 1 ฉบับ และภาพหน้าจอของทุกคน ก่อนเรียนสัปดาห์ที่ 2:</p>
+                <ul style="margin-left: 20px;">
+                    <li>ตารางปัญหาจากขั้นตอนที่ 2 อย่างน้อย 3 ข้อ</li>
+                    <li>วงจร DevOps ทั้ง 8 ขั้น พร้อมตัวอย่างจากเว็บของทีม 1 ตัวอย่างต่อขั้น (ไม่ซ้ำกับในบทเรียน)</li>
+                    <li>แผนงานจากขั้นตอนที่ 4 ครบทุกช่อง</li>
+                    <li><strong>งานเดี่ยว:</strong> ภาพผล <code class="inline-code">git log</code> จากขั้นตอนที่ 3 ที่เห็นชื่อของตนเอง</li>
+                </ul>
+                <br>
+                <p><strong>📊 เกณฑ์การตัดคะแนน (คะแนนเต็ม 5 คะแนน):</strong></p>
+                <ul style="margin-left: 20px; font-size: 0.9rem; color: #78350f;">
+                    <li>• วิเคราะห์ปัญหาจากสิ่งที่เจอจริงและเลือกวิธีแก้ได้เหมาะสม (1 คะแนน)</li>
+                    <li>• อธิบายวงจร DevOps ครบ 8 ขั้นพร้อมตัวอย่างของทีม (1 คะแนน)</li>
+                    <li>• แผนงาน บทบาท และข้อตกลงครบ (1 คะแนน)</li>
+                    <li>• งานเดี่ยว: บันทึกงานด้วย Git ในหน้าเว็บสำเร็จ (1 คะแนน)</li>
+                    <li>• ร่วมมือกับทีมและนำเสนอท้ายคาบ (1 คะแนน)</li>
+                </ul>
+            </section>
+
         </div>
-      </div>
-
-      <div class="content-grid">
-        <div class="main-lessons">
-          <h3 style="color: #fff; margin-top: 0; margin-bottom: 20px">📖 เจาะลึกเนื้อหาสาระการเรียนรู้ย่อย</h3>
-
-          <div class="topic-block">
-            <div class="topic-header">เรื่องที่ 1: การพัฒนาซอฟต์แวร์ในอดีต และโครงสร้าง SDLC</div>
-            <div style="font-size: 0.92rem; color: var(--text-muted)">
-              <strong>1.1 Software Development Life Cycle (SDLC):</strong> คือกระบวนการมาตรฐานในการพัฒนาซอฟต์แวร์ตั้งแต่เริ่มต้นจนถึงสิ้นสุดการส่งมอบ ประกอบด้วย 7 เฟสหลัก:
-              <div style="margin: 8px 0; color: #fff; display: flex; flex-wrap: wrap; gap: 6px; font-size: 0.8rem">
-                <span style="background: #334155; padding: 2px 8px; border-radius: 4px">1. Requirement</span> ➔
-                <span style="background: #334155; padding: 2px 8px; border-radius: 4px">2. Analysis</span> ➔ <span style="background: #334155; padding: 2px 8px; border-radius: 4px">3. Design</span> ➔
-                <span style="background: #334155; padding: 2px 8px; border-radius: 4px">4. Development</span> ➔
-                <span style="background: #334155; padding: 2px 8px; border-radius: 4px">5. Testing</span> ➔
-                <span style="background: #334155; padding: 2px 8px; border-radius: 4px">6. Deployment</span> ➔
-                <span style="background: #334155; padding: 2px 8px; border-radius: 4px">7. Maintenance</span>
-              </div>
-            </div>
-            <div class="sub-section">
-              <span class="type-badge" style="background: var(--tag-activity)">กิจกรรมกลุ่ม</span>
-              <strong>ระดมสมอง:</strong> ให้นักศึกษาคิดว่า <em>"ถ้าวิทยาลัยมอบหมายให้เราสร้างระบบยืมคืนอุปกรณ์ของสาขาไอที จะต้องเริ่มต้นจากอะไรบ้าง?"</em> จงเขียนแยกเป็นลำดับขั้นตอนการทำงาน
-              <div style="margin-top: 6px; color: #f59e0b; font-size: 0.85rem">
-                🎯 <strong>ผลลัพธ์ที่คาดหวัง:</strong> นักศึกษาจะตระหนักได้เองว่า การสร้างซอฟต์แวร์ไม่ใช่การเปิดคอมพิวเตอร์เขียนโค้ดทันที
-              </div>
-            </div>
-          </div>
-
-          <div class="topic-block">
-            <div class="topic-header">เรื่องที่ 2: ปัญหาของการพัฒนาซอฟต์แวร์แบบดั้งเดิม (Traditional Development)</div>
-            <p style="font-size: 0.92rem; margin: 0 0 10px 0"><strong>ผังกระบวนการแบบดั้งเดิม (Silo Work):</strong> ต่างฝ่ายต่างทำงานของตนเองและโยนไฟล์ข้ามแผนก</p>
-
-            <div class="flow-container">
-              <div class="flow-node">💻 Developer (เขียนโค้ด)</div>
-              <div>👉 ส่งไฟล์ 👉</div>
-              <div class="flow-node">🧪 Tester (ทดสอบ)</div>
-              <div>👉 ส่งไฟล์ 👉</div>
-              <div class="flow-node">🚀 System Admin (ติดตั้งระบบ)</div>
-            </div>
-
-            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; margin-top: 15px">
-              <div style="background: rgba(239, 68, 68, 0.1); border: 1px solid rgba(239, 68, 68, 0.2); padding: 10px; border-radius: 6px">
-                <strong style="color: #ef4444; font-size: 0.85rem; display: block">❌ ปัญหาที่ 1: ไฟล์ซ้ำซ้อนสับสน</strong>
-                <span style="font-family: monospace; font-size: 0.8rem; color: #94a3b8">project_final.zip<br />project_final_v2.zip<br />project_final_v3_real.zip</span>
-              </div>
-              <div style="background: rgba(239, 68, 68, 0.1); border: 1px solid rgba(239, 68, 68, 0.2); padding: 10px; border-radius: 6px">
-                <strong style="color: #ef4444; font-size: 0.85rem; display: block">❌ ปัญหาที่ 2: ไม่รู้ประวัติผู้แก้ไข</strong>
-                <span style="font-size: 0.82rem">ตามสืบไม่ได้ว่าใครแอบแก้โค้ดบรรทัดไหนจนระบบพัง</span>
-              </div>
-              <div style="background: rgba(239, 68, 68, 0.1); border: 1px solid rgba(239, 68, 68, 0.2); padding: 10px; border-radius: 6px">
-                <strong style="color: #ef4444; font-size: 0.85rem; display: block">❌ ปัญหาที่ 3: Deploy ช้ามาก</strong>
-                <span style="font-size: 0.82rem">ใช้เวลาเซ็ตเครื่องและติดตั้งระบบเป็นสัปดาห์หรือเป็นเดือน</span>
-              </div>
-            </div>
-
-            <div class="sub-section" style="margin-top: 15px">
-              <span class="type-badge" style="background: var(--tag-activity)">กิจกรรมจำลอง</span>
-              <strong>ปฏิบัติการกลุ่ม (4 คน):</strong> ให้ทุกคนเปิดและแก้ไขไฟล์เอกสาร Microsoft Word แผ่นเดียวกัน "พร้อมกันในเวลาเดียวกันบนเครื่องของตน" จากนั้นให้นำมาประกอบรวมไฟล์ด้วยกันด้วยมือ
-              <div style="margin-top: 5px; color: #cbd5e1">💬 <strong>คำถามสะท้อนคิดหลังกิจกรรม:</strong> เกิดอุปสรรค ข้อมูลหาย หรือความขัดแย้ง (Conflict) อะไรขึ้นบ้างในกลุ่ม?</div>
-            </div>
-          </div>
-
-          <div class="topic-block">
-            <div class="topic-header">เรื่องที่ 3: แนวคิดตัวเร่งสปีดแบบ Agile และกระบวนการ Scrum</div>
-            <p style="font-size: 0.92rem; margin: 0">
-              <strong>Agile:</strong> เกิดขึ้นเพื่อทลายปัญหากระบวนการที่ช้าและการเปลี่ยนใจบ่อยของลูกค้า โดยเน้นหลักการสำคัญใน <em>Agile Manifesto</em> คือ
-              <strong>"เน้นการปฏิสัมพันธ์ระหว่างบุคคลและทีม มากกว่าเครื่องมือและขั้นตอนกระบวนการ"</strong>
-            </p>
-
-            <div style="margin-top: 12px; font-size: 0.9rem; background: #0f172a; padding: 15px; border-radius: 6px">
-              <strong style="color: var(--devops-primary); display: block; margin-bottom: 8px">👥 บทบาทหลักในระบบวิถี Scrum Framework:</strong>
-              • <strong>Product Owner (PO):</strong> ผู้เป็นเจ้าของระบบ คัดเลือกฟีเจอร์และจัดลำดับความสำคัญของงานตามความต้องการลูกค้า<br />
-              • <strong>Scrum Master (SM):</strong> ผู้คอยดูแลกระบวนการ ขจัดอุปสรรคออกจากทีม ขับเคลื่อนงานให้ราบรื่น<br />
-              • <strong>Development Team:</strong> ทีมพัฒนาร่วมใจ (โปรแกรมเมอร์, ดีไซเนอร์, เทสเตอร์) ที่ร่วมกันสร้างซอฟต์แวร์
-            </div>
-
-            <div class="sub-section">
-              <span class="type-badge" style="background: var(--tag-activity)">Scrum Simulation</span>
-              <strong>โจทย์ "ระบบจองห้องประชุมวิทยาลัย":</strong> แบ่งบทบาทนักศึกษาในกลุ่มเป็น PO, SM, Dev แล้วลองร่วมกันเขียนการ์ดงานและวางผัง <strong>Scrum Board</strong> บนกระดาษแผ่นใหญ่ (To Do,
-              Doing, Done)
-            </div>
-          </div>
-
-          <div class="topic-block">
-            <div class="topic-header">เรื่องที่ 4: นิยามนิเวศน์ DevOps (Development + Operations)</div>
-            <p style="font-size: 0.92rem; margin: 0 0 10px 0"><strong>เป้าหมายสูงสุด:</strong> พัฒนาซอฟต์แวร์ได้รวดเร็วขึ้น ส่งมอบได้ถี่ขึ้น และระบบมีเสถียรภาพคุณภาพสูงสุด</p>
-
-            <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; text-align: center; font-size: 0.8rem; margin: 15px 0">
-              <div style="background: #1e293b; padding: 10px; border-radius: 6px; border: 1px solid #334155">
-                <strong style="color: #ef4444; display: block; margin-bottom: 5px">Traditional Model</strong>
-                Dev ➔ Test ➔ Ops<br /><span style="color: var(--text-muted); font-size: 0.75rem">(ต่างคนต่างทำ แยกขาดกันชัดเจน)</span>
-              </div>
-              <div style="background: #1e293b; padding: 10px; border-radius: 6px; border: 1px solid #334155">
-                <strong style="color: #f59e0b; display: block; margin-bottom: 5px">Agile Model</strong>
-                Dev ⟷ Customer<br /><span style="color: var(--text-muted); font-size: 0.75rem">(เน้นคุยปรับโค้ดตามใจลูกค้าเร็วขึ้น)</span>
-              </div>
-              <div style="background: #1e1b4b; padding: 10px; border-radius: 6px; border: 2px solid var(--devops-primary)">
-                <strong style="color: #10b981; display: block; margin-bottom: 5px">DevOps Model</strong>
-                Dev ⟷ Test ⟷ Ops<br /><span style="color: #10b981; font-size: 0.75rem; font-weight: 600">(ทุกฝ่ายร่วมใจ หลอมรวมไร้รอยต่อ)</span>
-              </div>
-            </div>
-
-            <div class="sub-section">
-              <span class="type-badge" style="background: var(--tag-activity)">อภิปรายท้าทาย</span>
-              <strong>คำถามตั้งโต๊ะ:</strong>
-              <em>"หาก Developer (คนชอบเปลี่ยนโค้ดบ่อยๆ) กับ System Admin (คนเกลียดการเปลี่ยนเพราะกลัวเซิร์ฟเวอร์พัง) ไม่พูดคุยสื่อสารกันเลย องค์กรธุรกิจจะเสียหายอย่างไร?"</em>
-            </div>
-          </div>
-
-          <div class="topic-block">
-            <div class="topic-header">เรื่องที่ 5: หลักการ CALMS – เสาหลักหัวใจหลักของ DevOps</div>
-            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 10px; margin: 15px 0; font-size: 0.85rem; text-align: center">
-              <div style="background: #0f172a; padding: 10px; border-radius: 6px; border-top: 3px solid #6366f1">
-                <strong style="color: #6366f1; font-size: 1.1rem; display: block">C</strong><strong>Culture</strong><br /><span style="color: var(--text-muted); font-size: 0.75rem"
-                  >วัฒนธรรมการร่วมมือ</span
-                >
-              </div>
-              <div style="background: #0f172a; padding: 10px; border-radius: 6px; border-top: 3px solid #10b981">
-                <strong style="color: #10b981; font-size: 1.1rem; display: block">A</strong><strong>Automation</strong><br /><span style="color: var(--text-muted); font-size: 0.75rem"
-                  >ระบบทำงานอัตโนมัติ</span
-                >
-              </div>
-              <div style="background: #0f172a; padding: 10px; border-radius: 6px; border-top: 3px solid #3b82f6">
-                <strong style="color: #3b82f6; font-size: 1.1rem; display: block">L</strong><strong>Lean</strong><br /><span style="color: var(--text-muted); font-size: 0.75rem">ลดความสูญเปล่า</span>
-              </div>
-              <div style="background: #0f172a; padding: 10px; border-radius: 6px; border-top: 3px solid #f59e0b">
-                <strong style="color: #f59e0b; font-size: 1.1rem; display: block">M</strong><strong>Measurement</strong><br /><span style="color: var(--text-muted); font-size: 0.75rem"
-                  >มีตัวชี้วัดตรวจสอบได้</span
-                >
-              </div>
-              <div style="background: #0f172a; padding: 10px; border-radius: 6px; border-top: 3px solid #ec4899">
-                <strong style="color: #ec4899; font-size: 1.1rem; display: block">S</strong><strong>Sharing</strong><br /><span style="color: var(--text-muted); font-size: 0.75rem"
-                  >แบ่งปันแบ่งเบาความรู้</span
-                >
-              </div>
-            </div>
-
-            <div class="sub-section">
-              <span class="type-badge" style="background: var(--tag-activity)">Idea Workshop</span>
-              <strong>โจทย์ประยุกต์ชีวิตประจำวัน:</strong> ยกตัวอย่างกิจกรรมในชีวิตประจำวันของนักศึกษาที่สามารถเปลี่ยนมาทำเป็นระบบ <strong>Automation</strong> ได้ เช่น
-              ระบบเปิด-ปิดไฟห้องเรียนอัตโนมัติตามเซนเซอร์, ระบบสคริปต์ส่งอีเมลเตือนการบ้าน, หรือระบบสำรองไฟล์รายงานขึ้นคลาวด์อัตโนมัติเมื่อเซฟงาน
-            </div>
-          </div>
-
-          <div class="topic-block">
-            <div class="topic-header">เรื่องที่ 6: วงรอบต่อเนื่องแบบไร้สิ้นสุด DevOps Lifecycle</div>
-            <p style="font-size: 0.92rem; margin: 0">ขั้นตอนการทำงานในลูปอนันต์ (Infinity Loop) ของการส่งมอบบริการดิจิทัล:</p>
-
-            <div class="lifecycle-grid">
-              <div class="lifecycle-node">📋 Plan<span>วางแผนฟีเจอร์</span></div>
-              <div class="lifecycle-node">💻 Code<span>เขียนโปรแกรม</span></div>
-              <div class="lifecycle-node">🛠️ Build<span>ประกอบแพ็กเกจ</span></div>
-              <div class="lifecycle-node">🧪 Test<span>ทดสอบความเสถียร</span></div>
-              <div class="lifecycle-node">📦 Release<span>เตรียมไฟล์ปล่อยตัว</span></div>
-              <div class="lifecycle-node">🚀 Deploy<span>อัปโหลดขึ้นเซิร์ฟเวอร์</span></div>
-              <div class="lifecycle-node">⚙️ Operate<span>ดูแลระบบทำงาน</span></div>
-              <div class="lifecycle-node">📊 Monitor<span>ติดตามสถิติและบั๊ก</span></div>
-            </div>
-
-            <div class="sub-section">
-              <span class="type-badge" style="background: var(--tag-activity)">วิเคราะห์แอปพลิเคชันใหญ่</span>
-              ให้นักศึกษาแบ่งกลุ่มวิเคราะห์แพลตฟอร์มระดับโลก เช่น <strong>Facebook, LINE หรือ YouTube</strong> ว่าในแต่ละวัน แพลตฟอร์มเหล่านี้กำลังทำขั้นตอนใดอยู่ใน Lifecycle นี้บ้าง?
-            </div>
-          </div>
-
-          <div class="topic-block">
-            <div class="topic-header">เรื่องที่ 7: ระบบนิเวศน์ซอฟต์แวร์ Collaboration Tools ในองค์กรไอทีชั้นนำ</div>
-            <p style="font-size: 0.92rem; margin: 0">ตารางความเข้าใจบทบาทหน้าที่ของกลุ่มซอฟต์แวร์เครื่องมือจริงในสายงานอุตสาหกรรม:</p>
-
-            <table class="custom-table">
-              <thead>
-                <tr>
-                  <th>ประเภทกลุ่มเครื่องมือ</th>
-                  <th>เครื่องมือมาตรฐานสากล (Industry Standard)</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <td><strong>Version Control System</strong></td>
-                  <td><span style="color: #ef4444; font-weight: 600">Git</span> (ระบบควบคุมเวอร์ชันแกนหลัก)</td>
-                </tr>
-                <tr>
-                  <td><strong>Source Code Cloud Hosting</strong></td>
-                  <td><span style="color: #fff; font-weight: 600">GitHub</span> / GitLab</td>
-                </tr>
-                <tr>
-                  <td><strong>Project & Agile Management</strong></td>
-                  <td>Jira / GitHub Projects บอร์ดคัมบัน</td>
-                </tr>
-                <tr>
-                  <td><strong>Knowledge Documentation</strong></td>
-                  <td>Confluence / Notion / Wiki</td>
-                </tr>
-                <tr>
-                  <td><strong>Container Platform</strong></td>
-                  <td><span style="color: #38bdf8; font-weight: 600">Docker</span> / Docker Compose</td>
-                </tr>
-                <tr>
-                  <td><strong>Automated CI/CD Pipeline</strong></td>
-                  <td><span style="color: #22c55e; font-weight: 600">GitHub Actions</span> / Jenkins</td>
-                </tr>
-                <tr>
-                  <td><strong>System Monitoring & Metrics</strong></td>
-                  <td>Prometheus / Grafana Dashboard</td>
-                </tr>
-              </tbody>
-            </table>
-
-            <div class="sub-section">
-              <span class="type-badge" style="background: var(--tag-activity)">ค้นคว้าด่วน (Micro-Research)</span>
-              เลือกกลุ่มเครื่องมือมากลุ่มละ 1 ตัว ค้นข้อมูลจริงจากอินเทอร์เน็ต ส่งตัวแทนออกมาพรีเซนต์สั้นหน้าห้องเรียนคนละ 5 นาที
-            </div>
-          </div>
-        </div>
-
-        <div class="side-panel">
-          <div class="dashboard-card" style="border-top: 4px solid var(--devops-primary)">
-            <div class="card-title">🧪 ใบงานภาคปฏิบัติการประจำหน่วย (Labs)</div>
-
-            <div style="background: #0f172a; padding: 15px; border-radius: 8px; margin-bottom: 15px; border: 1px solid var(--devops-border)">
-              <span class="type-badge" style="background: var(--tag-practice)">LAB 1</span>
-              <strong style="color: #fff; display: block; margin: 5px 0">การวิเคราะห์ความล้มเหลวของการทำงานทีม</strong>
-              <p style="font-size: 0.85rem; color: var(--text-muted); margin: 5px 0 10px 0">
-                <strong>สถานการณ์จำลอง:</strong> บริษัท ABC มีโปรแกรมเมอร์ 5 คน ทำงานร่วมกันโดยแชร์ไฟล์โปรเจกต์ส่งหากันผ่าน แฟลชไดร์ฟ USB, Google Drive ส่วนตัว และพิมพ์แนบไฟล์คุยกันทาง LINE Group
-              </p>
-              <span style="font-size: 0.85rem; color: #f59e0b; font-weight: 600">📝 สิ่งที่นักศึกษาต้องเขียนวิเคราะห์ลงใบงาน:</span>
-              <ul style="font-size: 0.85rem; padding-left: 18px">
-                <li>รายการปัญหาที่เกิดขึ้นแน่ๆ (ขั้นต่ำ 3 ข้อ)</li>
-                <li>ผลกระทบเชิงธุรกิจและเวลา</li>
-                <li>แนวทางแก้ไขเชิงระบบและเครื่องมือที่จะนำมาแก้ไข</li>
-              </ul>
-            </div>
-
-            <div style="background: #0f172a; padding: 15px; border-radius: 8px; border: 1px solid var(--devops-border)">
-              <span class="type-badge" style="background: var(--tag-practice)">LAB 2</span>
-              <strong style="color: #fff; display: block; margin: 5px 0">การพังทลายของไฟล์เอกสารกลุ่มไร้เครื่องมือควบคุม</strong>
-              <p style="font-size: 0.85rem; color: var(--text-muted); margin: 5px 0 10px 0">
-                ให้นักศึกษาฟอร์มทีมกลุ่มละ 4 คน ร่วมกันเปิดแก้ไขพิมพ์หัวข้อเนื้อหา "ระบบยืมคืนอุปกรณ์" พร้อมๆ กัน โดยห้ามใช้โปรแกรม Cloud Sync แก้ไขสดๆ แล้วให้บันทึกคำตอบคำถามท้ายตาราง:
-              </p>
-              <ol style="font-size: 0.82rem; padding-left: 18px; color: #cbd5e1">
-                <li>พบเจอปัญหาการเซฟทับหรือไม่?</li>
-                <li>ใครเป็นคนแก้ไขส่วนใดบ้าง ทราบแน่ชัดไหม?</li>
-                <li>มีข้อมูลที่เพื่อนเขียนหายไปหรือไม่?</li>
-                <li>หากเปลี่ยนมาใช้ Git สถาบันนี้จะช่วยอะไร?</li>
-              </ol>
-            </div>
-          </div>
-
-          <div class="dashboard-card" style="border-top: 4px solid var(--tag-output)">
-            <div class="card-title">💼 ภาระชิ้นงานส่งประเมินผล (Assignments)</div>
-            <div style="font-size: 0.9rem">
-              <div style="margin-bottom: 15px">
-                <span class="type-badge" style="background: var(--tag-theory)">งานเดี่ยว</span>
-                <strong style="color: #fff">DevOps Reflection Report</strong>
-                <p style="font-size: 0.82rem; color: var(--text-muted); margin: 4px 0 0 0">
-                  เขียนรายงานสรุปสะท้อนคิดความเข้าใจส่วนตัว ความยาว 2-3 หน้ากระดาษ (หัวข้อ: ความหมายของ DevOps, ความต่างกับ Agile, ความสำคัญของเครื่องมือเวอร์ชันคอนโทรล และผลกระทบหากไร้ Git)
-                </p>
-              </div>
-              <div>
-                <span class="type-badge" style="background: var(--tag-activity)">งานกลุ่ม</span>
-                <strong style="color: #fff">DevOps Problem Analysis Presentation</strong>
-                <p style="font-size: 0.82rem; color: var(--text-muted); margin: 4px 0 0 0">จัดทำสไลด์และรายงานโครงสร้างสรุปจากการวิเคราะห์กรณีศึกษา พร้อมนำเสนอหน้าชั้นเรียน กลุ่มละ 10 นาที</p>
-              </div>
-            </div>
-          </div>
-
-          <div class="dashboard-card" style="border-top: 4px solid var(--devops-accent)">
-            <div class="card-title">📊 สัดส่วนเกณฑ์การตัดคะแนนประจำหน่วย</div>
-            <table class="custom-table" style="font-size: 0.85rem; margin: 0">
-              <thead>
-                <tr style="background: #1e1b4b">
-                  <th>ชิ้นงาน / รายการวัดผล</th>
-                  <th style="text-align: right">คะแนน</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <td>✏️ แบบทดสอบความรู้ก่อนเรียน</td>
-                  <td style="text-align: right; font-weight: 700; color: var(--devops-primary)">5 คะแนน</td>
-                </tr>
-                <tr>
-                  <td>💬 กิจกรรมการมีส่วนร่วมและอภิปรายในห้อง</td>
-                  <td style="text-align: right; font-weight: 700; color: var(--devops-primary)">10 คะแนน</td>
-                </tr>
-                <tr>
-                  <td>📋 ใบงานวิเคราะห์ผลการทดลอง Lab 1</td>
-                  <td style="text-align: right; font-weight: 700; color: var(--devops-primary)">10 คะแนน</td>
-                </tr>
-                <tr>
-                  <td>🧪 รายงานการตอบคำถามจำลองระบบ Lab 2</td>
-                  <td style="text-align: right; font-weight: 700; color: var(--devops-primary)">10 คะแนน</td>
-                </tr>
-                <tr>
-                  <td>📝 รายงานสรุปความรู้เดี่ยว (Reflection Report)</td>
-                  <td style="text-align: right; font-weight: 700; color: var(--devops-primary)">10 คะแนน</td>
-                </tr>
-                <tr>
-                  <td>🗣️ คะแนนทักษะการนำเสนอผลงานกลุ่ม</td>
-                  <td style="text-align: right; font-weight: 700; color: var(--devops-primary)">5 คะแนน</td>
-                </tr>
-                <tr style="background: #0f172a; font-weight: 700; color: #fff">
-                  <td>💯 รวมคะแนนประจำหน่วยที่ 1</td>
-                  <td style="text-align: right; color: #10b981">50 คะแนน</td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-        </div>
-      </div>
-
-      <div class="dashboard-card" style="background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 100%); border: 1px solid var(--devops-primary); text-align: center; margin-top: 10px">
-        <h4 style="color: #fff; margin: 0 0 10px 0; font-size: 1.1rem">🎓 ประตูบานแรกสู่โลกวิชาชีพ DevOps ได้เปิดขึ้นแล้ว</h4>
-        <p style="margin: 0 auto; max-width: 900px; font-size: 0.9rem; color: var(--text-muted)">
-          เมื่อนักศึกษาผ่านการศึกษาเรียนรู้และทำกิจกรรมในหน่วยที่ 1 ทั้งหมดนี้เรียบร้อยแล้ว ทุกคนจะต้องตอบคำถามหัวใจหลักข้อสำคัญเหล่านี้ได้ด้วยความมั่นใจ: <br />
-          <span style="color: var(--devops-accent); font-weight: 600"
-            >"ทำไมองค์กรต้องใช้ Git? ทำไมต้องเน้นทำงานร่วมกันเป็นทีม? DevOps ต่างจาก Agile อย่างไร? และเครื่องมือ Git, GitHub, Docker หรือ CI/CD
-            จะเข้ามาพลิกโฉมแก้ไขความพังทลายของระบบซอฟต์แวร์ได้อย่างไร?"</span
-          >
-          เพื่อพร้อมก้าวเข้าสู่กระบวนการเขียนคำสั่ง Git ในหน่วยเรียนถัดไปได้อย่างมีเป้าหมาย
-        </p>
-      </div>
     </div>
 
-    <script src="../assets/js/script.js"></script>
-  </body>
+    <script src="../assets/js/script.js?v=<?php echo filemtime(__DIR__ . "/../assets/js/script.js"); ?>"></script>
+    <script src="../assets/js/lightbox.js?v=<?php echo filemtime(__DIR__ . "/../assets/js/lightbox.js"); ?>"></script>
+    <script src="../assets/js/git-runner.js?v=<?php echo filemtime(__DIR__ . "/../assets/js/git-runner.js"); ?>"></script>
+</body>
+
 </html>

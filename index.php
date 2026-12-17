@@ -78,7 +78,7 @@ $active_nav = "home"; // เปิดสถานะเมนูที่หน�
 
             <div class="course-main-card" style="background: #fff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 30px; box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.05); display: flex; flex-direction: column; justify-content: space-between;">
                 <div>
-                    <span style="background: #f5f3ff; color: #4f46e5; font-weight: 700; font-size: 0.8rem; padding: 4px 12px; border-radius: 20px;">รหัสวิชา 21901-2012</span>
+                    <span style="background: #f5f3ff; color: #4f46e5; font-weight: 700; font-size: 0.8rem; padding: 4px 12px; border-radius: 20px;">รหัสวิชา 21901-2012 (ปวช.)</span>
                     <h4 style="margin: 15px 0 10px 0; color: #0f172a; font-size: 1.3rem; font-weight: 700;">การพัฒนาระบบร่วมกันด้วยแพลตฟอร์ม</h4>
                     <p style="font-size: 0.9rem; color: #475569; line-height: 1.6; margin: 0 0 20px 0;">มุ่งเน้นการใช้งานระบบควบคุมเวอร์ชัน (Git) การจัดการกิ่งโค้ด (Branching Flow) และกระบวนการ Code Review ผ่าน Pull Request ยกระดับการพัฒนาเป็นทีมร่วมกับบอร์ดคัมบัง, Docker Container และท่อ CI/CD อัตโนมัติ</p>
                 </div>
