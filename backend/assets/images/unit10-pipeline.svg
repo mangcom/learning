@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="350" viewBox="0 0 860 350" font-family="Tahoma, 'Leelawadee UI', 'Noto Sans Thai', Sarabun, sans-serif">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker>
+    <marker id="g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#16a34a"/></marker>
+    <marker id="r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#dc2626"/></marker>
+    <marker id="b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#2563eb"/></marker>
+    <marker id="o" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#ea580c"/></marker>
+  </defs>
+  <rect width="860" height="350" rx="12" fill="#ffffff"/>
+  <text x="430" y="32" text-anchor="middle" font-size="18" font-weight="bold" fill="#0f172a">จาก git push ถึงระบบจริง</text>
+  <rect x="206" y="58" width="630" height="124" rx="12" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="6 4"/>
+  <text x="222" y="80" font-size="13" font-weight="bold" fill="#334155">GitHub Actions: งาน test (ทุกครั้งที่ push)</text>
+  <rect x="24" y="92" width="140" height="76" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="94.0" y="126.0" text-anchor="middle" font-size="14" font-weight="bold" fill="#1e3a8a">git push</text>
+  <text x="94.0" y="147.0" text-anchor="middle" font-size="12" fill="#334155">เครื่องของเรา</text>
+  <rect x="222" y="92" width="136" height="76" rx="10" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.5"/>
+  <text x="290.0" y="126.0" text-anchor="middle" font-size="14" font-weight="bold" fill="#14532d">ตรวจสัญญา</text>
+  <text x="290.0" y="147.0" text-anchor="middle" font-size="12" fill="#334155">lint:api</text>
+  <rect x="376" y="92" width="136" height="76" rx="10" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.5"/>
+  <text x="444.0" y="126.0" text-anchor="middle" font-size="14" font-weight="bold" fill="#14532d">เทสต์ 65 กรณี</text>
+  <text x="444.0" y="147.0" text-anchor="middle" font-size="12" fill="#334155">+ PostgreSQL จริง</text>
+  <rect x="530" y="92" width="136" height="76" rx="10" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.5"/>
+  <text x="598.0" y="126.0" text-anchor="middle" font-size="14" font-weight="bold" fill="#14532d">สร้าง Image</text>
+  <text x="598.0" y="147.0" text-anchor="middle" font-size="12" fill="#334155">docker build</text>
+  <rect x="684" y="92" width="136" height="76" rx="10" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.5"/>
+  <text x="752.0" y="126.0" text-anchor="middle" font-size="14" font-weight="bold" fill="#14532d">ตรวจช่องโหว่</text>
+  <text x="752.0" y="147.0" text-anchor="middle" font-size="12" fill="#334155">Trivy</text>
+  <line x1="166" y1="130" x2="218" y2="130" stroke="#475569" stroke-width="2" marker-end="url(#a)"/>
+  <line x1="360" y1="130" x2="373" y2="130" stroke="#475569" stroke-width="2" marker-end="url(#a)"/>
+  <line x1="514" y1="130" x2="527" y2="130" stroke="#475569" stroke-width="2" marker-end="url(#a)"/>
+  <line x1="668" y1="130" x2="681" y2="130" stroke="#475569" stroke-width="2" marker-end="url(#a)"/>
+  <line x1="752" y1="184" x2="752" y2="220" stroke="#16a34a" stroke-width="2" marker-end="url(#g)"/>
+  <text x="738" y="208" text-anchor="end" font-size="12.5" font-weight="bold" fill="#14532d">ผ่าน และมี Tag เช่น v1.0.0</text>
+  <rect x="622" y="224" width="214" height="86" rx="10" fill="#faf5ff" stroke="#9333ea" stroke-width="1.5"/>
+  <text x="729.0" y="254.0" text-anchor="middle" font-size="14" font-weight="bold" fill="#581c87">งาน publish</text>
+  <text x="729.0" y="275.0" text-anchor="middle" font-size="12" fill="#334155">ส่ง Image ขึ้น</text>
+  <text x="729.0" y="294.0" text-anchor="middle" font-size="12" fill="#334155">GitHub Container Registry</text>
+  <rect x="268" y="224" width="250" height="86" rx="10" fill="#fff7ed" stroke="#ea580c" stroke-width="1.5"/>
+  <text x="393.0" y="254.0" text-anchor="middle" font-size="14" font-weight="bold" fill="#9a3412">เซิร์ฟเวอร์</text>
+  <text x="393.0" y="275.0" text-anchor="middle" font-size="12" fill="#334155">docker compose pull</text>
+  <text x="393.0" y="294.0" text-anchor="middle" font-size="12" fill="#334155">แล้ว up -d --wait</text>
+  <line x1="618" y1="267" x2="522" y2="267" stroke="#475569" stroke-width="2" marker-end="url(#a)"/>
+  <rect x="24" y="224" width="190" height="86" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="119.0" y="263.0" text-anchor="middle" font-size="14" font-weight="bold" fill="#1e3a8a">ผู้ใช้</text>
+  <text x="119.0" y="284.0" text-anchor="middle" font-size="12" fill="#334155">เรียก API ผ่าน HTTPS</text>
+  <line x1="216" y1="267" x2="264" y2="267" stroke="#475569" stroke-width="2" marker-end="url(#a)"/>
+</svg>

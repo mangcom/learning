@@ -150,7 +150,7 @@ $active_nav = "backend"; // เปิดสถานะเมนูที่ว�
                             <span class="unit-badge" style="background:#f1f5f9; padding:3px 10px; border-radius:15px; font-size:0.8rem; font-weight:700;">หน่วยที่ 10</span>
                             <span style="font-size:0.8rem; color:#64748b; margin-left:10px; font-weight:600;">สัปดาห์ที่ 15 (5 ชม.)</span>
                             <h4 style="margin:8px 0 5px 0; color:#0f172a;">Project Documentation & Deployment</h4>
-                            <p style="font-size:0.85rem; color:#475569; margin:0;">การจัดทำรายงาน คู่มือการใช้งานระบบ และการเตรียมความพร้อมกระบวนการส่งมอบซอฟต์แวร์ให้ใช้งานได้จริง</p>
+                            <p style="font-size:0.85rem; color:#475569; margin:0;">สร้าง Docker Image, ติดตั้งระบบจริงด้วย Compose, สำรองและกู้ข้อมูล, ให้ GitHub Actions รันเทสต์อัตโนมัติ และเขียนเอกสารส่งมอบรุ่น 1.0.0</p>
                         </div>
                         <a href="unit10.php" class="btn-enter-unit" style="width:auto; white-space:nowrap; margin-left:20px;">ดูเนื้อหา ➔</a>
                     </div>

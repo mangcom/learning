@@ -1372,48 +1372,6 @@ docker compose exec api npm run coverage   # พร้อมวัด Coverage (
 
 ## Log
 
-ทุกคำตอบมี Header `X-Request-Id` ใช้ค้นบรรทัดที่เกี่ยวข้องใน `logs/app.log` (บรรทัดละ 1 JSON) ไม่บันทึก Body, Query และ Token เพราะมีข้อมูลส่วนบุคคล
-
-## การทดสอบ
-
-```powershell
-docker compose exec api npm test           # รันทั้งหมด 1 ครั้ง
-docker compose exec api npm run coverage   # พร้อมวัด Coverage (ต้องไม่ต่ำกว่า 80%)
-```
-
-- `tests/unit` ทดสอบฟังก์ชันย่อย ไม่ใช้ฐานข้อมูล
-- `tests/api` ส่งคำขอผ่าน Express ถึง PostgreSQL จริง ในฐานข้อมูล `score_test` ซึ่งสร้างให้อัตโนมัติ และ **ถูกล้างทุกเทสต์** ไม่กระทบ `score_db`
-
-## Log
-
-ทุกคำตอบมี Header `X-Request-Id` ใช้ค้นบรรทัดที่เกี่ยวข้องใน `logs/app.log` (บรรทัดละ 1 JSON) ไม่บันทึก Body, Query และ Token เพราะมีข้อมูลส่วนบุคคล
-
-## การทดสอบ
-
-```powershell
-docker compose exec api npm test           # รันทั้งหมด 1 ครั้ง
-docker compose exec api npm run coverage   # พร้อมวัด Coverage (ต้องไม่ต่ำกว่า 80%)
-```
-
-- `tests/unit` ทดสอบฟังก์ชันย่อย ไม่ใช้ฐานข้อมูล
-- `tests/api` ส่งคำขอผ่าน Express ถึง PostgreSQL จริง ในฐานข้อมูล `score_test` ซึ่งสร้างให้อัตโนมัติ และ **ถูกล้างทุกเทสต์** ไม่กระทบ `score_db`
-
-## Log
-
-ทุกคำตอบมี Header `X-Request-Id` ใช้ค้นบรรทัดที่เกี่ยวข้องใน `logs/app.log` (บรรทัดละ 1 JSON) ไม่บันทึก Body, Query และ Token เพราะมีข้อมูลส่วนบุคคล
-
-## การทดสอบ
-
-```powershell
-docker compose exec api npm test           # รันทั้งหมด 1 ครั้ง
-docker compose exec api npm run coverage   # พร้อมวัด Coverage (ต้องไม่ต่ำกว่า 80%)
-```
-
-- `tests/unit` ทดสอบฟังก์ชันย่อย ไม่ใช้ฐานข้อมูล
-- `tests/api` ส่งคำขอผ่าน Express ถึง PostgreSQL จริง ในฐานข้อมูล `score_test` ซึ่งสร้างให้อัตโนมัติ และ **ถูกล้างทุกเทสต์** ไม่กระทบ `score_db`
-
-## Log
-
 ทุกคำตอบมี Header `X-Request-Id` ใช้ค้นบรรทัดที่เกี่ยวข้องใน `logs/app.log` (บรรทัดละ 1 JSON) ไม่บันทึก Body, Query และ Token เพราะมีข้อมูลส่วนบุคคล</pre>
 </div>
 <div class="code-window">

@@ -1365,6 +1365,7 @@
   function createRuntime(ui) {
     const timers = new Set();
     const servers = new Map();
+    const active = new Map();   // จำนวนคำขอที่ยังไม่ตอบของแต่ละเซิร์ฟเวอร์
     const stopHooks = [];
     let alive = true;
 
@@ -1416,6 +1417,7 @@
     console_.timeEnd = (label = "default") => { if (marks[label] !== undefined) console_.log(label + ": " + (performance.now() - marks[label]).toFixed(3) + "ms"); };
 
     const started = performance.now();
+    const signals = new Emitter();
     const process_ = {
       // ค่าใน process.env เป็นข้อความเสมอ
       env: new Proxy({ PATH: "/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin" }, { set: (o, k, v) => ((o[k] = String(v)), true) }),
@@ -1443,13 +1445,31 @@
         if (inSync) ticks.push(() => fn(...a));
         else queueMicrotask(guard(() => fn(...a)));
       },
-      on: () => process_,
+      on: (name, fn) => (signals.on(name, fn), process_),
+      once: (name, fn) => (signals.once(name, fn), process_),
+      // ส่งสัญญาณให้โปรแกรมเอง เช่น SIGTERM แบบที่ docker stop ส่งมา
+      kill: (pid, signal = "SIGTERM") => {
+        timers.add(setTimeout(guard(() => {
+          if (signals.emit(signal, signal)) return;
+          ui.write("muted", "(โปรแกรมถูกหยุดด้วย " + signal + " เพราะไม่มีโค้ดรับสัญญาณนี้)");
+          stop();
+          ui.serverStopped();
+        }), 0));
+        return true;
+      },
     };
 
     function listen(handler, port, cb) {
       port = Number(port) || 3000;
       const server = new Emitter();
-      server.close = (done) => { servers.delete(port); ui.serverStopped(); if (done) done(); };
+      // ไม่รับคำขอใหม่ แล้วรอคำขอที่ค้างอยู่ให้เสร็จก่อน
+      server.close = (done) => {
+        servers.delete(port);
+        ui.serverStopped();
+        const check = () => (active.get(handler) ? timers.add(setTimeout(check, 10)) : done && guard(done)());
+        timers.add(setTimeout(check, 0));
+        return server;
+      };
       server.address = () => ({ address: "::", family: "IPv6", port });
       if (servers.has(port)) {
         timers.add(setTimeout(guard(() => { throw Object.assign(new Error("listen EADDRINUSE: address already in use :::" + port), { code: "EADDRINUSE" }); }), 0));
@@ -1464,7 +1484,8 @@
       return new Promise((resolve, reject) => {
         const handler = servers.get(port);
         if (!alive || !handler) return reject(Object.assign(new TypeError("fetch failed"), { code: "ECONNREFUSED" }));
-        dispatch(handler, method, path, { host: "localhost:" + port, ...headers }, body).then(resolve, reject);
+        active.set(handler, (active.get(handler) || 0) + 1);
+        dispatch(handler, method, path, { host: "localhost:" + port, ...headers }, body).finally(() => active.set(handler, active.get(handler) - 1)).then(resolve, reject);
       });
     }
 
