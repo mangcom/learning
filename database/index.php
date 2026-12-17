@@ -49,11 +49,11 @@ $active_nav = "database"; // เปิดสถานะเมนูที่ว
             </div>
         </div>
 
-        <div class="main-content-layout" style="display: grid; grid-template-columns: 2fr 1fr; gap: 30px; margin-bottom: 40px;">
+        <div class="main-content-layout" style="margin-bottom: 40px;">
 
             <div class="units-column">
                 <h3 class="section-title">📂 รายชื่อหน่วยการเรียนรู้ (สัปดาห์ที่ 1 - 15)</h3>
-                <div class="unit-grid-layout" style="display: flex; flex-direction: column; gap: 20px;">
+                <div class="unit-grid-layout">
 
                     <div class="unit-card-horizontal" style="background:#fff; border:1px solid #e2e8f0; padding:20px; border-radius:10px; display:flex; justify-content:space-between; align-items:center;">
                         <div>

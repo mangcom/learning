@@ -1,0 +1,276 @@
+/* โครงหน้าที่ใช้ร่วมกันทุกวิชา: แถบเมนูและความกว้างเต็มหน้า
+   โหลดจาก components/navbar.php จึงมีผลทุกหน้า และอยู่หลัง style.css */
+:root {
+  --page-gap: clamp(16px, 2vw, 40px);
+}
+
+/* ─── ความกว้างเต็มหน้า ─── */
+.container {
+  max-width: none;
+  padding: 0 var(--page-gap);
+}
+
+/* ชื่อไฟล์หรือ URL ยาว ๆ ในบรรทัด ให้ตัดบรรทัดได้ ไม่ดันหน้าจอให้กว้างเกิน */
+:not(pre) > code {
+  overflow-wrap: anywhere;
+}
+
+/* ─── แถบเมนู ─── */
+.main-navbar {
+  position: fixed;
+  inset: 0 0 auto 0;
+  z-index: 1000;
+  height: var(--navbar-height);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 0 var(--page-gap);
+  background: #0f172a;
+  border-bottom: 3px solid #2563eb;
+}
+.main-navbar a,
+.main-navbar button {
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 0.95rem;
+  transition: color 0.2s;
+}
+.main-navbar button {
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+.main-navbar a:focus-visible,
+.main-navbar button:focus-visible {
+  outline: 2px solid #93c5fd;
+  outline-offset: 3px;
+}
+.nav-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  white-space: nowrap;
+}
+.main-navbar .nav-home {
+  color: #fff;
+  font-size: 1.15rem;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+.nav-sep {
+  color: #64748b;
+  font-weight: 700;
+}
+.main-navbar .nav-course {
+  color: #93c5fd;
+  font-size: 1.05rem;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.main-navbar .nav-home:hover,
+.main-navbar .nav-course:hover {
+  color: #fff;
+  text-decoration: underline;
+}
+.nav-links,
+.nav-links ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 25px;
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+.nav-links a,
+.nav-links button {
+  color: #94a3b8;
+}
+.nav-links a:hover,
+.nav-links button:hover,
+.nav-links .active {
+  color: #60a5fa;
+}
+.main-navbar .nav-toggle {
+  display: none;
+  color: #fff;
+  font-size: 1.6rem;
+  line-height: 1;
+  padding: 8px;
+}
+.nav-arrow {
+  display: inline-block;
+  font-size: 0.75rem;
+  margin-left: 4px;
+}
+.nav-dropdown {
+  position: relative;
+}
+.nav-drop-btn {
+  padding: 10px 0;
+}
+.nav-dropdown > ul {
+  display: none;
+  position: absolute;
+  top: 100%;
+  right: 0;
+  padding: 8px 0;
+  background: #0f172a;
+  border: 1px solid #1e293b;
+  border-top: 3px solid #2563eb;
+  border-radius: 8px;
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.3);
+}
+.nav-dropdown:hover > ul,
+.nav-dropdown.open > ul {
+  display: block;
+}
+.nav-dropdown li a {
+  display: block;
+  padding: 11px 24px;
+}
+.nav-dropdown li a:hover {
+  background: #1e293b;
+  color: #fff;
+}
+.nav-dropdown li .active {
+  color: #fff;
+}
+
+/* ─── หน้ารวมรายวิชา ─── */
+.courses-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 24px;
+}
+
+/* ─── หน้าหลักของแต่ละวิชา และหน้าที่มีแถบข้าง ─── */
+main,
+.main-content-layout,
+.course-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 360px;
+  gap: 30px;
+  align-items: start;
+}
+.course-stats-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 20px;
+  margin: 30px 0;
+}
+.unit-grid-layout,
+.units-area {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+.units-area > h3 {
+  grid-column: 1 / -1;
+}
+.units-area > .unit-card {
+  margin-bottom: 0;
+}
+.units-area .unit-badge {
+  align-self: flex-start;
+}
+
+/* ─── จอแคบลง ─── */
+@media (max-width: 1399px) {
+  .courses-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .unit-grid-layout,
+  .units-area {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .main-navbar .nav-home {
+    font-size: 1rem;
+  }
+  .main-navbar .nav-course {
+    font-size: 0.95rem;
+  }
+}
+@media (max-width: 1199px) {
+  .main-navbar .nav-toggle {
+    display: block;
+  }
+  .nav-links {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    max-height: calc(100vh - var(--navbar-height));
+    overflow-y: auto;
+    padding: 10px 0;
+    background: #0f172a;
+    border-bottom: 3px solid #2563eb;
+    white-space: normal;
+  }
+  .main-navbar.open .nav-links {
+    display: block;
+  }
+  .nav-links > li > a,
+  .nav-drop-btn {
+    display: block;
+    width: 100%;
+    text-align: left;
+    padding: 12px var(--page-gap);
+  }
+  .nav-dropdown > ul {
+    display: block;
+    position: static;
+    padding: 0;
+    border: 0;
+    box-shadow: none;
+  }
+  .nav-dropdown li a {
+    padding: 10px var(--page-gap) 10px calc(var(--page-gap) + 24px);
+  }
+  .nav-arrow {
+    display: none;
+  }
+}
+@media (max-width: 968px) {
+  .courses-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  main,
+  .main-content-layout,
+  .course-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .course-stats-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 700px) {
+  .container table {
+    display: block;
+    overflow-x: auto;
+  }
+  .courses-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .nav-brand {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0;
+  }
+  .nav-sep {
+    display: none;
+  }
+  .main-navbar .nav-course {
+    max-width: 100%;
+    font-size: 0.85rem;
+  }
+  .main-navbar .nav-course::before {
+    content: ">> ";
+  }
+}

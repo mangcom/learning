@@ -1,3 +1,7 @@
+<?php
+$base_dir = "../"; // ถอยกลับ 1 ชั้นไปที่ Root เพื่อให้เรียกคอมโพเนนต์ได้ถูกต้อง
+$active_nav = "server"; // ไฮไลต์เมนูที่วิชา Server
+?>
 <!DOCTYPE html>
 <html lang="th">
 

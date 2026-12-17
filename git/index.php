@@ -89,22 +89,6 @@ $active_nav = "git"; // เปิดสถานะเมนูที่วิ�
             .spec-full-width {
                 grid-column: span 2;
             }
-
-            .course-layout {
-                display: flex !important;
-                gap: 30px !important;
-                align-items: flex-start !important;
-            }
-
-            .units-area {
-                flex: 1 !important;
-                min-width: 0 !important;
-            }
-
-            .sidebar-area {
-                width: 340px !important;
-                flex-shrink: 0 !important;
-            }
         }
 
         .spec-detail-box {
@@ -220,12 +204,12 @@ $active_nav = "git"; // เปิดสถานะเมนูที่วิ�
     </style>
 </head>
 
-<body style="background-color: #f8fafc; padding-top: 40px;">
+<body>
 
     <?php include '../components/navbar.php'; ?>
 
     <div class="page-header" style="background: linear-gradient(135deg, var(--git-dark) 0%, var(--git-secondary) 100%); color: #fff; padding: 50px 0 50px 0; border-bottom: 5px solid var(--git-accent);">
-        <div class="container" style="max-width: 1200px; margin: 0 auto; padding: 0 15px;">
+        <div class="container">
             <span class="course-code" style="background: var(--git-primary); color: #fff; padding: 5px 14px; border-radius: 6px; font-weight: 600; font-size: 0.9rem; letter-spacing: 0.5px;">รหัสวิชา: 21901-2012 | หลักสูตร ปวช. สาขาเทคโนโลยีสารสนเทศ</span>
             <h2 style="margin: 15px 0 10px 0; font-size: 2.2rem; font-weight: 700; line-height: 1.3;">การพัฒนาระบบร่วมกันด้วยแพลตฟอร์ม<br><span style="font-size: 1.4rem; color: #c7d2fe; font-weight: 400;">Collaboration Tools for Software Development (1-2-2)</span></h2>
             <p style="color: #e0e7ff; margin: 0; max-width: 900px; font-size: 1rem; line-height: 1.6;">เรียนรู้การทำงานเป็นทีมแบบ DevOps ผ่านโครงงานเดียวตลอดวิชา คือเว็บแนะนำแผนกวิชา ใช้ Git เก็บประวัติและรวมงาน ใช้ GitHub ตรวจงานและวางแผนร่วมกัน ใช้ Docker จัดการสภาพแวดล้อมให้ทุกเครื่องเหมือนกัน แล้วเผยแพร่เว็บขึ้นอินเทอร์เน็ต</p>
@@ -233,9 +217,9 @@ $active_nav = "git"; // เปิดสถานะเมนูที่วิ�
         </div>
     </div>
 
-    <div class="container" style="max-width: 1200px; margin: 0 auto; padding: 0 15px; margin-top: 40px; margin-bottom: 60px;">
+    <div class="container">
 
-        <div class="course-stats-grid" style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; margin-bottom: 30px;">
+        <div class="course-stats-grid">
             <div class="stat-card" style="background: #fff; padding: 20px; border-radius: 8px; text-align: center; border: 1px solid #e2e8f0; box-shadow: 0 1px 3px rgba(0,0,0,0.05);">
                 <h3 style="margin: 0; font-size: 2rem; color: #7c3aed;">12</h3>
                 <p style="margin: 5px 0 0 0; color: #64748b; font-size: 0.9rem;">หน่วยการเรียนรู้</p>

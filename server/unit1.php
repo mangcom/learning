@@ -32,7 +32,7 @@ $active_nav = "server"; // เปิดสถานะเมนูที่ว�
     </div>
 
     <div class="container">
-        <div class="main-content-layout" style="display: grid; grid-template-columns: 2.2fr 1fr; gap: 30px; margin-bottom: 5px;">
+        <div class="main-content-layout">
 
             <div class="content-column">
 

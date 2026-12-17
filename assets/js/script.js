@@ -2,43 +2,6 @@
 document.addEventListener("DOMContentLoaded", () => {
   const mobileMenuBtn = document.getElementById("mobile-menu-btn");
   const navMenuList = document.getElementById("nav-menu-list");
-  const navLinks = document.querySelectorAll(".nav-link");
-
-  // 1. จัดการเปิด/ปิดเมนูบน Mobile
-  mobileMenuBtn.addEventListener("click", () => {
-    mobileMenuBtn.classList.toggle("active");
-    navMenuList.classList.toggle("active");
-  });
-
-  // 2. เมื่อกดลิงก์เมนูใน Mobile ให้ทำการปิดแถบเมนูอัตโนมัติ
-  navLinks.forEach((link) => {
-    link.addEventListener("click", () => {
-      if (navMenuList.classList.contains("active")) {
-        mobileMenuBtn.classList.remove("active");
-        navMenuList.classList.remove("active");
-      }
-    });
-  });
-
-  // 3. Optional: ทำให้เปิด Accordion (<details>) ได้แค่ทีละอันเดียว (ช่วยให้อ่านบนมือถือง่ายขึ้น)
-  const detailsElements = document.querySelectorAll("details");
-  detailsElements.forEach((targetDetails) => {
-    targetDetails.addEventListener("toggle", () => {
-      if (targetDetails.open) {
-        detailsElements.forEach((localDetails) => {
-          if (localDetails !== targetDetails) {
-            localDetails.open = false;
-          }
-        });
-      }
-    });
-  });
-});
-
-// script.js
-document.addEventListener("DOMContentLoaded", () => {
-  const mobileMenuBtn = document.getElementById("mobile-menu-btn");
-  const navMenuList = document.getElementById("nav-menu-list");
 
   if (mobileMenuBtn && navMenuList) {
     mobileMenuBtn.addEventListener("click", () => {

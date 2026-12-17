@@ -20,16 +20,16 @@ $active_nav = "home"; // เปิดสถานะเมนูที่หน�
     <?php include 'components/navbar.php'; ?>
 
     <div class="page-header" style="background: #1e293b; color: #fff; padding: 50px 0; text-align: center;">
-        <div class="container" style="max-width: 1200px; margin: 0 auto; padding: 0 15px;">
+        <div class="container">
             <h2 style="margin: 0; font-size: 2.2rem; font-weight: 700;">คลังแผนการจัดการเรียนรู้ฐานสมรรถนะ</h2>
             <p style="color: #94a3b8; margin: 10px 0 0 0; font-size: 1.1rem;">หลักสูตรระดับประกาศนียบัตรวิชาชีพชั้นสูง (ปวส.) แผนกวิชาเทคโนโลยีสารสนเทศ</p>
         </div>
     </div>
 
-    <div class="container" style="max-width: 1200px; margin: 40px auto; padding: 0 15px;">
+    <div class="container" style="margin-top: 40px; margin-bottom: 40px;">
         <h3 style="color: #0f172a; border-bottom: 2px solid #cbd5e1; padding-bottom: 10px; margin-bottom: 30px;">📂 รายชื่อวิชาที่เปิดระบบการเรียนรู้</h3>
 
-        <div class="courses-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(360px, 1fr)); gap: 30px;">
+        <div class="courses-grid">
 
             <div class="course-main-card" style="background: #fff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 30px; box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.05); display: flex; flex-direction: column; justify-content: space-between;">
                 <div>

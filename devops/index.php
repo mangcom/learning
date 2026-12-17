@@ -29,8 +29,8 @@ $active_nav = "devops"; // เปิดสถานะเมนูที่ว�
         </div>
     </div>
 
-    <div class="container" style="margin-top: 30px;">
-        <div class="course-stats-grid" style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; margin-bottom: 30px;">
+    <div class="container">
+        <div class="course-stats-grid">
             <div class="stat-card" style="background: #fff; padding: 20px; border-radius: 8px; text-align: center; border: 1px solid #e2e8f0; box-shadow: 0 1px 3px rgba(0,0,0,0.05);">
                 <h3 style="margin: 0; font-size: 2rem; color: #7c3aed;">15</h3>
                 <p style="margin: 5px 0 0 0; color: #64748b; font-size: 0.9rem;">หน่วยการเรียนรู้</p>
@@ -49,11 +49,11 @@ $active_nav = "devops"; // เปิดสถานะเมนูที่ว�
             </div>
         </div>
 
-        <div class="main-content-layout" style="display: grid; grid-template-columns: 2fr 1fr; gap: 30px; margin-bottom: 40px;">
+        <div class="main-content-layout" style="margin-bottom: 40px;">
 
             <div class="units-column">
                 <h3 class="section-title" style="border-bottom: 2px solid #cbd5e1; padding-bottom: 10px; margin-bottom: 20px; color: #0f172a;">📂 แผนการจัดการเรียนรู้ภาคปฏิบัติการรายสัปดาห์ (สัปดาห์ที่ 1 - 15)</h3>
-                <div class="unit-grid-layout" style="display: flex; flex-direction: column; gap: 15px;">
+                <div class="unit-grid-layout">
 
                     <div class="unit-card-horizontal" style="background:#fff; border:1px solid #e2e8f0; padding:20px; border-radius:10px; display:flex; justify-content:space-between; align-items:center;">
                         <div>
@@ -61,7 +61,7 @@ $active_nav = "devops"; // เปิดสถานะเมนูที่ว�
                             <h4 style="margin:8px 0 5px 0; color:#0f172a;">DevOps คืออะไร และวัฒนธรรมการทำงาน</h4>
                             <p style="font-size:0.85rem; color:#475569; margin:0;"><strong>ทฤษฎี:</strong> ปัญหาการพัฒนาแบบเดิม, Waterfall vs Agile, DevOps Lifecycle, วัฒนธรรมองค์กร<br><strong>ปฏิบัติ:</strong> แบ่งกลุ่ม เลือกโครงงาน (Project Charter) ร่างวัตถุประสงค์และผลงาน</p>
                         </div>
-                        <a href="unit1.php" target="_blank" class="btn-enter-unit" style="width:auto; white-space:nowrap; margin-left:20px; background: #7c3aed; color: #fff; padding: 8px 16px; border-radius: 6px; text-decoration: none; font-size: 0.9rem; font-weight: 600;">ดูบทเรียน ➔</a>
+                        <a href="unit1.php" class="btn-enter-unit" style="width:auto; white-space:nowrap; margin-left:20px; background: #7c3aed; color: #fff; padding: 8px 16px; border-radius: 6px; text-decoration: none; font-size: 0.9rem; font-weight: 600;">ดูบทเรียน ➔</a>
                     </div>
 
                     <div class="unit-card-horizontal" style="background:#fff; border:1px solid #e2e8f0; padding:20px; border-radius:10px; display:flex; justify-content:space-between; align-items:center;">
@@ -70,7 +70,7 @@ $active_nav = "devops"; // เปิดสถานะเมนูที่ว�
                             <h4 style="margin:8px 0 5px 0; color:#0f172a;">Agile และ Project Management</h4>
                             <p style="font-size:0.85rem; color:#475569; margin:0;"><strong>ทฤษฎี:</strong> Agile Manifesto, Scrum, Kanban, User Story, Product Backlog<br><strong>ปฏิบัติ:</strong> ใช้ GitHub Projects สร้าง Agile Board (To Do, Doing, Done) และเขียน Backlog 15-20 รายการ</p>
                         </div>
-                        <a href="unit2.php" target="_blank" class="btn-enter-unit" style="width:auto; white-space:nowrap; margin-left:20px; background: #7c3aed; color: #fff; padding: 8px 16px; border-radius: 6px; text-decoration: none; font-size: 0.9rem; font-weight: 600;">ดูบทเรียน ➔</a>
+                        <a href="unit2.php" class="btn-enter-unit" style="width:auto; white-space:nowrap; margin-left:20px; background: #7c3aed; color: #fff; padding: 8px 16px; border-radius: 6px; text-decoration: none; font-size: 0.9rem; font-weight: 600;">ดูบทเรียน ➔</a>
                     </div>
 
                     <div class="unit-card-horizontal" style="background:#fff; border:1px solid #e2e8f0; padding:20px; border-radius:10px; display:flex; justify-content:space-between; align-items:center;">
@@ -79,7 +79,7 @@ $active_nav = "devops"; // เปิดสถานะเมนูที่ว�
                             <h4 style="margin:8px 0 5px 0; color:#0f172a;">Linux และ DevOps Environment</h4>
                             <p style="font-size:0.85rem; color:#475569; margin:0;"><strong>ทฤษฎี:</strong> Linux Architecture, File System, SSH, Environment Variables<br><strong>ปฏิบัติ:</strong> ติดตั้ง Ubuntu Server ควบคุมระบบผ่าน CLI พื้นฐาน และจัดทำ Linux Command Worksheet</p>
                         </div>
-                        <a href="unit3.php" target="_blank" class="btn-enter-unit" style="width:auto; white-space:nowrap; margin-left:20px; background: #7c3aed; color: #fff; padding: 8px 16px; border-radius: 6px; text-decoration: none; font-size: 0.9rem; font-weight: 600;">ดูบทเรียน ➔</a>
+                        <a href="unit3.php" class="btn-enter-unit" style="width:auto; white-space:nowrap; margin-left:20px; background: #7c3aed; color: #fff; padding: 8px 16px; border-radius: 6px; text-decoration: none; font-size: 0.9rem; font-weight: 600;">ดูบทเรียน ➔</a>
                     </div>
 
                     <div class="unit-card-horizontal" style="background:#fff; border:1px solid #e2e8f0; padding:20px; border-radius:10px; display:flex; justify-content:space-between; align-items:center;">
@@ -88,7 +88,7 @@ $active_nav = "devops"; // เปิดสถานะเมนูที่ว�
                             <h4 style="margin:8px 0 5px 0; color:#0f172a;">Git และ Version Control</h4>
                             <p style="font-size:0.85rem; color:#475569; margin:0;"><strong>ทฤษฎี:</strong> แนวคิด Version Control, Repository, Commit, Branch<br><strong>ปฏิบัติ:</strong> วางระบบ Project Repository ด้วยคำสั่ง git init, add, commit, push, pull และทำ Commit Log Challenge</p>
                         </div>
-                        <a href="unit4.php" target="_blank" class="btn-enter-unit" style="width:auto; white-space:nowrap; margin-left:20px; background: #7c3aed; color: #fff; padding: 8px 16px; border-radius: 6px; text-decoration: none; font-size: 0.9rem; font-weight: 600;">ดูบทเรียน ➔</a>
+                        <a href="unit4.php" class="btn-enter-unit" style="width:auto; white-space:nowrap; margin-left:20px; background: #7c3aed; color: #fff; padding: 8px 16px; border-radius: 6px; text-decoration: none; font-size: 0.9rem; font-weight: 600;">ดูบทเรียน ➔</a>
                     </div>
 
                     <div class="unit-card-horizontal" style="background:#fff; border:1px solid #e2e8f0; padding:20px; border-radius:10px; display:flex; justify-content:space-between; align-items:center;">
@@ -97,7 +97,7 @@ $active_nav = "devops"; // เปิดสถานะเมนูที่ว�
                             <h4 style="margin:8px 0 5px 0; color:#0f172a;">Team Collaboration และ Git Workflow</h4>
                             <p style="font-size:0.85rem; color:#475569; margin:0;"><strong>ทฤษฎี:</strong> Git Workflow, Branch Strategy, Pull Request, Code Review<br><strong>ปฏิบัติ:</strong> สร้างกิ่งโค้ด (main, develop, feature), บริหาร Merge Conflict, ทำ Pull Request ร่วมกับทีม</p>
                         </div>
-                        <a href="unit5.php" target="_blank" class="btn-enter-unit" style="width:auto; white-space:nowrap; margin-left:20px; background: #7c3aed; color: #fff; padding: 8px 16px; border-radius: 6px; text-decoration: none; font-size: 0.9rem; font-weight: 600;">ดูบทเรียน ➔</a>
+                        <a href="unit5.php" class="btn-enter-unit" style="width:auto; white-space:nowrap; margin-left:20px; background: #7c3aed; color: #fff; padding: 8px 16px; border-radius: 6px; text-decoration: none; font-size: 0.9rem; font-weight: 600;">ดูบทเรียน ➔</a>
                     </div>
 
                     <div class="unit-card-horizontal" style="background:#fff; border:1px solid #e2e8f0; padding:20px; border-radius:10px; display:flex; justify-content:space-between; align-items:center;">
@@ -106,7 +106,7 @@ $active_nav = "devops"; // เปิดสถานะเมนูที่ว�
                             <h4 style="margin:8px 0 5px 0; color:#0f172a;">Software Quality Engineering (QA)</h4>
                             <p style="font-size:0.85rem; color:#475569; margin:0;"><strong>ทฤษฎี:</strong> Software Quality, Bug, Defect, Technical Debt, Test Pyramid<br><strong>ปฏิบัติ:</strong> ติดตั้ง SonarQube หรือ SonarLint เพื่อวิเคราะห์ Code Smell และออกรายงาน Quality Report</p>
                         </div>
-                        <a href="unit6.php" target="_blank" class="btn-enter-unit" style="width:auto; white-space:nowrap; margin-left:20px; background: #7c3aed; color: #fff; padding: 8px 16px; border-radius: 6px; text-decoration: none; font-size: 0.9rem; font-weight: 600;">ดูบทเรียน ➔</a>
+                        <a href="unit6.php" class="btn-enter-unit" style="width:auto; white-space:nowrap; margin-left:20px; background: #7c3aed; color: #fff; padding: 8px 16px; border-radius: 6px; text-decoration: none; font-size: 0.9rem; font-weight: 600;">ดูบทเรียน ➔</a>
                     </div>
 
                     <div class="unit-card-horizontal" style="background:#fff; border:1px solid #e2e8f0; padding:20px; border-radius:10px; display:flex; justify-content:space-between; align-items:center;">
@@ -115,7 +115,7 @@ $active_nav = "devops"; // เปิดสถานะเมนูที่ว�
                             <h4 style="margin:8px 0 5px 0; color:#0f172a;">Automated Testing</h4>
                             <p style="font-size:0.85rem; color:#475569; margin:0;"><strong>ทฤษฎี:</strong> หลักการ Unit Test, Integration Test, Test Coverage<br><strong>ปฏิบัติ:</strong> ลงมือเขียน Unit Test Suite ทดสอบโมดูลระบบ (เช่น Login Test, Register Test, CRUD Test)</p>
                         </div>
-                        <a href="unit7.php" target="_blank" class="btn-enter-unit" style="width:auto; white-space:nowrap; margin-left:20px; background: #7c3aed; color: #fff; padding: 8px 16px; border-radius: 6px; text-decoration: none; font-size: 0.9rem; font-weight: 600;">ดูบทเรียน ➔</a>
+                        <a href="unit7.php" class="btn-enter-unit" style="width:auto; white-space:nowrap; margin-left:20px; background: #7c3aed; color: #fff; padding: 8px 16px; border-radius: 6px; text-decoration: none; font-size: 0.9rem; font-weight: 600;">ดูบทเรียน ➔</a>
                     </div>
 
                     <div class="unit-card-horizontal" style="background:#fff; border:1px solid #e2e8f0; padding:20px; border-radius:10px; display:flex; justify-content:space-between; align-items:center;">
@@ -124,7 +124,7 @@ $active_nav = "devops"; // เปิดสถานะเมนูที่ว�
                             <h4 style="margin:8px 0 5px 0; color:#0f172a;">Continuous Integration (CI)</h4>
                             <p style="font-size:0.85rem; color:#475569; margin:0;"><strong>ทฤษฎี:</strong> CI Concept, Build Pipeline, Shift Left Testing<br><strong>ปฏิบัติ:</strong> ใช้ GitHub Actions สร้างท่อ CI Pipeline ลำดับกระบวนการ (Push ➔ Lint ➔ Test ➔ Build)</p>
                         </div>
-                        <a href="unit8.php" target="_blank" class="btn-enter-unit" style="width:auto; white-space:nowrap; margin-left:20px; background: #7c3aed; color: #fff; padding: 8px 16px; border-radius: 6px; text-decoration: none; font-size: 0.9rem; font-weight: 600;">ดูบทเรียน ➔</a>
+                        <a href="unit8.php" class="btn-enter-unit" style="width:auto; white-space:nowrap; margin-left:20px; background: #7c3aed; color: #fff; padding: 8px 16px; border-radius: 6px; text-decoration: none; font-size: 0.9rem; font-weight: 600;">ดูบทเรียน ➔</a>
                     </div>
 
                     <div class="unit-card-horizontal" style="background:#fff; border:1px solid #e2e8f0; padding:20px; border-radius:10px; display:flex; justify-content:space-between; align-items:center;">
@@ -133,7 +133,7 @@ $active_nav = "devops"; // เปิดสถานะเมนูที่ว�
                             <h4 style="margin:8px 0 5px 0; color:#0f172a;">Container Technology</h4>
                             <p style="font-size:0.85rem; color:#475569; margin:0;"><strong>ทฤษฎี:</strong> ข้อแตกต่าง VM และ Container, Docker Architecture<br><strong>ปฏิบัติ:</strong> ศึกษาคำสั่ง docker run/ps/logs และประดิษฐ์ Dockerfile สำหรับรัน Application Container</p>
                         </div>
-                        <a href="unit9.php" target="_blank" class="btn-enter-unit" style="width:auto; white-space:nowrap; margin-left:20px; background: #7c3aed; color: #fff; padding: 8px 16px; border-radius: 6px; text-decoration: none; font-size: 0.9rem; font-weight: 600;">ดูบทเรียน ➔</a>
+                        <a href="unit9.php" class="btn-enter-unit" style="width:auto; white-space:nowrap; margin-left:20px; background: #7c3aed; color: #fff; padding: 8px 16px; border-radius: 6px; text-decoration: none; font-size: 0.9rem; font-weight: 600;">ดูบทเรียน ➔</a>
                     </div>
 
                     <div class="unit-card-horizontal" style="background:#fff; border:1px solid #e2e8f0; padding:20px; border-radius:10px; display:flex; justify-content:space-between; align-items:center;">
@@ -142,7 +142,7 @@ $active_nav = "devops"; // เปิดสถานะเมนูที่ว�
                             <h4 style="margin:8px 0 5px 0; color:#0f172a;">Multi-Service Application & Compose</h4>
                             <p style="font-size:0.85rem; color:#475569; margin:0;"><strong>ทฤษฎี:</strong> Docker Network, Volume, สถาปัตยกรรม Microservices เบื้องต้น<br><strong>ปฏิบัติ:</strong> เขียนไฟล์ docker-compose.yml บูรณาการระบบส่วนหน้า (Web) และฐานข้อมูล (DB) ให้ทำงานร่วมกัน</p>
                         </div>
-                        <a href="unit10.php" target="_blank" class="btn-enter-unit" style="width:auto; white-space:nowrap; margin-left:20px; background: #7c3aed; color: #fff; padding: 8px 16px; border-radius: 6px; text-decoration: none; font-size: 0.9rem; font-weight: 600;">ดูบทเรียน ➔</a>
+                        <a href="unit10.php" class="btn-enter-unit" style="width:auto; white-space:nowrap; margin-left:20px; background: #7c3aed; color: #fff; padding: 8px 16px; border-radius: 6px; text-decoration: none; font-size: 0.9rem; font-weight: 600;">ดูบทเรียน ➔</a>
                     </div>
 
                     <div class="unit-card-horizontal" style="background:#fff; border:1px solid #e2e8f0; padding:20px; border-radius:10px; display:flex; justify-content:space-between; align-items:center;">
@@ -151,7 +151,7 @@ $active_nav = "devops"; // เปิดสถานะเมนูที่ว�
                             <h4 style="margin:8px 0 5px 0; color:#0f172a;">Continuous Delivery & Deployment (CD)</h4>
                             <p style="font-size:0.85rem; color:#475569; margin:0;"><strong>ทฤษฎี:</strong> การส่งมอบต่อเนื่อง (CD), Deployment Strategy, การทำ Rollback<br><strong>ปฏิบัติ:</strong> เขียนท่อประกอบสมบูรณ์ (Build ➔ Test ➔ Docker Build ➔ Deploy) นำระบบขึ้นโปรดักชันจริง</p>
                         </div>
-                        <a href="unit11.php" target="_blank" class="btn-enter-unit" style="width:auto; white-space:nowrap; margin-left:20px; background: #7c3aed; color: #fff; padding: 8px 16px; border-radius: 6px; text-decoration: none; font-size: 0.9rem; font-weight: 600;">ดูบทเรียน ➔</a>
+                        <a href="unit11.php" class="btn-enter-unit" style="width:auto; white-space:nowrap; margin-left:20px; background: #7c3aed; color: #fff; padding: 8px 16px; border-radius: 6px; text-decoration: none; font-size: 0.9rem; font-weight: 600;">ดูบทเรียน ➔</a>
                     </div>
 
                     <div class="unit-card-horizontal" style="background:#fff; border:1px solid #e2e8f0; padding:20px; border-radius:10px; display:flex; justify-content:space-between; align-items:center;">
@@ -160,7 +160,7 @@ $active_nav = "devops"; // เปิดสถานะเมนูที่ว�
                             <h4 style="margin:8px 0 5px 0; color:#0f172a;">Infrastructure & DevSecOps</h4>
                             <p style="font-size:0.85rem; color:#475569; margin:0;"><strong>ทฤษฎี:</strong> Infrastructure as Code, ความปลอดภัย OWASP Top 10, Secret Management<br><strong>ปฏิบัติ:</strong> จัดการค่าคอนฟิกด้วย .env, GitHub Secrets และใช้ Trivy สแกนช่องโหว่ความปลอดภัย</p>
                         </div>
-                        <a href="unit12.php" target="_blank" class="btn-enter-unit" style="width:auto; white-space:nowrap; margin-left:20px; background: #7c3aed; color: #fff; padding: 8px 16px; border-radius: 6px; text-decoration: none; font-size: 0.9rem; font-weight: 600;">ดูบทเรียน ➔</a>
+                        <a href="unit12.php" class="btn-enter-unit" style="width:auto; white-space:nowrap; margin-left:20px; background: #7c3aed; color: #fff; padding: 8px 16px; border-radius: 6px; text-decoration: none; font-size: 0.9rem; font-weight: 600;">ดูบทเรียน ➔</a>
                     </div>
 
                     <div class="unit-card-horizontal" style="background:#fff; border:1px solid #e2e8f0; padding:20px; border-radius:10px; display:flex; justify-content:space-between; align-items:center;">
@@ -169,7 +169,7 @@ $active_nav = "devops"; // เปิดสถานะเมนูที่ว�
                             <h4 style="margin:8px 0 5px 0; color:#0f172a;">Monitoring และ Observability</h4>
                             <p style="font-size:0.85rem; color:#475569; margin:0;"><strong>ทฤษฎี:</strong> Monitoring, Logging, Metrics, SLI/SLO/SLA<br><strong>ปฏิบัติ:</strong> ติดตั้งและผูก Dashboard เฝ้าระวังเซิร์ฟเวอร์ด้วย Grafana, Prometheus และ Uptime Kuma</p>
                         </div>
-                        <a href="unit13.php" target="_blank" class="btn-enter-unit" style="width:auto; white-space:nowrap; margin-left:20px; background: #7c3aed; color: #fff; padding: 8px 16px; border-radius: 6px; text-decoration: none; font-size: 0.9rem; font-weight: 600;">ดูบทเรียน ➔</a>
+                        <a href="unit13.php" class="btn-enter-unit" style="width:auto; white-space:nowrap; margin-left:20px; background: #7c3aed; color: #fff; padding: 8px 16px; border-radius: 6px; text-decoration: none; font-size: 0.9rem; font-weight: 600;">ดูบทเรียน ➔</a>
                     </div>
 
                     <div class="unit-card-horizontal" style="background:#fff; border:1px solid #e2e8f0; padding:20px; border-radius:10px; display:flex; justify-content:space-between; align-items:center;">
@@ -178,7 +178,7 @@ $active_nav = "devops"; // เปิดสถานะเมนูที่ว�
                             <h4 style="margin:8px 0 5px 0; color:#0f172a;">Business Value และ AIOps</h4>
                             <p style="font-size:0.85rem; color:#475569; margin:0;"><strong>ทฤษฎี:</strong> การวัดความสำเร็จ (DORA Metrics, MTTR), บทบาทของ AI ต่อการพัฒนาซอฟต์แวร์<br><strong>ปฏิบัติ:</strong> ใช้ AI (ChatGPT, Copilot, Cursor) ช่วยสร้าง Unit Test, Dockerfile และวิเคราะห์ผลลัพธ์</p>
                         </div>
-                        <a href="unit14.php" target="_blank" class="btn-enter-unit" style="width:auto; white-space:nowrap; margin-left:20px; background: #7c3aed; color: #fff; padding: 8px 16px; border-radius: 6px; text-decoration: none; font-size: 0.9rem; font-weight: 600;">ดูบทเรียน ➔</a>
+                        <a href="unit14.php" class="btn-enter-unit" style="width:auto; white-space:nowrap; margin-left:20px; background: #7c3aed; color: #fff; padding: 8px 16px; border-radius: 6px; text-decoration: none; font-size: 0.9rem; font-weight: 600;">ดูบทเรียน ➔</a>
                     </div>
 
                     <div class="unit-card-horizontal" style="background:#fff; border:1px solid #e2e8f0; padding:20px; border-radius:10px; display:flex; justify-content:space-between; align-items:center;">
@@ -187,7 +187,7 @@ $active_nav = "devops"; // เปิดสถานะเมนูที่ว�
                             <h4 style="margin:8px 0 5px 0; color:#0f172a;">Final DevOps Project (Presentation)</h4>
                             <p style="font-size:0.85rem; color:#475569; margin:0;"><strong>ภาคปิดท้ายการเรียน:</strong> นำเสนอระบบโปรเจกต์จริงที่ผูกกลไกครบสมบูรณ์ (Development, Quality, Operations, Monitoring, Documentation, Business Metrics)</p>
                         </div>
-                        <a href="final-project.php" target="_blank" class="btn-enter-unit" style="width:auto; white-space:nowrap; margin-left:20px; background-color:#10b981; color: #fff; padding: 8px 16px; border-radius: 6px; text-decoration: none; font-size: 0.9rem; font-weight: 600;">ส่งโครงงาน ➔</a>
+                        <a href="final-project.php" class="btn-enter-unit" style="width:auto; white-space:nowrap; margin-left:20px; background-color:#10b981; color: #fff; padding: 8px 16px; border-radius: 6px; text-decoration: none; font-size: 0.9rem; font-weight: 600;">ส่งโครงงาน ➔</a>
                     </div>
 
                 </div>
