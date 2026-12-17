@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="270" viewBox="0 0 860 270" font-family="Tahoma, 'Leelawadee UI', 'Noto Sans Thai', Sarabun, sans-serif">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker>
+    <marker id="g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#16a34a"/></marker>
+    <marker id="r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#dc2626"/></marker>
+    <marker id="b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#2563eb"/></marker>
+    <marker id="o" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#ea580c"/></marker>
+  </defs>
+  <rect width="860" height="270" rx="12" fill="#ffffff"/>
+  <text x="430" y="32" text-anchor="middle" font-size="18" font-weight="bold" fill="#0f172a">Branch คือป้ายชื่อที่ชี้ไปยัง commit</text>
+  <path d="M110,150 H390" stroke="#4338ca" stroke-width="4" fill="none"/><path d="M390,150 C450,150 450,210 510,210 H650" stroke="#c2410c" stroke-width="4" fill="none"/>
+  <circle cx="110" cy="150" r="17" fill="#4338ca" stroke="#fff" stroke-width="3"/>
+  <text x="110" y="155" text-anchor="middle" font-size="13" font-weight="bold" fill="#fff">1</text>
+  <circle cx="250" cy="150" r="17" fill="#4338ca" stroke="#fff" stroke-width="3"/>
+  <text x="250" y="155" text-anchor="middle" font-size="13" font-weight="bold" fill="#fff">2</text>
+  <circle cx="390" cy="150" r="17" fill="#4338ca" stroke="#fff" stroke-width="3"/>
+  <text x="390" y="155" text-anchor="middle" font-size="13" font-weight="bold" fill="#fff">3</text>
+  <circle cx="520" cy="210" r="17" fill="#c2410c" stroke="#fff" stroke-width="3"/>
+  <text x="520" y="215" text-anchor="middle" font-size="13" font-weight="bold" fill="#fff">4</text>
+  <circle cx="660" cy="210" r="17" fill="#c2410c" stroke="#fff" stroke-width="3"/>
+  <text x="660" y="215" text-anchor="middle" font-size="13" font-weight="bold" fill="#fff">5</text>
+  <rect x="364.0" y="96" width="52" height="26" rx="13" fill="#4338ca" stroke="#4338ca" stroke-width="1.5"/>
+  <text x="390" y="114" text-anchor="middle" font-size="13" font-weight="bold" font-family="Consolas, 'Courier New', monospace" fill="#fff">main</text>
+  <rect x="598.0" y="156" width="124" height="26" rx="13" fill="#c2410c" stroke="#c2410c" stroke-width="1.5"/>
+  <text x="660" y="174" text-anchor="middle" font-size="13" font-weight="bold" font-family="Consolas, 'Courier New', monospace" fill="#fff">feature/about</text>
+  <rect x="634.0" y="122" width="52" height="26" rx="13" fill="#0f172a" stroke="#0f172a" stroke-width="1.5"/>
+  <text x="660" y="140" text-anchor="middle" font-size="13" font-weight="bold" font-family="Consolas, 'Courier New', monospace" fill="#fff">HEAD</text>
+  <text x="250" y="190" text-anchor="middle" font-size="13" fill="#4338ca">กิ่งหลัก ยังเป็นเว็บที่ใช้งานได้</text>
+  <text x="590" y="252" text-anchor="middle" font-size="13" fill="#c2410c">งานใหม่ที่กำลังทำ</text>
+  <text x="730" y="140" font-size="13" fill="#0f172a">← เราอยู่กิ่งนี้</text>
+</svg>
