@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="330" viewBox="0 0 860 330" font-family="Tahoma, 'Leelawadee UI', 'Noto Sans Thai', Sarabun, sans-serif">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker>
+    <marker id="g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#16a34a"/></marker>
+    <marker id="r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#dc2626"/></marker>
+    <marker id="b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#2563eb"/></marker>
+    <marker id="o" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#ea580c"/></marker>
+  </defs>
+  <rect width="860" height="330" rx="12" fill="#ffffff"/>
+  <text x="430" y="32" text-anchor="middle" font-size="18" font-weight="bold" fill="#0f172a">ย่อยจนแต่ละชิ้นมีคนทำคนเดียว และเสร็จได้ใน 1 คาบ</text>
+  <rect x="230" y="50" width="400" height="44" rx="8" fill="#0f172a" stroke="#0f172a" stroke-width="1.5"/>
+  <text x="430" y="78" text-anchor="middle" font-size="15" font-weight="bold" fill="#fff">เว็บแนะนำแผนก พร้อมใช้วันเปิดบ้าน</text>
+  <line x1="430" y1="94" x2="145" y2="126" stroke="#475569" stroke-width="2" marker-end="url(#a)"/>
+  <rect x="20" y="130" width="250" height="38" rx="8" fill="#4338ca" stroke="#4338ca" stroke-width="1.5"/>
+  <text x="145" y="155" text-anchor="middle" font-size="14.5" font-weight="bold" fill="#fff">เนื้อหา</text>
+  <rect x="20" y="180" width="250" height="38" rx="6" fill="#eef2ff" stroke="#4338ca" stroke-width="1.5"/>
+  <text x="145" y="204" text-anchor="middle" font-size="13" fill="#334155">#12 หน้าคำถามที่พบบ่อย</text>
+  <rect x="20" y="226" width="250" height="38" rx="6" fill="#eef2ff" stroke="#4338ca" stroke-width="1.5"/>
+  <text x="145" y="250" text-anchor="middle" font-size="13" fill="#334155">#13 ผลงานเพิ่มอีก 2 ชิ้น</text>
+  <rect x="20" y="272" width="250" height="38" rx="6" fill="#eef2ff" stroke="#4338ca" stroke-width="1.5"/>
+  <text x="145" y="296" text-anchor="middle" font-size="13" fill="#334155">#14 ตรวจคำผิดทุกหน้า</text>
+  <line x1="430" y1="94" x2="430" y2="126" stroke="#475569" stroke-width="2" marker-end="url(#a)"/>
+  <rect x="305" y="130" width="250" height="38" rx="8" fill="#b45309" stroke="#b45309" stroke-width="1.5"/>
+  <text x="430" y="155" text-anchor="middle" font-size="14.5" font-weight="bold" fill="#fff">หน้าตา</text>
+  <rect x="305" y="180" width="250" height="38" rx="6" fill="#fffbeb" stroke="#b45309" stroke-width="1.5"/>
+  <text x="430" y="204" text-anchor="middle" font-size="13" fill="#334155">#15 เมนูใช้ได้บนมือถือ</text>
+  <rect x="305" y="226" width="250" height="38" rx="6" fill="#fffbeb" stroke="#b45309" stroke-width="1.5"/>
+  <text x="430" y="250" text-anchor="middle" font-size="13" fill="#334155">#16 สีและตัวอักษรเท่ากันทุกหน้า</text>
+  <line x1="430" y1="94" x2="715" y2="126" stroke="#475569" stroke-width="2" marker-end="url(#a)"/>
+  <rect x="590" y="130" width="250" height="38" rx="8" fill="#15803d" stroke="#15803d" stroke-width="1.5"/>
+  <text x="715" y="155" text-anchor="middle" font-size="14.5" font-weight="bold" fill="#fff">ความถูกต้อง</text>
+  <rect x="590" y="180" width="250" height="38" rx="6" fill="#f0fdf4" stroke="#15803d" stroke-width="1.5"/>
+  <text x="715" y="204" text-anchor="middle" font-size="13" fill="#334155">#17 ลิงก์ทุกหน้าไม่เสีย</text>
+  <rect x="590" y="226" width="250" height="38" rx="6" fill="#f0fdf4" stroke="#15803d" stroke-width="1.5"/>
+  <text x="715" y="250" text-anchor="middle" font-size="13" fill="#334155">#18 รูปทุกรูปมีคำอธิบาย</text>
+</svg>

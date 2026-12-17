@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="220" viewBox="0 0 860 220" font-family="Tahoma, 'Leelawadee UI', 'Noto Sans Thai', Sarabun, sans-serif">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker>
+    <marker id="g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#16a34a"/></marker>
+    <marker id="r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#dc2626"/></marker>
+    <marker id="b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#2563eb"/></marker>
+    <marker id="o" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#ea580c"/></marker>
+  </defs>
+  <rect width="860" height="220" rx="12" fill="#ffffff"/>
+  <text x="430" y="32" text-anchor="middle" font-size="18" font-weight="bold" fill="#0f172a">หมายเลข Issue เดียว ตามงานได้ตั้งแต่ต้นจนจบ</text>
+  <rect x="20" y="60" width="184" height="84" rx="10" fill="#f8fafc" stroke="#475569" stroke-width="1.5"/>
+  <text x="112" y="90" text-anchor="middle" font-size="15" font-weight="bold" fill="#475569">Issue #12</text>
+  <text x="112" y="118" text-anchor="middle" font-size="13" fill="#334155">หน้าคำถามที่พบบ่อย</text>
+  <rect x="32" y="162" width="160" height="32" rx="16" fill="#fff" stroke="#475569" stroke-width="1.5"/>
+  <text x="112" y="183" text-anchor="middle" font-size="13" font-weight="bold" fill="#475569">การ์ด: Todo</text>
+  <rect x="232" y="60" width="184" height="84" rx="10" fill="#eef2ff" stroke="#4338ca" stroke-width="1.5"/>
+  <text x="324" y="90" text-anchor="middle" font-size="15" font-weight="bold" fill="#4338ca">Branch</text>
+  <text x="324" y="118" text-anchor="middle" font-size="13" font-family="Consolas, 'Courier New', monospace" fill="#334155">feature/12-faq</text>
+  <line x1="204" y1="102" x2="228" y2="102" stroke="#475569" stroke-width="2" marker-end="url(#a)"/>
+  <rect x="244" y="162" width="160" height="32" rx="16" fill="#fff" stroke="#4338ca" stroke-width="1.5"/>
+  <text x="324" y="183" text-anchor="middle" font-size="13" font-weight="bold" fill="#4338ca">การ์ด: In Progress</text>
+  <rect x="444" y="60" width="184" height="84" rx="10" fill="#fffbeb" stroke="#b45309" stroke-width="1.5"/>
+  <text x="536" y="90" text-anchor="middle" font-size="15" font-weight="bold" fill="#b45309">Pull Request</text>
+  <text x="536" y="118" text-anchor="middle" font-size="13" font-family="Consolas, 'Courier New', monospace" fill="#334155">Closes #12</text>
+  <line x1="416" y1="102" x2="440" y2="102" stroke="#475569" stroke-width="2" marker-end="url(#a)"/>
+  <rect x="456" y="162" width="160" height="32" rx="16" fill="#fff" stroke="#b45309" stroke-width="1.5"/>
+  <text x="536" y="183" text-anchor="middle" font-size="13" font-weight="bold" fill="#b45309">การ์ด: In Review</text>
+  <rect x="656" y="60" width="184" height="84" rx="10" fill="#f0fdf4" stroke="#15803d" stroke-width="1.5"/>
+  <text x="748" y="90" text-anchor="middle" font-size="15" font-weight="bold" fill="#15803d">Merge</text>
+  <text x="748" y="118" text-anchor="middle" font-size="13" fill="#334155">Issue #12 ปิดเอง</text>
+  <line x1="628" y1="102" x2="652" y2="102" stroke="#475569" stroke-width="2" marker-end="url(#a)"/>
+  <rect x="668" y="162" width="160" height="32" rx="16" fill="#fff" stroke="#15803d" stroke-width="1.5"/>
+  <text x="748" y="183" text-anchor="middle" font-size="13" font-weight="bold" fill="#15803d">การ์ด: Done</text>
+</svg>
