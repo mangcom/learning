@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="420" viewBox="0 0 860 420" font-family="Tahoma, 'Leelawadee UI', 'Noto Sans Thai', Sarabun, sans-serif">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker>
+    <marker id="g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#16a34a"/></marker>
+    <marker id="r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#dc2626"/></marker>
+    <marker id="b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#2563eb"/></marker>
+    <marker id="o" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#ea580c"/></marker>
+  </defs>
+  <rect width="860" height="420" rx="12" fill="#ffffff"/>
+  <text x="430" y="32" text-anchor="middle" font-size="18" font-weight="bold" fill="#0f172a">Node.js ทำงานใน Container แต่แก้โค้ดใน Windows</text>
+  <rect x="24" y="56" width="330" height="344" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="189" y="84" text-anchor="middle" font-size="15" font-weight="bold" fill="#1e3a8a">เครื่องของเรา (Windows)</text>
+  <rect x="506" y="56" width="330" height="344" rx="10" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.5"/>
+  <text x="671" y="84" text-anchor="middle" font-size="15" font-weight="bold" fill="#14532d">Container: score-api (Linux)</text>
+  <rect x="44" y="104" width="290" height="74" rx="8" fill="#fff" stroke="#2563eb" stroke-width="1"/>
+  <text x="189" y="135" text-anchor="middle" font-size="13.5" font-weight="bold" fill="#0f172a">เบราว์เซอร์ / Postman</text>
+  <text x="189" y="159" text-anchor="middle" font-size="12.5" font-family="Consolas, 'Courier New', monospace" fill="#475569">localhost:4000</text>
+  <rect x="526" y="104" width="290" height="74" rx="8" fill="#fff" stroke="#16a34a" stroke-width="1"/>
+  <text x="671" y="135" text-anchor="middle" font-size="13.5" font-weight="bold" fill="#0f172a">node src/server.js</text>
+  <text x="671" y="159" text-anchor="middle" font-size="12.5" font-family="Consolas, 'Courier New', monospace" fill="#475569">app.listen(4000)</text>
+  <line x1="336" y1="144" x2="524" y2="144" stroke="#2563eb" stroke-width="2" marker-end="url(#b)"/>
+  <text x="430" y="132" text-anchor="middle" font-size="12.5" font-weight="bold" font-family="Consolas, 'Courier New', monospace" fill="#0f172a">ports "4000:4000"</text>
+  <rect x="44" y="204" width="290" height="74" rx="8" fill="#fff" stroke="#2563eb" stroke-width="1"/>
+  <text x="189" y="235" text-anchor="middle" font-size="13.5" font-weight="bold" fill="#0f172a">VS Code แก้ไขไฟล์</text>
+  <text x="189" y="259" text-anchor="middle" font-size="12.5" font-family="Consolas, 'Courier New', monospace" fill="#475569">โฟลเดอร์ score-api</text>
+  <rect x="526" y="204" width="290" height="74" rx="8" fill="#fff" stroke="#16a34a" stroke-width="1"/>
+  <text x="671" y="235" text-anchor="middle" font-size="13.5" font-weight="bold" fill="#0f172a">/app</text>
+  <text x="671" y="259" text-anchor="middle" font-size="12.5" font-family="Consolas, 'Courier New', monospace" fill="#475569">เห็นไฟล์เดียวกันทันที</text>
+  <line x1="336" y1="244" x2="524" y2="244" stroke="#16a34a" stroke-width="2" marker-end="url(#g)"/>
+  <text x="430" y="232" text-anchor="middle" font-size="12.5" font-weight="bold" font-family="Consolas, 'Courier New', monospace" fill="#0f172a">volumes .:/app</text>
+  <rect x="526" y="304" width="290" height="74" rx="8" fill="#fff" stroke="#ea580c" stroke-width="1" stroke-dasharray="5 4"/>
+  <text x="671" y="335" text-anchor="middle" font-size="13.5" font-weight="bold" font-family="Consolas, 'Courier New', monospace" fill="#0f172a">/app/node_modules</text>
+  <text x="671" y="359" text-anchor="middle" font-size="12.5" fill="#475569">เก็บใน Docker Volume</text>
+  <rect x="44" y="304" width="290" height="74" rx="8" fill="#fff" stroke="#94a3b8" stroke-width="1" stroke-dasharray="5 4"/>
+  <text x="189" y="335" text-anchor="middle" font-size="13.5" font-weight="bold" fill="#0f172a">node_modules ว่างเปล่า</text>
+  <text x="189" y="359" text-anchor="middle" font-size="12.5" fill="#475569">ไม่ต้องติดตั้ง Node.js ในเครื่อง</text>
+  <text x="430" y="344" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#9a3412">แยกจากกัน</text>
+</svg>

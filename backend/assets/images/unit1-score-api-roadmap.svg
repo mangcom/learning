@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="400" viewBox="0 0 860 400" font-family="Tahoma, 'Leelawadee UI', 'Noto Sans Thai', Sarabun, sans-serif">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker>
+    <marker id="g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#16a34a"/></marker>
+    <marker id="r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#dc2626"/></marker>
+    <marker id="b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#2563eb"/></marker>
+    <marker id="o" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#ea580c"/></marker>
+  </defs>
+  <rect width="860" height="400" rx="12" fill="#ffffff"/>
+  <text x="430" y="32" text-anchor="middle" font-size="18" font-weight="bold" fill="#0f172a">โปรเจกต์ Score API: เพิ่มความสามารถทีละหน่วย</text>
+  <rect x="24" y="60" width="148" height="110" rx="10" fill="#f0fdf4" stroke="#16a34a" stroke-width="3"/>
+  <text x="98" y="86" text-anchor="middle" font-size="13" font-weight="bold" fill="#14532d">หน่วยที่ 1</text>
+  <text x="98" y="116" text-anchor="middle" font-size="13" font-weight="bold" fill="#0f172a">HTTP, Docker, Git</text>
+  <text x="98" y="140" text-anchor="middle" font-size="12" fill="#334155">Express ตัวแรก</text>
+  <line x1="173" y1="115" x2="188" y2="115" stroke="#475569" stroke-width="2" marker-end="url(#a)"/>
+  <rect x="190" y="60" width="148" height="110" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="264" y="86" text-anchor="middle" font-size="13" font-weight="bold" fill="#1e3a8a">หน่วยที่ 2</text>
+  <text x="264" y="116" text-anchor="middle" font-size="13" font-weight="bold" fill="#0f172a">JavaScript ES6+</text>
+  <text x="264" y="140" text-anchor="middle" font-size="12" fill="#334155">ประมวลผลคะแนน</text>
+  <line x1="339" y1="115" x2="354" y2="115" stroke="#475569" stroke-width="2" marker-end="url(#a)"/>
+  <rect x="356" y="60" width="148" height="110" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="430" y="86" text-anchor="middle" font-size="13" font-weight="bold" fill="#1e3a8a">หน่วยที่ 3</text>
+  <text x="430" y="116" text-anchor="middle" font-size="13" font-weight="bold" fill="#0f172a">Node.js พื้นฐาน</text>
+  <text x="430" y="140" text-anchor="middle" font-size="12" fill="#334155">ไฟล์ และ .env</text>
+  <line x1="505" y1="115" x2="520" y2="115" stroke="#475569" stroke-width="2" marker-end="url(#a)"/>
+  <rect x="522" y="60" width="148" height="110" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="596" y="86" text-anchor="middle" font-size="13" font-weight="bold" fill="#1e3a8a">หน่วยที่ 4</text>
+  <text x="596" y="116" text-anchor="middle" font-size="13" font-weight="bold" fill="#0f172a">Express Router</text>
+  <text x="596" y="140" text-anchor="middle" font-size="12" fill="#334155">/api/students</text>
+  <line x1="671" y1="115" x2="686" y2="115" stroke="#475569" stroke-width="2" marker-end="url(#a)"/>
+  <rect x="688" y="60" width="148" height="110" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="762" y="86" text-anchor="middle" font-size="13" font-weight="bold" fill="#1e3a8a">หน่วยที่ 5</text>
+  <text x="762" y="116" text-anchor="middle" font-size="13" font-weight="bold" fill="#0f172a">Middleware</text>
+  <text x="762" y="140" text-anchor="middle" font-size="12" fill="#334155">ตรวจข้อมูล, CORS</text>
+  <rect x="24" y="210" width="148" height="110" rx="10" fill="#fff7ed" stroke="#ea580c" stroke-width="1.5"/>
+  <text x="98" y="236" text-anchor="middle" font-size="13" font-weight="bold" fill="#9a3412">หน่วยที่ 6</text>
+  <text x="98" y="266" text-anchor="middle" font-size="13" font-weight="bold" fill="#0f172a">ออกแบบ REST</text>
+  <text x="98" y="290" text-anchor="middle" font-size="12" fill="#334155">OpenAPI, Postman</text>
+  <line x1="173" y1="265" x2="188" y2="265" stroke="#475569" stroke-width="2" marker-end="url(#a)"/>
+  <rect x="190" y="210" width="148" height="110" rx="10" fill="#fff7ed" stroke="#ea580c" stroke-width="1.5"/>
+  <text x="264" y="236" text-anchor="middle" font-size="13" font-weight="bold" fill="#9a3412">หน่วยที่ 7</text>
+  <text x="264" y="266" text-anchor="middle" font-size="13" font-weight="bold" fill="#0f172a">PostgreSQL</text>
+  <text x="264" y="290" text-anchor="middle" font-size="12" fill="#334155">และ MongoDB</text>
+  <line x1="339" y1="265" x2="354" y2="265" stroke="#475569" stroke-width="2" marker-end="url(#a)"/>
+  <rect x="356" y="210" width="148" height="110" rx="10" fill="#fff7ed" stroke="#ea580c" stroke-width="1.5"/>
+  <text x="430" y="236" text-anchor="middle" font-size="13" font-weight="bold" fill="#9a3412">หน่วยที่ 8</text>
+  <text x="430" y="266" text-anchor="middle" font-size="13" font-weight="bold" fill="#0f172a">bcrypt + JWT</text>
+  <text x="430" y="290" text-anchor="middle" font-size="12" fill="#334155">สิทธิ์ครู/นักเรียน</text>
+  <line x1="505" y1="265" x2="520" y2="265" stroke="#475569" stroke-width="2" marker-end="url(#a)"/>
+  <rect x="522" y="210" width="148" height="110" rx="10" fill="#faf5ff" stroke="#9333ea" stroke-width="1.5"/>
+  <text x="596" y="236" text-anchor="middle" font-size="13" font-weight="bold" fill="#581c87">หน่วยที่ 9</text>
+  <text x="596" y="266" text-anchor="middle" font-size="13" font-weight="bold" fill="#0f172a">ทดสอบอัตโนมัติ</text>
+  <text x="596" y="290" text-anchor="middle" font-size="12" fill="#334155">Log, ความปลอดภัย</text>
+  <line x1="671" y1="265" x2="686" y2="265" stroke="#475569" stroke-width="2" marker-end="url(#a)"/>
+  <rect x="688" y="210" width="148" height="110" rx="10" fill="#faf5ff" stroke="#9333ea" stroke-width="1.5"/>
+  <text x="762" y="236" text-anchor="middle" font-size="13" font-weight="bold" fill="#581c87">หน่วยที่ 10</text>
+  <text x="762" y="266" text-anchor="middle" font-size="13" font-weight="bold" fill="#0f172a">Docker Compose</text>
+  <text x="762" y="290" text-anchor="middle" font-size="12" fill="#334155">ส่งมอบ v1.0.0</text>
+  <path d="M762,171 L762,190 L98,190 L98,207" stroke="#475569" stroke-width="2" fill="none" marker-end="url(#a)"/>
+  <text x="430" y="358" text-anchor="middle" font-size="13" font-weight="bold" fill="#334155">Front-End (Next.js พอร์ต 3000) เรียกใช้ Score API (พอร์ต 4000) ตัวเดียวกันนี้</text>
+  <text x="430" y="382" text-anchor="middle" font-size="12" fill="#64748b">แต่ละหน่วยทำต่อจากโค้ดของหน่วยก่อน</text>
+</svg>
