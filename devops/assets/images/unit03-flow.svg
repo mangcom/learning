@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="262" viewBox="0 0 860 262" font-family="Tahoma, 'Leelawadee UI', 'Noto Sans Thai', Sarabun, sans-serif">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker>
+    <marker id="g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#16a34a"/></marker>
+    <marker id="r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#dc2626"/></marker>
+    <marker id="b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#2563eb"/></marker>
+    <marker id="o" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#ea580c"/></marker>
+  </defs>
+  <rect width="860" height="262" rx="12" fill="#ffffff"/>
+  <text x="430" y="32" text-anchor="middle" font-size="18" font-weight="bold" fill="#0f172a">เส้นทางของการเปลี่ยนแปลงหนึ่งชิ้น</text>
+  <rect x="16" y="62" width="148" height="100" rx="10" fill="#fff" stroke="#64748b" stroke-width="2"/>
+  <text x="90" y="94" text-anchor="middle" font-size="16" font-weight="bold" fill="#64748b">Issue</text>
+  <text x="90" y="120" text-anchor="middle" font-size="13" fill="#334155">ทำไมต้องทำ</text>
+  <text x="90" y="142" text-anchor="middle" font-size="12" fill="#475569">เกณฑ์ว่าเสร็จ</text>
+  <rect x="186" y="62" width="148" height="100" rx="10" fill="#fff" stroke="#4338ca" stroke-width="2"/>
+  <text x="260" y="94" text-anchor="middle" font-size="16" font-weight="bold" fill="#4338ca">Branch</text>
+  <text x="260" y="120" text-anchor="middle" font-size="13" fill="#334155">แยกไปแก้</text>
+  <text x="260" y="142" text-anchor="middle" font-size="12" fill="#475569">อายุ 1–2 วัน</text>
+  <line x1="166" y1="112" x2="183" y2="112" stroke="#475569" stroke-width="2" marker-end="url(#a)"/>
+  <rect x="356" y="62" width="148" height="100" rx="10" fill="#fff" stroke="#b45309" stroke-width="2"/>
+  <text x="430" y="94" text-anchor="middle" font-size="16" font-weight="bold" fill="#b45309">Merge Request</text>
+  <text x="430" y="120" text-anchor="middle" font-size="13" fill="#334155">เพื่อนตรวจ</text>
+  <text x="430" y="142" text-anchor="middle" font-size="12" fill="#475569">ระบบทดสอบ</text>
+  <line x1="336" y1="112" x2="353" y2="112" stroke="#475569" stroke-width="2" marker-end="url(#a)"/>
+  <rect x="526" y="62" width="148" height="100" rx="10" fill="#fff" stroke="#15803d" stroke-width="2"/>
+  <text x="600" y="94" text-anchor="middle" font-size="16" font-weight="bold" fill="#15803d">main</text>
+  <text x="600" y="120" text-anchor="middle" font-size="13" fill="#334155">พร้อมติดตั้ง</text>
+  <text x="600" y="142" text-anchor="middle" font-size="12" fill="#475569">กฎปกป้องไว้</text>
+  <line x1="506" y1="112" x2="523" y2="112" stroke="#475569" stroke-width="2" marker-end="url(#a)"/>
+  <rect x="696" y="62" width="148" height="100" rx="10" fill="#fff" stroke="#7c3aed" stroke-width="2"/>
+  <text x="770" y="94" text-anchor="middle" font-size="16" font-weight="bold" fill="#7c3aed">Tag</text>
+  <text x="770" y="120" text-anchor="middle" font-size="13" fill="#334155">รุ่นที่ส่งมอบ</text>
+  <text x="770" y="142" text-anchor="middle" font-size="12" fill="#475569">เช่น v1.2.0</text>
+  <line x1="676" y1="112" x2="693" y2="112" stroke="#475569" stroke-width="2" marker-end="url(#a)"/>
+  <path d="M774,166 C774,232 90,232 90,168" stroke="#2563eb" stroke-width="2" fill="none" stroke-dasharray="6 4" marker-end="url(#b)"/>
+  <text x="430" y="246" text-anchor="middle" font-size="13" font-weight="bold" fill="#1d4ed8">ตรวจย้อนกลับได้: จากรุ่นที่ใช้งานอยู่ ไปถึงเหตุผลที่แก้</text>
+</svg>

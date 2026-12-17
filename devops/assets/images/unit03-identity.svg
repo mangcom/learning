@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="330" viewBox="0 0 860 330" font-family="Tahoma, 'Leelawadee UI', 'Noto Sans Thai', Sarabun, sans-serif">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker>
+    <marker id="g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#16a34a"/></marker>
+    <marker id="r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#dc2626"/></marker>
+    <marker id="b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#2563eb"/></marker>
+    <marker id="o" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#ea580c"/></marker>
+  </defs>
+  <rect width="860" height="330" rx="12" fill="#ffffff"/>
+  <text x="430" y="32" text-anchor="middle" font-size="18" font-weight="bold" fill="#0f172a">คนกับเครื่องเข้า GitLab คนละทาง</text>
+  <rect x="330" y="60" width="200" height="240" rx="12" fill="#fff7ed" stroke="#b45309" stroke-width="1.5"/>
+  <text x="430" y="92" text-anchor="middle" font-size="18" font-weight="bold" fill="#b45309">GitLab</text>
+  <text x="430" y="124" text-anchor="middle" font-size="13" fill="#334155">ตรวจว่าเป็นใคร</text>
+  <text x="430" y="148" text-anchor="middle" font-size="12" fill="#475569">(Authentication)</text>
+  <text x="430" y="190" text-anchor="middle" font-size="13" fill="#334155">ตรวจว่าทำอะไรได้</text>
+  <text x="430" y="214" text-anchor="middle" font-size="12" fill="#475569">(Authorization)</text>
+  <text x="430" y="256" text-anchor="middle" font-size="13" fill="#334155">บันทึกว่าทำอะไรไป</text>
+  <text x="430" y="280" text-anchor="middle" font-size="12" fill="#475569">(Audit)</text>
+  <rect x="20" y="80" width="210" height="200" rx="12" fill="#eef2ff" stroke="#4338ca" stroke-width="1.5"/>
+  <text x="125" y="112" text-anchor="middle" font-size="18" font-weight="bold" fill="#4338ca">คน</text>
+  <text x="125" y="150" text-anchor="middle" font-size="13" fill="#334155">บัญชีของตนเอง + 2FA</text>
+  <text x="125" y="184" text-anchor="middle" font-size="13" fill="#334155">SSH Key มี Passphrase</text>
+  <text x="125" y="218" text-anchor="middle" font-size="13" fill="#334155">สิทธิ์มาจาก Role</text>
+  <rect x="630" y="80" width="210" height="200" rx="12" fill="#f0fdf4" stroke="#15803d" stroke-width="1.5"/>
+  <text x="735" y="112" text-anchor="middle" font-size="18" font-weight="bold" fill="#15803d">เครื่องและระบบ</text>
+  <text x="735" y="150" text-anchor="middle" font-size="13" fill="#334155">Deploy key</text>
+  <text x="735" y="184" text-anchor="middle" font-size="13" fill="#334155">Deploy token</text>
+  <text x="735" y="218" text-anchor="middle" font-size="13" fill="#334155">Job token ใน Pipeline</text>
+  <line x1="234" y1="180" x2="326" y2="180" stroke="#2563eb" stroke-width="2" marker-end="url(#b)"/>
+  <line x1="626" y1="180" x2="534" y2="180" stroke="#16a34a" stroke-width="2" marker-end="url(#g)"/>
+</svg>

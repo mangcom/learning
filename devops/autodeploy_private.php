@@ -157,7 +157,7 @@ $active_nav = "devops"; // ไฮไลต์เมนูวิชา DevOps
                         <ul style="padding-left: 20px; font-size: 0.95rem; color: #475569; line-height: 1.7;">
                             <li><strong>Title:</strong>ระบุชื่อสำหรับจดจำสิทธิ์ เช่น <code>Ubuntu Production Server</code></li>
                             <li><strong>Key:</strong> วางรหัสรหัสสาธารณะทั้งหมดที่ทำการคัดลอกมาจากขั้นตอนที่ 2 (ขึ้นต้นด้วย <code>ssh-ed25519...</code>)</li>
-                            <li>ทำการเลือกติ๊กถูกที่ปุ่ม <strong style="color: #10b981;">✓ Allow write access</strong> (ถึงแม้ในแง่ของระบบ CI/CD เราจะเน้นคำสั่งดึงงานหรือ Pull อย่างเดียวเป็นหลัก แต่ส่วนตัวผมมักแนะนำให้เปิดรับสิทธิ์นี้ไว้เพื่อรองรับการทำงานของคำสั่งขั้นสูงบางตัวในอนาคตครับ)</li>
+                            <li><strong>ไม่ต้องเลือก Allow write access</strong> เพราะเซิร์ฟเวอร์เพียงดึงงาน (Pull) ไปใช้ ถ้าเครื่องถูกเจาะ ผู้บุกรุกจะแก้ Source ของเราไม่ได้</li>
                         </ul>
                         <p style="font-size: 0.95rem; margin: 5px 0; color: #475569;">ตรวจสอบความถูกต้องเรียบร้อยแล้วให้กดคลิกปุ่ม <strong>Add key</strong> เพื่อบันทึกสิทธิ์ลงระบบ</p>
                     </div>
