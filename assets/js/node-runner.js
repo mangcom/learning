@@ -55,7 +55,7 @@
     413: "Payload Too Large", 415: "Unsupported Media Type", 418: "I'm a Teapot", 422: "Unprocessable Entity", 429: "Too Many Requests",
     500: "Internal Server Error", 501: "Not Implemented", 502: "Bad Gateway", 503: "Service Unavailable",
   };
-  const METHODS = ["GET", "POST", "PUT", "PATCH", "DELETE"];
+  const METHODS = ["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"];
   const byteLength = (text) => new TextEncoder().encode(text).length;
   const escapeHtml = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;");
 
@@ -509,7 +509,13 @@
     const reqProto = {
       get(name) { return this.headers[String(name).toLowerCase()]; },
       header(name) { return this.get(name); },
-      is(type) { const t = this.headers["content-type"] || ""; return t.includes(type) ? type : false; },
+      // ชนิดไม่ตรงได้ false, ไม่มี Body ได้ null (แต่ POST ว่างส่ง Content-Length: 0 จึงได้ false)
+      is(...types) {
+        if (!this._raw) return ["POST", "PUT", "PATCH"].includes(this.method) ? false : null;
+        const t = (this.headers["content-type"] || "").split(";")[0].trim();
+        const full = (x) => (x === "json" ? "application/json" : x === "urlencoded" ? "application/x-www-form-urlencoded" : x === "text" ? "text/plain" : x);
+        return types.flat().find((x) => full(x) === t) || false;
+      },
       get path() { return this.url.split("?")[0] || "/"; },
       get query() { return parseQuery(this.url.split("?")[1] || ""); },
       get hostname() { return (this.headers.host || "").split(":")[0]; },
@@ -697,10 +703,22 @@
     }
     function decodeURISafe(u) { try { return decodeURI(u); } catch (e) { return u; } }
 
-    const readBody = (accept, parse) => () => function bodyParser(req, res, next) {
+    const toBytes = (v) => {
+      if (typeof v === "number") return v;
+      const m = /^([\d.]+) *(b|kb|mb)?$/i.exec(v || "100kb");
+      return m ? Math.floor(m[1] * { b: 1, kb: 1024, mb: 1024 ** 2 }[(m[2] || "b").toLowerCase()]) : 102400;
+    };
+    const readBody = (accept, parse) => (options) => function bodyParser(req, res, next) {
       if (!("body" in req)) req.body = undefined;
       const type = (req.headers["content-type"] || "").split(";")[0].trim();
       if (req.body !== undefined || !req._raw || !accept(type)) return next();
+      const limit = toBytes(options && options.limit);
+      const length = byteLength(req._raw);
+      if (length > limit) {
+        const e = new Error("request entity too large");
+        e.name = "PayloadTooLargeError";
+        return next(Object.assign(e, { expected: length, length, limit, status: 413, statusCode: 413, expose: true, type: "entity.too.large" }));
+      }
       try {
         req.body = parse(req._raw);
       } catch (e) {
@@ -730,6 +748,9 @@
       if (value && value !== "*") res.setHeader("Vary", "Origin");
       if (req.method === "OPTIONS") {
         res.setHeader("Access-Control-Allow-Methods", "GET,HEAD,PUT,PATCH,POST,DELETE");
+        const wanted = req.headers["access-control-request-headers"];
+        if (wanted) res.setHeader("Access-Control-Allow-Headers", wanted);
+        res.setHeader("Content-Length", "0");
         res.statusCode = 204;
         return res.end();
       }
@@ -952,7 +973,7 @@
   // // 📮 POST /api/students {"name":"มานี"} [Authorization: Bearer abc]
   function parsePresets(code) {
     const out = [];
-    const re = /^\s*\/\/\s*📮\s*(GET|POST|PUT|PATCH|DELETE)\s+(\S+)[ \t]*(.*)$/gm;
+    const re = /^\s*\/\/\s*📮\s*(GET|POST|PUT|PATCH|DELETE|OPTIONS)\s+(\S+)[ \t]*(.*)$/gm;
     let m;
     while ((m = re.exec(code))) {
       const headers = [];
