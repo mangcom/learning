@@ -36,7 +36,7 @@ $active_nav = "database"; // เปิดสถานะเมนูที่ว
                 <p>หน่วยการเรียนรู้</p>
             </div>
             <div class="stat-card">
-                <h3>15+3</h3>
+                <h3>15+1</h3>
                 <p>สัปดาห์เรียน + สอบ</p>
             </div>
             <div class="stat-card">
