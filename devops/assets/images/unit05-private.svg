@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="290" viewBox="0 0 860 290" font-family="Tahoma, 'Leelawadee UI', 'Noto Sans Thai', Sarabun, sans-serif">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker>
+    <marker id="g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#16a34a"/></marker>
+    <marker id="r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#dc2626"/></marker>
+    <marker id="b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#2563eb"/></marker>
+    <marker id="o" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#ea580c"/></marker>
+  </defs>
+  <rect width="860" height="290" rx="12" fill="#ffffff"/>
+  <text x="430" y="32" text-anchor="middle" font-size="18" font-weight="bold" fill="#0f172a">เครื่อง IP ภายในกับ CI บนอินเทอร์เน็ต</text>
+  <rect x="16" y="56" width="270" height="214" rx="12" fill="#eef2ff" stroke="#4338ca" stroke-width="1.5"/>
+  <text x="151" y="84" text-anchor="middle" font-size="15" font-weight="bold" fill="#4338ca">อินเทอร์เน็ต</text>
+  <rect x="40" y="102" width="222" height="56" rx="8" fill="#fff" stroke="#4338ca" stroke-width="1.5"/>
+  <text x="151" y="126" text-anchor="middle" font-size="14" font-weight="bold" fill="#334155">GitHub</text>
+  <text x="151" y="146" text-anchor="middle" font-size="11" fill="#475569">เก็บโค้ดและคิวงาน</text>
+  <rect x="40" y="190" width="222" height="60" rx="8" fill="#fff" stroke="#4338ca" stroke-width="1.5"/>
+  <text x="151" y="216" text-anchor="middle" font-size="13" font-weight="bold" fill="#334155">GitHub-hosted runner</text>
+  <text x="151" y="236" text-anchor="middle" font-size="11" fill="#475569">ทดสอบ สร้าง Image</text>
+  <rect x="390" y="56" width="454" height="214" rx="12" fill="#f0fdf4" stroke="#15803d" stroke-width="1.5"/>
+  <text x="617" y="84" text-anchor="middle" font-size="15" font-weight="bold" fill="#15803d">เครือข่ายวิทยาลัย 10.20.30.0/25</text>
+  <rect x="420" y="102" width="180" height="56" rx="8" fill="#fff" stroke="#15803d" stroke-width="1.5"/>
+  <text x="510" y="126" text-anchor="middle" font-size="13" font-weight="bold" fill="#334155">Self-hosted runner</text>
+  <text x="510" y="146" text-anchor="middle" font-size="11" fill="#475569">ออกไปขอรับงานเอง</text>
+  <rect x="660" y="102" width="164" height="148" rx="8" fill="#fff" stroke="#15803d" stroke-width="1.5"/>
+  <text x="742" y="160" text-anchor="middle" font-size="14" font-weight="bold" fill="#334155">Staging</text>
+  <text x="742" y="190" text-anchor="middle" font-size="14" font-weight="bold" fill="#334155">Production</text>
+  <line x1="416" y1="130" x2="266" y2="130" stroke="#16a34a" stroke-width="2" marker-end="url(#g)"/>
+  <text x="338" y="118" text-anchor="middle" font-size="11" font-weight="bold" fill="#15803d">HTTPS ขาออก</text>
+  <line x1="604" y1="130" x2="656" y2="140" stroke="#16a34a" stroke-width="2" marker-end="url(#g)"/>
+  <line x1="266" y1="220" x2="386" y2="220" stroke="#475569" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#a)"/>
+  <text x="440" y="216" font-size="14" font-weight="bold" fill="#b91c1c">✗ เข้าไม่ถึง</text>
+  <text x="440" y="238" font-size="11" fill="#b91c1c">IP ภายในไม่มีเส้นทางจากภายนอก</text>
+</svg>

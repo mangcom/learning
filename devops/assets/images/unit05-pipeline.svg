@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="300" viewBox="0 0 860 300" font-family="Tahoma, 'Leelawadee UI', 'Noto Sans Thai', Sarabun, sans-serif">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker>
+    <marker id="g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#16a34a"/></marker>
+    <marker id="r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#dc2626"/></marker>
+    <marker id="b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#2563eb"/></marker>
+    <marker id="o" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#ea580c"/></marker>
+  </defs>
+  <rect width="860" height="300" rx="12" fill="#ffffff"/>
+  <text x="430" y="32" text-anchor="middle" font-size="18" font-weight="bold" fill="#0f172a">จาก push หนึ่งครั้งถึง Image หนึ่งชุด</text>
+  <rect x="16" y="110" width="130" height="90" rx="10" fill="#eef2ff" stroke="#4338ca" stroke-width="1.5"/>
+  <text x="81" y="144" text-anchor="middle" font-size="14" font-weight="bold" fill="#4338ca">เหตุการณ์</text>
+  <text x="81" y="170" text-anchor="middle" font-size="11" fill="#334155">Merge Request, main</text>
+  <rect x="190" y="56" width="450" height="206" rx="12" fill="#f8fafc" stroke="#64748b" stroke-width="2" stroke-dasharray="6 4"/>
+  <text x="415" y="82" text-anchor="middle" font-size="15" font-weight="bold" fill="#334155">Pipeline</text>
+  <rect x="210" y="98" width="190" height="148" rx="10" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.5"/>
+  <text x="305" y="122" text-anchor="middle" font-size="14" font-weight="bold" fill="#1d4ed8">Stage: check</text>
+  <rect x="226" y="134" width="158" height="29" rx="6" fill="#fff" stroke="#1d4ed8" stroke-width="1.5"/>
+  <text x="305" y="153" text-anchor="middle" font-size="13" font-family="Consolas, 'Courier New', monospace" fill="#334155">test-api</text>
+  <rect x="226" y="170" width="158" height="29" rx="6" fill="#fff" stroke="#1d4ed8" stroke-width="1.5"/>
+  <text x="305" y="189" text-anchor="middle" font-size="13" font-family="Consolas, 'Courier New', monospace" fill="#334155">check-web</text>
+  <rect x="226" y="206" width="158" height="29" rx="6" fill="#fff" stroke="#1d4ed8" stroke-width="1.5"/>
+  <text x="305" y="225" text-anchor="middle" font-size="13" font-family="Consolas, 'Courier New', monospace" fill="#334155">check-deploy</text>
+  <rect x="440" y="98" width="180" height="148" rx="10" fill="#fff7ed" stroke="#b45309" stroke-width="1.5"/>
+  <text x="530" y="122" text-anchor="middle" font-size="14" font-weight="bold" fill="#b45309">Stage: build</text>
+  <rect x="456" y="160" width="148" height="40" rx="6" fill="#fff" stroke="#b45309" stroke-width="1.5"/>
+  <text x="530" y="185" text-anchor="middle" font-size="13" font-family="Consolas, 'Courier New', monospace" fill="#334155">build-images</text>
+  <text x="530" y="228" text-anchor="middle" font-size="12" fill="#b45309">เฉพาะ main</text>
+  <rect x="690" y="80" width="154" height="70" rx="10" fill="#f0fdf4" stroke="#15803d" stroke-width="1.5"/>
+  <text x="767" y="110" text-anchor="middle" font-size="14" font-weight="bold" fill="#15803d">Registry</text>
+  <text x="767" y="134" text-anchor="middle" font-size="11" fill="#334155">Image ของ api, web</text>
+  <rect x="690" y="176" width="154" height="70" rx="10" fill="#f0fdf4" stroke="#15803d" stroke-width="1.5"/>
+  <text x="767" y="206" text-anchor="middle" font-size="14" font-weight="bold" fill="#15803d">Artifact</text>
+  <text x="767" y="230" text-anchor="middle" font-size="12" font-family="Consolas, 'Courier New', monospace" fill="#334155">release.env</text>
+  <line x1="150" y1="155" x2="186" y2="155" stroke="#2563eb" stroke-width="2" marker-end="url(#b)"/>
+  <line x1="402" y1="172" x2="437" y2="172" stroke="#475569" stroke-width="2" marker-end="url(#a)"/>
+  <line x1="622" y1="160" x2="686" y2="118" stroke="#16a34a" stroke-width="2" marker-end="url(#g)"/>
+  <line x1="622" y1="190" x2="686" y2="210" stroke="#16a34a" stroke-width="2" marker-end="url(#g)"/>
+</svg>
