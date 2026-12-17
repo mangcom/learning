@@ -283,7 +283,7 @@ $active_nav = "git"; // เปิดสถานะเมนูที่วิ�
                     </div>
                     <div style="margin-bottom: 15px;"><span class="content-tag tag-output">สิ่งส่งมอบ</span> <strong style="font-size: 0.9rem; color: #b45309;">Repository เว็บแนะนำแผนกที่มีหน้าแรก</strong></div>
                     <div style="text-align: right;">
-                        <a href="unit02.php" class="btn-study" style="background:#64748b;">บทเรียนเดิม (กำลังปรับปรุง) ➔</a>
+                        <a href="unit02.php" class="btn-study">เข้าสู่เนื้อหาหน่วยที่ 2 ➔</a>
                     </div>
                 </div>
 
