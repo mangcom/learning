@@ -109,22 +109,22 @@ $active_nav = "devops"; // ไฮไลต์เมนูที่วิชา D
                 </section>
 
                 <section class="lesson-section class-card" style="background: #fff; padding: 30px; border-radius: 12px; border: 1px solid #e2e8f0; margin-bottom: 30px;">
-                    <h3 class="section-title" style="color: #1e293b; border-bottom: 2px solid #e2e8f0; padding-bottom: 10px;">💻 ภาคปฏิบัติ: วิเคราะห์โค้ดด้วย SonarLint / SonarQube</h3>
+                    <h3 class="section-title" style="color: #1e293b; border-bottom: 2px solid #e2e8f0; padding-bottom: 10px;">💻 ภาคปฏิบัติ: วิเคราะห์โค้ดด้วย SonarQube for IDE / SonarQube</h3>
 
                     <p><strong>Code Smell (โค้ดมีกลิ่นตุๆ)</strong> คือลักษณะการเขียนโค้ดที่ไม่ได้ทำให้โปรแกรมพัง (ทำงานได้ปกติ) แต่อ่านยาก ซ้ำซ้อน และเสี่ยงที่จะกลายเป็น Bug ในอนาคต เราจะใช้เครื่องมือตรวจสอบอัตโนมัติ (Static Code Analysis) มาช่วยดมกลิ่นเหล่านี้</p>
 
                     <h4 style="margin-top: 15px;">ขั้นตอนการตรวจสอบคุณภาพโค้ดบน VS Code:</h4>
                     <ol style="padding-left: 20px; line-height: 1.7;">
                         <li>เปิดโปรเจกต์ของกลุ่มในโปรแกรม <strong>VS Code (Visual Studio Code)</strong></li>
-                        <li>ไปที่แถบ Extensions ค้นหาและติดตั้ง <strong>SonarLint</strong></li>
-                        <li>เมื่อเปิดไฟล์โค้ด (เช่น <code>.php</code>, <code>.js</code>) SonarLint จะสแกนไฟล์โดยอัตโนมัติ และขีดเส้นใต้สีเหลือง/แดง ตรงจุดที่มีปัญหา</li>
+                        <li>ไปที่แถบ Extensions ค้นหาและติดตั้ง <strong>SonarQube for IDE (ชื่อเดิม SonarLint)</strong></li>
+                        <li>เมื่อเปิดไฟล์โค้ด (เช่น <code>.php</code>, <code>.js</code>) SonarQube for IDE จะสแกนไฟล์โดยอัตโนมัติ และขีดเส้นใต้สีเหลือง/แดง ตรงจุดที่มีปัญหา</li>
                         <li>กดเอาเมาส์ไปชี้ตรงเส้นใต้ (หรือเปิดพาเนล Problems) เครื่องมือจะอธิบายว่า <em>ทำไมโค้ดนี้ถึงไม่ดี?</em> และ <em>วิธีแก้ที่ถูกต้องคืออะไร?</em></li>
                     </ol>
 
                     <div class="code-window" style="background: #0f172a; color: #f8fafc; padding: 15px; border-radius: 8px; font-family: monospace; font-size: 0.95rem; margin-top: 15px; border-left: 4px solid #ef4444;">
                         <span style="color: #94a3b8;">// ตัวอย่าง Code Smell (ตัวแปรที่ประกาศแล้วไม่ได้ใช้งาน)</span><br>
                         <span style="color: #c792ea;">function</span> <span style="color: #82aaff;">calculateTax</span>(<span style="color: #f78c6c;">$price</span>) {<br>
-                        &nbsp;&nbsp;&nbsp;&nbsp;<span style="color: #f78c6c;">$taxRate</span> = <span style="color: #f78c6c;">0.07</span>; <span style="color: #ef4444;">// ❌ SonarLint จะเตือน: Remove this unused "$taxRate" local variable.</span><br>
+                        &nbsp;&nbsp;&nbsp;&nbsp;<span style="color: #f78c6c;">$taxRate</span> = <span style="color: #f78c6c;">0.07</span>; <span style="color: #ef4444;">// ❌ SonarQube for IDE จะเตือน: Remove this unused "$taxRate" local variable.</span><br>
                         &nbsp;&nbsp;&nbsp;&nbsp;<span style="color: #c792ea;">return</span> <span style="color: #f78c6c;">$price</span> * <span style="color: #f78c6c;">1.07</span>;<br>
                         }
                     </div>
@@ -135,14 +135,14 @@ $active_nav = "devops"; // ไฮไลต์เมนูที่วิชา D
 
                     <div class="analogy-box" style="background: #eff6ff; border-left: 4px solid #3b82f6; padding: 15px; margin-bottom: 20px;">
                         <strong>🎯 ภารกิจกลุ่ม: ผู้พิทักษ์คุณภาพซอร์สโค้ด</strong><br>
-                        <span style="font-size: 0.95rem; color: #475569;">ให้นักศึกษานำซอร์สโค้ดโปรเจกต์ของตนเองมาสแกนด้วย SonarLint หรือ SonarQube เพื่อหาจุดบกพร่อง และทำการ Refactor (ปรับปรุงโค้ด) ให้สะอาดสะอ้านยิ่งขึ้น</span>
+                        <span style="font-size: 0.95rem; color: #475569;">ให้นักศึกษานำซอร์สโค้ดโปรเจกต์ของตนเองมาสแกนด้วย SonarQube for IDE หรือ SonarQube เพื่อหาจุดบกพร่อง และทำการ Refactor (ปรับปรุงโค้ด) ให้สะอาดสะอ้านยิ่งขึ้น</span>
                     </div>
 
                     <h4 style="margin-top: 15px;">ข้อกำหนดของใบงาน (Quality Report):</h4>
                     <p style="margin-bottom: 10px;">จัดทำรายงานตรวจสอบคุณภาพซอฟต์แวร์ ส่งเป็นเอกสาร PDF โดยมีองค์ประกอบดังนี้:</p>
                     <ul style="padding-left: 20px; line-height: 1.7; margin-bottom: 0;">
                         <li>แคปภาพหน้าจอโค้ด <strong>"ก่อนแก้ (Before)"</strong> ที่มีเส้นใต้แจ้งเตือน Code Smell / Bug จำนวนอย่างน้อย <strong>5 จุด</strong> (มาจากคนละไฟล์ได้)</li>
-                        <li>อธิบายสั้นๆ ว่าแต่ละจุดมีปัญหาอะไร (ดูคำอธิบายจาก SonarLint)</li>
+                        <li>อธิบายสั้นๆ ว่าแต่ละจุดมีปัญหาอะไร (ดูคำอธิบายจาก SonarQube for IDE)</li>
                         <li>แคปภาพหน้าจอโค้ด <strong>"หลังแก้ (After)"</strong> ที่ทำการคลีนโค้ดเรียบร้อยแล้ว และเส้นใต้การแจ้งเตือนหายไป</li>
                         <li>ให้สมาชิกในกลุ่มทำการ Commit และ Push โค้ดที่คลีนแล้วขึ้นไปบน GitHub Branch <code>develop</code> เพื่อเป็นหลักฐาน</li>
                     </ul>
@@ -156,7 +156,7 @@ $active_nav = "devops"; // ไฮไลต์เมนูที่วิชา D
                         <strong>สัปดาห์ที่:</strong> 6<br>
                         <strong>เวลาเรียน:</strong> 5 ชั่วโมง (ทฤษฎี 1, ปฏิบัติ 4)<br>
                         <strong>เกณฑ์การประเมิน:</strong> <br>
-                        - การติดตั้งและใช้งาน SonarLint ในเครื่องคอมพิวเตอร์สำเร็จ (2 คะแนน)<br>
+                        - การติดตั้งและใช้งาน SonarQube for IDE ในเครื่องคอมพิวเตอร์สำเร็จ (2 คะแนน)<br>
                         - ความสมบูรณ์ของเอกสาร Code Quality Audit Report (หาและแก้ไข Code Smell ได้ครบ 5 จุด) (6 คะแนน)<br>
                         - มีประวัติการอัปเดตโค้ด (Refactor) ขึ้นบน GitHub (2 คะแนน)
                     </p>
@@ -166,7 +166,7 @@ $active_nav = "devops"; // ไฮไลต์เมนูที่วิชา D
                     <h4 style="margin-top: 0; margin-bottom: 12px; font-size: 1.1rem; font-weight: 700; color: #7c3aed;">💡 รู้หรือไม่?</h4>
                     <p style="font-size: 0.85rem; color: #64748b; line-height: 1.5; margin: 0;">
                         <strong>SonarQube</strong> เป็นเครื่องมือตัวใหญ่ระดับ Enterprise ที่จะรันบนเซิร์ฟเวอร์เพื่อสแกนโค้ดของทั้งโปรเจกต์และให้คะแนนความปลอดภัย (Security Rating) และประเมินเวลา (ชั่วโมง/วัน) ที่ต้องใช้เพื่อล้างหนี้สินทางเทคนิค (Technical Debt Ratio) <br><br>
-                        ส่วน <strong>SonarLint</strong> เป็นส่วนขยายเล็กๆ ที่ทำงานบน IDE ของนักพัฒนา เพื่อช่วยดักจับปัญหาระหว่างพิมพ์โค้ด (เสมือนระบบตรวจคำผิดของ MS Word) ครับ
+                        ส่วน <strong>SonarQube for IDE</strong> เป็นส่วนขยายเล็กๆ ที่ทำงานบน IDE ของนักพัฒนา เพื่อช่วยดักจับปัญหาระหว่างพิมพ์โค้ด (เสมือนระบบตรวจคำผิดของ MS Word) ครับ
                     </p>
                 </div>
             </aside>

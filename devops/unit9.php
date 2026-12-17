@@ -146,7 +146,7 @@ $active_nav = "devops"; // ไฮไลต์เมนูที่วิชา D
                     </ol>
 
                     <div class="code-window" style="background: #1e1e1e; color: #d4d4d4; padding: 15px; border-radius: 8px; font-family: monospace; font-size: 0.95rem; margin-bottom: 20px;">
-                        <span style="color: #569cd6;">FROM</span> node:18-alpine <span style="color: #6a9955;"># เลือก Base Image ที่มี Node.js ติดตั้งไว้แล้ว (รุ่น alpine มีขนาดเล็กสุด)</span><br><br>
+                        <span style="color: #569cd6;">FROM</span> node:24-alpine <span style="color: #6a9955;"># เลือก Base Image ที่มี Node.js ติดตั้งไว้แล้ว (รุ่น alpine มีขนาดเล็กสุด)</span><br><br>
 
                         <span style="color: #569cd6;">WORKDIR</span> /usr/src/app <span style="color: #6a9955;"># สร้างและย้ายเข้าไปที่โฟลเดอร์ทำงานภายในคอนเทนเนอร์</span><br><br>
 

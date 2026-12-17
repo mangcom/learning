@@ -112,17 +112,16 @@ $active_nav = "devops"; // ไฮไลต์เมนูที่วิชา D
                 <section class="lesson-section class-card" style="background: #fff; padding: 30px; border-radius: 12px; border: 1px solid #e2e8f0; margin-bottom: 30px;">
                     <h3 class="section-title" style="color: #1e293b; border-bottom: 2px solid #e2e8f0; padding-bottom: 10px;">💻 ภาคปฏิบัติ: ประกอบศูนย์เฝ้าระวังภัยระบบ (Monitoring Stack)</h3>
 
-                    <p>เราจะติดตั้งชุดเครื่องมือ 3 ตัวเพื่อทำงานร่วมกัน: <strong>Prometheus</strong> (ตัวดึงและเก็บ Metrics) + <strong>Grafana</strong> (ตัววาดกราฟและทำ Dashboard) + <strong>Uptime Kuma</strong> (ตัวยิงทดสอบตรวจสอบสถานะเว็บและแจ้งเตือนเข้า Line/Discord)</p>
+                    <p>เราจะติดตั้งชุดเครื่องมือ 3 ตัวเพื่อทำงานร่วมกัน: <strong>Prometheus</strong> (ตัวดึงและเก็บ Metrics) + <strong>Grafana</strong> (ตัววาดกราฟและทำ Dashboard) + <strong>Uptime Kuma</strong> (ตัวยิงทดสอบตรวจสอบสถานะเว็บและแจ้งเตือนเข้า Discord/Telegram)</p>
 
                     <h4 style="margin-top: 20px; color: #2563eb;">Step 1: เขียนพิมพ์เขียวระบบโครงสร้างพื้นฐาน <code>docker-compose.yml</code></h4>
                     <p>สร้างโฟลเดอร์ใหม่ชื่อ <code>monitoring</code> และสร้างไฟล์รันคอนเทนเนอร์รวมมิตรดังนี้:</p>
 
                     <div class="code-window" style="background: #0f172a; color: #f8fafc; padding: 15px; border-radius: 8px; font-family: monospace; font-size: 0.9rem; overflow-x: auto; line-height: 1.5;">
-                        <span class="yaml-key">version:</span> <span class="yaml-val">'3.8'</span><br><br>
                         <span class="yaml-key">services:</span><br>
                         &nbsp;&nbsp;<span class="code-comment"># 1. Prometheus Server</span><br>
                         &nbsp;&nbsp;<span class="yaml-key">prometheus:</span><br>
-                        &nbsp;&nbsp;&nbsp;&nbsp;<span class="yaml-key">image:</span> prom/prometheus:latest<br>
+                        &nbsp;&nbsp;&nbsp;&nbsp;<span class="yaml-key">image:</span> prom/prometheus:v3.17.0<br>
                         &nbsp;&nbsp;&nbsp;&nbsp;<span class="yaml-key">container_name:</span> prometheus<br>
                         &nbsp;&nbsp;&nbsp;&nbsp;<span class="yaml-key">volumes:</span><br>
                         &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="yaml-dash">-</span> ./prometheus.yml:/etc/prometheus/prometheus.yml<br>
@@ -130,19 +129,19 @@ $active_nav = "devops"; // ไฮไลต์เมนูที่วิชา D
                         &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="yaml-dash">-</span> <span class="yaml-val">"9090:9090"</span><br><br>
                         &nbsp;&nbsp;<span class="code-comment"># 2. Node Exporter (ตัวดูดพลังเครื่องจำลอง เช่น CPU, RAM ของ Linux Host)</span><br>
                         &nbsp;&nbsp;<span class="yaml-key">node-exporter:</span><br>
-                        &nbsp;&nbsp;&nbsp;&nbsp;<span class="yaml-key">image:</span> prom/node-exporter:latest<br>
+                        &nbsp;&nbsp;&nbsp;&nbsp;<span class="yaml-key">image:</span> prom/node-exporter:v1.13.1<br>
                         &nbsp;&nbsp;&nbsp;&nbsp;<span class="yaml-key">container_name:</span> node-exporter<br>
                         &nbsp;&nbsp;&nbsp;&nbsp;<span class="yaml-key">ports:</span><br>
                         &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="yaml-dash">-</span> <span class="yaml-val">"9100:9100"</span><br><br>
                         &nbsp;&nbsp;<span class="code-comment"># 3. Grafana Dashboard ตัววาดการ์ดจอแสดงผล</span><br>
                         &nbsp;&nbsp;<span class="yaml-key">grafana:</span><br>
-                        &nbsp;&nbsp;&nbsp;&nbsp;<span class="yaml-key">image:</span> grafana/grafana:latest<br>
+                        &nbsp;&nbsp;&nbsp;&nbsp;<span class="yaml-key">image:</span> grafana/grafana:13.4.0<br>
                         &nbsp;&nbsp;&nbsp;&nbsp;<span class="yaml-key">container_name:</span> grafana<br>
                         &nbsp;&nbsp;&nbsp;&nbsp;<span class="yaml-key">ports:</span><br>
                         &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="yaml-dash">-</span> <span class="yaml-val">"3000:3000"</span><br><br>
                         &nbsp;&nbsp;<span class="code-comment"># 4. Uptime Kuma ระบบแจ้งเตือนเว็บล่ม</span><br>
                         &nbsp;&nbsp;<span class="yaml-key">uptime-kuma:</span><br>
-                        &nbsp;&nbsp;&nbsp;&nbsp;<span class="yaml-key">image:</span> louislam/uptime-kuma:1<br>
+                        &nbsp;&nbsp;&nbsp;&nbsp;<span class="yaml-key">image:</span> louislam/uptime-kuma:2<br>
                         &nbsp;&nbsp;&nbsp;&nbsp;<span class="yaml-key">container_name:</span> uptime-kuma<br>
                         &nbsp;&nbsp;&nbsp;&nbsp;<span class="yaml-key">ports:</span><br>
                         &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="yaml-dash">-</span> <span class="yaml-val">"3001:3001"</span>
@@ -179,7 +178,7 @@ $active_nav = "devops"; // ไฮไลต์เมนูที่วิชา D
                     <h4 style="margin-top: 15px;">ข้อกำหนดกิจกรรมและสิ่งส่งมอบ:</h4>
                     <ol style="padding-left: 20px; line-height: 1.7; margin-bottom: 0;">
                         <li>เปิดใช้งานระบบ <strong>Uptime Kuma</strong> ผ่านพอร์ต <code>3001</code> ตั้งค่าตรวจสอบ (Monitor) หน้าเว็บหลักโปรเจกต์กลุ่ม โดยสั่งให้ยิงตรวจสอบทุก ๆ 20 วินาที</li>
-                        <li>ทำการผูกระบบแจ้งเตือน (Notification) บน Uptime Kuma เข้าสู่ห้องแชตกลุ่ม <strong>Line Notify</strong> หรือ <strong>Discord Webhook</strong> ของสมาชิกในกลุ่ม</li>
+                        <li>ทำการผูกระบบแจ้งเตือน (Notification) บน Uptime Kuma เข้าสู่ห้องแชตกลุ่ม <strong>Discord Webhook</strong> หรือ <strong>Telegram</strong> ของสมาชิกในกลุ่ม (LINE Notify ปิดบริการแล้วตั้งแต่ 31 มีนาคม 2568)</li>
                         <li>ทดลองทำการแกล้งสั่งปิดระบบเว็บโปรเจกต์ของทีม (เช่นสั่ง <code>docker stop</code> ตัวแอปหลัก) เพื่อพิสูจน์ว่ามีข้อความวิ่งแจ้งเตือนเข้ามือถือ/ดิสคอร์ดของสมาชิกในกลุ่มทันทีเมื่อระบบล่มจริงหรือไม่</li>
                         <li>เปิดหน้าจอ Dashboard บน Grafana ค้างไว้ จากนั้นเปิดโปรแกรมจำลองการยิงโหลด (เช่น ApacheBench หรือสั่งรีเฟรชหน้าเว็บรัว ๆ) เพื่อดูการขยับพุ่งสูงขึ้นของกราฟ CPU และ Network บนหน้าจอ</li>
                         <li><strong>ส่งงาน:</strong> ถ่ายภาพหน้าจอ 1) หน้าจอ Dashboard สรุปสถิติ Uptime สีเขียวจาก Uptime Kuma 2) หน้าต่างกราฟวัดค่าประสิทธิภาพเครื่องจาก Grafana ขณะทดสอบระบบ 3) ภาพหลักฐานข้อความแจ้งเตือนป๊อปอัปเว็บล่มที่วิ่งเข้าในห้องแชตกลุ่ม</li>

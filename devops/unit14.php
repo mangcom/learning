@@ -94,8 +94,8 @@ $active_nav = "devops"; // ไฮไลต์เมนูที่วิชา D
 
                     <p>การทำ DevOps ไม่ใช่แค่เรื่องของการติดตั้งเครื่องมือให้ดูทันสมัย แต่เป้าหมายที่แท้จริงคือการตอบสนองความต้องการทางธุรกิจขององค์กรได้อย่างรวดเร็วและปลอดภัย แล้วเราจะรู้ได้อย่างไรว่าทีมเรามีประสิทธิภาพสูงจริง? ในระดับสากลจะใช้ดัชนีชี้วัดที่เรียกว่า <strong>DORA Metrics</strong></p>
 
-                    <h4 style="margin-top: 20px; color: #4f46e5;">DORA Metrics: 4 ตัวชี้วัดประสิทธิภาพทีมพัฒนาซอฟต์แวร์</h4>
-                    <p>ทีมวิจัย DevOps Research and Assessment (DORA) ของ Google ได้วิเคราะห์ข้อมูลจากบริษัททั่วโลกและสรุปตัวชี้วัดหลัก 4 ตัวออกเป็น 2 มิติย่อย:</p>
+                    <h4 style="margin-top: 20px; color: #4f46e5;">DORA Metrics: 5 ตัวชี้วัดประสิทธิภาพทีมพัฒนาซอฟต์แวร์</h4>
+                    <p>ทีมวิจัย DevOps Research and Assessment (DORA) ของ Google ได้วิเคราะห์ข้อมูลจากบริษัททั่วโลกและสรุปตัวชี้วัดหลัก 5 ตัวออกเป็น 2 มิติย่อย (เดิมมี 4 ตัว เพิ่มตัวที่ 5 ในปี 2024):</p>
 
 
 
@@ -114,9 +114,14 @@ $active_nav = "devops"; // ไฮไลต์เมนูที่วิชา D
                         <strong>3. Change Failure Rate (อัตราความล้มเหลวของการเปลี่ยนแปลง):</strong> การ Deploy ทั้งหมดกี่เปอร์เซ็นต์ที่ทำให้ระบบพัง บั๊กกระจาย หรือต้องตามแก้หน้างานทันที? (เป้าหมายคือให้ต่ำกว่า 15%)
                     </div>
 
+                    <div class="dora-card">
+                        <span class="dora-badge">มิติความเร็ว (Speed)</span>
+                        <strong>4. Failed Deployment Recovery Time (เวลากู้คืนเมื่อ Deploy แล้วพัง เดิมเรียก MTTR):</strong> เมื่อ Deploy แล้วระบบล่มบนโปรดักชัน ทีมของคุณใช้เวลานานเท่าใดในการแก้ปัญหาและกู้ให้ระบบกลับมาใช้งานได้ตามปกติ? (ความเร็วของการทำ Rollback หรือย้อนอิมเมจในหน่วยที่ 11 จะส่งผลโดยตรงต่อตัวเลขนี้)
+                    </div>
+
                     <div class="dora-card" style="border-left: 4px solid #ef4444;">
                         <span class="dora-badge" style="background:#ef4444;">มิติความเสถียร (Stability)</span>
-                        <strong>4. Mean Time to Restore (MTTR - เวลาเฉลี่ยในการกู้คืนระบบ):</strong> เมื่อเกิดวิกฤตระบบล่มบนโปรดักชัน ทีมของคุณใช้เวลานานเท่าใดในการแก้ปัญหาและกู้ให้ระบบกลับมาใช้งานได้ตามปกติ? (ความเร็วของการทำ Rollback หรือย้อนอิมเมจในหน่วยที่ 11 จะส่งผลโดยตรงต่อตัวเลขนี้)
+                        <strong>5. Deployment Rework Rate (อัตราการ Deploy เพื่อตามแก้):</strong> การ Deploy ทั้งหมดกี่เปอร์เซ็นต์ที่ไม่ได้อยู่ในแผน แต่ต้องทำเพราะเกิดปัญหากับผู้ใช้
                     </div>
 
                     <h4 style="margin-top: 25px; color: #0369a1;">AIOps และบทบาทของ AI ต่อวิศวกรรมซอฟต์แวร์ยุกใหม่</h4>
@@ -147,7 +152,7 @@ $active_nav = "devops"; // ไฮไลต์เมนูที่วิชา D
                     <div class="code-window" style="background: #0f172a; color: #f8fafc; padding: 15px; border-radius: 8px; font-family: monospace; font-size: 0.9rem; line-height: 1.6;">
                         <span class="prompt-title">[Optimization Prompt]</span><br>
                         <span class="prompt-text">จงตรวจสอบโครงสร้างไฟล์ Dockerfile ต่อไปนี้ หาจุดอ่อนด้านความปลอดภัย และทำการปรับปรุงแก้ไขให้เป็นโครงสร้างแบบ Multi-stage Build เพื่อลดขนาดของอิมเมจปลายทางให้เล็กและโหลดเร็วที่สุดตามหลักการ DevOps Best Practices:</span><br><br>
-                        FROM node:20<br>
+                        FROM node:24<br>
                         WORKDIR /app<br>
                         COPY . .<br>
                         RUN npm install<br>
@@ -175,7 +180,7 @@ $active_nav = "devops"; // ไฮไลต์เมนูที่วิชา D
                         <li><strong>ส่งงาน:</strong> จัดทำเล่มรายงานสรุปภาพรวมผลงานของกลุ่มแนบลิงก์ GitHub โดยต้องมีหลักฐานดังนี้:
                             <br>1) ตัวอักษรหรือภาพหน้าจอข้อความ Prompt ที่ใช้สั่งงาน AI
                             <br>2) โค้ด Unit Test ที่ได้มาจากพลังของ AI และผลลัพธ์หน้าจอการรันผ่านบนระบบ GitHub Actions
-                            <br>3) ตารางวิเคราะห์ประเมินค่าสถิติ <strong>DORA Metrics</strong> ของกลุ่มตนเอง (ประเมินว่าปัจจุบันกลุ่มเราจัดอยู่ในกลุ่มไหน: Low, Medium, High หรือ Elite)
+                            <br>3) ตารางวิเคราะห์ประเมินค่าสถิติ <strong>DORA Metrics</strong> ของกลุ่มตนเอง (บันทึกค่าทั้ง 5 ตัวจากข้อมูลจริงของกลุ่ม แล้วบอกว่าตัวใดควรปรับปรุงก่อน และจะทำอย่างไร)
                         </li>
                     </ol>
                 </section>

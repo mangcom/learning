@@ -104,7 +104,7 @@ $active_nav = "devops"; // เปิดสถานะเมนูที่ว�
                         <div>
                             <span class="unit-badge" style="background:#f3e8ff; color: #6b21a8; padding:3px 10px; border-radius:15px; font-size:0.8rem; font-weight:700;">สัปดาห์ที่ 6</span>
                             <h4 style="margin:8px 0 5px 0; color:#0f172a;">Software Quality Engineering (QA)</h4>
-                            <p style="font-size:0.85rem; color:#475569; margin:0;"><strong>ทฤษฎี:</strong> Software Quality, Bug, Defect, Technical Debt, Test Pyramid<br><strong>ปฏิบัติ:</strong> ติดตั้ง SonarQube หรือ SonarLint เพื่อวิเคราะห์ Code Smell และออกรายงาน Quality Report</p>
+                            <p style="font-size:0.85rem; color:#475569; margin:0;"><strong>ทฤษฎี:</strong> Software Quality, Bug, Defect, Technical Debt, Test Pyramid<br><strong>ปฏิบัติ:</strong> ติดตั้ง SonarQube หรือ SonarQube for IDE เพื่อวิเคราะห์ Code Smell และออกรายงาน Quality Report</p>
                         </div>
                         <a href="unit6.php" class="btn-enter-unit" style="width:auto; white-space:nowrap; margin-left:20px; background: #7c3aed; color: #fff; padding: 8px 16px; border-radius: 6px; text-decoration: none; font-size: 0.9rem; font-weight: 600;">ดูบทเรียน ➔</a>
                     </div>
@@ -176,7 +176,7 @@ $active_nav = "devops"; // เปิดสถานะเมนูที่ว�
                         <div>
                             <span class="unit-badge" style="background:#f3e8ff; color: #6b21a8; padding:3px 10px; border-radius:15px; font-size:0.8rem; font-weight:700;">สัปดาห์ที่ 14</span>
                             <h4 style="margin:8px 0 5px 0; color:#0f172a;">Business Value และ AIOps</h4>
-                            <p style="font-size:0.85rem; color:#475569; margin:0;"><strong>ทฤษฎี:</strong> การวัดความสำเร็จ (DORA Metrics, MTTR), บทบาทของ AI ต่อการพัฒนาซอฟต์แวร์<br><strong>ปฏิบัติ:</strong> ใช้ AI (ChatGPT, Copilot, Cursor) ช่วยสร้าง Unit Test, Dockerfile และวิเคราะห์ผลลัพธ์</p>
+                            <p style="font-size:0.85rem; color:#475569; margin:0;"><strong>ทฤษฎี:</strong> การวัดความสำเร็จ (DORA Metrics 5 ตัว), บทบาทของ AI ต่อการพัฒนาซอฟต์แวร์<br><strong>ปฏิบัติ:</strong> ใช้ AI (ChatGPT, Copilot, Cursor) ช่วยสร้าง Unit Test, Dockerfile และวิเคราะห์ผลลัพธ์</p>
                         </div>
                         <a href="unit14.php" class="btn-enter-unit" style="width:auto; white-space:nowrap; margin-left:20px; background: #7c3aed; color: #fff; padding: 8px 16px; border-radius: 6px; text-decoration: none; font-size: 0.9rem; font-weight: 600;">ดูบทเรียน ➔</a>
                     </div>

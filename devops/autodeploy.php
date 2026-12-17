@@ -227,7 +227,7 @@ $active_nav = "devops"; // ไฮไลต์เมนูวิชา DevOps
                             &nbsp;&nbsp;&nbsp;&nbsp;<span style="color: #c792ea;">runs-on:</span> ubuntu-latest<br>
                             &nbsp;&nbsp;&nbsp;&nbsp;<span style="color: #c792ea;">steps:</span><br>
                             &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span style="color: #89ddff;">-</span> <span style="color: #c792ea;">name:</span> 🚀 Remote SSH to Execution Commands<br>
-                            &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span style="color: #c792ea;">uses:</span> appleboy/ssh-action@v1.2.0<br>
+                            &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span style="color: #c792ea;">uses:</span> appleboy/ssh-action@v1.2.5<br>
                             &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span style="color: #c792ea;">with:</span><br>
                             &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span style="color: #c792ea;">host:</span> ${{ secrets.SERVER_HOST }}<br>
                             &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span style="color: #c792ea;">port:</span> ${{ secrets.SERVER_PORT }}<br>

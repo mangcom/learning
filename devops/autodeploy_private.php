@@ -211,7 +211,7 @@ $active_nav = "devops"; // ไฮไลต์เมนูวิชา DevOps
                         <h4 style="color: #1e293b; margin-top: 0; font-weight: 700;">❓ คำถามชวนคิด: ในเมื่อเปลี่ยนเป็น Private Repo ฝั่งท่อ GitHub Actions ต้องแก้ไขโค้ดอะไรไหม?</h4>
                         <p style="font-size: 0.95rem; color: #475569; line-height: 1.7; margin-bottom: 0;">คำตอบสั้นๆ คือ <strong>"ฝั่งสคริปต์ขั้นตอนจัดส่งงาน (Workflow .yml) ไม่ต้องแก้ไขโค้ดใดๆ เลยครับ"</strong> ปลั๊กอินหรือ Actions ยอดนิยมที่เรานำมาใช้งานตัวเดิมอย่าง:</p>
                         <div class="code-window" style="background: #0f172a; color: #f8fafc; padding: 12px; border-radius: 6px; font-family: 'Fira Code', monospace; font-size: 0.85rem; margin: 12px 0;">
-                            uses: appleboy/ssh-action@v1.2.0
+                            uses: appleboy/ssh-action@v1.2.5
                         </div>
                         <p style="font-size: 0.95rem; color: #475569; line-height: 1.7; margin-bottom: 0;">ยังทำงานได้ปกติเหมือนตอนใช้คลัง Public ทุกประการ เหตุผลเพราะระบบของ GitHub Actions ทำหน้าที่เพียงแค่สลักคำสั่งรีโมทผ่านระบบ SSH เข้ามารันสะกิดสคริปต์คอมมานด์ไลน์ภายในตัวเครื่อง Ubuntu Server เท่านั้น ส่วนหน้าที่ในการดึงไฟล์หรืออัปเดตไฟล์ซอร์สโค้ดจาก Private GitHub Repository ข้ามเครือข่ายอินเทอร์เน็ต จะเกิดขึ้นโดยใช้สิทธิ์ของตัว <strong>Ubuntu Server</strong> ที่คุยกับ GitHub ผ่านกุญแจความปลอดภัย SSH Deploy Key ที่เราผูกไว้ในกระบวนการนี้ ดังนั้นจึงไม่ส่งผลกระทบต่อชุดโครงสร้างบน GitHub Actions แต่อย่างใดครับ</p>
                     </div>

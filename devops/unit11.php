@@ -124,7 +124,7 @@ $active_nav = "devops"; // ไฮไลต์เมนูที่วิชา D
                         &nbsp;&nbsp;<span class="yaml-key">test:</span><br>
                         &nbsp;&nbsp;&nbsp;&nbsp;<span class="yaml-key">runs-on:</span> ubuntu-latest<br>
                         &nbsp;&nbsp;&nbsp;&nbsp;<span class="yaml-key">steps:</span><br>
-                        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="yaml-dash">-</span> <span class="yaml-key">uses:</span> actions/checkout@v3<br>
+                        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="yaml-dash">-</span> <span class="yaml-key">uses:</span> actions/checkout@v7<br>
                         &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="yaml-dash">-</span> <span class="yaml-key">run:</span> npm ci<br>
                         &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="yaml-dash">-</span> <span class="yaml-key">run:</span> npm run test<br><br>
 
@@ -133,14 +133,14 @@ $active_nav = "devops"; // ไฮไลต์เมนูที่วิชา D
                         &nbsp;&nbsp;&nbsp;&nbsp;<span class="yaml-key">needs:</span> test <span class="code-comment"># สำคัญ: บังคับให้รอ Job test เสร็จก่อน</span><br>
                         &nbsp;&nbsp;&nbsp;&nbsp;<span class="yaml-key">runs-on:</span> ubuntu-latest<br>
                         &nbsp;&nbsp;&nbsp;&nbsp;<span class="yaml-key">steps:</span><br>
-                        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="yaml-dash">-</span> <span class="yaml-key">uses:</span> actions/checkout@v3<br>
+                        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="yaml-dash">-</span> <span class="yaml-key">uses:</span> actions/checkout@v7<br>
                         &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="yaml-dash">-</span> <span class="yaml-key">name:</span> Login to Docker Hub<br>
-                        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="yaml-key">uses:</span> docker/login-action@v2<br>
+                        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="yaml-key">uses:</span> docker/login-action@v4<br>
                         &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="yaml-key">with:</span><br>
                         &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="yaml-key">username:</span> ${{ secrets.DOCKER_USER }}<br>
                         &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="yaml-key">password:</span> ${{ secrets.DOCKER_PASSWORD }}<br>
                         &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="yaml-dash">-</span> <span class="yaml-key">name:</span> Build and Push<br>
-                        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="yaml-key">uses:</span> docker/build-push-action@v4<br>
+                        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="yaml-key">uses:</span> docker/build-push-action@v7<br>
                         &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="yaml-key">with:</span><br>
                         &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="yaml-key">context:</span> .<br>
                         &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="yaml-key">push:</span> true<br>
@@ -152,7 +152,7 @@ $active_nav = "devops"; // ไฮไลต์เมนูที่วิชา D
                         &nbsp;&nbsp;&nbsp;&nbsp;<span class="yaml-key">runs-on:</span> ubuntu-latest<br>
                         &nbsp;&nbsp;&nbsp;&nbsp;<span class="yaml-key">steps:</span><br>
                         &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="yaml-dash">-</span> <span class="yaml-key">name:</span> SSH and Deploy<br>
-                        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="yaml-key">uses:</span> appleboy/ssh-action@v0.1.6<br>
+                        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="yaml-key">uses:</span> appleboy/ssh-action@v1.2.5<br>
                         &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="yaml-key">with:</span><br>
                         &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="yaml-key">host:</span> ${{ secrets.SERVER_HOST }}<br>
                         &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="yaml-key">username:</span> ${{ secrets.SERVER_USER }}<br>

@@ -96,13 +96,16 @@ $active_nav = "devops"; // ไฮไลต์เมนูที่วิชา D
                     <p><strong>OWASP (Open Web Application Security Project)</strong> คือองค์กรไม่แสวงหากำไรระดับโลกที่คอยสรุปสถิติช่องโหว่ทางซอฟต์แวร์ที่อันตรายที่สุด 10 อันดับแรกที่เว็บไซต์มักจะโดนโจมตี ตัวอย่างที่พบบ่อย เช่น:</p>
 
                     <div class="owasp-item">
-                        <strong>A01:2021-Broken Access Control:</strong> การควบคุมสิทธิ์เข้าถึงพัง เช่น การที่ User ทั่วไปสามารถแอบเปลี่ยน URL เพื่อเข้าไปดูหน้า Admin ได้
+                        <strong>A01:2025-Broken Access Control:</strong> การควบคุมสิทธิ์เข้าถึงพัง เช่น การที่ User ทั่วไปสามารถแอบเปลี่ยน URL เพื่อเข้าไปดูหน้า Admin ได้
                     </div>
                     <div class="owasp-item">
-                        <strong>A03:2021-Injection:</strong> การฉีดโค้ดอันตรายผ่านช่องกรอกข้อมูล เช่น SQL Injection เพื่อขโมยรหัสผ่าน หรือสั่งลบฐานข้อมูลทั้งหมด
+                        <strong>A05:2025-Injection:</strong> การฉีดโค้ดอันตรายผ่านช่องกรอกข้อมูล เช่น SQL Injection เพื่อขโมยรหัสผ่าน หรือสั่งลบฐานข้อมูลทั้งหมด
                     </div>
                     <div class="owasp-item">
-                        <strong>A05:2021-Security Misconfiguration:</strong> การตั้งค่าระบบไม่ปลอดภัย เช่น การเปิดโหมด Debug ค้างไว้บนหน้าเว็บจริง ทำให้แฮกเกอร์เห็นโครงสร้างโค้ดทั้งหมด หรือการลืมเปลี่ยนรหัสผ่านเริ่มต้น (Default Password) ของระบบฐานข้อมูล
+                        <strong>A02:2025-Security Misconfiguration:</strong> การตั้งค่าระบบไม่ปลอดภัย เช่น การเปิดโหมด Debug ค้างไว้บนหน้าเว็บจริง ทำให้แฮกเกอร์เห็นโครงสร้างโค้ดทั้งหมด หรือการลืมเปลี่ยนรหัสผ่านเริ่มต้น (Default Password) ของระบบฐานข้อมูล
+                    </div>
+                    <div class="owasp-item">
+                        <strong>A03:2025-Software Supply Chain Failures:</strong> ความเสี่ยงจากสิ่งที่เราไม่ได้เขียนเอง เช่น แพ็กเกจ, Docker Image และ Action ที่นำมาใช้ใน Pipeline
                     </div>
 
                     <h4 style="margin-top: 25px; color: #b45309;">3. Secret Management (การจัดการความลับ)</h4>
@@ -151,9 +154,9 @@ $active_nav = "devops"; // ไฮไลต์เมนูที่วิชา D
                         &nbsp;&nbsp;&nbsp;&nbsp;<span class="yaml-key">runs-on:</span> ubuntu-latest<br>
                         &nbsp;&nbsp;&nbsp;&nbsp;<span class="yaml-key">steps:</span><br>
                         &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="yaml-dash">-</span> <span class="yaml-key">name:</span> Checkout code<br>
-                        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="yaml-key">uses:</span> actions/checkout@v3<br><br>
+                        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="yaml-key">uses:</span> actions/checkout@v7<br><br>
                         &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="yaml-dash">-</span> <span class="yaml-key">name:</span> 🛡️ Run Trivy Vulnerability Scanner<br>
-                        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="yaml-key">uses:</span> aquasecurity/trivy-action@master<br>
+                        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="yaml-key">uses:</span> aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25 <span class="code-comment"># v0.36.0</span><br>
                         &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="yaml-key">with:</span><br>
                         &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="yaml-key">scan-type:</span> <span class="yaml-val">'fs'</span><br>
                         &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="yaml-key">scan-ref:</span> <span class="yaml-val">'.'</span><br>
@@ -161,6 +164,7 @@ $active_nav = "devops"; // ไฮไลต์เมนูที่วิชา D
                         &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="yaml-key">exit-code:</span> <span class="yaml-val">'1'</span> <span class="code-comment"># หมายเหตุ: ถ้าเจอช่องโหว่ร้ายแรง ให้ท่อส่งงานแตกและหยุดทำงานทันที!</span><br>
                         &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="yaml-key">severity:</span> <span class="yaml-val">'CRITICAL,HIGH'</span>
                     </div>
+                    <p style="margin-top: 12px;"><strong>ทำไมต้องใส่รหัสยาว ๆ แทน <code>@master</code>:</strong> วันที่ 19 มีนาคม 2569 มีผู้ไม่หวังดีเปลี่ยน Tag เกือบทั้งหมดของ trivy-action ให้ชี้ไปยังโค้ดที่ขโมยความลับใน Pipeline รหัส commit เต็ม 40 ตัวเปลี่ยนเนื้อหาไม่ได้ จึงปลอดภัยกว่าชื่อกิ่งหรือ Tag (<a href="https://github.com/aquasecurity/trivy/security/advisories/GHSA-69fq-xp46-6x23" target="_blank" rel="noopener">ประกาศของผู้พัฒนา</a>)</p>
                 </section>
 
                 <section class="lesson-section class-card" style="background: #fff; padding: 30px; border-radius: 12px; border: 1px solid #e2e8f0;">

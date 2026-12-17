@@ -130,13 +130,13 @@ $active_nav = "devops"; // ไฮไลต์เมนูที่วิชา D
                         &nbsp;&nbsp;&nbsp;&nbsp;<span style="color: #c792ea;">steps:</span><br>
                         &nbsp;&nbsp;&nbsp;&nbsp;<span style="color: #60a5fa;"># ก๊อปปี้ซอร์สโค้ดลงมาที่เซิร์ฟเวอร์จำลอง</span><br>
                         &nbsp;&nbsp;&nbsp;&nbsp;<span style="color: #89ddff;">-</span> <span style="color: #c792ea;">name:</span> 📥 Checkout Code<br>
-                        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span style="color: #c792ea;">uses:</span> actions/checkout@v3<br><br>
+                        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span style="color: #c792ea;">uses:</span> actions/checkout@v7<br><br>
 
                         &nbsp;&nbsp;&nbsp;&nbsp;<span style="color: #60a5fa;"># ติดตั้ง Node.js</span><br>
                         &nbsp;&nbsp;&nbsp;&nbsp;<span style="color: #89ddff;">-</span> <span style="color: #c792ea;">name:</span> ⚙️ Setup Node.js<br>
-                        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span style="color: #c792ea;">uses:</span> actions/setup-node@v3<br>
+                        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span style="color: #c792ea;">uses:</span> actions/setup-node@v7<br>
                         &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span style="color: #c792ea;">with:</span><br>
-                        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span style="color: #c792ea;">node-version:</span> <span style="color: #a7f3d0;">'18.x'</span><br><br>
+                        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span style="color: #c792ea;">node-version:</span> <span style="color: #a7f3d0;">'24'</span><br><br>
 
                         &nbsp;&nbsp;&nbsp;&nbsp;<span style="color: #60a5fa;"># โหลด Dependencies ต่างๆ จาก package.json</span><br>
                         &nbsp;&nbsp;&nbsp;&nbsp;<span style="color: #89ddff;">-</span> <span style="color: #c792ea;">name:</span> 📦 Install Dependencies<br>

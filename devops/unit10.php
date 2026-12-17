@@ -86,12 +86,10 @@ $active_nav = "devops"; // ไฮไลต์เมนูที่วิชา D
                     <p>สร้างโฟลเดอร์ใหม่ชื่อ <code>my-compose-lab</code> และสร้างไฟล์ข้างในชื่อว่า <strong><code>docker-compose.yml</code></strong> จากนั้นกรอกโค้ดโครงสร้างดังนี้:</p>
 
                     <div class="code-window" style="background: #0f172a; color: #f8fafc; padding: 15px; border-radius: 8px; font-family: monospace; font-size: 0.95rem; overflow-x: auto; line-height: 1.6;">
-                        <span style="color: #c792ea;">version:</span> <span style="color: #a7f3d0;">'3.8'</span><br><br>
-
                         <span style="color: #c792ea;">services:</span><br>
                         &nbsp;&nbsp;<span style="color: #60a5fa;"># บริการที่ 1: ระบบฐานข้อมูล (Database)</span><br>
                         &nbsp;&nbsp;<span style="color: #c792ea;">db_server:</span><br>
-                        &nbsp;&nbsp;&nbsp;&nbsp;<span style="color: #c792ea;">image:</span> mysql:8.0<br>
+                        &nbsp;&nbsp;&nbsp;&nbsp;<span style="color: #c792ea;">image:</span> mysql:8.4<br>
                         &nbsp;&nbsp;&nbsp;&nbsp;<span style="color: #c792ea;">environment:</span><br>
                         &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span style="color: #c792ea;">MYSQL_ROOT_PASSWORD:</span> rootpass123<br>
                         &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span style="color: #c792ea;">MYSQL_DATABASE:</span> demo_db<br>
@@ -102,11 +100,11 @@ $active_nav = "devops"; // ไฮไลต์เมนูที่วิชา D
 
                         &nbsp;&nbsp;<span style="color: #60a5fa;"># บริการที่ 2: ระบบส่วนหน้าเว็บ (Web Application)</span><br>
                         &nbsp;&nbsp;<span style="color: #c792ea;">web_server:</span><br>
-                        &nbsp;&nbsp;&nbsp;&nbsp;<span style="color: #c792ea;">image:</span> wordpress:latest<br>
+                        &nbsp;&nbsp;&nbsp;&nbsp;<span style="color: #c792ea;">image:</span> wordpress:php8.4-apache<br>
                         &nbsp;&nbsp;&nbsp;&nbsp;<span style="color: #c792ea;">ports:</span><br>
                         &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span style="color: #89ddff;">-</span> <span style="color: #a7f3d0;">"8080:80"</span> <span style="color: #60a5fa;"># เปิดหน้าเว็บที่พอร์ต 8080 ของเครื่องคอมพิวเตอร์</span><br>
                         &nbsp;&nbsp;&nbsp;&nbsp;<span style="color: #c792ea;">depends_on:</span><br>
-                        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span style="color: #89ddff;">-</span> db_server <span style="color: #60a5fa;"># บังคับให้ฐานข้อมูลเปิดเสร็จก่อน ค่อยเปิดเว็บตาม</span><br>
+                        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span style="color: #89ddff;">-</span> db_server <span style="color: #60a5fa;"># เริ่มฐานข้อมูลก่อน แต่ไม่ได้รอจนฐานข้อมูลพร้อมใช้</span><br>
                         &nbsp;&nbsp;&nbsp;&nbsp;<span style="color: #c792ea;">environment:</span><br>
                         &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span style="color: #c792ea;">WORDPRESS_DB_HOST:</span> db_server <span style="color: #60a5fa;"># เรียกหาฐานข้อมูลผ่านชื่อบริการได้เลย!</span><br>
                         &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span style="color: #c792ea;">WORDPRESS_DB_USER:</span> root<br>
