@@ -3,6 +3,8 @@
 // - จำลอง node:http และ Express 5 ในหน่วยความจำของหน้าเว็บ ไม่มีการเปิดพอร์ตจริง ข้อมูลเริ่มใหม่ทุกครั้งที่กดรัน
 // - เมื่อโค้ดเรียก listen() จะมีช่อง "ส่งคำขอ" ให้ทดลองเรียก API แบบเดียวกับ Postman
 // - บรรทัด // ===== ไฟล์: src/lib/grade.js ===== แบ่งกล่องเดียวเป็นหลายไฟล์ เรียกกันด้วย require("./lib/grade") ได้ ไฟล์สุดท้ายคือไฟล์ที่รัน
+// - require("pg") ต่อกับ PGlite = PostgreSQL ตัวจริงที่คอมไพล์เป็น WebAssembly ทำงานในเบราว์เซอร์ โหลดเมื่อใช้ครั้งแรก
+//   ไฟล์ db/*.sql ในกล่องถูกรันตามลำดับชื่อก่อนคำสั่งแรก ข้อมูลเริ่มใหม่ทุกครั้งที่กด Run
 // - บรรทัดคอมเมนต์ // 📮 GET /path {"json":"body"} [Header: ค่า] จะกลายเป็นปุ่มคำขอสำเร็จรูป
 (function () {
   const windows = Array.from(document.querySelectorAll(".code-window[data-run-node]"));
@@ -22,6 +24,7 @@
 .nr-line.err { color: #fca5a5; }
 .nr-line.warn { color: #fde68a; }
 .nr-line.muted { color: #94a3b8; font-style: italic; }
+.nr-db { font-family: Sarabun, sans-serif; color: #93c5fd; }
 .nr-files { background: #f8fafc; border-top: 2px solid #16a34a; padding: 10px 16px; color: #0f172a; font-size: 0.85rem; }
 .nr-files .nr-h { display: block; color: #14532d; font-size: 0.82rem; margin-bottom: 4px; }
 .nr-files summary { cursor: pointer; font-family: Consolas, "Courier New", monospace; padding: 6px 12px; margin-bottom: 4px; }
@@ -763,9 +766,178 @@
   class ExitSignal extends Error {}
 
   // ---------- หนึ่งรอบการรันของกล่องหนึ่งกล่อง ----------
+  // ----- PostgreSQL ในเบราว์เซอร์ (ใช้ร่วมกันทั้งหน้า แยก Schema ตามการกด Run แต่ละครั้ง) -----
+  const PGLITE_URL = "https://cdn.jsdelivr.net/npm/@electric-sql/pglite@0.5.17/dist/index.js";
+  let pgPromise = null;
+  let pgSchema = "";      // Schema ที่ใช้อยู่ขณะนี้
+  let pgRuns = 0;
+  function loadPg() {
+    if (!pgPromise) {
+      pgPromise = import(PGLITE_URL).then(({ PGlite }) => PGlite.create());
+      pgPromise.catch(() => (pgPromise = null));
+    }
+    return pgPromise;
+  }
+
+  // ให้ทำทีละงาน เพราะ PGlite มีการเชื่อมต่อเดียว Transaction ที่เปิดอยู่จึงถือสิทธิ์ไว้จนจบ
+  let pgLock = Promise.resolve();
+  function lockPg() {
+    let release;
+    const before = pgLock;
+    pgLock = new Promise((ok) => (release = ok));
+    return before.then(() => release);
+  }
+
+  // แปลงค่าให้ตรงกับที่แพ็กเกจ pg คืน: BIGINT และ NUMERIC เป็นข้อความ, วันที่และเวลาเป็น Date
+  const asText = (v) => v;
+  const asDate = (v) => new Date(v.replace(" ", "T").replace(/([+-]\d\d)$/, "$1:00"));
+  const PG_PARSERS = { 20: asText, 1700: asText, 1114: asDate, 1184: asDate, 1082: (v) => { const [y, m, d] = v.split("-").map(Number); return new Date(y, m - 1, d); } };
+  const PG_SERIALIZERS = Object.fromEntries([16, 17, 20, 21, 23, 25, 114, 700, 701, 1042, 1043, 1082, 1114, 1184, 1700, 2950, 3802].map((oid) => [oid, asText]));
+  function pgParam(v) {
+    if (v === null || v === undefined) return null;
+    if (v instanceof Date) return v.toISOString();
+    if (Array.isArray(v)) return "{" + v.map((x) => (x === null || x === undefined ? "NULL" : Array.isArray(x) ? pgParam(x) : '"' + String(pgParam(x)).replace(/[\\"]/g, "\\$&") + '"')).join(",") + "}";
+    return typeof v === "object" ? JSON.stringify(v) : String(v);
+  }
+
+  function createPg(env) {
+    const schema = "run_" + ++pgRuns;
+    let ready = null;
+
+    async function prepare(db) {
+      // ล้างของการรันครั้งก่อน แล้วรันไฟล์ db/*.sql แบบเดียวกับ Image ของ PostgreSQL
+      await db.exec("DROP SCHEMA IF EXISTS " + schema + " CASCADE; CREATE SCHEMA " + schema + "; SET search_path TO " + schema);
+      pgSchema = schema;
+      for (const [file, sql] of env.sqlFiles()) {
+        try {
+          await db.exec(sql);
+        } catch (e) {
+          env.warn("❌ " + file.replace("/app/", "") + ": " + e.message);
+          break;
+        }
+      }
+    }
+
+    async function execute(text, values) {
+      const db = await loadPg();
+      if (!ready) ready = prepare(db);
+      await ready;
+      if (pgSchema !== schema) {
+        await db.exec("SET search_path TO " + schema);
+        pgSchema = schema;
+      }
+      const toResult = (r) => ({ command: r.command, rowCount: r.rowCount ?? null, rows: r.rows, fields: r.fields.map((f) => ({ name: f.name, dataTypeID: f.dataTypeID })) });
+      try {
+        if (values && values.length) return toResult(await db.query(text, values.map(pgParam), { parsers: PG_PARSERS, serializers: PG_SERIALIZERS }));
+        const list = await db.exec(text, { parsers: PG_PARSERS });
+        return list.length > 1 ? list.map(toResult) : toResult(list[0] || { rows: [], fields: [] });
+      } catch (e) {
+        // เหลือเฉพาะข้อมูลที่แพ็กเกจ pg มีให้
+        const err = new Error(e.message);
+        err.name = "error";
+        ["severity", "code", "detail", "hint", "position", "schema", "table", "column", "constraint"].forEach((k) => { if (e[k] !== undefined) err[k] = e[k]; });
+        if (err.schema === schema) err.schema = "public";
+        throw err;
+      }
+    }
+
+    const callArgs = (text, values) => (typeof text === "object" ? [text.text, text.values] : [text, values]);
+
+    function createClient(onRelease) {
+      let unlock = null;   // ไม่เป็น null เมื่อ Transaction เปิดอยู่
+      let queue = Promise.resolve();
+      let released = false;
+      const client = new Emitter();
+      const run = async (text, values) => {
+        if (released) throw new Error("Client was closed and is not queryable");
+        const free = unlock ? null : await lockPg();
+        try {
+          const result = await execute(text, values);
+          const last = (Array.isArray(result) ? result[result.length - 1] : result).command;
+          if (free && /^(BEGIN|START)$/.test(last)) unlock = free;
+          if (unlock && /^(COMMIT|ROLLBACK|END|ABORT)$/.test(last) && !/^\s*ROLLBACK\s+TO\b/i.test(text)) { const u = unlock; unlock = null; u(); }
+          return result;
+        } finally {
+          if (free && unlock !== free) free();
+        }
+      };
+      client.query = (text, values) => {
+        const [t, v] = callArgs(text, values);
+        const result = queue.then(() => run(t, v));
+        queue = result.catch(() => {});
+        return result;
+      };
+      // ปล่อยสิทธิ์ที่ค้างอยู่ ถ้าโค้ดลืม COMMIT หรือถูกหยุดกลางทาง
+      client.abandon = () => {
+        if (!unlock) return;
+        const u = unlock;
+        unlock = null;
+        loadPg().then((db) => db.exec("ROLLBACK")).catch(() => {}).then(u);
+      };
+      client.release = () => {
+        if (released) throw new Error("Release called on client which has already been released to the pool.");
+        released = true;
+        client.abandon();
+        if (onRelease) onRelease(client);
+      };
+      return client;
+    }
+
+    class Pool extends Emitter {
+      constructor(options) {
+        super();
+        this.options = { max: 10, ...options };
+        this.clients = new Set();
+        this.waiting = [];
+        this.ended = false;
+        env.onStop(() => this.clients.forEach((c) => c.abandon()));
+      }
+      get totalCount() { return this.clients.size; }
+      get idleCount() { return 0; }
+      get waitingCount() { return this.waiting.length; }
+      connect() {
+        if (this.ended) return Promise.reject(new Error("Cannot use a pool after calling end on the pool"));
+        return new Promise((resolve) => {
+          const give = () => {
+            const client = createClient(() => {
+              this.clients.delete(client);
+              if (this.waiting.length) this.waiting.shift()();
+            });
+            this.clients.add(client);
+            resolve(client);
+          };
+          if (this.clients.size < this.options.max) give();
+          else this.waiting.push(give);   // เส้นเต็มแล้ว ต้องรอเส้นที่ถูก release
+        });
+      }
+      async query(text, values) {
+        const client = await this.connect();
+        try {
+          return await client.query(text, values);
+        } finally {
+          client.release();
+        }
+      }
+      async end() { this.ended = true; }
+    }
+
+    class Client extends Emitter {
+      constructor() {
+        super();
+        this.inner = createClient();
+        env.onStop(() => this.inner.abandon());
+      }
+      async connect() {}
+      query(text, values) { return this.inner.query(text, values); }
+      async end() { this.inner.abandon(); }
+    }
+    return { Pool, Client };
+  }
+
   function createRuntime(ui) {
     const timers = new Set();
     const servers = new Map();
+    const stopHooks = [];
     let alive = true;
 
     // process.nextTick ทำงานหลังโค้ดปัจจุบันจบ และก่อน Promise เหมือน Node.js
@@ -792,6 +964,7 @@
       alive = false;
       timers.forEach((t) => { clearTimeout(t); clearInterval(t); });
       servers.clear();
+      stopHooks.splice(0).forEach((fn) => fn());
     }
     function crash(e) {
       if (!alive) return;
@@ -902,7 +1075,15 @@
       cpus: () => Array.from({ length: navigator.hardwareConcurrency || 4 }, () => ({ model: "cpu", speed: 0 })),
       totalmem: () => 8 * 1024 ** 3, freemem: () => 4 * 1024 ** 3, uptime: () => process_.uptime() + 3600,
     };
-    const modules = { http: () => http, path: () => path, fs: () => fs, "fs/promises": () => fs.promises, os: () => os, buffer: () => ({ Buffer }), events: () => Object.assign(Emitter, { EventEmitter: Emitter }), express: () => createExpress(env), cors: () => cors, process: () => process_ };
+    const modules = { http: () => http, path: () => path, fs: () => fs, "fs/promises": () => fs.promises, os: () => os, buffer: () => ({ Buffer }), events: () => Object.assign(Emitter, { EventEmitter: Emitter }), express: () => createExpress(env), cors: () => cors, process: () => process_, pg: () => {
+      ui.loadingDb();
+      loadPg().then(() => ui.dbReady(), () => { if (alive) ui.write("err", "❌ โหลด PostgreSQL สำหรับหน้าเว็บไม่สำเร็จ ตรวจการเชื่อมต่ออินเทอร์เน็ตแล้วกด Run ใหม่"); });
+      return createPg({
+        sqlFiles: () => Object.entries(files).filter(([f]) => /^\/app\/db\/[^/]+\.sql$/.test(f)).sort(([a], [b]) => (a < b ? -1 : 1)),
+        warn: (text) => { if (alive) ui.write("err", text); },
+        onStop: (fn) => stopHooks.push(fn),
+      });
+    } };
     const cache = {};
     const paramNames = ["require", "module", "exports", "console", "process", "setTimeout", "setInterval", "setImmediate", "fetch", "Buffer", "__filename", "__dirname", "window", "document"];
     const fileCache = {};
@@ -931,7 +1112,7 @@
 
     function require_(name) {
       const key = String(name).replace(/^node:/, "");
-      if (!modules[key]) throw notFound(name, " — หน้าเว็บนี้จำลองเฉพาะ express, cors และโมดูล http, path, fs, os, events ของ Node.js โมดูลอื่นให้ทดลองในโปรเจกต์จริง");
+      if (!modules[key]) throw notFound(name, " — หน้าเว็บนี้จำลองเฉพาะ express, cors, pg และโมดูล http, path, fs, os, events ของ Node.js โมดูลอื่นให้ทดลองในโปรเจกต์จริง");
       return cache[key] || (cache[key] = modules[key]());
     }
 
@@ -1121,6 +1302,13 @@
         if (list[0]) setTimeout(send, 0);
       },
       serverStopped() {},
+      // ครั้งแรกต้องดาวน์โหลด PostgreSQL จึงบอกผู้เรียนว่ากำลังรอ
+      loadingDb() {
+        const line = el("div", "nr-db", "🐘 กำลังเปิด PostgreSQL ในหน้าเว็บ (ครั้งแรกใช้เวลาสักครู่)…");
+        out.appendChild(line);
+        this.dbReady = () => line.remove();
+      },
+      dbReady() {},
       // แสดงไฟล์ที่โปรแกรมเขียน คลิกเพื่อดูเนื้อหา
       fileChanged(name, text) {
         filesBox.hidden = false;
@@ -1158,7 +1346,7 @@
         rt.crash(e);
       }
       setTimeout(() => {
-        if (rt === runtime && rt.isAlive() && client.hidden && out.querySelectorAll(".nr-line").length === 0) {
+        if (rt === runtime && rt.isAlive() && client.hidden && out.querySelectorAll(".nr-line, .nr-db").length === 0) {
           write("muted", "(โค้ดทำงานแล้ว แต่ยังไม่มีข้อความจาก console.log)");
           waiting = out.lastChild;
         }

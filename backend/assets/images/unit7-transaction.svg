@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="340" viewBox="0 0 860 340" font-family="Tahoma, 'Leelawadee UI', 'Noto Sans Thai', Sarabun, sans-serif">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker>
+    <marker id="g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#16a34a"/></marker>
+    <marker id="r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#dc2626"/></marker>
+    <marker id="b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#2563eb"/></marker>
+    <marker id="o" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#ea580c"/></marker>
+  </defs>
+  <rect width="860" height="340" rx="12" fill="#ffffff"/>
+  <text x="430" y="32" text-anchor="middle" font-size="18" font-weight="bold" fill="#0f172a">Transaction: สำเร็จทั้งหมด หรือไม่เกิดอะไรเลย</text>
+  <rect x="24" y="120" width="130" height="76" rx="10" fill="#fff7ed" stroke="#ea580c" stroke-width="1.5"/>
+  <text x="89.0" y="153.0" text-anchor="middle" font-size="14" font-weight="bold" fill="#9a3412">pool.connect()</text>
+  <text x="89.0" y="174.0" text-anchor="middle" font-size="12" fill="#334155">ยืมการเชื่อมต่อ</text>
+  <rect x="190" y="120" width="100" height="76" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="240.0" y="153.0" text-anchor="middle" font-size="14" font-weight="bold" fill="#1e3a8a">BEGIN</text>
+  <text x="240.0" y="174.0" text-anchor="middle" font-size="12" fill="#334155">เริ่มชุดงาน</text>
+  <rect x="326" y="110" width="170" height="96" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="411.0" y="144.0" text-anchor="middle" font-size="14" font-weight="bold" fill="#1e3a8a">คำสั่งหลายคำสั่ง</text>
+  <text x="411.0" y="165.0" text-anchor="middle" font-size="12" fill="#334155">UPDATE ลดที่นั่ง</text>
+  <text x="411.0" y="184.0" text-anchor="middle" font-size="12" fill="#334155">INSERT ลงทะเบียน</text>
+  <rect x="560" y="66" width="130" height="70" rx="10" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.5"/>
+  <text x="625.0" y="96.0" text-anchor="middle" font-size="14" font-weight="bold" fill="#14532d">COMMIT</text>
+  <text x="625.0" y="117.0" text-anchor="middle" font-size="12" fill="#334155">บันทึกทั้งหมด</text>
+  <rect x="560" y="186" width="130" height="70" rx="10" fill="#fef2f2" stroke="#dc2626" stroke-width="1.5"/>
+  <text x="625.0" y="216.0" text-anchor="middle" font-size="14" font-weight="bold" fill="#991b1b">ROLLBACK</text>
+  <text x="625.0" y="237.0" text-anchor="middle" font-size="12" fill="#334155">ย้อนกลับทั้งหมด</text>
+  <rect x="726" y="120" width="112" height="76" rx="10" fill="#fff7ed" stroke="#ea580c" stroke-width="1.5"/>
+  <text x="782.0" y="153.0" text-anchor="middle" font-size="14" font-weight="bold" fill="#9a3412">release()</text>
+  <text x="782.0" y="174.0" text-anchor="middle" font-size="12" fill="#334155">คืนการเชื่อมต่อ</text>
+  <line x1="156" y1="158" x2="186" y2="158" stroke="#475569" stroke-width="2" marker-end="url(#a)"/>
+  <line x1="292" y1="158" x2="322" y2="158" stroke="#475569" stroke-width="2" marker-end="url(#a)"/>
+  <line x1="498" y1="140" x2="556" y2="104" stroke="#16a34a" stroke-width="2" marker-end="url(#g)"/>
+  <line x1="498" y1="178" x2="556" y2="218" stroke="#dc2626" stroke-width="2" marker-end="url(#r)"/>
+  <line x1="692" y1="104" x2="724" y2="136" stroke="#475569" stroke-width="2" marker-end="url(#a)"/>
+  <line x1="692" y1="220" x2="724" y2="184" stroke="#475569" stroke-width="2" marker-end="url(#a)"/>
+  <text x="520" y="104" text-anchor="middle" font-size="12" fill="#15803d">สำเร็จ</text>
+  <text x="520" y="222" text-anchor="middle" font-size="12" fill="#b91c1c">ผิดพลาด</text>
+  <rect x="24" y="278" width="814" height="40" rx="8" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.5"/>
+  <text x="431" y="303" text-anchor="middle" font-size="12.5" fill="#334155">ลืม release() ครบ 10 ครั้ง จะไม่เหลือการเชื่อมต่อ คำขอต่อไปค้าง จึงใส่ไว้ใน finally เสมอ</text>
+</svg>
