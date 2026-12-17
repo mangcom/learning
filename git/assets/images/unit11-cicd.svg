@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="290" viewBox="0 0 860 290" font-family="Tahoma, 'Leelawadee UI', 'Noto Sans Thai', Sarabun, sans-serif">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker>
+    <marker id="g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#16a34a"/></marker>
+    <marker id="r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#dc2626"/></marker>
+    <marker id="b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#2563eb"/></marker>
+    <marker id="o" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#ea580c"/></marker>
+  </defs>
+  <rect width="860" height="290" rx="12" fill="#ffffff"/>
+  <text x="430" y="32" text-anchor="middle" font-size="18" font-weight="bold" fill="#0f172a">คนเขียนและตรวจความคิด เครื่องตรวจเรื่องที่ตรวจซ้ำได้</text>
+  <rect x="20" y="60" width="150" height="70" rx="10" fill="#eef2ff" stroke="#4338ca" stroke-width="1.5"/>
+  <text x="95" y="90" text-anchor="middle" font-size="14.5" font-weight="bold" fill="#4338ca">push ขึ้น PR</text>
+  <text x="95" y="112" text-anchor="middle" font-size="12.5" fill="#475569">นักพัฒนา</text>
+  <rect x="240" y="60" width="170" height="70" rx="10" fill="#fffbeb" stroke="#b45309" stroke-width="1.5"/>
+  <text x="325" y="90" text-anchor="middle" font-size="14.5" font-weight="bold" fill="#b45309">🤖 check</text>
+  <text x="325" y="112" text-anchor="middle" font-size="12.5" fill="#475569">ตรวจลิงก์และรูป</text>
+  <rect x="480" y="60" width="150" height="70" rx="10" fill="#e0f2fe" stroke="#0369a1" stroke-width="1.5"/>
+  <text x="555" y="90" text-anchor="middle" font-size="14.5" font-weight="bold" fill="#0369a1">Review → Merge</text>
+  <text x="555" y="112" text-anchor="middle" font-size="12.5" fill="#475569">เพื่อนในทีม</text>
+  <rect x="700" y="60" width="140" height="70" rx="10" fill="#f0fdf4" stroke="#15803d" stroke-width="1.5"/>
+  <text x="770" y="90" text-anchor="middle" font-size="14.5" font-weight="bold" fill="#15803d">🤖 deploy</text>
+  <text x="770" y="112" text-anchor="middle" font-size="12.5" fill="#475569">ขึ้น GitHub Pages</text>
+  <line x1="170" y1="95" x2="236" y2="95" stroke="#475569" stroke-width="2" marker-end="url(#a)"/>
+  <line x1="410" y1="95" x2="476" y2="95" stroke="#475569" stroke-width="2" marker-end="url(#a)"/>
+  <line x1="630" y1="95" x2="696" y2="95" stroke="#475569" stroke-width="2" marker-end="url(#a)"/>
+  <text x="443" y="84" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#15803d">ผ่าน</text>
+  <path d="M325,130 V168 H95 V134" stroke="#dc2626" stroke-width="2" fill="none" stroke-dasharray="6 5" marker-end="url(#r)"/>
+  <text x="210" y="188" text-anchor="middle" font-size="13" font-weight="bold" fill="#b91c1c">ไม่ผ่าน: อ่าน Log แก้ แล้ว push ใหม่</text>
+  <rect x="20" y="214" width="610" height="44" rx="8" fill="#fffbeb" stroke="#b45309" stroke-width="1.5"/>
+  <text x="325" y="241" text-anchor="middle" font-size="14" font-weight="bold" fill="#b45309">CI — ตรวจทุกครั้งก่อนรวมงาน</text>
+  <rect x="700" y="214" width="140" height="44" rx="8" fill="#f0fdf4" stroke="#15803d" stroke-width="1.5"/>
+  <text x="770" y="241" text-anchor="middle" font-size="14" font-weight="bold" fill="#15803d">CD — เผยแพร่</text>
+</svg>
