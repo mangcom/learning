@@ -2,6 +2,7 @@
 // - รัน JavaScript แบบ CommonJS (require) เหมือนคำสั่ง node ไฟล์.js
 // - จำลอง node:http และ Express 5 ในหน่วยความจำของหน้าเว็บ ไม่มีการเปิดพอร์ตจริง ข้อมูลเริ่มใหม่ทุกครั้งที่กดรัน
 // - เมื่อโค้ดเรียก listen() จะมีช่อง "ส่งคำขอ" ให้ทดลองเรียก API แบบเดียวกับ Postman
+// - บรรทัด // ===== ไฟล์: src/lib/grade.js ===== แบ่งกล่องเดียวเป็นหลายไฟล์ เรียกกันด้วย require("./lib/grade") ได้ ไฟล์สุดท้ายคือไฟล์ที่รัน
 // - บรรทัดคอมเมนต์ // 📮 GET /path {"json":"body"} [Header: ค่า] จะกลายเป็นปุ่มคำขอสำเร็จรูป
 (function () {
   const windows = Array.from(document.querySelectorAll(".code-window[data-run-node]"));
@@ -17,6 +18,7 @@
 .nr-reset:hover { color: #fff; border-color: #737373; }
 .nr-out { background: #0b1120; border-top: 2px solid #16a34a; padding: 12px 16px; font-family: Consolas, "Courier New", monospace; font-size: 0.85rem; color: #e2e8f0; white-space: pre-wrap; overflow-wrap: anywhere; }
 .nr-title { display: block; font-family: Sarabun, sans-serif; font-size: 0.75rem; font-weight: 700; margin-bottom: 6px; color: #86efac; }
+.nr-out .nr-line { font-family: Consolas, "Courier New", monospace; line-height: 1.5; }
 .nr-line.err { color: #fca5a5; }
 .nr-line.warn { color: #fde68a; }
 .nr-line.muted { color: #94a3b8; font-style: italic; }
@@ -74,11 +76,12 @@
     if (v instanceof Error) return depth === 0 ? v.name + ": " + v.message : "[" + v.name + ": " + v.message + "]";
     if (v instanceof Date) return isNaN(v) ? "Invalid Date" : v.toISOString();
     if (v instanceof RegExp) return String(v);
-    if (v instanceof Promise) return "Promise { ... }";
+    if (v instanceof Promise) return "Promise { <pending> }";
     const isArr = Array.isArray(v);
+    if (depth <= 2 && (Object.keys(v).length || v.size)) lastDepth = depth;
     const proto = Object.getPrototypeOf(v);
     const name = proto === null ? "[Object: null prototype] " : proto.constructor && proto.constructor.name !== "Object" && !isArr ? proto.constructor.name + " " : "";
-    if (depth > 2) return isArr ? "[Array]" : "[" + (name.trim() || "Object") + "]";
+    if (depth > 2 && (Object.keys(v).length || v.size)) return isArr ? "[Array]" : "[" + (name.trim() || "Object") + "]";
     const next = seen.concat([v]);
     const sub = (x) => inspect(x, depth + 1, indent + 2, next);
     let parts;
@@ -100,10 +103,45 @@
     }
     const [open, close] = isArr ? ["[", "]"] : ["{", "}"];
     if (parts.length === 0) return prefix + open + close;
-    const total = parts.reduce((n, p) => n + p.length + 2, 0);
-    if (total + prefix.length <= 72 && !parts.some((p) => p.includes("\n")) && (!isArr || parts.length <= 6 || total <= 72)) return prefix + open + " " + parts.join(", ") + " " + close;
+    // กฎการขึ้นบรรทัดใหม่แบบเดียวกับ util.inspect ของ Node.js (ความกว้าง 80)
+    const entries = parts.length;
+    if (isArr && entries > 6) parts = groupItems(parts, v, indent);
+    const total = parts.reduce((n, p) => n + p.length, 0) + 2 * parts.length + indent + prefix.length + 11;
+    if (lastDepth - depth < 3 && entries === parts.length && total <= 80 && !parts.some((p) => p.includes("\n"))) return prefix + open + " " + parts.join(", ") + " " + close;
     const pad = " ".repeat(indent + 2);
     return prefix + open + "\n" + pad + parts.join(",\n" + pad) + "\n" + " ".repeat(indent) + close;
+  }
+  let lastDepth = 0;
+  // จัดอาร์เรย์ที่ยาวกว่า 6 ตัวเป็นคอลัมน์
+  function groupItems(parts, value, indent) {
+    const count = value.length > 100 ? parts.length - 1 : parts.length;
+    const lens = parts.map(textWidth);
+    const total = lens.slice(0, count).reduce((n, l) => n + l + 2, 0);
+    const longest = Math.max(...lens.slice(0, count));
+    const cell = longest + 2;
+    if (!(cell * 3 + indent < 80 && (total / cell > 5 || longest <= 6))) return parts;
+    const biased = Math.max(cell - 3 - Math.sqrt(cell - total / parts.length), 1);
+    const columns = Math.min(Math.round(Math.sqrt(2.5 * biased * count) / biased), Math.floor((80 - indent) / cell), 12, 15);
+    if (columns <= 1) return parts;
+    const widths = Array.from({ length: columns }, (_, c) => Math.max(0, ...lens.filter((_, j) => j < count && j % columns === c)) + 2);
+    const right = value.every((x) => typeof x === "number" || typeof x === "bigint");
+    const rows = [];
+    for (let i = 0; i < count; i += columns) {
+      const end = Math.min(i + columns, count);
+      let row = "";
+      for (let j = i; j < end; j++) {
+        const last = j === end - 1;
+        const text = parts[j] + (last ? "" : ", ");
+        const space = " ".repeat(Math.max(0, widths[j - i] - (last ? 2 : 0) - textWidth(text)));
+        row += right ? space + text : last ? text : text + space;
+      }
+      rows.push(row);
+    }
+    return count < parts.length ? rows.concat(parts[count]) : rows;
+  }
+  // ความกว้างบนหน้าจอ ไม่นับสระบนล่างและวรรณยุกต์ไทย
+  function textWidth(s) {
+    return Array.from(String(s).replace(/[\u0E31\u0E34-\u0E3A\u0E47-\u0E4E]/g, "")).length;
   }
   function formatArgs(args) {
     args = Array.from(args);
@@ -668,30 +706,59 @@
     };
     const modules = { http: () => http, path: () => path, express: () => createExpress(env), cors: () => cors, process: () => process_ };
     const cache = {};
+    const paramNames = ["require", "module", "exports", "console", "process", "setTimeout", "setInterval", "setImmediate", "fetch", "__filename", "__dirname", "window", "document"];
+    const fileCache = {};
+    let files = {};
+    function notFound(name, hint) {
+      return Object.assign(new Error("Cannot find module '" + name + "'" + (hint || "")), { code: "MODULE_NOT_FOUND" });
+    }
+    // โหลดไฟล์ในกล่องเดียวกันแบบ CommonJS (ทำงานครั้งเดียวแล้วจำผลไว้)
+    function loadFile(file) {
+      if (fileCache[file]) return fileCache[file].exports;
+      const mod = (fileCache[file] = { exports: {}, id: file });
+      if (file.endsWith(".json")) return (mod.exports = JSON.parse(files[file]));
+      const dir = file.replace(/\/[^/]*$/, "");
+      const req = (name) => {
+        if (!/^\.{1,2}(\/|$)/.test(name)) return require_(name);
+        const target = new URL(name, "file://" + dir + "/").pathname.replace(/\/$/, "");
+        const hit = [target, target + ".js", target + ".json", target + "/index.js"].find((f) => f in files);
+        if (!hit) throw notFound(name);
+        return loadFile(hit);
+      };
+      const setT = (make) => (fn, ms, ...a) => { const id = make(guard(() => fn(...a)), ms); timers.add(id); return id; };
+      const fn = new Function(...paramNames, files[file] + "\n"); // Syntax Error จะเกิดที่บรรทัดนี้ ก่อนเริ่มทำงาน
+      fn(req, mod, mod.exports, console_, process_, setT((f, ms) => setTimeout(f, ms)), setT((f, ms) => setInterval(f, ms)), (f, ...a) => setT((g) => setTimeout(g, 0))(f, 0, ...a), fetch_, file, dir, undefined, undefined);
+      return mod.exports;
+    }
+
     function require_(name) {
       const key = String(name).replace(/^node:/, "");
-      if (!modules[key]) {
-        const e = new Error("Cannot find module '" + name + "' — หน้าเว็บนี้จำลองเฉพาะ express, cors, node:http และ node:path โมดูลอื่นให้ทดลองในโปรเจกต์จริง");
-        e.code = "MODULE_NOT_FOUND";
-        throw e;
-      }
+      if (!modules[key]) throw notFound(name, " — หน้าเว็บนี้จำลองเฉพาะ express, cors, node:http และ node:path โมดูลอื่นให้ทดลองในโปรเจกต์จริง");
       return cache[key] || (cache[key] = modules[key]());
     }
 
-    const setT = (make) => (fn, ms, ...a) => { const id = make(guard(() => fn(...a)), ms); timers.add(id); return id; };
     return {
       stop,
       crash,
       request,
       isAlive: () => alive,
       run(code) {
-        const moduleObj = { exports: {} };
-        const names = ["require", "module", "exports", "console", "process", "setTimeout", "setInterval", "setImmediate", "fetch", "__filename", "__dirname", "window", "document"];
-        const values = [require_, moduleObj, moduleObj.exports, console_, process_, setT((f, ms) => setTimeout(f, ms)), setT((f, ms) => setInterval(f, ms)), (fn, ...a) => setT((f) => setTimeout(f, 0))(fn, 0, ...a), fetch_, "/app/server.js", "/app", undefined, undefined];
-        const main = new Function(...names, code + "\n"); // Syntax Error จะเกิดที่บรรทัดนี้ ก่อนเริ่มทำงาน
-        guard(() => main(...values))();
+        const list = splitFiles(code);
+        files = Object.fromEntries(list);
+        const main = list[list.length - 1][0];
+        process_.argv[1] = main;
+        guard(() => loadFile(main))();
       },
     };
+  }
+
+  // แบ่งโค้ดในกล่องเป็น [เส้นทางไฟล์, เนื้อหา] ตามบรรทัด // ===== ไฟล์: ชื่อไฟล์ =====
+  function splitFiles(code) {
+    const parts = code.split(/^\/\/ =+ ไฟล์: (\S+) =+[ \t]*$/m);
+    if (parts.length === 1) return [["/app/server.js", code]];
+    const list = [];
+    for (let i = 1; i < parts.length; i += 2) list.push(["/app/" + parts[i], parts[i + 1]]);
+    return list;
   }
 
   function table(rows) {
@@ -700,7 +767,7 @@
     const cols = [];
     entries.forEach(([, r]) => r && typeof r === "object" ? Object.keys(r).forEach((k) => cols.includes(k) || cols.push(k)) : cols.includes("Values") || cols.push("Values"));
     const grid = [["(index)"].concat(cols)].concat(entries.map(([i, r]) => [i].concat(cols.map((c) => (r && typeof r === "object" ? (c in r ? inspect(r[c]) : "") : c === "Values" ? inspect(r) : "")))));
-    const width = (s) => Array.from(String(s).replace(/[ัิ-ฺ็-๎]/g, "")).length; // ไม่นับสระบนล่างและวรรณยุกต์ไทย
+    const width = textWidth;
     const w = grid[0].map((_, c) => Math.max(...grid.map((r) => width(r[c]))) + 2);
     const line = (l, m, r) => l + w.map((n) => "─".repeat(n)).join(m) + r;
     const row = (r) => "│" + r.map((x, c) => " " + x + " ".repeat(w[c] - width(x) - 1)).join("│") + "│";
@@ -759,8 +826,11 @@
     let runtime = null;
     let port = 4000;
 
+    let waiting = null; // ข้อความระหว่างรอผลแรก
     function write(kind, text) {
       out.hidden = false;
+      if (waiting) waiting.remove();
+      waiting = null;
       out.appendChild(el("div", "nr-line " + kind, text));
     }
 
@@ -872,7 +942,10 @@
         rt.crash(e);
       }
       setTimeout(() => {
-        if (rt === runtime && rt.isAlive() && client.hidden && out.querySelectorAll(".nr-line").length === 0) write("muted", "(โค้ดทำงานแล้ว แต่ยังไม่มีข้อความจาก console.log)");
+        if (rt === runtime && rt.isAlive() && client.hidden && out.querySelectorAll(".nr-line").length === 0) {
+          write("muted", "(โค้ดทำงานแล้ว แต่ยังไม่มีข้อความจาก console.log)");
+          waiting = out.lastChild;
+        }
       }, 100);
     });
     resetBtn.addEventListener("click", () => {
