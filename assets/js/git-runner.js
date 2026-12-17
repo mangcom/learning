@@ -189,7 +189,7 @@
     const clock = options.now || (() => Math.floor(Date.now() / 1000));
     let offset = 0;                                        // ให้แต่ละคำสั่งห่างกัน 1 นาที
     const now = () => clock() + (options.now ? 0 : offset);
-    const files = new Map(), dirs = new Set([HOME]), repos = new Map();
+    const files = new Map(), dirs = new Set([HOME]), repos = new Map(), servers = new Map();
     const globalConfig = new Map([["user.name", "Student"], ["user.email", "student@example.com"], ["init.defaultBranch", "main"]]);
     let cwd = HOME + "/" + (options.dir || "team-web");
     dirs.add(cwd);
@@ -269,9 +269,16 @@
       return [...paths].filter((p) => re.test(p));
     };
 
+    const newRepo = (root, branch) => {
+      const r = { root, commits: new Map(), branches: new Map(), tags: new Map(), head: { ref: branch }, index: new Map(), config: new Map(), mergeHead: null, mergeMsg: null, clashed: [], unmerged: new Set(), kind: new Map(),
+        remotes: new Map(), tracking: new Map(), upstream: new Map(), remoteHead: new Map() };
+      repos.set(root, r);
+      return r;
+    };
+
     function resolve(r, name) {
       const m = /^(.*?)((?:[~^]\d*)*)$/.exec(name);
-      let hash = m[1] === "HEAD" || m[1] === "@" ? headHash(r) : r.branches.get(m[1]) || r.tags.get(m[1]);
+      let hash = m[1] === "HEAD" || m[1] === "@" ? headHash(r) : r.branches.get(m[1]) || r.tags.get(m[1]) || r.tracking.get(m[1]) || r.tracking.get(r.remoteHead.get(m[1]));
       if (!hash && /^[0-9a-f]{4,40}$/.test(m[1])) {
         const hit = [...r.commits.keys()].filter((h) => h.startsWith(m[1]));
         if (hit.length === 1) hash = hit[0];
@@ -391,6 +398,19 @@
     }
     const LABEL = { A: "new file:   ", M: "modified:   ", D: "deleted:    ", R: "renamed:    " };
 
+    // เทียบกิ่งปัจจุบันกับกิ่งบนเซิร์ฟเวอร์ที่ติดตามอยู่
+    function aheadBehind(r, gap) {
+      const up = r.head.ref && r.upstream.get(r.head.ref), mine = headHash(r), theirs = up && r.tracking.get(up);
+      if (!up || !mine) return;
+      if (!theirs) { say(`Your branch is based on '${up}', but the upstream is gone.\n  (use "git branch --unset-upstream" to fixup)`); if (gap) say(""); return; }
+      const a = ancestors(r, mine), b = ancestors(r, theirs), ahead = [...a].filter((h) => !b.has(h)).length, behind = [...b].filter((h) => !a.has(h)).length;
+      if (!ahead && !behind) say(`Your branch is up to date with '${up}'.`);
+      else if (!behind) say(`Your branch is ahead of '${up}' by ${plural(ahead, "commit")}.\n  (use "git push" to publish your local commits)`);
+      else if (!ahead) say(`Your branch is behind '${up}' by ${plural(behind, "commit")}, and can be fast-forwarded.\n  (use "git pull" to update your local branch)`);
+      else say(`Your branch and '${up}' have diverged,\nand have ${ahead} and ${behind} different commits each, respectively.\n  (use "git pull" if you want to integrate the remote branch with yours)`);
+      if (gap) say("");
+    }
+
     function status(args) {
       const r = getRepo(), s = states(r), head = headHash(r);
       if (args.includes("-s") || args.includes("--short")) {
@@ -403,6 +423,7 @@
         return;
       }
       say(r.head.ref ? `On branch ${r.head.ref}` : `HEAD detached ${r.head.name === short(r.head.hash) || r.tags.get(r.head.name) === r.head.hash ? "at" : "from"} ${r.head.name}`);
+      aheadBehind(r, true);
       if (r.mergeHead) {
         if (r.unmerged.size) say('You have unmerged paths.\n  (fix conflicts and run "git commit")\n  (use "git merge --abort" to abort the merge)\n');
         else say('All conflicts fixed but you are still merging.\n  (use "git commit" to conclude merge)\n');
@@ -476,6 +497,8 @@
       const head = headHash(r), names = [];
       if (hash === head) names.push(r.head.ref ? "HEAD -> " + r.head.ref : "HEAD");
       for (const [n, h] of [...r.tags].sort((a, b) => byBytes(b[0], a[0]))) if (h === hash) names.push("tag: " + n);
+      const remote = [...r.tracking, ...[...r.remoteHead].map(([n, to]) => [n + "/HEAD", r.tracking.get(to)])];
+      for (const [n, h] of remote.sort((a, b) => byBytes(b[0], a[0]))) if (h === hash) names.push(n);
       for (const [n, h] of [...r.branches].sort((a, b) => byBytes(b[0], a[0]))) if (h === hash && n !== r.head.ref) names.push(n);
       return names.length ? ` (${names.join(", ")})` : "";
     }
@@ -513,7 +536,7 @@
 
     function log(args) {
       const r = getRepo(), revs = [];
-      let limit = Infinity, paths = null, oneline = false, graph = false, all = false, patch = false, stats = false, author = null, grep = null;
+      let limit = Infinity, paths = null, oneline = false, graph = false, all = false, patch = false, stats = false, author = null, grep = null, minus = null;
       for (let i = 0; i < args.length; i++) {
         const a = args[i];
         if (a === "--") { paths = args.slice(i + 1); break; }
@@ -528,14 +551,16 @@
         else if (a.startsWith("--author=")) author = a.slice(9);
         else if (a.startsWith("--grep=")) grep = a.slice(7);
         else if (a.startsWith("-")) fail(`fatal: unrecognized argument: ${a}`);
+        else if (/^[^.]*\.\.[^.]*$/.test(a)) { const [x, y] = a.split(".."); minus = ancestors(r, need(r, x || "HEAD")); revs.push(y || "HEAD"); }
         else if (resolve(r, a)) revs.push(a);
         else if (files.has(abs(a)) || [...r.index.keys()].some((p) => r.root + "/" + p === abs(a))) (paths = paths || []).push(a);
         else need(r, a);
       }
       const head = headHash(r);
       if (!head && !all) fail(`fatal: your current branch '${r.head.ref}' does not have any commits yet`);
-      const tips = all ? [...r.branches.values(), ...r.tags.values(), ...(head ? [head] : [])] : (revs.length ? revs : ["HEAD"]).map((x) => need(r, x));
+      const tips = all ? [...r.branches.values(), ...r.tags.values(), ...r.tracking.values(), ...(head ? [head] : [])] : (revs.length ? revs : ["HEAD"]).map((x) => need(r, x));
       let list = order(r, tips, graph).map((h) => r.commits.get(h));
+      if (minus) list = list.filter((c) => !minus.has(c.hash));
       const diffOf = (c) => {
         const d = compare(treeOf(r, c.parents[0]), c.tree);
         return paths ? d.filter((x) => paths.some((p) => pick(r, p, [x.path]).length)) : d;
@@ -615,7 +640,7 @@
     }
 
     // ----- merge -----
-    function merge(args) {
+    function merge(args, pulled) {
       const r = getRepo();
       let name = null, message = null, noFf = false;
       for (let i = 0; i < args.length; i++) {
@@ -632,6 +657,8 @@
         else if (args[i].startsWith("-")) fail(`error: unknown option \`${args[i].replace(/^-+/, "")}'`);
         else name = args[i];
       }
+      if (pulled) name = pulled.hash;
+      if (!name) name = r.upstream.get(r.head.ref);
       if (!name) fail("fatal: No remote for the current branch.");
       if (r.mergeHead) fail(r.unmerged.size ? "error: Merging is not possible because you have unmerged files.\nhint: Fix them up in the work tree, and then use 'git add/rm <file>'\nhint: as appropriate to mark resolution and make a commit.\nfatal: Exiting because of an unresolved conflict."
         : "fatal: You have not concluded your merge (MERGE_HEAD exists).\nPlease, commit your changes before you merge.");
@@ -671,7 +698,7 @@
       moveTo(r, target, "merge");
       lines.forEach((l) => say(l));
       const into = r.head.ref && r.head.ref !== "main" && r.head.ref !== "master" ? ` into ${r.head.ref}` : "";
-      const msg = message || (r.tags.has(name) && !r.branches.has(name) ? `Merge tag '${name}'` : r.branches.has(name) ? `Merge branch '${name}'` : `Merge commit '${name}'`) + into;
+      const msg = message || (pulled ? pulled.title : r.tracking.has(name) && !r.branches.has(name) ? `Merge remote-tracking branch '${name}'` : r.tags.has(name) && !r.branches.has(name) ? `Merge tag '${name}'` : r.branches.has(name) ? `Merge branch '${name}'` : `Merge commit '${name}'`) + into;
       if (clash.size) {
         for (const p of clash.keys()) { r.unmerged.add(p); r.index.delete(p); r.kind.set(p, added.get(p)); }
         r.mergeHead = theirs; r.mergeMsg = msg; r.clashed = [...r.unmerged].sort(byBytes);
@@ -689,7 +716,7 @@
         const root = name && args[b + 1] !== name ? abs(name) : cwd;
         makeDirs(root);
         if (repos.has(root)) return say(`Reinitialized existing Git repository in ${root}/.git/`);
-        repos.set(root, { root, commits: new Map(), branches: new Map(), tags: new Map(), head: { ref: b >= 0 ? args[b + 1] : config("init.defaultBranch") || "master" }, index: new Map(), config: new Map(), mergeHead: null, mergeMsg: null, clashed: [], unmerged: new Set(), kind: new Map() });
+        newRepo(root, b >= 0 ? args[b + 1] : config("init.defaultBranch") || "master");
         say(`Initialized empty Git repository in ${root}/.git/`);
       },
       config(args) {
@@ -867,8 +894,9 @@
             const h = r.branches.get(n);
             if (!h) fail(`error: branch '${n}' not found`);
             if (n === r.head.ref) fail(`error: cannot delete branch '${n}' used by worktree at '${r.root}'`);
-            if (flag !== "-D" && !ancestors(r, head).has(h)) fail(`error: the branch '${n}' is not fully merged\nhint: If you are sure you want to delete it, run 'git branch -D ${n}'\nhint: Disable this message with "git config set advice.forceDeleteBranch false"`);
-            r.branches.delete(n);
+            if (flag !== "-D" && !ancestors(r, r.tracking.get(r.upstream.get(n)) || head).has(h)) fail(`error: the branch '${n}' is not fully merged\nhint: If you are sure you want to delete it, run 'git branch -D ${n}'\nhint: Disable this message with "git config set advice.forceDeleteBranch false"`);
+            if (flag !== "-D" && !ancestors(r, head).has(h)) warn(`warning: deleting branch '${n}' that has been merged to\n         'refs/remotes/${r.upstream.get(n)}', but not yet merged to HEAD`);
+            r.branches.delete(n); r.upstream.delete(n);
             say(`Deleted branch ${n} (was ${short(h)}).`);
           }
           return;
@@ -880,10 +908,23 @@
           if (r.head.ref === from) r.head.ref = to;
           return;
         }
+        if (flag === "-r" || flag === "-a") {
+          if (flag === "-a") for (const n of [...r.branches.keys()].sort(byBytes)) say(`${n === r.head.ref ? "*" : " "} ${n}`);
+          const pre = flag === "-a" ? "  remotes/" : "  ";
+          const rows = [...[...r.remoteHead].map(([o, to]) => [o + "/HEAD", " -> " + to]), ...[...r.tracking.keys()].map((n) => [n, ""])];
+          return rows.sort((x, y) => byBytes(x[0], y[0])).forEach(([n, to]) => say(pre + n + to));
+        }
         if (names.length) return void makeBranch(r, names[0], names[1]);
         const list = [...r.branches.keys()].sort(byBytes).filter((n) => (flag !== "--merged" || ancestors(r, head).has(r.branches.get(n))) && (flag !== "--no-merged" || !ancestors(r, head).has(r.branches.get(n))));
         const detached = `(HEAD detached at ${r.head.name})`, wide = Math.max(0, ...list.map((n) => n.length), r.head.ref ? 0 : detached.length);
-        const row = (n, h, mark) => say(`${mark} ${flag === "-v" ? n.padEnd(wide) + " " + short(h) + " " + r.commits.get(h).message.split("\n")[0] : n}`);
+        const track = (n) => {
+          const up = r.upstream.get(n), t = r.tracking.get(up), bits = [];
+          if (!up) return "";
+          if (t) { const a = ancestors(r, r.branches.get(n)), b = ancestors(r, t), x = [...a].filter((h) => !b.has(h)).length, y = [...b].filter((h) => !a.has(h)).length; if (x) bits.push("ahead " + x); if (y) bits.push("behind " + y); } else bits.push("gone");
+          const text = (flag === "-vv" ? [up] : []).concat(bits.length ? [bits.join(", ")] : []).join(": ");
+          return text ? `[${text}] ` : "";
+        };
+        const row = (n, h, mark) => say(`${mark} ${flag === "-v" || flag === "-vv" ? n.padEnd(wide) + " " + short(h) + " " + track(n) + r.commits.get(h).message.split("\n")[0] : n}`);
         if (!r.head.ref) row(detached, head, "*");
         for (const n of list) row(n, r.branches.get(n), n === r.head.ref ? "*" : " ");
       },
@@ -900,7 +941,7 @@
         if (args[0] === "-b") return openBranch(r, args[1] || fail("error: switch `b' requires a value"), args[2]);
         if (split >= 0) return commands.restore([...(split ? ["--source=" + args[0], "--staged", "--worktree"] : []), ...args.slice(split + 1)]);
         if (!args.length) return;
-        if (r.branches.has(args[0]) || args[0] === "-") return go(r, args[0], () => {});
+        if (r.branches.has(args[0]) || args[0] === "-" || (!resolve(r, args[0]) && r.tracking.has("origin/" + args[0]))) return go(r, args[0], () => {});
         if (resolve(r, args[0])) return detach(r, args[0]);
         if (pick(r, args[0], r.index.keys()).length) { commands.restore(args); return warn(`Updated ${plural(1, "path")} from the index`); }
         fail(`error: pathspec '${args[0]}' did not match any file(s) known to git`);
@@ -974,7 +1015,124 @@
         rows.forEach((x, k) => say(`${x.c.parents.length ? x.c.hash.slice(0, edge ? 8 : 7) : "^" + x.c.hash.slice(0, 7)} (${x.c.author.name}${" ".repeat(wide - [...x.c.author.name].length)} ${dateText(x.c.author.time).iso} ${String(k + 1).padStart(num)}) ${x.t.replace(/\n$/, "")}`));
       },
       version() { say("git version 2.56.1"); },
+      remote(args) {
+        const r = getRepo(), [act, name, url] = args.filter((a) => !a.startsWith("-"));
+        if (!act) return [...r.remotes].sort((a, b) => byBytes(a[0], b[0])).forEach(([n, u]) => (args.includes("-v") ? say(`${n}\t${u} (fetch)\n${n}\t${u} (push)`) : say(n)));
+        if (act === "add") {
+          if (!url) fail("usage: git remote add [<options>] <name> <url>");
+          if (r.remotes.has(name)) fail(`error: remote ${name} already exists.`);
+          return void r.remotes.set(name, url);
+        }
+        if (!["remove", "rm", "set-url", "get-url"].includes(act)) fail(`error: unknown subcommand: \`${act}'`);
+        if (!r.remotes.has(name)) fail(`error: No such remote${act.startsWith("r") ? ":" : ""} '${name}'`);
+        if (act === "get-url") return say(r.remotes.get(name));
+        if (act === "set-url") return void r.remotes.set(name, url || fail("usage: git remote set-url <name> <newurl>"));
+        r.remotes.delete(name); r.remoteHead.delete(name);
+        for (const k of [...r.tracking.keys()]) if (k.startsWith(name + "/")) r.tracking.delete(k);
+        for (const [k, v] of [...r.upstream]) if (v.startsWith(name + "/")) r.upstream.delete(k);
+      },
+      clone(args) {
+        const [url, dir] = args.filter((a) => !a.startsWith("-"));
+        if (!url) fail("fatal: You must specify a repository to clone.");
+        const name = dir || url.replace(/\/+$/, "").replace(/\.git$/, "").split("/").pop(), root = abs(name);
+        if ([...files.keys(), ...dirs].some((p) => p.startsWith(root + "/")) || repos.has(root)) fail(`fatal: destination path '${name}' already exists and is not an empty directory.`);
+        say(`Cloning into '${name}'...`);
+        const sv = server(url);
+        makeDirs(root);
+        const r = newRepo(root, "main");
+        r.remotes.set("origin", url);
+        if (!sv.branches.size) { r.upstream.set("main", "origin/main"); return say("warning: You appear to have cloned an empty repository."); }
+        const main = sv.branches.has("main") ? "main" : [...sv.branches.keys()][0];
+        for (const h of sv.commits.keys()) r.commits.set(h, sv.commits.get(h));
+        for (const [n, h] of sv.branches) r.tracking.set("origin/" + n, h);
+        for (const [n, h] of sv.tags) r.tags.set(n, h);
+        r.remoteHead.set("origin", "origin/" + main);
+        const tree = sv.commits.get(sv.branches.get(main)).tree;
+        for (const [p, text] of tree) writeWork(r, p, text);
+        r.index = new Map(tree);
+        r.head = { ref: main };
+        r.branches.set(main, sv.branches.get(main));
+        r.upstream.set(main, "origin/" + main);
+      },
+      fetch(args) { const r = getRepo(), name = args.filter((a) => !a.startsWith("-"))[0] || "origin"; fetchFrom(r, name, null, args.includes("-p") || args.includes("--prune")); },
+      pull(args) {
+        const r = getRepo(), rest = args.filter((a) => !a.startsWith("-"));
+        if (r.unmerged.size) fail("error: Pulling is not possible because you have unmerged files.\nhint: Fix them up in the work tree, and then use 'git add/rm <file>'\nhint: as appropriate to mark resolution and make a commit.\nfatal: Exiting because of an unresolved conflict.");
+        if (r.mergeHead) fail("error: You have not concluded your merge (MERGE_HEAD exists).\nhint: Please, commit your changes before merging.\nfatal: Exiting because of unfinished merge.");
+        if (args.includes("--rebase") || (config("pull.rebase") === "true" && !args.includes("--no-rebase"))) fail("ตัวจำลองนี้ไม่รองรับ rebase ให้ใช้ git pull --no-rebase");
+        const up = rest.length > 1 ? rest[0] + "/" + rest[1] : r.upstream.get(r.head.ref), from = rest[0] || (up ? up.split("/")[0] : "origin");
+        if (!rest.length && !r.remotes.size) fail(noTracking(r));
+        fetchFrom(r, from, rest[1] || null, false, up && up.slice(from.length + 1));
+        if (!up) fail(noTracking(r));
+        const branch = up.slice(from.length + 1), hash = r.tracking.get(up), mine = headHash(r);
+        if (!hash) fail(`Your configuration specifies to merge with the ref 'refs/heads/${branch}'\nfrom the remote, but no such ref was fetched.`);
+        if (!mine) { moveTo(r, treeOf(r, hash), "merge"); return setHead(r, hash); }
+        const fine = ancestors(r, hash).has(mine) || ancestors(r, mine).has(hash);
+        if (!fine && !args.includes("--no-rebase") && config("pull.rebase") === undefined) fail("hint: You have divergent branches and need to specify how to reconcile them.\nhint: You can do so by running one of the following commands sometime before\nhint: your next pull:\nhint:\nhint:   git config pull.rebase false  # merge\nhint:   git config pull.rebase true   # rebase\nhint:   git config pull.ff only       # fast-forward only\nhint:\nhint: You can replace \"git config\" with \"git config --global\" to set a default\nhint: preference for all repositories. You can also pass --rebase, --no-rebase,\nhint: or --ff-only on the command line to override the configured default per\nhint: invocation.\nfatal: Need to specify how to reconcile divergent branches.");
+        merge([], { hash, title: `Merge branch '${branch}' of ${r.remotes.get(from).replace(/\.git$/, "")}` });
+      },
+      push(args) {
+        const r = getRepo(), rest = args.filter((a) => !a.startsWith("-")), setUp = args.includes("-u") || args.includes("--set-upstream"), here = r.head.ref;
+        if (args.some((a) => a === "-f" || a.startsWith("--force"))) fail("ตัวจำลองไม่เปิดให้ใช้ --force เพราะจะลบงานของเพื่อนบน GitHub ให้ git pull ก่อนแล้ว push ใหม่");
+        const up = r.upstream.get(here), name = rest[0] || (up ? up.split("/")[0] : "origin"), url = r.remotes.get(name);
+        if (!url && !rest[0]) fail("fatal: No configured push destination.\nEither specify the URL from the command-line or configure a remote repository using\n\n    git remote add <name> <url>\n\nand then push using the remote name\n\n    git push <name>\n\nTo push to multiple remotes at once, configure a remote group using\n\n    git config remotes.<groupname> \"<remote1> <remote2>\"\n\nand then push using the group name\n\n    git push <groupname>\n");
+        const sv = server(url || fail(noRemote(name))), rows = [], done = [];
+        let bad = null;
+        if (args.includes("--delete") || args.includes("-d")) {
+          for (const n of rest.slice(1)) { if (!sv.branches.has(n)) fail(`error: unable to delete '${n}': remote ref does not exist\nerror: failed to push some refs to '${url}'`); sv.branches.delete(n); r.tracking.delete(name + "/" + n); rows.push(` - [deleted]         ${n}`); }
+          return say([`To ${url}`, ...rows].join("\n"));
+        }
+        if (!rest[1] && !args.includes("--tags") && !up && !setUp) fail(`fatal: The current branch ${here} has no upstream branch.\nTo push the current branch and set the remote as upstream, use\n\n    git push --set-upstream ${name} ${here}\n\nTo have this happen automatically for branches without a tracking\nupstream, see 'push.autoSetupRemote' in 'git help config'.\n`);
+        const list = rest.length > 1 ? rest.slice(1) : args.includes("--tags") ? [] : [here];
+        for (const n of list) {
+          if (r.tags.has(n) && !r.branches.has(n)) continue;
+          const h = r.branches.get(n) || fail(`error: src refspec ${n} does not match any\nerror: failed to push some refs to '${url}'`), old = sv.branches.get(n);
+          if (setUp) done.push([n, name + "/" + n]);
+          if (old === h) { r.tracking.set(name + "/" + n, h); continue; }
+          if (old && !ancestors(r, h).has(old)) { bad = r.commits.has(old) ? "non-fast-forward" : "fetch first"; rows.push(` ! [rejected]        ${n} -> ${n} (${bad})`); continue; }
+          send(r.commits, sv.commits, h);
+          sv.branches.set(n, h); r.tracking.set(name + "/" + n, h);
+          rows.push(old ? `   ${short(old)}..${short(h)}  ${n} -> ${n}` : ` * [new branch]      ${n} -> ${n}`);
+        }
+        for (const t of args.includes("--tags") ? [...r.tags.keys()].sort(byBytes) : list.filter((n) => r.tags.has(n) && !r.branches.has(n))) {
+          if (sv.tags.has(t)) continue;
+          send(r.commits, sv.commits, r.tags.get(t)); sv.tags.set(t, r.tags.get(t));
+          rows.push(` * [new tag]         ${t} -> ${t}`);
+        }
+        if (rows.length) say([`To ${url}`, ...rows].join("\n"));
+        if (bad) fail(`error: failed to push some refs to '${url}'\n` + (bad === "fetch first"
+          ? "hint: Updates were rejected because the remote contains work that you do not\nhint: have locally. This is usually caused by another repository pushing to\nhint: the same ref. If you want to integrate the remote changes, use\nhint: 'git pull' before pushing again."
+          : "hint: Updates were rejected because the tip of your current branch is behind\nhint: its remote counterpart. If you want to integrate the remote changes,\nhint: use 'git pull' before pushing again.") + "\nhint: See the 'Note about fast-forwards' in 'git push --help' for details.");
+        for (const [n, to] of done) { r.upstream.set(n, to); say(`branch '${n}' set up to track '${to}'.`); }
+        if (!rows.length) say("Everything up-to-date");
+      },
     };
+    // ----- เซิร์ฟเวอร์จำลอง (แทน GitHub) -----
+    const noRemote = (name) => `fatal: '${name}' does not appear to be a git repository\nfatal: Could not read from remote repository.\n\nPlease make sure you have the correct access rights\nand the repository exists.`;
+    const noTracking = (r) => `There is no tracking information for the current branch.\nPlease specify which branch you want to merge with.\nSee git-pull(1) for details.\n\n    git pull <remote> <branch>\n\nIf you wish to set tracking information for this branch you can do so with:\n\n    git branch --set-upstream-to=${r.remotes.size ? "origin" : "<remote>"}/<branch> ${r.head.ref}\n`;
+    const server = (url) => servers.get(url.replace(/\.git$/, "")) || fail(`remote: Repository not found.\nfatal: repository '${url}' not found`);
+    function send(from, to, hash) {
+      const todo = [hash];
+      while (todo.length) { const h = todo.pop(); if (to.has(h)) continue; to.set(h, from.get(h)); todo.push(...from.get(h).parents); }
+    }
+    function fetchFrom(r, name, only, prune, first) {
+      const url = r.remotes.get(name), sv = server(url || fail(noRemote(name))), rows = [];
+      if (prune) for (const k of [...r.tracking.keys()].sort(byBytes)) if (k.startsWith(name + "/") && !sv.branches.has(k.slice(name.length + 1))) { r.tracking.delete(k); rows.push([" - [deleted]        ", "(none)", k]); }
+      const known = new Set(r.commits.keys()), list = [...sv.branches].filter(([n]) => !only || n === only).sort((a, b) => (b[0] === first) - (a[0] === first) || byBytes(a[0], b[0]));
+      if (!r.remoteHead.has(name) && sv.branches.has("main")) r.remoteHead.set(name, name + "/main");
+      if (only) rows.push([" * branch           ", only, "FETCH_HEAD"]);
+      for (const [n, h] of list) {
+        const key = name + "/" + n, old = r.tracking.get(key);
+        send(sv.commits, r.commits, h);
+        if (old === h) continue;
+        r.tracking.set(key, h);
+        rows.push([old ? `   ${short(old)}..${short(h)} ` : " * [new branch]     ", n, key]);
+      }
+      if (!only) for (const [t, h] of [...sv.tags].sort((a, b) => byBytes(a[0], b[0]))) if (!r.tags.has(t) && r.commits.has(h)) { r.tags.set(t, h); rows.push([" * [new tag]        ", t, t]); }
+      const wide = Math.max(10, ...rows.map((x) => x[1].length));
+      if (rows.length) say([`From ${url.replace(/\.git$/, "")}`, ...rows.map(([a, b, c]) => `${a} ${b.padEnd(wide)} -> ${c}`)].join("\n"));
+    }
+
     function makeBranch(r, name, start) {
       if (!/^[^\s~^:?*[\\]+$/.test(name) || name.startsWith("-")) fail(`fatal: '${name}' is not a valid branch name`);
       if (r.branches.has(name)) fail(`fatal: a branch named '${name}' already exists`);
@@ -994,8 +1152,17 @@
     function go(r, name, missing) {
       if (name === "-") name = r.prev || fail("fatal: invalid reference: @{-1}");
       if (r.mergeHead) fail("fatal: cannot switch branch while merging\nConsider \"git merge --quit\" or \"git worktree add\".");
-      if (!r.branches.has(name)) return missing(name);
-      if (name === r.head.ref) { carried(r); return warn2(`Already on '${name}'`); }
+      if (!r.branches.has(name)) {
+        if (!r.tracking.has("origin/" + name)) return missing(name);
+        moveTo(r, treeOf(r, r.tracking.get("origin/" + name)), "checkout");
+        r.branches.set(name, r.tracking.get("origin/" + name));
+        r.upstream.set(name, "origin/" + name);
+        r.prev = r.head.ref || r.head.hash;
+        r.head = { ref: name };
+        carried(r);
+        return say(`Switched to a new branch '${name}'\nbranch '${name}' set up to track 'origin/${name}'.`);
+      }
+      if (name === r.head.ref) { carried(r); warn2(`Already on '${name}'`); return aheadBehind(r); }
       moveTo(r, treeOf(r, r.branches.get(name)), "checkout");
       const was = r.head.ref ? null : r.head.hash;
       r.prev = r.head.ref || r.head.hash;
@@ -1003,6 +1170,7 @@
       carried(r);
       if (was) warn2(`Previous HEAD position was ${short(was)} ${r.commits.get(was).message.split("\n")[0]}`);
       warn2(`Switched to branch '${name}'`);
+      aheadBehind(r);
     }
     function detach(r, name) {
       const hash = need(r, name);
@@ -1042,7 +1210,9 @@
       cp(args) { const [a, b] = args, p = abs(a || ""); if (!files.has(p)) fail(`cp: cannot stat '${a}': No such file or directory`); writeFile(isDir(abs(b)) ? abs(b) + "/" + a.split("/").pop() : abs(b), files.get(p)); },
       echo: (args) => say(args.join(" ")),
       code(args) { if (!args[0] || args[0] === ".") return note("คลิกชื่อไฟล์ในช่อง “ไฟล์ในโฟลเดอร์” ด้านล่างเพื่อแก้ไข"); const p = abs(args[0]); if (!files.has(p)) writeFile(p, ""); open = p; },
-      help() { note("คำสั่งที่ใช้ได้: ls  cat  echo  mkdir  cd  rm  mv  cp  code  clear"); note("Git: " + Object.keys(commands).join("  ")); },
+      help() { note("คำสั่งที่ใช้ได้: ls  cat  echo  mkdir  cd  rm  mv  cp  code  clear  github-new"); note("Git: " + Object.keys(commands).join("  ")); },
+      // แทนการกดปุ่ม New repository ในเว็บ GitHub: github-new https://github.com/ชื่อ/คลัง.git
+      "github-new"(args) { const url = args[0].replace(/\.git$/, ""); servers.set(url, { commits: new Map(), branches: new Map(), tags: new Map() }); note(`(สร้าง Repository ว่างที่ ${url} แล้ว)`); },
       clear() { out = [{ kind: "clear", text: "" }]; },
     };
     shell.nano = shell.notepad = shell.code;
@@ -1078,7 +1248,6 @@
       if (name === "git") {
         const cmd = args[0] === "--version" ? "version" : args[0];
         if (!cmd) fail("usage: git [-v | --version] [-h | --help] <command> [<args>]");
-        if (["push", "pull", "fetch", "clone", "remote"].includes(cmd)) fail(`คำสั่ง git ${cmd} ต้องมีเซิร์ฟเวอร์ GitHub จะได้ใช้ในหน่วยที่ 6 ตัวจำลองนี้ยังไม่รองรับ`);
         if (!Object.hasOwn(commands, cmd)) fail(`git: '${cmd}' is not a git command. See 'git --help'.`);
         commands[cmd](args.slice(1));
       } else if (Object.hasOwn(shell, name)) shell[name](args);
@@ -1109,9 +1278,11 @@
       view() {
         const r = repos.get(rootOf());
         if (!r) return null;
-        const s = states(r), head = headHash(r), tips = [...r.branches.values(), ...(head ? [head] : [])];
+        const s = states(r), head = headHash(r), tips = [...r.branches.values(), ...r.tracking.values(), ...(head ? [head] : [])];
+        const url = r.remotes.get("origin"), sv = url && servers.get(url.replace(/\.git$/, ""));
         return { staged: s.staged, unstaged: s.unstaged, untracked: s.untracked, unmerged: [...r.unmerged], head: r.head.ref || null,
-          commits: order(r, tips, true).map((h) => { const c = r.commits.get(h); return { hash: h, short: short(h), parents: c.parents, message: c.message.split("\n")[0], author: c.author.name, isHead: h === head, branches: [...r.branches].filter(([, x]) => x === h).map(([n]) => n), tags: [...r.tags].filter(([, x]) => x === h).map(([n]) => n) }; }) };
+          remote: url ? { name: url.replace(/^https:\/\/github\.com\//, "").replace(/\.git$/, ""), branches: sv ? [...sv.branches].map(([n, h]) => ({ name: n, short: short(h), message: sv.commits.get(h).message.split("\n")[0], local: r.tracking.get("origin/" + n) === h })) : [] } : null,
+          commits: order(r, tips, true).map((h) => { const c = r.commits.get(h); return { hash: h, short: short(h), parents: c.parents, message: c.message.split("\n")[0], author: c.author.name, isHead: h === head, branches: [...r.branches].filter(([, x]) => x === h).map(([n]) => n), tags: [...r.tags].filter(([, x]) => x === h).map(([n]) => n), remotes: [...r.tracking].filter(([, x]) => x === h).map(([n]) => n) }; }) };
       },
     };
   }
@@ -1143,7 +1314,7 @@
 .gr-panels { background: #f1f5f9; border-top: 2px solid #16a34a; padding: 12px 16px; color: #0f172a; font-size: 0.88rem; font-family: Sarabun, sans-serif; }
 .gr-zones { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 10px; }
 .gr-zone { background: #fff; border: 1px solid #cbd5e1; border-top: 4px solid #94a3b8; border-radius: 6px; padding: 8px 10px; min-width: 0; }
-.gr-zone.work { border-top-color: #f59e0b; } .gr-zone.stage { border-top-color: #16a34a; } .gr-zone.repo { border-top-color: #4f46e5; }
+.gr-zone.work { border-top-color: #f59e0b; } .gr-zone.stage { border-top-color: #16a34a; } .gr-zone.repo { border-top-color: #4f46e5; } .gr-zone.cloud { border-top-color: #0284c7; }
 .gr-zone strong, .gr-panels > strong { display: block; font-size: 0.82rem; color: #334155; margin-bottom: 4px; }
 .gr-zone div { font-family: Consolas, monospace; font-size: 0.82rem; overflow-wrap: anywhere; }
 .gr-zone .none { color: #64748b; font-family: Sarabun, sans-serif; }
@@ -1161,6 +1332,7 @@
 .gr-chip { border-radius: 10px; padding: 1px 8px; font-size: 0.74rem; font-weight: 700; margin-right: 5px; color: #fff; }
 .gr-chip.head { background: #0f172a !important; }
 .gr-chip.tag { background: #fef3c7 !important; color: #78350f; border: 1px solid #f59e0b; }
+.gr-chip.remote { background: #e0f2fe; color: #075985; border: 1px solid #0284c7; }
 .gr-who { color: #64748b; margin-left: 8px; font-size: 0.76rem; }
 `;
   const COLORS = ["#4f46e5", "#c2410c", "#15803d", "#be185d", "#0e7490", "#7e22ce"];
@@ -1193,6 +1365,7 @@
       row.append(s, el("code", "", r.c.short));
       if (r.c.isHead) row.append(el("span", "gr-chip head", "HEAD"));
       for (const b of r.c.branches) { const chip = el("span", "gr-chip", b); chip.style.background = COLORS[r.at % 6]; row.append(chip); }
+      for (const b of r.c.remotes) row.append(el("span", "gr-chip remote", "☁ " + b));
       for (const t of r.c.tags) row.append(el("span", "gr-chip tag", t));
       row.append(el("span", "", r.c.message), el("span", "gr-who", r.c.author));
       box.append(row);
@@ -1256,6 +1429,7 @@
         zone("work", "1. โฟลเดอร์ทำงาน (Working Directory)", [...v.unmerged.map((p) => "⚠️ ชนกัน " + p), ...v.unstaged.map((d) => word[d.type] + d.path), ...v.untracked.map((p) => "ยังไม่ติดตาม " + p)], "ไม่มีสิ่งที่ค้าง"),
         zone("stage", "2. เตรียมบันทึก (Staging Area)", v.staged.map((d) => word[d.type] + d.path), "ว่าง"),
         zone("repo", "3. บันทึกแล้ว (Repository)", v.commits.length ? [v.commits.length + " commit" + (v.head ? " · อยู่ที่ " + v.head : "")] : [], "ยังไม่มี commit"));
+      if (v.remote) zones.append(zone("cloud", "4. GitHub ☁ " + v.remote.name, v.remote.branches.map((b) => `${b.name} → ${b.short} ${b.message}${b.local ? "" : " (เครื่องนี้ยังไม่รู้)"}`), "ยังว่าง"));
       if (v.commits.length) drawGraph(graph, v.commits);
     }
     function exec(line) {

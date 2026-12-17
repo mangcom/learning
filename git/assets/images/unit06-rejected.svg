@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="300" viewBox="0 0 860 300" font-family="Tahoma, 'Leelawadee UI', 'Noto Sans Thai', Sarabun, sans-serif">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker>
+    <marker id="g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#16a34a"/></marker>
+    <marker id="r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#dc2626"/></marker>
+    <marker id="b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#2563eb"/></marker>
+    <marker id="o" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#ea580c"/></marker>
+  </defs>
+  <rect width="860" height="300" rx="12" fill="#ffffff"/>
+  <text x="430" y="32" text-anchor="middle" font-size="18" font-weight="bold" fill="#0f172a">push ถูกปฏิเสธ เพราะเพื่อนส่งงานขึ้นไปก่อน</text>
+  <rect x="20" y="48" width="250" height="236" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="145" y="74" text-anchor="middle" font-size="14" font-weight="bold" fill="#0f172a">1. บอส push → ถูกปฏิเสธ</text>
+  <text x="34" y="104" font-size="12.5" font-weight="bold" fill="#075985">GitHub</text>
+  <text x="34" y="190" font-size="12.5" font-weight="bold" fill="#312e81">เครื่องบอส</text>
+  <rect x="305" y="48" width="250" height="236" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="430" y="74" text-anchor="middle" font-size="14" font-weight="bold" fill="#0f172a">2. git pull → รวมงาน</text>
+  <text x="319" y="104" font-size="12.5" font-weight="bold" fill="#075985">GitHub</text>
+  <text x="319" y="190" font-size="12.5" font-weight="bold" fill="#312e81">เครื่องบอส</text>
+  <rect x="590" y="48" width="250" height="236" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="715" y="74" text-anchor="middle" font-size="14" font-weight="bold" fill="#0f172a">3. push อีกครั้ง → สำเร็จ</text>
+  <text x="604" y="104" font-size="12.5" font-weight="bold" fill="#075985">GitHub</text>
+  <text x="604" y="190" font-size="12.5" font-weight="bold" fill="#312e81">เครื่องบอส</text>
+  <path d="M60,132 H120" stroke="#4338ca" stroke-width="3"/>
+  <circle cx="60" cy="132" r="15" fill="#4338ca" stroke="#fff" stroke-width="3"/>
+  <text x="60" y="137" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#fff">1</text>
+  <circle cx="120" cy="132" r="15" fill="#c2410c" stroke="#fff" stroke-width="3"/>
+  <text x="120" y="137" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#fff">ม</text>
+  <path d="M60,218 H120" stroke="#4338ca" stroke-width="3"/>
+  <circle cx="60" cy="218" r="15" fill="#4338ca" stroke="#fff" stroke-width="3"/>
+  <text x="60" y="223" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#fff">1</text>
+  <circle cx="120" cy="218" r="15" fill="#15803d" stroke="#fff" stroke-width="3"/>
+  <text x="120" y="223" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#fff">บ</text>
+  <text x="200" y="170" text-anchor="middle" font-size="30" font-weight="bold" fill="#b91c1c">✗</text>
+  <text x="145" y="262" text-anchor="middle" font-size="12" fill="#b91c1c">GitHub มีงาน ม ที่บอสไม่มี</text>
+  <path d="M345,132 H405" stroke="#4338ca" stroke-width="3"/>
+  <circle cx="345" cy="132" r="15" fill="#4338ca" stroke="#fff" stroke-width="3"/>
+  <text x="345" y="137" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#fff">1</text>
+  <circle cx="405" cy="132" r="15" fill="#c2410c" stroke="#fff" stroke-width="3"/>
+  <text x="405" y="137" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#fff">ม</text>
+  <path d="M345,210 H465 M345,210 C375,210 370,246 405,246 C440,246 435,210 465,210" stroke="#4338ca" stroke-width="3" fill="none"/>
+  <circle cx="345" cy="210" r="15" fill="#4338ca" stroke="#fff" stroke-width="3"/>
+  <text x="345" y="215" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#fff">1</text>
+  <circle cx="405" cy="210" r="15" fill="#15803d" stroke="#fff" stroke-width="3"/>
+  <text x="405" y="215" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#fff">บ</text>
+  <circle cx="405" cy="246" r="15" fill="#c2410c" stroke="#fff" stroke-width="3"/>
+  <text x="405" y="251" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#fff">ม</text>
+  <circle cx="465" cy="210" r="15" fill="#0f172a" stroke="#fff" stroke-width="3"/>
+  <text x="465" y="215" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#fff">ร</text>
+  <text x="440" y="272" text-anchor="middle" font-size="12" fill="#334155">ร = Merge commit</text>
+  <path d="M630,124 H750 M630,124 C660,124 655,160 690,160 C725,160 720,124 750,124" stroke="#4338ca" stroke-width="3" fill="none"/>
+  <circle cx="630" cy="124" r="15" fill="#4338ca" stroke="#fff" stroke-width="3"/>
+  <text x="630" y="129" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#fff">1</text>
+  <circle cx="690" cy="124" r="15" fill="#15803d" stroke="#fff" stroke-width="3"/>
+  <text x="690" y="129" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#fff">บ</text>
+  <circle cx="690" cy="160" r="15" fill="#c2410c" stroke="#fff" stroke-width="3"/>
+  <text x="690" y="165" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#fff">ม</text>
+  <circle cx="750" cy="124" r="15" fill="#0f172a" stroke="#fff" stroke-width="3"/>
+  <text x="750" y="129" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#fff">ร</text>
+  <path d="M630,210 H750 M630,210 C660,210 655,246 690,246 C725,246 720,210 750,210" stroke="#4338ca" stroke-width="3" fill="none"/>
+  <circle cx="630" cy="210" r="15" fill="#4338ca" stroke="#fff" stroke-width="3"/>
+  <text x="630" y="215" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#fff">1</text>
+  <circle cx="690" cy="210" r="15" fill="#15803d" stroke="#fff" stroke-width="3"/>
+  <text x="690" y="215" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#fff">บ</text>
+  <circle cx="690" cy="246" r="15" fill="#c2410c" stroke="#fff" stroke-width="3"/>
+  <text x="690" y="251" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#fff">ม</text>
+  <circle cx="750" cy="210" r="15" fill="#0f172a" stroke="#fff" stroke-width="3"/>
+  <text x="750" y="215" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#fff">ร</text>
+  <text x="810" y="176" text-anchor="middle" font-size="30" font-weight="bold" fill="#15803d">✓</text>
+  <text x="725" y="272" text-anchor="middle" font-size="12" fill="#15803d">งานของทุกคนอยู่ครบ</text>
+</svg>

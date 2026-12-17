@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="340" viewBox="0 0 860 340" font-family="Tahoma, 'Leelawadee UI', 'Noto Sans Thai', Sarabun, sans-serif">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker>
+    <marker id="g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#16a34a"/></marker>
+    <marker id="r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#dc2626"/></marker>
+    <marker id="b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#2563eb"/></marker>
+    <marker id="o" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#ea580c"/></marker>
+  </defs>
+  <rect width="860" height="340" rx="12" fill="#ffffff"/>
+  <text x="430" y="32" text-anchor="middle" font-size="18" font-weight="bold" fill="#0f172a">ทุกเครื่องมี Repository ครบชุด และแลกงานกันผ่าน GitHub</text>
+  <rect x="280" y="50" width="300" height="84" rx="12" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.5"/>
+  <text x="430" y="80" text-anchor="middle" font-size="18" font-weight="bold" fill="#075985">☁ GitHub</text>
+  <text x="430" y="106" text-anchor="middle" font-size="14" fill="#075985">Remote ชื่อ origin</text>
+  <text x="430" y="124" text-anchor="middle" font-size="12" font-family="Consolas, 'Courier New', monospace" fill="#334155">github.com/ton-it/team-web</text>
+  <rect x="20" y="226" width="220" height="92" rx="10" fill="#f8fafc" stroke="#4338ca" stroke-width="1.5"/>
+  <text x="130" y="252" text-anchor="middle" font-size="15" font-weight="bold" fill="#312e81">เครื่องของต้น</text>
+  <text x="130" y="276" text-anchor="middle" font-size="13" fill="#334155">ไฟล์งาน + ประวัติทั้งหมด</text>
+  <text x="130" y="300" text-anchor="middle" font-size="12" fill="#475569">commit ได้แม้ไม่มีเน็ต</text>
+  <rect x="320" y="226" width="220" height="92" rx="10" fill="#f8fafc" stroke="#4338ca" stroke-width="1.5"/>
+  <text x="430" y="252" text-anchor="middle" font-size="15" font-weight="bold" fill="#312e81">เครื่องของมายด์</text>
+  <text x="430" y="276" text-anchor="middle" font-size="13" fill="#334155">ไฟล์งาน + ประวัติทั้งหมด</text>
+  <text x="430" y="300" text-anchor="middle" font-size="12" fill="#475569">commit ได้แม้ไม่มีเน็ต</text>
+  <rect x="620" y="226" width="220" height="92" rx="10" fill="#f8fafc" stroke="#4338ca" stroke-width="1.5"/>
+  <text x="730" y="252" text-anchor="middle" font-size="15" font-weight="bold" fill="#312e81">เครื่องของบอส</text>
+  <text x="730" y="276" text-anchor="middle" font-size="13" fill="#334155">ไฟล์งาน + ประวัติทั้งหมด</text>
+  <text x="730" y="300" text-anchor="middle" font-size="12" fill="#475569">commit ได้แม้ไม่มีเน็ต</text>
+  <line x1="110" y1="226" x2="300" y2="138" stroke="#475569" stroke-width="2" marker-end="url(#a)"/>
+  <line x1="340" y1="138" x2="160" y2="226" stroke="#475569" stroke-width="2" marker-end="url(#a)"/>
+  <line x1="410" y1="226" x2="410" y2="138" stroke="#475569" stroke-width="2" marker-end="url(#a)"/>
+  <line x1="450" y1="138" x2="450" y2="226" stroke="#475569" stroke-width="2" marker-end="url(#a)"/>
+  <line x1="750" y1="226" x2="560" y2="138" stroke="#475569" stroke-width="2" marker-end="url(#a)"/>
+  <line x1="520" y1="138" x2="700" y2="226" stroke="#475569" stroke-width="2" marker-end="url(#a)"/>
+  <text x="168" y="170" text-anchor="middle" font-size="14" font-weight="bold" fill="#15803d">push ↑</text>
+  <text x="285" y="200" text-anchor="middle" font-size="14" font-weight="bold" fill="#1d4ed8">pull ↓</text>
+  <text x="380" y="188" text-anchor="middle" font-size="13" font-weight="bold" fill="#15803d">push</text>
+  <text x="480" y="188" text-anchor="middle" font-size="13" font-weight="bold" fill="#1d4ed8">pull</text>
+  <text x="700" y="170" text-anchor="middle" font-size="14" font-weight="bold" fill="#15803d">push ↑</text>
+  <text x="580" y="200" text-anchor="middle" font-size="14" font-weight="bold" fill="#1d4ed8">pull ↓</text>
+</svg>
