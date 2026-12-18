@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="320" viewBox="0 0 860 320" font-family="Tahoma, 'Leelawadee UI', 'Noto Sans Thai', Sarabun, sans-serif">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker>
+    <marker id="g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#16a34a"/></marker>
+    <marker id="r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#dc2626"/></marker>
+    <marker id="b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#2563eb"/></marker>
+    <marker id="o" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#ea580c"/></marker>
+  </defs>
+  <rect width="860" height="320" rx="12" fill="#ffffff"/>
+  <text x="430" y="32" text-anchor="middle" font-size="18" font-weight="bold" fill="#0f172a">Drift: เครื่องจริงไม่ตรงกับโค้ด</text>
+  <rect x="16" y="60" width="300" height="210" rx="10" fill="#eef2ff" stroke="#4338ca" stroke-width="1.5"/>
+  <text x="166" y="88" text-anchor="middle" font-size="13" font-weight="bold" fill="#4338ca">โค้ดใน Git (สภาพที่ต้องการ)</text>
+  <text x="36" y="120" font-size="12" font-family="Consolas, 'Courier New', monospace" fill="#334155">PasswordAuthentication no</text>
+  <text x="36" y="150" font-size="12" font-family="Consolas, 'Courier New', monospace" fill="#334155">deploy-app สิทธิ์ 0755</text>
+  <text x="36" y="180" font-size="12" font-family="Consolas, 'Courier New', monospace" fill="#334155">config.json สิทธิ์ 0600</text>
+  <text x="36" y="210" font-size="12" fill="#94a3b8">(ไม่ได้เขียนเรื่องพอร์ต 8080)</text>
+  <text x="36" y="240" font-size="12" fill="#94a3b8">(ไม่ได้เขียนเรื่องกลุ่มของ mind)</text>
+  <rect x="544" y="60" width="300" height="210" rx="10" fill="#fef2f2" stroke="#b91c1c" stroke-width="1.5"/>
+  <text x="694" y="88" text-anchor="middle" font-size="13" font-weight="bold" fill="#b91c1c">เครื่องจริงหลังมีคนแก้ด้วยมือ</text>
+  <text x="564" y="120" font-size="12" font-family="Consolas, 'Courier New', monospace" fill="#334155">yes</text>
+  <text x="830" y="120" text-anchor="end" font-size="12" font-weight="bold" fill="#15803d">จับได้</text>
+  <text x="564" y="150" font-size="12" font-family="Consolas, 'Courier New', monospace" fill="#334155">0777</text>
+  <text x="830" y="150" text-anchor="end" font-size="12" font-weight="bold" fill="#15803d">จับได้</text>
+  <text x="564" y="180" font-size="12" font-family="Consolas, 'Courier New', monospace" fill="#334155">0644</text>
+  <text x="830" y="180" text-anchor="end" font-size="12" font-weight="bold" fill="#15803d">จับได้</text>
+  <text x="564" y="210" font-size="12" font-family="Consolas, 'Courier New', monospace" fill="#334155">ufw allow 8080</text>
+  <text x="830" y="210" text-anchor="end" font-size="12" font-weight="bold" fill="#b91c1c">มองไม่เห็น</text>
+  <text x="564" y="240" font-size="12" font-family="Consolas, 'Courier New', monospace" fill="#334155">mind อยู่ในกลุ่ม docker</text>
+  <text x="830" y="240" text-anchor="end" font-size="12" font-weight="bold" fill="#b91c1c">มองไม่เห็น</text>
+  <rect x="336" y="130" width="188" height="70" rx="8" fill="#fff7ed" stroke="#b45309" stroke-width="1.5"/>
+  <text x="430" y="160" text-anchor="middle" font-size="13" font-weight="bold" font-family="Consolas, 'Courier New', monospace" fill="#b45309">--check --diff</text>
+  <text x="430" y="182" text-anchor="middle" font-size="11" fill="#334155">เทียบเฉพาะที่ประกาศ</text>
+  <line x1="320" y1="165" x2="332" y2="165" stroke="#475569" stroke-width="2" marker-end="url(#a)"/>
+  <line x1="528" y1="165" x2="540" y2="165" stroke="#475569" stroke-width="2" marker-end="url(#a)"/>
+  <text x="430" y="300" text-anchor="middle" font-size="13" font-weight="bold" fill="#0f172a">Ansible ดูแลเฉพาะสิ่งที่เขียนไว้ สิ่งที่ถูกเพิ่มนอกโค้ดจึงอยู่รอดได้เงียบ ๆ</text>
+</svg>

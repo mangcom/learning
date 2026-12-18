@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="300" viewBox="0 0 860 300" font-family="Tahoma, 'Leelawadee UI', 'Noto Sans Thai', Sarabun, sans-serif">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker>
+    <marker id="g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#16a34a"/></marker>
+    <marker id="r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#dc2626"/></marker>
+    <marker id="b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#2563eb"/></marker>
+    <marker id="o" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#ea580c"/></marker>
+  </defs>
+  <rect width="860" height="300" rx="12" fill="#ffffff"/>
+  <text x="430" y="32" text-anchor="middle" font-size="18" font-weight="bold" fill="#0f172a">จากโค้ดถึงระบบที่ใช้งานได้</text>
+  <rect x="16" y="80" width="150" height="90" rx="10" fill="#fff" stroke="#334155" stroke-width="1.5"/>
+  <text x="91" y="116" text-anchor="middle" font-size="14" font-weight="bold" fill="#334155">Git: infra</text>
+  <text x="91" y="142" text-anchor="middle" font-size="11" fill="#334155">Merge Request</text>
+  <line x1="168" y1="125" x2="184" y2="125" stroke="#2563eb" stroke-width="2" marker-end="url(#b)"/>
+  <rect x="186" y="80" width="150" height="90" rx="10" fill="#fff" stroke="#4338ca" stroke-width="1.5"/>
+  <text x="261" y="116" text-anchor="middle" font-size="14" font-weight="bold" fill="#4338ca">OpenTofu</text>
+  <text x="261" y="142" text-anchor="middle" font-size="11" fill="#334155">API ของ Proxmox</text>
+  <line x1="338" y1="125" x2="354" y2="125" stroke="#2563eb" stroke-width="2" marker-end="url(#b)"/>
+  <rect x="356" y="80" width="150" height="90" rx="10" fill="#fff" stroke="#64748b" stroke-width="1.5"/>
+  <text x="431" y="116" text-anchor="middle" font-size="14" font-weight="bold" fill="#64748b">VM เปล่า</text>
+  <text x="431" y="142" text-anchor="middle" font-size="11" fill="#334155">IP + กุญแจ SSH</text>
+  <line x1="508" y1="125" x2="524" y2="125" stroke="#2563eb" stroke-width="2" marker-end="url(#b)"/>
+  <rect x="526" y="80" width="150" height="90" rx="10" fill="#fff" stroke="#b45309" stroke-width="1.5"/>
+  <text x="601" y="116" text-anchor="middle" font-size="14" font-weight="bold" fill="#b45309">Ansible</text>
+  <text x="601" y="142" text-anchor="middle" font-size="11" fill="#334155">SSH + sudo</text>
+  <line x1="678" y1="125" x2="694" y2="125" stroke="#2563eb" stroke-width="2" marker-end="url(#b)"/>
+  <rect x="696" y="80" width="150" height="90" rx="10" fill="#fff" stroke="#15803d" stroke-width="1.5"/>
+  <text x="771" y="116" text-anchor="middle" font-size="14" font-weight="bold" fill="#15803d">พร้อมรับแอป</text>
+  <text x="771" y="142" text-anchor="middle" font-size="11" fill="#334155">Pipeline หน่วยที่ 7</text>
+  <text x="430" y="216" text-anchor="middle" font-size="13" font-weight="bold" fill="#0f172a">OpenTofu สร้างเครื่องและจำไว้ใน State ส่วน Ansible ตั้งค่าภายในเครื่องให้ตรงกับโค้ด</text>
+  <text x="430" y="246" text-anchor="middle" font-size="12" fill="#475569">ในการทดสอบของบทเรียนนี้ Ansible ทำให้เครื่องเปล่าพร้อมรับแอปได้ในราว 1 นาที</text>
+</svg>
