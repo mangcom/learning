@@ -159,9 +159,8 @@ $active_nav = "devops"; // เปิดสถานะเมนูที่ว�
                             <span class="unit-badge" style="background:#f3e8ff; color: #6b21a8; padding:3px 10px; border-radius:15px; font-size:0.8rem; font-weight:700;">สัปดาห์ที่ 15</span>
                             <h4 style="margin:8px 0 5px 0; color:#0f172a;">หน่วยที่ 12: AI, Platform Engineering และนำเสนอโครงงาน</h4>
                             <p style="font-size:0.85rem; color:#475569; margin:0;"><strong>ทฤษฎี:</strong> ใช้ AI กับงานระบบอย่างปลอดภัย, แพลตฟอร์มกลางขององค์กร, แนวโน้มในอนาคต<br><strong>ปฏิบัติ:</strong> นำเสนอระบบ สาธิตการย้อนกลับ และเทียบผล DORA กับค่าเริ่มต้น</p>
-                            <p style="font-size:0.82rem; color:#475569; margin:8px 0 0;">บทเรียนเดิม: <a href="unit14.php">AIOps</a> · <a href="final-project.php">โครงงาน</a></p>
                         </div>
-                        <span style="white-space:nowrap; margin-left:20px; font-size:0.85rem; color:#64748b;">🕒 กำลังจัดทำ</span>
+                        <a href="unit12.php" class="btn-enter-unit" style="width:auto; white-space:nowrap; margin-left:20px; background: #7c3aed; color: #fff; padding: 8px 16px; border-radius: 6px; text-decoration: none; font-size: 0.9rem; font-weight: 600;">ดูบทเรียน ➔</a>
                     </div>
 
                 </div>
