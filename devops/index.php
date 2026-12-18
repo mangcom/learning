@@ -132,9 +132,8 @@ $active_nav = "devops"; // เปิดสถานะเมนูที่ว�
                             <span class="unit-badge" style="background:#f3e8ff; color: #6b21a8; padding:3px 10px; border-radius:15px; font-size:0.8rem; font-weight:700;">สัปดาห์ที่ 11</span>
                             <h4 style="margin:8px 0 5px 0; color:#0f172a;">หน่วยที่ 9: DevSecOps และ Supply Chain</h4>
                             <p style="font-size:0.85rem; color:#475569; margin:0;"><strong>ทฤษฎี:</strong> Shift left, Threat model, SBOM, การตรวจที่มาของ Image, จัดการความลับ<br><strong>ปฏิบัติ:</strong> สแกนด้วย Trivy และ OWASP ZAP, สร้าง SBOM, ตัดสินใจว่าช่องโหว่ใดแก้ก่อน</p>
-                            <p style="font-size:0.82rem; color:#475569; margin:8px 0 0;">บทเรียนเดิม: <a href="unit12.php">DevSecOps</a></p>
                         </div>
-                        <span style="white-space:nowrap; margin-left:20px; font-size:0.85rem; color:#64748b;">🕒 กำลังจัดทำ</span>
+                        <a href="unit09.php" class="btn-enter-unit" style="width:auto; white-space:nowrap; margin-left:20px; background: #7c3aed; color: #fff; padding: 8px 16px; border-radius: 6px; text-decoration: none; font-size: 0.9rem; font-weight: 600;">ดูบทเรียน ➔</a>
                     </div>
 
                     <div class="unit-card-horizontal" style="background:#fff; border:1px solid #e2e8f0; padding:20px; border-radius:10px; display:flex; justify-content:space-between; align-items:center;">
