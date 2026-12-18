@@ -50,7 +50,7 @@ $active_nav = "devops";
 
             <div class="link-course-box">
                 📦 <strong>ชุดระบบที่ใช้ตลอดภาคเรียน</strong>
-                <p style="margin: 8px 0 0;"><a href="assets/lab/score-system.zip" download>ดาวน์โหลด score-system.zip</a> ประกอบด้วยหน้าเว็บ, Score API และ PostgreSQL พร้อม Dockerfile และชุดทดสอบ เราไม่เน้นเขียนโค้ด แต่จะนำระบบนี้ไปติดตั้ง ส่งมอบ และดูแลจนถึงหน่วยสุดท้าย คำสั่ง Docker พื้นฐานทบทวนได้ที่<a href="unit9.php">บทเรียนเสริม Container</a> และ <a href="unit10.php">Compose</a></p>
+                <p style="margin: 8px 0 0;"><a href="assets/lab/score-system.zip" download>ดาวน์โหลด score-system.zip</a> ประกอบด้วยหน้าเว็บ, Score API และ PostgreSQL พร้อม Dockerfile และชุดทดสอบ เราไม่เน้นเขียนโค้ด แต่จะนำระบบนี้ไปติดตั้ง ส่งมอบ และดูแลจนถึงหน่วยสุดท้าย คำสั่ง Docker พื้นฐานทบทวนได้ที่<a href="unit9.php">บทเรียนเสริม Container</a> และ <a href="compose-basics.php">Compose</a></p>
             </div>
 
             <section class="lesson-section">

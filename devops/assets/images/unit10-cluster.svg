@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="400" viewBox="0 0 860 400" font-family="Tahoma, 'Leelawadee UI', 'Noto Sans Thai', Sarabun, sans-serif">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker>
+    <marker id="g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#16a34a"/></marker>
+    <marker id="r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#dc2626"/></marker>
+    <marker id="b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#2563eb"/></marker>
+    <marker id="o" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#ea580c"/></marker>
+  </defs>
+  <rect width="860" height="400" rx="12" fill="#ffffff"/>
+  <text x="430" y="32" text-anchor="middle" font-size="18" font-weight="bold" fill="#0f172a">คลัสเตอร์ของทีมบนเครือข่ายภายใน</text>
+  <rect x="14" y="60" width="190" height="290" rx="12" fill="#f8fafc" stroke="#4338ca" stroke-width="1.5"/>
+  <text x="109" y="84" text-anchor="middle" font-size="13" font-weight="bold" fill="#4338ca">tools  .11</text>
+  <rect x="28" y="98" width="162" height="36" rx="6" fill="#fff" stroke="#94a3b8" stroke-width="1.5"/>
+  <text x="109" y="121" text-anchor="middle" font-size="12" fill="#0f172a">GitLab + deploy repo</text>
+  <rect x="28" y="146" width="162" height="36" rx="6" fill="#fff" stroke="#94a3b8" stroke-width="1.5"/>
+  <text x="109" y="169" text-anchor="middle" font-size="12" fill="#0f172a">Registry</text>
+  <rect x="28" y="194" width="162" height="36" rx="6" fill="#fff" stroke="#94a3b8" stroke-width="1.5"/>
+  <text x="109" y="217" text-anchor="middle" font-size="12" fill="#0f172a">DNS (Technitium)</text>
+  <rect x="28" y="242" width="162" height="36" rx="6" fill="#fff" stroke="#94a3b8" stroke-width="1.5"/>
+  <text x="109" y="265" text-anchor="middle" font-size="12" fill="#0f172a">CA ของทีม (ACME)</text>
+  <rect x="28" y="290" width="162" height="36" rx="6" fill="#fff" stroke="#94a3b8" stroke-width="1.5"/>
+  <text x="109" y="313" text-anchor="middle" font-size="12" fill="#0f172a">Runner</text>
+  <rect x="250" y="60" width="184" height="240" rx="12" fill="#fff" stroke="#15803d" stroke-width="1.5"/>
+  <text x="342" y="84" text-anchor="middle" font-size="13" font-weight="bold" fill="#15803d">k8s1  .14</text>
+  <text x="342" y="104" text-anchor="middle" font-size="11" fill="#475569">server + agent</text>
+  <rect x="264" y="118" width="156" height="34" rx="6" fill="#f0fdf4" stroke="#86efac" stroke-width="1.5"/>
+  <text x="342" y="140" text-anchor="middle" font-size="12" font-family="Consolas, 'Courier New', monospace" fill="#0f172a">traefik</text>
+  <rect x="264" y="162" width="156" height="34" rx="6" fill="#f0fdf4" stroke="#86efac" stroke-width="1.5"/>
+  <text x="342" y="184" text-anchor="middle" font-size="12" font-family="Consolas, 'Courier New', monospace" fill="#0f172a">api</text>
+  <rect x="264" y="206" width="156" height="34" rx="6" fill="#f0fdf4" stroke="#86efac" stroke-width="1.5"/>
+  <text x="342" y="228" text-anchor="middle" font-size="12" font-family="Consolas, 'Courier New', monospace" fill="#0f172a">Argo CD</text>
+  <rect x="264" y="250" width="156" height="34" rx="6" fill="#f0fdf4" stroke="#86efac" stroke-width="1.5"/>
+  <text x="342" y="272" text-anchor="middle" font-size="12" font-family="Consolas, 'Courier New', monospace" fill="#0f172a">cert-manager</text>
+  <rect x="450" y="60" width="184" height="240" rx="12" fill="#fff" stroke="#15803d" stroke-width="1.5"/>
+  <text x="542" y="84" text-anchor="middle" font-size="13" font-weight="bold" fill="#15803d">k8s2  .15</text>
+  <text x="542" y="104" text-anchor="middle" font-size="11" fill="#475569">agent</text>
+  <rect x="464" y="118" width="156" height="34" rx="6" fill="#f0fdf4" stroke="#86efac" stroke-width="1.5"/>
+  <text x="542" y="140" text-anchor="middle" font-size="12" font-family="Consolas, 'Courier New', monospace" fill="#0f172a">traefik</text>
+  <rect x="464" y="162" width="156" height="34" rx="6" fill="#f0fdf4" stroke="#86efac" stroke-width="1.5"/>
+  <text x="542" y="184" text-anchor="middle" font-size="12" font-family="Consolas, 'Courier New', monospace" fill="#0f172a">web</text>
+  <rect x="464" y="206" width="156" height="34" rx="6" fill="#fef3c7" stroke="#b45309" stroke-width="1.5"/>
+  <text x="542" y="228" text-anchor="middle" font-size="12" font-weight="bold" font-family="Consolas, 'Courier New', monospace" fill="#0f172a">db-0 + ดิสก์</text>
+  <rect x="650" y="60" width="184" height="240" rx="12" fill="#fff" stroke="#15803d" stroke-width="1.5"/>
+  <text x="742" y="84" text-anchor="middle" font-size="13" font-weight="bold" fill="#15803d">k8s3  .16</text>
+  <text x="742" y="104" text-anchor="middle" font-size="11" fill="#475569">agent</text>
+  <rect x="664" y="118" width="156" height="34" rx="6" fill="#f0fdf4" stroke="#86efac" stroke-width="1.5"/>
+  <text x="742" y="140" text-anchor="middle" font-size="12" font-family="Consolas, 'Courier New', monospace" fill="#0f172a">api</text>
+  <rect x="664" y="162" width="156" height="34" rx="6" fill="#f0fdf4" stroke="#86efac" stroke-width="1.5"/>
+  <text x="742" y="184" text-anchor="middle" font-size="12" font-family="Consolas, 'Courier New', monospace" fill="#0f172a">web</text>
+  <rect x="250" y="318" width="584" height="34" rx="8" fill="#eef2ff" stroke="#4338ca" stroke-width="1.5"/>
+  <text x="542" y="340" text-anchor="middle" font-size="12" font-weight="bold" fill="#4338ca">Gateway (Traefik) รับ 80/443 ทุกเครื่อง  →  HTTPRoute  →  Service  →  Pod ที่พร้อม</text>
+  <line x1="206" y1="200" x2="246" y2="200" stroke="#2563eb" stroke-width="2" marker-end="url(#b)"/>
+  <text x="430" y="384" text-anchor="middle" font-size="13" font-weight="bold" fill="#0f172a">ตำแหน่งของ Pod เป็นตัวอย่าง Scheduler เลือกเครื่องเอง ยกเว้น db-0 ที่ผูกกับดิสก์ของเครื่องเดียว</text>
+</svg>

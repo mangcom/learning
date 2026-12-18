@@ -142,7 +142,7 @@ $active_nav = "devops"; // เปิดสถานะเมนูที่ว�
                             <h4 style="margin:8px 0 5px 0; color:#0f172a;">หน่วยที่ 10: Orchestration ด้วย Kubernetes</h4>
                             <p style="font-size:0.85rem; color:#475569; margin:0;"><strong>ทฤษฎี:</strong> Desired state, Scheduling, Self-healing, Gateway API, GitOps, เทียบกับ Docker Swarm<br><strong>ปฏิบัติ:</strong> ขึ้นระบบบน Kubernetes, ปิดเครื่องแล้วดูการฟื้นตัว, ปรับรุ่นผ่าน Git</p>
                         </div>
-                        <span style="white-space:nowrap; margin-left:20px; font-size:0.85rem; color:#64748b;">🕒 กำลังจัดทำ</span>
+                        <a href="unit10.php" class="btn-enter-unit" style="width:auto; white-space:nowrap; margin-left:20px; background: #7c3aed; color: #fff; padding: 8px 16px; border-radius: 6px; text-decoration: none; font-size: 0.9rem; font-weight: 600;">ดูบทเรียน ➔</a>
                     </div>
 
                     <div class="unit-card-horizontal" style="background:#fff; border:1px solid #e2e8f0; padding:20px; border-radius:10px; display:flex; justify-content:space-between; align-items:center;">
