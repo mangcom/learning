@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="360" viewBox="0 0 860 360" font-family="Tahoma, 'Leelawadee UI', 'Noto Sans Thai', Sarabun, sans-serif">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker>
+    <marker id="g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#16a34a"/></marker>
+    <marker id="r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#dc2626"/></marker>
+    <marker id="b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#2563eb"/></marker>
+    <marker id="o" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#ea580c"/></marker>
+  </defs>
+  <rect width="860" height="360" rx="12" fill="#ffffff"/>
+  <text x="430" y="32" text-anchor="middle" font-size="18" font-weight="bold" fill="#0f172a">เส้นเวลาของเหตุการณ์และบทบาทในทีม</text>
+  <line x1="40" y1="120" x2="820" y2="120" stroke="#334155" stroke-width="3"/>
+  <circle cx="60" cy="120" r="8" fill="#b91c1c"/>
+  <text x="60" y="98" text-anchor="middle" font-size="12" font-weight="bold" fill="#b91c1c">นาทีที่ 0</text>
+  <text x="60" y="146" text-anchor="middle" font-size="12" font-weight="bold" fill="#0f172a">เริ่มมีปัญหา</text>
+  <circle cx="200" cy="120" r="8" fill="#b45309"/>
+  <text x="200" y="98" text-anchor="middle" font-size="12" font-weight="bold" fill="#b45309">+3</text>
+  <text x="200" y="146" text-anchor="middle" font-size="12" font-weight="bold" fill="#0f172a">ระบบแจ้งเตือน</text>
+  <circle cx="330" cy="120" r="8" fill="#4338ca"/>
+  <text x="330" y="98" text-anchor="middle" font-size="12" font-weight="bold" fill="#4338ca">+5</text>
+  <text x="330" y="146" text-anchor="middle" font-size="12" font-weight="bold" fill="#0f172a">มีคนรับเหตุ</text>
+  <circle cx="500" cy="120" r="8" fill="#15803d"/>
+  <text x="500" y="98" text-anchor="middle" font-size="12" font-weight="bold" fill="#15803d">+9</text>
+  <text x="500" y="146" text-anchor="middle" font-size="12" font-weight="bold" fill="#0f172a">หยุดความเสียหาย</text>
+  <circle cx="650" cy="120" r="8" fill="#15803d"/>
+  <text x="650" y="98" text-anchor="middle" font-size="12" font-weight="bold" fill="#15803d">+14</text>
+  <text x="650" y="146" text-anchor="middle" font-size="12" font-weight="bold" fill="#0f172a">ปิดเหตุ</text>
+  <circle cx="790" cy="120" r="8" fill="#0f766e"/>
+  <text x="790" y="98" text-anchor="middle" font-size="12" font-weight="bold" fill="#0f766e">≤ 2 วัน</text>
+  <text x="790" y="146" text-anchor="middle" font-size="12" font-weight="bold" fill="#0f172a">Postmortem</text>
+  <line x1="60" y1="166" x2="200" y2="166" stroke="#b45309" stroke-width="2"/>
+  <text x="130" y="184" text-anchor="middle" font-size="11" font-weight="bold" fill="#b45309">Time to detect</text>
+  <line x1="60" y1="198" x2="500" y2="198" stroke="#b91c1c" stroke-width="2"/>
+  <text x="280" y="216" text-anchor="middle" font-size="11" font-weight="bold" fill="#b91c1c">Time to mitigate: ผู้ใช้ได้รับผลตลอดช่วงนี้</text>
+  <rect x="40" y="240" width="180" height="60" rx="8" fill="#fff" stroke="#4338ca" stroke-width="1.5"/>
+  <text x="130" y="264" text-anchor="middle" font-size="13" font-weight="bold" fill="#4338ca">ผู้ดูแลเหตุ</text>
+  <text x="130" y="286" text-anchor="middle" font-size="11" fill="#334155">ตัดสินใจ ประสานงาน</text>
+  <rect x="240" y="240" width="180" height="60" rx="8" fill="#fff" stroke="#15803d" stroke-width="1.5"/>
+  <text x="330" y="264" text-anchor="middle" font-size="13" font-weight="bold" fill="#15803d">ผู้ลงมือ</text>
+  <text x="330" y="286" text-anchor="middle" font-size="11" fill="#334155">แก้ตามที่ตกลง</text>
+  <rect x="440" y="240" width="180" height="60" rx="8" fill="#fff" stroke="#b45309" stroke-width="1.5"/>
+  <text x="530" y="264" text-anchor="middle" font-size="13" font-weight="bold" fill="#b45309">ผู้สื่อสาร</text>
+  <text x="530" y="286" text-anchor="middle" font-size="11" fill="#334155">แจ้งผู้ใช้และทีม</text>
+  <rect x="640" y="240" width="180" height="60" rx="8" fill="#fff" stroke="#0f766e" stroke-width="1.5"/>
+  <text x="730" y="264" text-anchor="middle" font-size="13" font-weight="bold" fill="#0f766e">ผู้จดบันทึก</text>
+  <text x="730" y="286" text-anchor="middle" font-size="11" fill="#334155">จดเวลาและการตัดสินใจ</text>
+  <text x="430" y="336" text-anchor="middle" font-size="13" font-weight="bold" fill="#0f172a">หยุดความเสียหายก่อน แล้วจึงหาสาเหตุจากข้อมูลที่เก็บไว้ ทีมเล็กให้หนึ่งคนถือสองบทบาทได้</text>
+</svg>

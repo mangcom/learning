@@ -313,11 +313,11 @@ k3s_ports:
                         <p>ไฟล์ <code class="inline-code">resolv.conf</code> ที่ Role นี้เขียนสำคัญกับเครื่องที่มีสองการ์ด ถ้าปล่อยให้ k3s ใช้ DNS ของเครื่อง Pod จะได้ทั้ง DNS ของทีมและ DNS ฝั่ง WAN และหาชื่อ <code class="inline-code">ca.team1</code> ไม่พบเป็นบางครั้ง รันแบบตรวจก่อน แล้วจึงรันจริง:</p>
 <div class="code-window">
     <div class="code-header">
-        <span class="code-lang">เครื่อง tools (ใน Project infra)</span>
+        <span class="code-lang">เครื่อง tools (ใน ansible/ ของ Project infra)</span>
         <button class="copy-icon-btn" onclick="copyCode(this)" title="คัดลอกโค้ด"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg></button>
     </div>
-    <pre>ansible-playbook site.yml --limit k8s --check --diff
-ansible-playbook site.yml --limit k8s
+    <pre>ans ansible-playbook site.yml --limit k8s --check --diff --ask-vault-pass
+ans ansible-playbook site.yml --limit k8s --ask-vault-pass
 ssh mind@10.20.30.15 sudo ufw status numbered</pre>
 </div>
                         <p>ทุกเครื่องต้องมีกฎ 6443/tcp, 8472/udp และ 10250/tcp จาก 3 IP ของคลัสเตอร์เท่านั้น ไม่ใช่จากทั้งเครือข่าย</p>

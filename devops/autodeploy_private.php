@@ -63,8 +63,8 @@ $active_nav = "devops"; // ไฮไลต์เมนูวิชา DevOps
 
     <div class="page-header" style="background: #0f172a; color: #fff; padding: 40px 0 65px 0; border-bottom: 4px solid #10b981;">
         <div class="container">
-            <a href="unit11.php" class="back-link" style="color: #a7f3d0; text-decoration: none; display: inline-block; margin-bottom: 15px;">
-                <span class="arrow-icon">⬅</span> <span>กลับสู่หน่วยที่ 11 (CI/CD)</span>
+            <a href="cd-basics.php" class="back-link" style="color: #a7f3d0; text-decoration: none; display: inline-block; margin-bottom: 15px;">
+                <span class="arrow-icon">⬅</span> <span>กลับสู่บทเรียนเสริม: Continuous Delivery &amp; Deployment</span>
             </a>
             <div>
                 <span class="course-code" style="background: #065f46; color: #fff; padding: 4px 12px; border-radius: 4px; font-weight: 600; font-size: 0.9rem;">บทเรียนเสริมพิเศษ (การกำหนดสิทธิ์และความปลอดภัย)</span>

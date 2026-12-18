@@ -762,6 +762,8 @@ aside {
   font-family: sans-serif;
   text-transform: uppercase;
   letter-spacing: 0.5px;
+  min-width: 0;
+  overflow-wrap: anywhere; /* ชื่อไฟล์ยาวไม่มีช่องว่าง ต้องตัดบรรทัดได้บนจอเล็ก */
 }
 
 .copy-icon-btn {
@@ -774,6 +776,7 @@ aside {
   justify-content: center;
   padding: 4px;
   border-radius: 4px;
+  flex-shrink: 0;
   transition: all 0.2s ease;
 }
 

@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="340" viewBox="0 0 860 340" font-family="Tahoma, 'Leelawadee UI', 'Noto Sans Thai', Sarabun, sans-serif">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker>
+    <marker id="g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#16a34a"/></marker>
+    <marker id="r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#dc2626"/></marker>
+    <marker id="b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#2563eb"/></marker>
+    <marker id="o" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#ea580c"/></marker>
+  </defs>
+  <rect width="860" height="340" rx="12" fill="#ffffff"/>
+  <text x="430" y="32" text-anchor="middle" font-size="18" font-weight="bold" fill="#0f172a">งบความผิดพลาด 28 วัน ของ SLO 99.5%</text>
+  <rect x="70" y="70" width="530" height="90" rx="0" fill="#f0fdf4" stroke="#f0fdf4" stroke-width="0"/>
+  <rect x="70" y="160" width="530" height="90" rx="0" fill="#fffbeb" stroke="#fffbeb" stroke-width="0"/>
+  <rect x="70" y="250" width="530" height="36" rx="0" fill="#fef2f2" stroke="#fef2f2" stroke-width="0"/>
+  <text x="592" y="88" text-anchor="end" font-size="11" font-weight="bold" fill="#15803d">Deploy ตามปกติ</text>
+  <text x="592" y="242" text-anchor="end" font-size="11" font-weight="bold" fill="#b45309">ชะลอ งานความเสถียรมาก่อน</text>
+  <text x="592" y="272" text-anchor="end" font-size="11" font-weight="bold" fill="#b91c1c">หยุดฟีเจอร์ใหม่</text>
+  <line x1="70" y1="70" x2="600" y2="70" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="62" y="74" text-anchor="end" font-size="11" fill="#475569">100%</text>
+  <line x1="70" y1="160" x2="600" y2="160" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="62" y="164" text-anchor="end" font-size="11" fill="#475569">50%</text>
+  <line x1="70" y1="250" x2="600" y2="250" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="62" y="254" text-anchor="end" font-size="11" fill="#475569">0%</text>
+  <text x="70" y="306" text-anchor="middle" font-size="11" fill="#475569">วันที่ 0</text>
+  <text x="202" y="306" text-anchor="middle" font-size="11" fill="#475569">วันที่ 7</text>
+  <text x="335" y="306" text-anchor="middle" font-size="11" fill="#475569">วันที่ 14</text>
+  <text x="468" y="306" text-anchor="middle" font-size="11" fill="#475569">วันที่ 21</text>
+  <text x="600" y="306" text-anchor="middle" font-size="11" fill="#475569">วันที่ 28</text>
+  <polyline points="70,70 127,75 184,79 240,83 241,137 335,142 449,147 450,165 524,171 600,176" fill="none" stroke="#1e3a8a" stroke-width="3"/>
+  <text x="248" y="106" font-size="11" font-weight="bold" fill="#b91c1c">ฐานข้อมูลล่ม 1 ชั่วโมง</text>
+  <text x="248" y="121" font-size="11" fill="#b91c1c">ใช้งบไปราว 30%</text>
+  <text x="457" y="116" font-size="11" font-weight="bold" fill="#b91c1c">Deploy พัง 20 นาที</text>
+  <text x="457" y="131" font-size="11" fill="#b91c1c">ใช้งบไปราว 10%</text>
+  <rect x="624" y="70" width="222" height="200" rx="10" fill="#f8fafc" stroke="#64748b" stroke-width="1.5"/>
+  <text x="640" y="100" font-size="11" fill="#475569">SLO</text>
+  <text x="640" y="118" font-size="13" font-weight="bold" fill="#0f172a">คำขอ 99.5% ไม่ได้ 5xx</text>
+  <text x="640" y="144" font-size="11" fill="#475569">งบ</text>
+  <text x="640" y="162" font-size="13" font-weight="bold" fill="#0f172a">0.5% ของ 28 วัน</text>
+  <text x="640" y="188" font-size="11" fill="#475569">เป็นเวลา</text>
+  <text x="640" y="206" font-size="13" font-weight="bold" fill="#0f172a">ราว 3 ชม. 22 นาที</text>
+  <text x="640" y="232" font-size="11" fill="#475569">ตัวอย่างนี้</text>
+  <text x="640" y="250" font-size="13" font-weight="bold" fill="#0f172a">เหลือราว 41% ปลายรอบ</text>
+  <text x="430" y="330" text-anchor="middle" font-size="13" font-weight="bold" fill="#0f172a">งบมีไว้ใช้: ใช้กับการเปลี่ยนแปลงและการทดลอง เมื่อใกล้หมด ทีมรู้เองว่าถึงเวลาทำให้ระบบเสถียร</text>
+</svg>
