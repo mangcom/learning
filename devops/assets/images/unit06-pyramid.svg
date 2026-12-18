@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="330" viewBox="0 0 860 330" font-family="Tahoma, 'Leelawadee UI', 'Noto Sans Thai', Sarabun, sans-serif">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker>
+    <marker id="g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#16a34a"/></marker>
+    <marker id="r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#dc2626"/></marker>
+    <marker id="b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#2563eb"/></marker>
+    <marker id="o" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#ea580c"/></marker>
+  </defs>
+  <rect width="860" height="330" rx="12" fill="#ffffff"/>
+  <text x="430" y="32" text-anchor="middle" font-size="18" font-weight="bold" fill="#0f172a">พีระมิดของการทดสอบในระบบคะแนน</text>
+  <rect x="300.0" y="60" width="260" height="66" rx="8" fill="#fef2f2" stroke="#b91c1c" stroke-width="1.5"/>
+  <text x="430" y="88" text-anchor="middle" font-size="15" font-weight="bold" fill="#b91c1c">End-to-End / Smoke</text>
+  <text x="430" y="110" text-anchor="middle" font-size="12" fill="#334155">น้อยที่สุด ช้า มั่นใจทั้งระบบ</text>
+  <rect x="195.0" y="140" width="470" height="66" rx="8" fill="#fff7ed" stroke="#b45309" stroke-width="1.5"/>
+  <text x="430" y="168" text-anchor="middle" font-size="15" font-weight="bold" fill="#b45309">API + PostgreSQL</text>
+  <text x="430" y="190" text-anchor="middle" font-size="12" fill="#334155">supertest ยิง API จริงกับฐานข้อมูลทดสอบ</text>
+  <rect x="90.0" y="220" width="680" height="66" rx="8" fill="#eef2ff" stroke="#4338ca" stroke-width="1.5"/>
+  <text x="430" y="248" text-anchor="middle" font-size="15" font-weight="bold" fill="#4338ca">Unit</text>
+  <text x="430" y="270" text-anchor="middle" font-size="12" fill="#334155">มากที่สุด เร็วที่สุด ไม่ต้องมีฐานข้อมูล</text>
+  <text x="16" y="84" font-size="12" font-weight="bold" fill="#b91c1c">ช้า แพง</text>
+  <text x="16" y="262" font-size="12" font-weight="bold" fill="#4338ca">เร็ว ถูก</text>
+  <line x1="40" y1="244" x2="40" y2="98" stroke="#dc2626" stroke-width="2" marker-end="url(#r)"/>
+  <text x="430" y="312" text-anchor="middle" font-size="12" font-weight="bold" fill="#0f172a">ชุด score-system: 65 ข้อ รันจบในราว 6 วินาที ส่วน Smoke test คือการตรวจสุขภาพหลังติดตั้งในหน่วยที่ 7</text>
+</svg>

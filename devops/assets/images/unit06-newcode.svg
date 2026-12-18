@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="300" viewBox="0 0 860 300" font-family="Tahoma, 'Leelawadee UI', 'Noto Sans Thai', Sarabun, sans-serif">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker>
+    <marker id="g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#16a34a"/></marker>
+    <marker id="r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#dc2626"/></marker>
+    <marker id="b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#2563eb"/></marker>
+    <marker id="o" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#ea580c"/></marker>
+  </defs>
+  <rect width="860" height="300" rx="12" fill="#ffffff"/>
+  <text x="430" y="32" text-anchor="middle" font-size="18" font-weight="bold" fill="#0f172a">ตัดสินที่โค้ดใหม่ (Clean as You Code)</text>
+  <rect x="40" y="70" width="480" height="150" rx="10" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.5"/>
+  <text x="280" y="100" text-anchor="middle" font-size="15" font-weight="bold" fill="#475569">โค้ดเดิม</text>
+  <text x="280" y="130" text-anchor="middle" font-size="12" fill="#475569">warning 4 จุด และหนี้ที่สะสมมา</text>
+  <text x="280" y="154" text-anchor="middle" font-size="12" fill="#475569">ไม่หยุดงานของใคร ค่อยลดลงเมื่อมีคนแก้ไฟล์นั้น</text>
+  <rect x="540" y="70" width="280" height="150" rx="10" fill="#fff7ed" stroke="#b45309" stroke-width="1.5"/>
+  <text x="680" y="100" text-anchor="middle" font-size="15" font-weight="bold" fill="#b45309">โค้ดใหม่</text>
+  <text x="680" y="130" text-anchor="middle" font-size="13" font-weight="bold" fill="#b45309">ปัญหาใหม่ = 0</text>
+  <text x="680" y="154" text-anchor="middle" font-size="13" font-weight="bold" fill="#b45309">Coverage ใหม่ ≥ 80%</text>
+  <text x="680" y="178" text-anchor="middle" font-size="13" font-weight="bold" fill="#b45309">ซ้ำซ้อนใหม่ ≤ 3%</text>
+  <text x="430" y="256" text-anchor="middle" font-size="13" font-weight="bold" fill="#0f172a">คุณภาพโดยรวมจะดีขึ้นเอง เพราะโค้ดที่ถูกแก้บ่อยคือโค้ดที่ถูกตรวจบ่อย</text>
+</svg>

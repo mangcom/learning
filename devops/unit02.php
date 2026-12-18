@@ -207,7 +207,7 @@ $active_nav = "devops";
                         <p>ติดตั้ง <strong>Ubuntu Server 24.04 LTS</strong> 1 เครื่องเป็นต้นแบบ เลือกติดตั้ง OpenSSH server และตั้งผู้ใช้แรกเป็น <code class="inline-code">devops</code> ปิดเครื่อง แล้ว Clone แบบ <strong>Full clone</strong> ให้ครบ 3 เครื่อง:</p>
                 <table class="grading-table" style="margin: 15px 0;">
                     <tr style="background:#f1f5f9;"><th width="28%">เครื่อง</th><th>vCPU</th><th>RAM อย่างน้อย</th><th>ดิสก์</th></tr>
-                    <tr><td>tools</td><td>4</td><td>8 GB</td><td>60 GB</td></tr>
+                    <tr><td>tools</td><td>4</td><td>8 GB (12 GB ถ้าเปิด SonarQube ในหน่วยที่ 6)</td><td>60 GB</td></tr>
                     <tr><td>staging</td><td>2</td><td>2 GB</td><td>25 GB</td></tr>
                     <tr><td>production</td><td>2</td><td>2 GB</td><td>25 GB</td></tr>
                 </table>

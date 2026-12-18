@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="330" viewBox="0 0 860 330" font-family="Tahoma, 'Leelawadee UI', 'Noto Sans Thai', Sarabun, sans-serif">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker>
+    <marker id="g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#16a34a"/></marker>
+    <marker id="r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#dc2626"/></marker>
+    <marker id="b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#2563eb"/></marker>
+    <marker id="o" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#ea580c"/></marker>
+  </defs>
+  <rect width="860" height="330" rx="12" fill="#ffffff"/>
+  <text x="430" y="32" text-anchor="middle" font-size="18" font-weight="bold" fill="#0f172a">ด่านคุณภาพอยู่ตรงไหนของ Pipeline</text>
+  <rect x="16" y="56" width="380" height="210" rx="12" fill="#f8fafc" stroke="#64748b" stroke-width="1.5"/>
+  <text x="36" y="82" font-size="13" font-weight="bold" fill="#334155">Merge Request (ทุก Branch)</text>
+  <rect x="36" y="98" width="160" height="70" rx="8" fill="#eef2ff" stroke="#4338ca" stroke-width="1.5"/>
+  <text x="116" y="126" text-anchor="middle" font-size="13" font-weight="bold" fill="#4338ca">test-api</text>
+  <text x="116" y="148" text-anchor="middle" font-size="11" fill="#334155">ผลทดสอบ + Coverage</text>
+  <rect x="216" y="98" width="160" height="70" rx="8" fill="#eef2ff" stroke="#4338ca" stroke-width="1.5"/>
+  <text x="296" y="126" text-anchor="middle" font-size="13" font-weight="bold" fill="#4338ca">lint-api</text>
+  <text x="296" y="148" text-anchor="middle" font-size="11" fill="#334155">Code Quality</text>
+  <rect x="36" y="186" width="340" height="60" rx="8" fill="#fef2f2" stroke="#b91c1c" stroke-width="1.5"/>
+  <text x="206" y="212" text-anchor="middle" font-size="13" font-weight="bold" fill="#b91c1c">ไม่ผ่าน = ปุ่ม Merge ถูกล็อก</text>
+  <text x="206" y="232" text-anchor="middle" font-size="11" font-family="Consolas, 'Courier New', monospace" fill="#334155">Pipelines must succeed</text>
+  <rect x="430" y="56" width="414" height="210" rx="12" fill="#f8fafc" stroke="#64748b" stroke-width="1.5"/>
+  <text x="450" y="82" font-size="13" font-weight="bold" fill="#334155">main (หลังรวม)</text>
+  <rect x="450" y="98" width="120" height="70" rx="8" fill="#eef2ff" stroke="#4338ca" stroke-width="1.5"/>
+  <text x="510" y="126" text-anchor="middle" font-size="13" font-weight="bold" fill="#4338ca">ด่านเดิม</text>
+  <text x="510" y="148" text-anchor="middle" font-size="11" fill="#334155">ทั้งสองงาน</text>
+  <rect x="590" y="98" width="120" height="70" rx="8" fill="#fff7ed" stroke="#b45309" stroke-width="1.5"/>
+  <text x="650" y="126" text-anchor="middle" font-size="13" font-weight="bold" fill="#b45309">sonarqube</text>
+  <text x="650" y="148" text-anchor="middle" font-size="11" fill="#334155">Quality Gate</text>
+  <rect x="730" y="98" width="100" height="70" rx="8" fill="#f0fdf4" stroke="#15803d" stroke-width="1.5"/>
+  <text x="780" y="126" text-anchor="middle" font-size="13" font-weight="bold" fill="#15803d">build</text>
+  <text x="780" y="148" text-anchor="middle" font-size="11" fill="#334155">→ Staging</text>
+  <line x1="574" y1="133" x2="586" y2="133" stroke="#2563eb" stroke-width="2" marker-end="url(#b)"/>
+  <line x1="714" y1="133" x2="726" y2="133" stroke="#16a34a" stroke-width="2" marker-end="url(#g)"/>
+  <rect x="450" y="186" width="380" height="60" rx="8" fill="#fef2f2" stroke="#b91c1c" stroke-width="1.5"/>
+  <text x="640" y="212" text-anchor="middle" font-size="13" font-weight="bold" fill="#b91c1c">ไม่ผ่าน = ไม่สร้าง Image ไม่ถึง Staging</text>
+  <text x="640" y="232" text-anchor="middle" font-size="11" fill="#334155">SonarQube Community วิเคราะห์ได้เฉพาะ main</text>
+  <text x="430" y="306" text-anchor="middle" font-size="13" font-weight="bold" fill="#0f172a">ยิ่งหยุดได้เร็ว ยิ่งแก้ถูก ด่านที่ทำได้ใน Merge Request จึงควรอยู่ใน Merge Request</text>
+</svg>
