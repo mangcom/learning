@@ -97,9 +97,9 @@ $active_nav = "server"; // เปิดสถานะเมนูที่ว�
                         <div>
                             <span class="unit-badge" style="background:#f1f5f9; padding:3px 10px; border-radius:15px; font-size:0.8rem; font-weight:700;">สัปดาห์ที่ 5</span>
                             <h4 style="margin:8px 0 5px 0; color:#0f172a;">หน่วยที่ 5: การควบคุมระยะไกลและ Firewall</h4>
-                            <p style="font-size:0.85rem; color:#475569; margin:0;"><strong>ทฤษฎี:</strong> กุญแจสาธารณะและส่วนตัว, พอร์ต, กฎแบบปฏิเสธไว้ก่อน<br><strong>ปฏิบัติ:</strong> OpenSSH, กุญแจ SSH, SFTP, UFW, Fail2ban | เสริม: WinSCP (<a href="unit5-ssh-old.php">บทเรียนเดิมเรื่องเครือข่ายและ SSH</a>)</p>
+                            <p style="font-size:0.85rem; color:#475569; margin:0;"><strong>ทฤษฎี:</strong> กุญแจสาธารณะและส่วนตัว, พอร์ต, กฎแบบปฏิเสธไว้ก่อน<br><strong>ปฏิบัติ:</strong> OpenSSH, กุญแจ SSH, SFTP, UFW, Fail2ban | เสริม: WinSCP</p>
                         </div>
-                        <a href="unit6.php" class="btn-enter-unit" style="width:auto; white-space:nowrap; margin-left:20px;">บทเรียนเดิม ➔</a>
+                        <a href="unit5.php" class="btn-enter-unit" style="width:auto; white-space:nowrap; margin-left:20px;">ดูบทเรียน ➔</a>
                     </div>
 
                     <div class="unit-card-horizontal" style="background:#fff; border:1px solid #e2e8f0; padding:20px; border-radius:10px; display:flex; justify-content:space-between; align-items:center;">

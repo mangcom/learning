@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="340" viewBox="0 0 860 340" font-family="Tahoma, 'Leelawadee UI', 'Noto Sans Thai', Sarabun, sans-serif">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker>
+    <marker id="g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#16a34a"/></marker>
+    <marker id="r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#dc2626"/></marker>
+    <marker id="b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#2563eb"/></marker>
+    <marker id="o" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#ea580c"/></marker>
+  </defs>
+  <rect width="860" height="340" rx="12" fill="#ffffff"/>
+  <text x="430" y="32" text-anchor="middle" font-size="18" font-weight="bold" fill="#0f172a">เข้าระบบด้วยกุญแจ: กุญแจส่วนตัวไม่เคยออกจากเครื่องเรา</text>
+  <rect x="20" y="60" width="240" height="250" rx="12" fill="#fff" stroke="#4338ca" stroke-width="1.5"/>
+  <text x="140" y="88" text-anchor="middle" font-size="15" font-weight="bold" fill="#4338ca">Windows ของเรา</text>
+  <rect x="36" y="110" width="208" height="62" rx="8" fill="#fef2f2" stroke="#b91c1c" stroke-width="1.5"/>
+  <text x="140" y="136" text-anchor="middle" font-size="14" font-weight="bold" font-family="Consolas, 'Courier New', monospace" fill="#b91c1c">id_ed25519</text>
+  <text x="140" y="158" text-anchor="middle" font-size="12" fill="#334155">กุญแจส่วนตัว ห้ามให้ใคร</text>
+  <rect x="36" y="190" width="208" height="62" rx="8" fill="#f0fdfa" stroke="#0f766e" stroke-width="1.5"/>
+  <text x="140" y="216" text-anchor="middle" font-size="14" font-weight="bold" font-family="Consolas, 'Courier New', monospace" fill="#0f766e">id_ed25519.pub</text>
+  <text x="140" y="238" text-anchor="middle" font-size="12" fill="#334155">กุญแจสาธารณะ เปิดเผยได้</text>
+  <rect x="600" y="60" width="240" height="250" rx="12" fill="#fff" stroke="#4338ca" stroke-width="1.5"/>
+  <text x="720" y="88" text-anchor="middle" font-size="15" font-weight="bold" fill="#4338ca">server01</text>
+  <rect x="616" y="190" width="208" height="62" rx="8" fill="#f0fdfa" stroke="#0f766e" stroke-width="1.5"/>
+  <text x="720" y="216" text-anchor="middle" font-size="13" font-weight="bold" font-family="Consolas, 'Courier New', monospace" fill="#0f766e">~/.ssh/authorized_keys</text>
+  <text x="720" y="238" text-anchor="middle" font-size="12" fill="#334155">รายชื่อกุญแจที่ให้เข้าได้</text>
+  <line x1="264" y1="120" x2="596" y2="120" stroke="#2563eb" stroke-width="2" marker-end="url(#b)"/>
+  <text x="430" y="112" text-anchor="middle" font-size="13" font-weight="bold" fill="#2563eb">1. ขอเข้าด้วยกุญแจสาธารณะนี้</text>
+  <line x1="264" y1="160" x2="596" y2="160" stroke="#2563eb" stroke-width="2" marker-end="url(#b)"/>
+  <text x="430" y="152" text-anchor="middle" font-size="13" font-weight="bold" fill="#2563eb">2. ส่งลายเซ็นที่ทำด้วยกุญแจส่วนตัว</text>
+  <line x1="596" y1="200" x2="264" y2="200" stroke="#16a34a" stroke-width="2" marker-end="url(#g)"/>
+  <text x="430" y="192" text-anchor="middle" font-size="13" font-weight="bold" fill="#16a34a">3. ตรวจลายเซ็นผ่าน ให้เข้า</text>
+  <line x1="248" y1="232" x2="612" y2="232" stroke="#475569" stroke-width="2" marker-end="url(#a)"/>
+  <text x="430" y="250" text-anchor="middle" font-size="12" fill="#475569">เตรียมครั้งเดียว: เพิ่มไฟล์ .pub ไว้ล่วงหน้า</text>
+  <text x="430" y="296" text-anchor="middle" font-size="13" font-weight="bold" fill="#0f172a">ไม่มีรหัสผ่านส่งผ่านเครือข่าย</text>
+</svg>

@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="280" viewBox="0 0 860 280" font-family="Tahoma, 'Leelawadee UI', 'Noto Sans Thai', Sarabun, sans-serif">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker>
+    <marker id="g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#16a34a"/></marker>
+    <marker id="r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#dc2626"/></marker>
+    <marker id="b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#2563eb"/></marker>
+    <marker id="o" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#ea580c"/></marker>
+  </defs>
+  <rect width="860" height="280" rx="12" fill="#ffffff"/>
+  <text x="430" y="32" text-anchor="middle" font-size="18" font-weight="bold" fill="#0f172a">SSH Tunnel: ใช้ Cockpit ได้โดยไม่เปิดพอร์ต 9090</text>
+  <rect x="20" y="80" width="200" height="110" rx="10" fill="#eef2ff" stroke="#4338ca" stroke-width="1.5"/>
+  <text x="120" y="112" text-anchor="middle" font-size="15" font-weight="bold" fill="#4338ca">เบราว์เซอร์</text>
+  <text x="120" y="138" text-anchor="middle" font-size="12" font-family="Consolas, 'Courier New', monospace" fill="#334155">https://localhost:9090</text>
+  <text x="120" y="166" text-anchor="middle" font-size="12" fill="#334155">บน Windows</text>
+  <rect x="640" y="80" width="200" height="110" rx="10" fill="#f0fdfa" stroke="#0f766e" stroke-width="1.5"/>
+  <text x="740" y="112" text-anchor="middle" font-size="15" font-weight="bold" fill="#0f766e">Cockpit</text>
+  <text x="740" y="138" text-anchor="middle" font-size="12" font-family="Consolas, 'Courier New', monospace" fill="#334155">localhost:9090</text>
+  <text x="740" y="166" text-anchor="middle" font-size="12" fill="#334155">บน server01</text>
+  <rect x="250" y="110" width="360" height="50" rx="24" fill="#fef3c7" stroke="#b45309" stroke-width="1.5"/>
+  <text x="430" y="141" text-anchor="middle" font-size="14" font-weight="bold" fill="#b45309">ท่อ SSH ที่เข้ารหัส ผ่านพอร์ต 22</text>
+  <line x1="224" y1="135" x2="248" y2="135" stroke="#2563eb" stroke-width="2" marker-end="url(#b)"/>
+  <line x1="612" y1="135" x2="636" y2="135" stroke="#2563eb" stroke-width="2" marker-end="url(#b)"/>
+  <text x="430" y="226" text-anchor="middle" font-size="14" font-weight="bold" fill="#0f172a">UFW เปิดเพียงพอร์ต 22 ผู้ที่เข้า SSH ได้เท่านั้นจึงถึง Cockpit</text>
+</svg>
