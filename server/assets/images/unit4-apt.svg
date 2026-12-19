@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="270" viewBox="0 0 860 270" font-family="Tahoma, 'Leelawadee UI', 'Noto Sans Thai', Sarabun, sans-serif">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker>
+    <marker id="g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#16a34a"/></marker>
+    <marker id="r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#dc2626"/></marker>
+    <marker id="b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#2563eb"/></marker>
+    <marker id="o" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#ea580c"/></marker>
+  </defs>
+  <rect width="860" height="270" rx="12" fill="#ffffff"/>
+  <text x="430" y="32" text-anchor="middle" font-size="18" font-weight="bold" fill="#0f172a">apt install ทำงานอย่างไร</text>
+  <rect x="20" y="74" width="184" height="104" rx="10" fill="#f1f5f9" stroke="#475569" stroke-width="1.5"/>
+  <text x="112" y="106" text-anchor="middle" font-size="14" font-weight="bold" fill="#475569">1. apt update</text>
+  <text x="112" y="134" text-anchor="middle" font-size="13" fill="#334155">โหลดรายชื่อล่าสุด</text>
+  <text x="112" y="156" text-anchor="middle" font-size="13" fill="#334155">จาก Repository</text>
+  <line x1="207" y1="126" x2="229" y2="126" stroke="#475569" stroke-width="2" marker-end="url(#a)"/>
+  <rect x="232" y="74" width="184" height="104" rx="10" fill="#fef3c7" stroke="#b45309" stroke-width="1.5"/>
+  <text x="324" y="106" text-anchor="middle" font-size="14" font-weight="bold" fill="#b45309">2. ตรวจลายเซ็น</text>
+  <text x="324" y="134" text-anchor="middle" font-size="13" fill="#334155">ด้วยกุญแจของ Ubuntu</text>
+  <text x="324" y="156" text-anchor="middle" font-size="13" fill="#334155">ปลอมแปลงไม่ได้</text>
+  <line x1="419" y1="126" x2="441" y2="126" stroke="#475569" stroke-width="2" marker-end="url(#a)"/>
+  <rect x="444" y="74" width="184" height="104" rx="10" fill="#eef2ff" stroke="#4338ca" stroke-width="1.5"/>
+  <text x="536" y="106" text-anchor="middle" font-size="14" font-weight="bold" fill="#4338ca">3. หา Dependency</text>
+  <text x="536" y="134" text-anchor="middle" font-size="13" fill="#334155">nginx ต้องใช้</text>
+  <text x="536" y="156" text-anchor="middle" font-size="13" fill="#334155">nginx-common</text>
+  <line x1="631" y1="126" x2="653" y2="126" stroke="#475569" stroke-width="2" marker-end="url(#a)"/>
+  <rect x="656" y="74" width="184" height="104" rx="10" fill="#f0fdfa" stroke="#0f766e" stroke-width="1.5"/>
+  <text x="748" y="106" text-anchor="middle" font-size="14" font-weight="bold" fill="#0f766e">4. ติดตั้งด้วย dpkg</text>
+  <text x="748" y="134" text-anchor="middle" font-size="13" fill="#334155">วางไฟล์ และ</text>
+  <text x="748" y="156" text-anchor="middle" font-size="13" fill="#334155">เริ่มบริการให้</text>
+  <text x="430" y="222" text-anchor="middle" font-size="14" font-weight="bold" fill="#0f172a">apt update ไม่ได้อัปเดตโปรแกรม เพียงโหลดรายชื่อ ส่วน apt upgrade คือการอัปเดตจริง</text>
+</svg>

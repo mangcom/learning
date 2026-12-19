@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="300" viewBox="0 0 860 300" font-family="Tahoma, 'Leelawadee UI', 'Noto Sans Thai', Sarabun, sans-serif">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker>
+    <marker id="g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#16a34a"/></marker>
+    <marker id="r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#dc2626"/></marker>
+    <marker id="b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#2563eb"/></marker>
+    <marker id="o" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#ea580c"/></marker>
+  </defs>
+  <rect width="860" height="300" rx="12" fill="#ffffff"/>
+  <text x="430" y="32" text-anchor="middle" font-size="18" font-weight="bold" fill="#0f172a">start มีผลตอนนี้ enable มีผลตอนเปิดเครื่อง</text>
+  <rect x="60" y="74" width="240" height="64" rx="10" fill="#f1f5f9" stroke="#475569" stroke-width="1.5"/>
+  <text x="180" y="102" text-anchor="middle" font-size="16" font-weight="bold" font-family="Consolas, 'Courier New', monospace" fill="#475569">inactive</text>
+  <text x="180" y="124" text-anchor="middle" font-size="13" fill="#334155">ไม่ทำงาน</text>
+  <rect x="560" y="74" width="240" height="64" rx="10" fill="#f0fdfa" stroke="#0f766e" stroke-width="1.5"/>
+  <text x="680" y="102" text-anchor="middle" font-size="16" font-weight="bold" font-family="Consolas, 'Courier New', monospace" fill="#0f766e">active (running)</text>
+  <text x="680" y="124" text-anchor="middle" font-size="13" fill="#334155">กำลังทำงาน</text>
+  <line x1="304" y1="92" x2="556" y2="92" stroke="#16a34a" stroke-width="2" marker-end="url(#g)"/>
+  <text x="430" y="84" text-anchor="middle" font-size="13" font-weight="bold" fill="#16a34a">systemctl start</text>
+  <line x1="556" y1="122" x2="304" y2="122" stroke="#ea580c" stroke-width="2" marker-end="url(#o)"/>
+  <text x="430" y="144" text-anchor="middle" font-size="13" font-weight="bold" fill="#ea580c">systemctl stop</text>
+  <rect x="60" y="186" width="240" height="64" rx="10" fill="#f1f5f9" stroke="#475569" stroke-width="1.5"/>
+  <text x="180" y="214" text-anchor="middle" font-size="16" font-weight="bold" font-family="Consolas, 'Courier New', monospace" fill="#475569">disabled</text>
+  <text x="180" y="236" text-anchor="middle" font-size="13" fill="#334155">เปิดเครื่องแล้วไม่เริ่มเอง</text>
+  <rect x="560" y="186" width="240" height="64" rx="10" fill="#eef2ff" stroke="#4338ca" stroke-width="1.5"/>
+  <text x="680" y="214" text-anchor="middle" font-size="16" font-weight="bold" font-family="Consolas, 'Courier New', monospace" fill="#4338ca">enabled</text>
+  <text x="680" y="236" text-anchor="middle" font-size="13" fill="#334155">เริ่มเองเมื่อเปิดเครื่อง</text>
+  <line x1="304" y1="204" x2="556" y2="204" stroke="#2563eb" stroke-width="2" marker-end="url(#b)"/>
+  <text x="430" y="196" text-anchor="middle" font-size="13" font-weight="bold" fill="#2563eb">systemctl enable</text>
+  <line x1="556" y1="234" x2="304" y2="234" stroke="#ea580c" stroke-width="2" marker-end="url(#o)"/>
+  <text x="430" y="256" text-anchor="middle" font-size="13" font-weight="bold" fill="#ea580c">systemctl disable</text>
+  <text x="430" y="284" text-anchor="middle" font-size="13" font-weight="bold" fill="#0f172a">enable --now ทำทั้งสองอย่างในคำสั่งเดียว</text>
+</svg>
