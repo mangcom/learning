@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="300" viewBox="0 0 860 300" font-family="Tahoma, 'Leelawadee UI', 'Noto Sans Thai', Sarabun, sans-serif">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker>
+    <marker id="g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#16a34a"/></marker>
+    <marker id="r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#dc2626"/></marker>
+    <marker id="b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#2563eb"/></marker>
+    <marker id="o" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#ea580c"/></marker>
+  </defs>
+  <rect width="860" height="300" rx="12" fill="#ffffff"/>
+  <text x="430" y="32" text-anchor="middle" font-size="18" font-weight="bold" fill="#0f172a">พื้นที่ดิสก์หลังติดตั้งด้วยค่าเริ่มต้น (ดิสก์ 25 GB)</text>
+  <text x="20" y="70" font-size="13" font-weight="bold" fill="#0f172a">หลังติดตั้ง</text>
+  <rect x="20" y="80" width="65.6" height="46" rx="4" fill="#e2e8f0" stroke="#475569" stroke-width="1.5"/>
+  <text x="52.8" y="108" text-anchor="middle" font-size="11" fill="#334155">/boot 2</text>
+  <rect x="85.6" y="80" width="377.2" height="46" rx="4" fill="#e0e7ff" stroke="#4338ca" stroke-width="1.5"/>
+  <text x="274.2" y="108" text-anchor="middle" font-size="14" font-weight="bold" fill="#4338ca">/  11.5 GB</text>
+  <rect x="462.79999999999995" y="80" width="377.2" height="46" rx="4" fill="#fff" stroke="#b91c1c" stroke-width="1.5" stroke-dasharray="6 4"/>
+  <text x="651.4" y="108" text-anchor="middle" font-size="13" font-weight="bold" fill="#b91c1c">ว่างใน ubuntu-vg 11.5 GB</text>
+  <text x="20" y="170" font-size="13" font-weight="bold" fill="#0f172a">หลังใช้ lvextend</text>
+  <rect x="20" y="180" width="65.6" height="46" rx="4" fill="#e2e8f0" stroke="#475569" stroke-width="1.5"/>
+  <text x="52.8" y="208" text-anchor="middle" font-size="11" fill="#334155">/boot 2</text>
+  <rect x="85.6" y="180" width="754.4" height="46" rx="4" fill="#e0e7ff" stroke="#4338ca" stroke-width="1.5"/>
+  <text x="462.79999999999995" y="208" text-anchor="middle" font-size="14" font-weight="bold" fill="#4338ca">/  23 GB</text>
+  <text x="430" y="272" text-anchor="middle" font-size="13" font-weight="bold" fill="#0f172a">ดิสก์ไม่ได้หาย แต่ยังไม่ถูกแบ่งให้ / ต้องสั่งขยายเอง</text>
+</svg>

@@ -24,7 +24,7 @@ $active_nav = "server"; // เปิดสถานะเมนูที่ว�
         <div class="container">
             <span class="course-code">💻 รหัสวิชา: 31901-2002 | หลักสูตร ปวส. กลุ่มสมรรถนะวิชาชีพพื้นฐาน</span>
             <h2>ระบบปฏิบัติการเครื่องแม่ข่าย</h2>
-            <p>(Network Operating System for Server) | เรียนรู้ผ่านแกนหลัก Ubuntu Server 24.04 LTS</p>
+            <p>(Network Operating System for Server) | ปฏิบัติจริงบน Ubuntu Server 26.04 LTS</p>
 
             <button id="openSpecsBtn" class="btn-course-specs" style="margin-top: 15px;">📄 ดูข้อมูลโครงสร้างหลักสูตรและแผนฐานสมรรถนะ</button>
         </div>
@@ -33,8 +33,8 @@ $active_nav = "server"; // เปิดสถานะเมนูที่ว�
     <div class="container">
         <div class="course-stats-grid">
             <div class="stat-card">
-                <h3>15</h3>
-                <p>หน่วยการเรียนรู้</p>
+                <h3>13</h3>
+                <p>หน่วยการเรียนรู้ + โครงงาน</p>
             </div>
             <div class="stat-card">
                 <h3>15+1</h3>
@@ -53,14 +53,15 @@ $active_nav = "server"; // เปิดสถานะเมนูที่ว�
         <div class="main-content-layout" style="margin-bottom: 40px;">
 
             <div class="units-column">
-                <h3 class="section-title">📂 แผนการจัดการเรียนรู้ภาคปฏิบัติการรายสัปดาห์ (สัปดาห์ที่ 1 - 15)</h3>
+                <h3 class="section-title">📂 แผนการจัดการเรียนรู้รายสัปดาห์ (สัปดาห์ที่ 1 - 15)</h3>
                 <div class="unit-grid-layout">
+                    <p style="font-size:0.9rem; color:#1e3a8a; background:#eff6ff; border-left:4px solid #2563eb; padding:10px 14px; border-radius:6px; margin:0;">กำลังปรับเนื้อหาเป็น Ubuntu Server 26.04 LTS ทีละหน่วย ปุ่ม “บทเรียนเดิม” เปิดเนื้อหารุ่นก่อน ซึ่งเลขหน่วยในหน้านั้นยังเป็นแผนเดิม แล็บอ้างอิงจาก <a href="https://www.server-world.info/en/note?os=Ubuntu_26.04&amp;p=download" target="_blank" rel="noopener">server-world.info</a></p>
 
                     <div class="unit-card-horizontal" style="background:#fff; border:1px solid #e2e8f0; padding:20px; border-radius:10px; display:flex; justify-content:space-between; align-items:center;">
                         <div>
                             <span class="unit-badge" style="background:#f1f5f9; padding:3px 10px; border-radius:15px; font-size:0.8rem; font-weight:700;">สัปดาห์ที่ 1</span>
-                            <h4 style="margin:8px 0 5px 0; color:#0f172a;">ความรู้พื้นฐานระบบปฏิบัติการเครื่องแม่ข่าย</h4>
-                            <p style="font-size:0.85rem; color:#475569; margin:0;"><strong>ทฤษฎี:</strong> Client vs Server, ประเภทเซิร์ฟเวอร์, NOS, แนะนำ Linux & Ubuntu LTS, บทบาท SysAdmin<br><strong>ปฏิบัติ:</strong> ติดตั้ง VirtualBox, สร้าง VM และติดตั้ง Ubuntu Server 24.04 LTS</p>
+                            <h4 style="margin:8px 0 5px 0; color:#0f172a;">หน่วยที่ 1: ระบบปฏิบัติการเครื่องแม่ข่ายและการติดตั้ง</h4>
+                            <p style="font-size:0.85rem; color:#475569; margin:0;"><strong>ทฤษฎี:</strong> บทบาทเครื่องแม่ข่าย, NOS, รุ่น LTS, Hypervisor, เครือข่ายของ VM<br><strong>ปฏิบัติ:</strong> ติดตั้ง Ubuntu Server 26.04 LTS บน VMware, ขยายดิสก์, เข้าด้วย SSH, Snapshot</p>
                         </div>
                         <a href="unit1.php" class="btn-enter-unit" style="width:auto; white-space:nowrap; margin-left:20px;">ดูบทเรียน ➔</a>
                     </div>
@@ -68,127 +69,126 @@ $active_nav = "server"; // เปิดสถานะเมนูที่ว�
                     <div class="unit-card-horizontal" style="background:#fff; border:1px solid #e2e8f0; padding:20px; border-radius:10px; display:flex; justify-content:space-between; align-items:center;">
                         <div>
                             <span class="unit-badge" style="background:#f1f5f9; padding:3px 10px; border-radius:15px; font-size:0.8rem; font-weight:700;">สัปดาห์ที่ 2</span>
-                            <h4 style="margin:8px 0 5px 0; color:#0f172a;">Linux Command Line และโครงสร้างระบบไฟล์</h4>
-                            <p style="font-size:0.85rem; color:#475569; margin:0;"><strong>ทฤษฎี:</strong> โครงสร้างระบบไฟล์ (FHS), สตรีมข้อมูล (stdin, stdout, stderr), Shell และ Bash คืออะไร<br><strong>ปฏิบัติ:</strong> ควบคุมระบบผ่านคำสั่ง CLI พื้นฐาน (pwd, ls, cd, mkdir, cp, mv, rm, cat, nano) และ Lab โฟลเดอร์องค์กร</p>
+                            <h4 style="margin:8px 0 5px 0; color:#0f172a;">หน่วยที่ 2: คำสั่งพื้นฐานและระบบไฟล์</h4>
+                            <p style="font-size:0.85rem; color:#475569; margin:0;"><strong>ทฤษฎี:</strong> Shell, โครงสร้างระบบไฟล์ (FHS), stdin/stdout/stderr<br><strong>ปฏิบัติ:</strong> จัดการไฟล์, grep, find, pipe, tar, nano และ mount ดิสก์เพิ่ม</p>
                         </div>
-                        <a href="unit2.php" class="btn-enter-unit" style="width:auto; white-space:nowrap; margin-left:20px;">ดูบทเรียน ➔</a>
+                        <a href="unit2.php" class="btn-enter-unit" style="width:auto; white-space:nowrap; margin-left:20px;">บทเรียนเดิม ➔</a>
                     </div>
 
                     <div class="unit-card-horizontal" style="background:#fff; border:1px solid #e2e8f0; padding:20px; border-radius:10px; display:flex; justify-content:space-between; align-items:center;">
                         <div>
                             <span class="unit-badge" style="background:#f1f5f9; padding:3px 10px; border-radius:15px; font-size:0.8rem; font-weight:700;">สัปดาห์ที่ 3</span>
-                            <h4 style="margin:8px 0 5px 0; color:#0f172a;">การจัดการผู้ใช้งานและสิทธิ์ (User & Permission)</h4>
-                            <p style="font-size:0.85rem; color:#475569; margin:0;"><strong>ทฤษฎี:</strong> ระบบความปลอดภัย Linux, กลไกสิทธิ์ผู้ใช้ rwx, เลขฐานแปด (Octal Permission) และเจ้าของไฟล์ (Ownership)<br><strong>ปฏิบัติ:</strong> การใช้คำสั่ง useradd, passwd, groupadd, chmod, chown ในการจำลองระบบสิทธิ์พนักงานองค์กร</p>
+                            <h4 style="margin:8px 0 5px 0; color:#0f172a;">หน่วยที่ 3: ผู้ใช้ กลุ่ม และสิทธิ์</h4>
+                            <p style="font-size:0.85rem; color:#475569; margin:0;"><strong>ทฤษฎี:</strong> UID/GID, สิทธิ์ rwx, หลักสิทธิ์เท่าที่จำเป็น<br><strong>ปฏิบัติ:</strong> สร้างผู้ใช้ตามแผนก, โฟลเดอร์กลุ่มด้วย SGID, ACL, sudo</p>
                         </div>
-                        <a href="unit3.php" class="btn-enter-unit" style="width:auto; white-space:nowrap; margin-left:20px;">ดูบทเรียน ➔</a>
+                        <a href="unit3.php" class="btn-enter-unit" style="width:auto; white-space:nowrap; margin-left:20px;">บทเรียนเดิม ➔</a>
                     </div>
 
                     <div class="unit-card-horizontal" style="background:#fff; border:1px solid #e2e8f0; padding:20px; border-radius:10px; display:flex; justify-content:space-between; align-items:center;">
                         <div>
                             <span class="unit-badge" style="background:#f1f5f9; padding:3px 10px; border-radius:15px; font-size:0.8rem; font-weight:700;">สัปดาห์ที่ 4</span>
-                            <h4 style="margin:8px 0 5px 0; color:#0f172a;">การตั้งค่าเครือข่ายและการเชื่อมต่อระยะไกล (Network & SSH)</h4>
-                            <p style="font-size:0.85rem; color:#475569; margin:0;"><strong>ทฤษฎี:</strong> IP Address, Subnet Mask, Gateway, DNS Resolver และมาตรฐานความปลอดภัยโปรโตคอล SSH<br><strong>ปฏิบัติ:</strong> ตั้งค่า Static IP ในเซิร์ฟเวอร์, ติดตั้ง OpenSSH Server, รีโมทผ่าน PuTTY/VS Code และทำ SSH Hardening</p>
+                            <h4 style="margin:8px 0 5px 0; color:#0f172a;">หน่วยที่ 4: การตั้งค่าพื้นฐาน แพ็กเกจ และบริการ</h4>
+                            <p style="font-size:0.85rem; color:#475569; margin:0;"><strong>ทฤษฎี:</strong> IP/Subnet/Gateway, Repository, Dependency, systemd<br><strong>ปฏิบัติ:</strong> Netplan, hostname, เวลา, apt, systemctl, journalctl | เสริม: Cockpit</p>
                         </div>
-                        <a href="unit4.php" class="btn-enter-unit" style="width:auto; white-space:nowrap; margin-left:20px;">ดูบทเรียน ➔</a>
+                        <a href="unit5.php" class="btn-enter-unit" style="width:auto; white-space:nowrap; margin-left:20px;">บทเรียนเดิม ➔</a>
                     </div>
 
                     <div class="unit-card-horizontal" style="background:#fff; border:1px solid #e2e8f0; padding:20px; border-radius:10px; display:flex; justify-content:space-between; align-items:center;">
                         <div>
                             <span class="unit-badge" style="background:#f1f5f9; padding:3px 10px; border-radius:15px; font-size:0.8rem; font-weight:700;">สัปดาห์ที่ 5</span>
-                            <h4 style="margin:8px 0 5px 0; color:#0f172a;">การจัดการ Package และ Service (Daemon Control)</h4>
-                            <p style="font-size:0.85rem; color:#475569; margin:0;"><strong>ทฤษฎี:</strong> คลังโปรแกรม Repository, การพึ่งพากันระหว่างซอฟต์แวร์ (Dependency), วงจรของบริการและ Daemon<br><strong>ปฏิบัติ:</strong> บริหารจัดการและแก้ปัญหา Service ด้วยเครื่องมือระเบียนคำสั่ง apt, systemctl และการสแกนระบบย่อยผ่าน journalctl</p>
+                            <h4 style="margin:8px 0 5px 0; color:#0f172a;">หน่วยที่ 5: การควบคุมระยะไกลและ Firewall</h4>
+                            <p style="font-size:0.85rem; color:#475569; margin:0;"><strong>ทฤษฎี:</strong> กุญแจสาธารณะและส่วนตัว, พอร์ต, กฎแบบปฏิเสธไว้ก่อน<br><strong>ปฏิบัติ:</strong> OpenSSH, กุญแจ SSH, SFTP, UFW, Fail2ban | เสริม: WinSCP (<a href="unit4.php">บทเรียนเดิมเรื่องเครือข่ายและ SSH</a>)</p>
                         </div>
-                        <a href="unit5.php" class="btn-enter-unit" style="width:auto; white-space:nowrap; margin-left:20px;">ดูบทเรียน ➔</a>
+                        <a href="unit6.php" class="btn-enter-unit" style="width:auto; white-space:nowrap; margin-left:20px;">บทเรียนเดิม ➔</a>
                     </div>
 
                     <div class="unit-card-horizontal" style="background:#fff; border:1px solid #e2e8f0; padding:20px; border-radius:10px; display:flex; justify-content:space-between; align-items:center;">
                         <div>
                             <span class="unit-badge" style="background:#f1f5f9; padding:3px 10px; border-radius:15px; font-size:0.8rem; font-weight:700;">สัปดาห์ที่ 6</span>
-                            <h4 style="margin:8px 0 5px 0; color:#0f172a;">Firewall และความปลอดภัยพื้นฐานประจำเครื่อง</h4>
-                            <p style="font-size:0.85rem; color:#475569; margin:0;"><strong>ทฤษฎี:</strong> แนวคิดกำแพงไฟป้องกันระบบ (Firewall Concept), การทำงานของพอร์ตเครือข่ายและโปรโตคอล, หลักความปลอดภัยขั้นต้น<br><strong>ปฏิบัติ:</strong> ตั้งค่าจัดการความปลอดภัยผ่านคำสั่ง ufw, ตรวจสอบพอร์ตเชื่อมต่อด้วย ss -tulnp และ Lab วิเคราะห์ความเสี่ยงพอร์ต</p>
+                            <h4 style="margin:8px 0 5px 0; color:#0f172a;">หน่วยที่ 6: DHCP Server</h4>
+                            <p style="font-size:0.85rem; color:#475569; margin:0;"><strong>ทฤษฎี:</strong> กระบวนการ DORA, Scope, Lease<br><strong>ปฏิบัติ:</strong> Kea, จอง IP, ทดสอบจาก Windows, ดูแพ็กเก็ตด้วย tcpdump</p>
                         </div>
-                        <a href="unit6.php" class="btn-enter-unit" style="width:auto; white-space:nowrap; margin-left:20px;">ดูบทเรียน ➔</a>
+                        <a href="unit8.php" class="btn-enter-unit" style="width:auto; white-space:nowrap; margin-left:20px;">บทเรียนเดิม ➔</a>
                     </div>
 
                     <div class="unit-card-horizontal" style="background:#fff; border:1px solid #e2e8f0; padding:20px; border-radius:10px; display:flex; justify-content:space-between; align-items:center;">
                         <div>
                             <span class="unit-badge" style="background:#f1f5f9; padding:3px 10px; border-radius:15px; font-size:0.8rem; font-weight:700;">สัปดาห์ที่ 7</span>
-                            <h4 style="margin:8px 0 5px 0; color:#0f172a;">บริการโดเมนเนม (DNS Server Infrastructure)</h4>
-                            <p style="font-size:0.85rem; color:#475569; margin:0;"><strong>ทฤษฎี:</strong> ลำดับชั้นระบบ DNS Architecture, การจัดการแผนผัง Zone File, ระเบียนบันทึกหลัก (A Record, CNAME, MX Record)<br><strong>ปฏิบัติ:</strong> ดาวน์โหลดและปรับแต่งแก้ไขตารางตั้งค่า Bind9 เพื่อจัดทำระบบชื่อโดเมนภายในเครือข่ายจำลององค์กร</p>
+                            <h4 style="margin:8px 0 5px 0; color:#0f172a;">หน่วยที่ 7: DNS Server</h4>
+                            <p style="font-size:0.85rem; color:#475569; margin:0;"><strong>ทฤษฎี:</strong> ลำดับชั้น DNS, Zone, ชนิดของ Record, Cache<br><strong>ปฏิบัติ:</strong> BIND 9, Forward และ Reverse Zone, Forwarder, dig | เสริม: Webmin</p>
                         </div>
-                        <a href="unit7.php" class="btn-enter-unit" style="width:auto; white-space:nowrap; margin-left:20px;">ดูบทเรียน ➔</a>
+                        <a href="unit7.php" class="btn-enter-unit" style="width:auto; white-space:nowrap; margin-left:20px;">บทเรียนเดิม ➔</a>
                     </div>
 
-                    <div class="unit-card-horizontal" style="background:#fff; border:1px solid #e2e8f0; padding:20px; border-radius:10px; display:flex; justify-content:space-between; align-items:center;">
+                    <div class="unit-card-horizontal" style="background:#fef3c7; border:1px solid #e2e8f0; padding:20px; border-radius:10px; display:flex; justify-content:space-between; align-items:center;">
                         <div>
                             <span class="unit-badge" style="background:#f1f5f9; padding:3px 10px; border-radius:15px; font-size:0.8rem; font-weight:700;">สัปดาห์ที่ 8</span>
-                            <h4 style="margin:8px 0 5px 0; color:#0f172a;">บริการจัดสรรหมายเลขไอพีอัตโนมัติ (DHCP Server)</h4>
-                            <p style="font-size:0.85rem; color:#475569; margin:0;"><strong>ทฤษฎี:</strong> วงจรการทำงานจัดส่งไอพีของโปรโตคอล DHCP, กระบวนการ DORA (Discover, Offer, Request, Acknowledge), ระยะเวลาเช่า Lease Time<br><strong>ปฏิบัติ:</strong> ติดตั้งและกำหนดขอบเขตแจกจ่ายผ่านโปรแกรม isc-dhcp-server พร้อมฝึกระบบผูกขาดไอพี (IP Reservation)</p>
+                            <h4 style="margin:8px 0 5px 0; color:#0f172a;">สอบปฏิบัติกลางภาค (หน่วยที่ 1–7)</h4>
+                            <p style="font-size:0.85rem; color:#475569; margin:0;"><strong>ปฏิบัติ:</strong> ตั้งเครื่องแม่ข่ายตามโจทย์ และแก้ระบบที่เสีย</p>
                         </div>
-                        <a href="unit8.php" class="btn-enter-unit" style="width:auto; white-space:nowrap; margin-left:20px;">ดูบทเรียน ➔</a>
                     </div>
 
                     <div class="unit-card-horizontal" style="background:#fff; border:1px solid #e2e8f0; padding:20px; border-radius:10px; display:flex; justify-content:space-between; align-items:center;">
                         <div>
                             <span class="unit-badge" style="background:#f1f5f9; padding:3px 10px; border-radius:15px; font-size:0.8rem; font-weight:700;">สัปดาห์ที่ 9</span>
-                            <h4 style="margin:8px 0 5px 0; color:#0f172a;">บริการเว็บเซิร์ฟเวอร์ (Web Server Infrastructure)</h4>
-                            <p style="font-size:0.85rem; color:#475569; margin:0;"><strong>ทฤษฎี:</strong> สถาปัตยกรรมเว็บอินเทอร์เน็ต, รูปแบบการทำงานโปรโตคอล HTTP/HTTPS, กลไกให้บริการเว็บเสมือน (Virtual Host)<br><strong>ปฏิบัติ:</strong> ปล่อยตัวติดตั้งและจัดตั้งเซิร์ฟเวอร์ด้วย Nginx หรือ Apache, Deploy หน้าเว็บ และแกะบันทึกข้อผิดพลาดผ่าน Access Log</p>
+                            <h4 style="margin:8px 0 5px 0; color:#0f172a;">หน่วยที่ 8: Web Server และ SSL Certificate</h4>
+                            <p style="font-size:0.85rem; color:#475569; margin:0;"><strong>ทฤษฎี:</strong> HTTP/HTTPS, Virtual Host, ใบรับรองและ CA<br><strong>ปฏิบัติ:</strong> Nginx, เทียบกับ Apache, HTTPS, อ่าน Log | เสริม: Webmin</p>
                         </div>
-                        <a href="unit9.php" class="btn-enter-unit" style="width:auto; white-space:nowrap; margin-left:20px;">ดูบทเรียน ➔</a>
+                        <a href="unit9.php" class="btn-enter-unit" style="width:auto; white-space:nowrap; margin-left:20px;">บทเรียนเดิม ➔</a>
                     </div>
 
                     <div class="unit-card-horizontal" style="background:#fff; border:1px solid #e2e8f0; padding:20px; border-radius:10px; display:flex; justify-content:space-between; align-items:center;">
                         <div>
                             <span class="unit-badge" style="background:#f1f5f9; padding:3px 10px; border-radius:15px; font-size:0.8rem; font-weight:700;">สัปดาห์ที่ 10</span>
-                            <h4 style="margin:8px 0 5px 0; color:#0f172a;">บริการเซิร์ฟเวอร์ระบบฐานข้อมูล (Database Server)</h4>
-                            <p style="font-size:0.85rem; color:#475569; margin:0;"><strong>ทฤษฎี:</strong> ระบบบริหารจัดการฐานข้อมูลเชิงสัมพันธ์ (RDBMS), สถาปัตยกรรมติดต่อเซิร์ฟเวอร์ข้อมูล, หลักภาษา SQL เบื้องต้น<br><strong>ปฏิบัติ:</strong> จัดระบบความปลอดภัย MariaDB/MySQL, เขียนคำสั่งเพิ่มสิทธิ์โครงสร้างผู้ใช้ฐานข้อมูล และทดสอบทำระบบ Backup/Restore ด่วน</p>
+                            <h4 style="margin:8px 0 5px 0; color:#0f172a;">หน่วยที่ 9: Database Server</h4>
+                            <p style="font-size:0.85rem; color:#475569; margin:0;"><strong>ทฤษฎี:</strong> RDBMS, ผู้ใช้และสิทธิ์ในฐานข้อมูล, การสำรอง<br><strong>ปฏิบัติ:</strong> MariaDB, PostgreSQL, สำรองและกู้คืน | เสริม: phpMyAdmin</p>
                         </div>
-                        <a href="unit10.php" class="btn-enter-unit" style="width:auto; white-space:nowrap; margin-left:20px;">ดูบทเรียน ➔</a>
+                        <a href="unit10.php" class="btn-enter-unit" style="width:auto; white-space:nowrap; margin-left:20px;">บทเรียนเดิม ➔</a>
                     </div>
 
                     <div class="unit-card-horizontal" style="background:#fff; border:1px solid #e2e8f0; padding:20px; border-radius:10px; display:flex; justify-content:space-between; align-items:center;">
                         <div>
                             <span class="unit-badge" style="background:#f1f5f9; padding:3px 10px; border-radius:15px; font-size:0.8rem; font-weight:700;">สัปดาห์ที่ 11</span>
-                            <h4 style="margin:8px 0 5px 0; color:#0f172a;">บริการจัดเก็บและแบ่งปันทรัพยากรข้อมูล (File Sharing Server)</h4>
-                            <p style="font-size:0.85rem; color:#475569; margin:0;"><strong>ทฤษฎี:</strong> กลไกแชร์ระบบคลังข้อมูลในสำนักงาน, รูปแบบโปรโตคอลกลาง SMB/CIFS, หลักการทำงานพื้นฐานโครงสร้างแบบ NAS<br><strong>ปฏิบัติ:</strong> ขับเคลื่อนคลังแชร์ผ่านโปรแกรม Samba Server, ล็อกพาสเวิร์ดแบ่งสิทธิ์ และรับการเปิดรีโมทดึงจากเครื่อง Client Windows</p>
+                            <h4 style="margin:8px 0 5px 0; color:#0f172a;">หน่วยที่ 10: File and Resource Sharing Server</h4>
+                            <p style="font-size:0.85rem; color:#475569; margin:0;"><strong>ทฤษฎี:</strong> SMB เทียบ NFS, สิทธิ์ของแชร์และไฟล์<br><strong>ปฏิบัติ:</strong> Samba แยกแผนก, ต่อไดรฟ์จาก Windows, NFS | เสริม: Webmin</p>
                         </div>
-                        <a href="unit11.php" class="btn-enter-unit" style="width:auto; white-space:nowrap; margin-left:20px;">ดูบทเรียน ➔</a>
+                        <a href="unit11.php" class="btn-enter-unit" style="width:auto; white-space:nowrap; margin-left:20px;">บทเรียนเดิม ➔</a>
                     </div>
 
                     <div class="unit-card-horizontal" style="background:#fff; border:1px solid #e2e8f0; padding:20px; border-radius:10px; display:flex; justify-content:space-between; align-items:center;">
                         <div>
                             <span class="unit-badge" style="background:#f1f5f9; padding:3px 10px; border-radius:15px; font-size:0.8rem; font-weight:700;">สัปดาห์ที่ 12</span>
-                            <h4 style="margin:8px 0 5px 0; color:#0f172a;">บริการกรองเว็บไซต์และตรวจรับรองตัวตน (Proxy & AAA Server)</h4>
-                            <p style="font-size:0.85rem; color:#475569; margin:0;"><strong>ทฤษฎี:</strong> นิยามของเซิร์ฟเวอร์ตัวกลาง Proxy, แนวคิดสถาปัตยกรรม AAA (Authentication, Authorization, Accounting)<br><strong>ปฏิบัติ:</strong> ล็อกการเข้าถึงเว็บปลายทางผ่าน Squid Proxy และติดตั้งทดสอบ FreeRADIUS ตรวจรหัสผู้ใช้งานเข้าข่ายอินเทอร์เน็ต</p>
+                            <h4 style="margin:8px 0 5px 0; color:#0f172a;">หน่วยที่ 11: Proxy และ AAA Server</h4>
+                            <p style="font-size:0.85rem; color:#475569; margin:0;"><strong>ทฤษฎี:</strong> Forward และ Reverse Proxy, AAA, RADIUS<br><strong>ปฏิบัติ:</strong> Squid จำกัดเว็บและเวลา, FreeRADIUS | เสริม: SARG</p>
                         </div>
-                        <a href="unit12.php" class="btn-enter-unit" style="width:auto; white-space:nowrap; margin-left:20px;">ดูบทเรียน ➔</a>
+                        <a href="unit12.php" class="btn-enter-unit" style="width:auto; white-space:nowrap; margin-left:20px;">บทเรียนเดิม ➔</a>
                     </div>
 
                     <div class="unit-card-horizontal" style="background:#fff; border:1px solid #e2e8f0; padding:20px; border-radius:10px; display:flex; justify-content:space-between; align-items:center;">
                         <div>
                             <span class="unit-badge" style="background:#f1f5f9; padding:3px 10px; border-radius:15px; font-size:0.8rem; font-weight:700;">สัปดาห์ที่ 13</span>
-                            <h4 style="margin:8px 0 5px 0; color:#0f172a;">บริการโครงสร้างสถาปัตยกรรมยุคใหม่ (Container & IoT Platform)</h4>
-                            <p style="font-size:0.85rem; color:#475569; margin:0;"><strong>ทฤษฎี:</strong> ข้อแตกต่างระว่างสภาพแวดล้อมเสมือน Hypervisor vs Container, โครงสร้างวิศวกรรม Docker และระบบฐาน IoT Platform<br><strong>ปฏิบัติ:</strong> รันระบบควบคุมตู้คอนเทนเนอร์ด้วยคำสั่ง Docker และ Docker Compose พร้อมทำแล็บเปิดใช้งานแผงบอร์ด IoT Node-RED</p>
+                            <h4 style="margin:8px 0 5px 0; color:#0f172a;">หน่วยที่ 12: Container และ IoT Platform</h4>
+                            <p style="font-size:0.85rem; color:#475569; margin:0;"><strong>ทฤษฎี:</strong> VM เทียบ Container, Image, Volume, MQTT<br><strong>ปฏิบัติ:</strong> Docker, Compose, Mosquitto, Node-RED | เสริม: Portainer</p>
                         </div>
-                        <a href="unit13.php" class="btn-enter-unit" style="width:auto; white-space:nowrap; margin-left:20px;">ดูบทเรียน ➔</a>
+                        <a href="unit13.php" class="btn-enter-unit" style="width:auto; white-space:nowrap; margin-left:20px;">บทเรียนเดิม ➔</a>
                     </div>
 
                     <div class="unit-card-horizontal" style="background:#fff; border:1px solid #e2e8f0; padding:20px; border-radius:10px; display:flex; justify-content:space-between; align-items:center;">
                         <div>
                             <span class="unit-badge" style="background:#f1f5f9; padding:3px 10px; border-radius:15px; font-size:0.8rem; font-weight:700;">สัปดาห์ที่ 14</span>
-                            <h4 style="margin:8px 0 5px 0; color:#0f172a;">งานระบบอัตโนมัติและความปลอดภัยกุญแจเข้ารหัส (Automation & SSL)</h4>
-                            <p style="font-size:0.85rem; color:#475569; margin:0;"><strong>ทฤษฎี:</strong> ระบบตั้งโปรแกรมคำสั่งอัตโนมัติ (Bash Automation), ตัวตั้งตารางเวลา Cron Job, กลไกของใบรับรอง SSL/TLS และ PKI พื้นฐาน<br><strong>ปฏิบัติ:</strong> เขียน Script ตัวแปรช่วยทำการบีบอัดเก็บไฟล์สำรองอัตโนมัติ และทดลองปั๊มตราประทับออกใบรับรองประเภท SSL Self-Signed</p>
+                            <h4 style="margin:8px 0 5px 0; color:#0f172a;">หน่วยที่ 13: สคริปต์และการดูแลระบบ</h4>
+                            <p style="font-size:0.85rem; color:#475569; margin:0;"><strong>ทฤษฎี:</strong> Bash, Exit code, หลักสำรอง 3-2-1<br><strong>ปฏิบัติ:</strong> สคริปต์สำรองข้อมูล, cron, rsync, Prometheus, ซ้อมกู้คืน | เสริม: Grafana</p>
                         </div>
-                        <a href="unit14.php" class="btn-enter-unit" style="width:auto; white-space:nowrap; margin-left:20px;">ดูบทเรียน ➔</a>
+                        <a href="unit14.php" class="btn-enter-unit" style="width:auto; white-space:nowrap; margin-left:20px;">บทเรียนเดิม ➔</a>
                     </div>
 
                     <div class="unit-card-horizontal" style="background:#fff; border:1px solid #e2e8f0; padding:20px; border-radius:10px; display:flex; justify-content:space-between; align-items:center;">
                         <div>
-                            <span class="unit-badge" style="background:#0f172a; color:#fff; padding:3px 10px; border-radius:15px; font-size:0.8rem; font-weight:700;">สัปดาห์ที่ 15</span>
-                            <h4 style="margin:8px 0 5px 0; color:#0f172a;">โครงงานจำลองสถาปัตยกรรมองค์กรจริงและการนำเสนอ (Final Presentation)</h4>
-                            <p style="font-size:0.85rem; color:#475569; margin:0;"><strong>ภาคปิดท้ายการเรียน:</strong> นักศึกษานำเสนอผลงานและทำการส่งมอบ "โครงงานสถาปัตยกรรมจำลองเซิร์ฟเวอร์องค์กรขนาดเล็ก" โดยเปิดรัน Service ทุกโครงสร้างในระบบ Ubuntu Server พร้อมผ่านด่านทดสอบภาคปฏิบัติหน้างาน</p>
+                            <span class="unit-badge" style="background:#f1f5f9; padding:3px 10px; border-radius:15px; font-size:0.8rem; font-weight:700;">สัปดาห์ที่ 15</span>
+                            <h4 style="margin:8px 0 5px 0; color:#0f172a;">โครงงานและนำเสนอ</h4>
+                            <p style="font-size:0.85rem; color:#475569; margin:0;"><strong>ปฏิบัติ:</strong> ระบบเครื่องแม่ข่ายขององค์กรขนาดเล็ก ทำเป็นทีม มีผังเครือข่าย คู่มือ และแก้เหตุเสียต่อหน้ากรรมการ</p>
                         </div>
-                        <a href="final-project.php" class="btn-enter-unit" style="width:auto; white-space:nowrap; margin-left:20px; background-color:#10b981; border-color:#059669;">ส่งโครงงาน ➔</a>
+                        <a href="final-project.php" class="btn-enter-unit" style="width:auto; white-space:nowrap; margin-left:20px;">รายละเอียด ➔</a>
                     </div>
 
                 </div>
@@ -200,11 +200,11 @@ $active_nav = "server"; // เปิดสถานะเมนูที่ว�
                     <div class="right-sidebar-box pre-requisite" style="border-left: 4px solid #3b82f6;">
                         <h3>🖥️ สภาพแวดล้อมห้องแล็บขั้นต่ำ</h3>
                         <ul style="list-style: none; padding-left: 0; font-size: 0.9rem; line-height: 1.6;">
-                            <li style="margin-bottom:8px;">📌 <strong>ฮาร์ดแวร์:</strong> Core i5/Ryzen 5 | RAM 8GB ขึ้นไป | SSD 256GB+</li>
-                            <li style="margin-bottom:8px;">📌 <strong>ตัวจำลองระบบ:</strong> Oracle VirtualBox หรือ VMware Workstation</li>
-                            <li style="margin-bottom:8px;">📌 <strong>ระบบปฏิบัติการ:</strong> Ubuntu Server 24.04 LTS เป็นระบบแม่ข่ายแกนหลัก</li>
-                            <li style="margin-bottom:8px;">📌 <strong>เครื่องไคลเอนต์ทดสอบ:</strong> Windows 10/11 หรือ Ubuntu Desktop</li>
-                            <li>📌 <strong>โปรแกรมควบคุมย่อย:</strong> PuTTY, VS Code SSH, Docker Engine, htop</li>
+                            <li style="margin-bottom:8px;">📌 <strong>ฮาร์ดแวร์:</strong> Core i5/Ryzen 5 | RAM 8 GB ขึ้นไป (แนะนำ 16 GB) | ที่ว่างบน SSD 60 GB ขึ้นไป</li>
+                            <li style="margin-bottom:8px;">📌 <strong>ตัวจำลองระบบ:</strong> VMware Workstation Pro 26H1 เป็นหลัก ใช้ VirtualBox, Proxmox VE หรือเครื่องจริงแทนได้</li>
+                            <li style="margin-bottom:8px;">📌 <strong>ระบบปฏิบัติการ:</strong> Ubuntu Server 26.04 LTS</li>
+                            <li style="margin-bottom:8px;">📌 <strong>เครื่องไคลเอนต์ทดสอบ:</strong> Windows 11</li>
+                            <li>📌 <strong>โปรแกรมควบคุมย่อย:</strong> OpenSSH ใน Windows, VS Code, WinSCP</li>
                         </ul>
                     </div>
 
@@ -218,7 +218,7 @@ $active_nav = "server"; // เปิดสถานะเมนูที่ว�
                                 <th style="padding:10px; text-align:right; color:#0f172a;">ร้อยละ</th>
                             </tr>
                             <tr style="border-bottom:1px solid #f1f5f9;">
-                                <td style="padding:10px; color:#475569;">🛠️ 1. งานทดลองปฏิบัติการประจำวีค (Lab)</td>
+                                <td style="padding:10px; color:#475569;">🛠️ 1. งานปฏิบัติการประจำสัปดาห์ (Lab)</td>
                                 <td style="padding:10px; text-align:right; font-weight:bold; color:#2563eb;">40%</td>
                             </tr>
                             <tr style="border-bottom:1px solid #f1f5f9;">
@@ -262,7 +262,7 @@ $active_nav = "server"; // เปิดสถานะเมนูที่ว�
                     <table class="info-meta-table">
                         <tr>
                             <td><strong>รายวิชา:</strong></td>
-                            <td>ระบบปฏิบัติการเครื่องแม่ข่าย <br> (Network Operating System for Serve)</td>
+                            <td>ระบบปฏิบัติการเครื่องแม่ข่าย <br> (Network Operating System for Server)</td>
                         </tr>
                         <tr>
                             <td><strong>รหัสวิชา:</strong></td>
@@ -313,7 +313,7 @@ $active_nav = "server"; // เปิดสถานะเมนูที่ว�
                         <ol>
                             <li>เข้าใจเกี่ยวกับการติดตั้ง การใช้งานระบบปฏิบัติการเครื่องแม่ข่ายและแพ็กเก็ต (Packet) ที่สนับสนุนการให้บริการในระบบเครือข่าย</li>
                             <li>มีทักษะในการติดตั้ง การใช้งานระบบปฏิบัติการเครื่องแม่ข่ายและแพ็กเก็ต (Packet) ที่สนับสนุนการให้บริการในระบบเครือข่าย</li>
-                            <li>มีเจตคติและกิจนิสัยที่ดีในการปฏิบัติงานด้วยความละเอียดรอบคอม รับผิดชอบ การสื่อสาร การคิดเชิงนวัตกรรมและการทำงานเป็นทีม</li>
+                            <li>มีเจตคติและกิจนิสัยที่ดีในการปฏิบัติงานด้วยความละเอียดรอบคอบ รับผิดชอบ การสื่อสาร การคิดเชิงนวัตกรรมและการทำงานเป็นทีม</li>
                             <li>มีความสามารถประยุกต์ใช้ระบบปฏิบัติการเครื่องแม่ข่ายและแพ็กเก็ต (Packet) เพื่อให้บริการในระบบเครือข่าย</li>
                         </ol>
                     </div>
