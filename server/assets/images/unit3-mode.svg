@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="310" viewBox="0 0 860 310" font-family="Tahoma, 'Leelawadee UI', 'Noto Sans Thai', Sarabun, sans-serif">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker>
+    <marker id="g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#16a34a"/></marker>
+    <marker id="r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#dc2626"/></marker>
+    <marker id="b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#2563eb"/></marker>
+    <marker id="o" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#ea580c"/></marker>
+  </defs>
+  <rect width="860" height="310" rx="12" fill="#ffffff"/>
+  <text x="430" y="32" text-anchor="middle" font-size="18" font-weight="bold" fill="#0f172a">อ่านบรรทัดของ ls -l</text>
+  <rect x="20" y="56" width="820" height="46" rx="8" fill="#0f172a" stroke="#0f172a" stroke-width="1.5"/>
+  <text x="430" y="85" text-anchor="middle" font-size="17" font-weight="bold" font-family="Consolas, 'Courier New', monospace" fill="#e2e8f0">-rw-r-----  1  somchai  sales  1200  plan.txt</text>
+  <rect x="20" y="126" width="196" height="112" rx="10" fill="#f1f5f9" stroke="#475569" stroke-width="1.5"/>
+  <text x="118" y="156" text-anchor="middle" font-size="20" font-weight="bold" font-family="Consolas, 'Courier New', monospace" fill="#475569">-</text>
+  <text x="118" y="182" text-anchor="middle" font-size="13" font-weight="bold" fill="#475569">ชนิด</text>
+  <text x="118" y="204" text-anchor="middle" font-size="12" fill="#334155">ไฟล์ธรรมดา</text>
+  <text x="118" y="224" text-anchor="middle" font-size="13" font-weight="bold" fill="#334155">d = โฟลเดอร์</text>
+  <rect x="228" y="126" width="196" height="112" rx="10" fill="#eef2ff" stroke="#4338ca" stroke-width="1.5"/>
+  <text x="326" y="156" text-anchor="middle" font-size="20" font-weight="bold" font-family="Consolas, 'Courier New', monospace" fill="#4338ca">rw-</text>
+  <text x="326" y="182" text-anchor="middle" font-size="13" font-weight="bold" fill="#4338ca">เจ้าของ: somchai</text>
+  <text x="326" y="204" text-anchor="middle" font-size="12" fill="#334155">อ่าน 4 + เขียน 2</text>
+  <text x="326" y="224" text-anchor="middle" font-size="13" font-weight="bold" fill="#334155">= 6</text>
+  <rect x="436" y="126" width="196" height="112" rx="10" fill="#f0fdfa" stroke="#0f766e" stroke-width="1.5"/>
+  <text x="534" y="156" text-anchor="middle" font-size="20" font-weight="bold" font-family="Consolas, 'Courier New', monospace" fill="#0f766e">r--</text>
+  <text x="534" y="182" text-anchor="middle" font-size="13" font-weight="bold" fill="#0f766e">กลุ่ม: sales</text>
+  <text x="534" y="204" text-anchor="middle" font-size="12" fill="#334155">อ่าน 4</text>
+  <text x="534" y="224" text-anchor="middle" font-size="13" font-weight="bold" fill="#334155">= 4</text>
+  <rect x="644" y="126" width="196" height="112" rx="10" fill="#fef3c7" stroke="#b45309" stroke-width="1.5"/>
+  <text x="742" y="156" text-anchor="middle" font-size="20" font-weight="bold" font-family="Consolas, 'Courier New', monospace" fill="#b45309">---</text>
+  <text x="742" y="182" text-anchor="middle" font-size="13" font-weight="bold" fill="#b45309">คนอื่นทั้งหมด</text>
+  <text x="742" y="204" text-anchor="middle" font-size="12" fill="#334155">ไม่มีสิทธิ์</text>
+  <text x="742" y="224" text-anchor="middle" font-size="13" font-weight="bold" fill="#334155">= 0</text>
+  <text x="430" y="278" text-anchor="middle" font-size="15" font-weight="bold" fill="#0f172a">เขียนเป็นตัวเลขได้ chmod 640 plan.txt</text>
+</svg>

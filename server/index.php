@@ -81,7 +81,7 @@ $active_nav = "server"; // เปิดสถานะเมนูที่ว�
                             <h4 style="margin:8px 0 5px 0; color:#0f172a;">หน่วยที่ 3: ผู้ใช้ กลุ่ม และสิทธิ์</h4>
                             <p style="font-size:0.85rem; color:#475569; margin:0;"><strong>ทฤษฎี:</strong> UID/GID, สิทธิ์ rwx, หลักสิทธิ์เท่าที่จำเป็น<br><strong>ปฏิบัติ:</strong> สร้างผู้ใช้ตามแผนก, โฟลเดอร์กลุ่มด้วย SGID, ACL, sudo</p>
                         </div>
-                        <a href="unit3.php" class="btn-enter-unit" style="width:auto; white-space:nowrap; margin-left:20px;">บทเรียนเดิม ➔</a>
+                        <a href="unit3.php" class="btn-enter-unit" style="width:auto; white-space:nowrap; margin-left:20px;">ดูบทเรียน ➔</a>
                     </div>
 
                     <div class="unit-card-horizontal" style="background:#fff; border:1px solid #e2e8f0; padding:20px; border-radius:10px; display:flex; justify-content:space-between; align-items:center;">

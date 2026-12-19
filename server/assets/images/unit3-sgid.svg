@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="340" viewBox="0 0 860 340" font-family="Tahoma, 'Leelawadee UI', 'Noto Sans Thai', Sarabun, sans-serif">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker>
+    <marker id="g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#16a34a"/></marker>
+    <marker id="r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#dc2626"/></marker>
+    <marker id="b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#2563eb"/></marker>
+    <marker id="o" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#ea580c"/></marker>
+  </defs>
+  <rect width="860" height="340" rx="12" fill="#ffffff"/>
+  <text x="430" y="32" text-anchor="middle" font-size="18" font-weight="bold" fill="#0f172a">somchai สร้างไฟล์ในโฟลเดอร์ฝ่ายขาย malee จะแก้ได้ไหม</text>
+  <rect x="20" y="60" width="260" height="70" rx="10" fill="#f1f5f9" stroke="#475569" stroke-width="1.5"/>
+  <text x="150" y="88" text-anchor="middle" font-size="14" font-weight="bold" fill="#0f172a">chmod 770</text>
+  <text x="150" y="112" text-anchor="middle" font-size="14" font-family="Consolas, 'Courier New', monospace" fill="#334155">drwxrwx---</text>
+  <line x1="150" y1="134" x2="150" y2="160" stroke="#475569" stroke-width="2" marker-end="url(#a)"/>
+  <rect x="20" y="164" width="260" height="72" rx="10" fill="#fff" stroke="#94a3b8" stroke-width="1.5"/>
+  <text x="150" y="192" text-anchor="middle" font-size="14" font-weight="bold" font-family="Consolas, 'Courier New', monospace" fill="#0f172a">somchai : somchai</text>
+  <text x="150" y="218" text-anchor="middle" font-size="14" font-family="Consolas, 'Courier New', monospace" fill="#334155">-rw-r--r--</text>
+  <rect x="20" y="250" width="260" height="38" rx="8" fill="#fef2f2" stroke="#b91c1c" stroke-width="1.5"/>
+  <text x="150" y="274" text-anchor="middle" font-size="13" font-weight="bold" fill="#b91c1c">แก้ไม่ได้ ผิดกลุ่ม</text>
+  <rect x="300" y="60" width="260" height="70" rx="10" fill="#f1f5f9" stroke="#475569" stroke-width="1.5"/>
+  <text x="430" y="88" text-anchor="middle" font-size="14" font-weight="bold" fill="#0f172a">chmod 2770 (SGID)</text>
+  <text x="430" y="112" text-anchor="middle" font-size="14" font-family="Consolas, 'Courier New', monospace" fill="#334155">drwxrws---</text>
+  <line x1="430" y1="134" x2="430" y2="160" stroke="#475569" stroke-width="2" marker-end="url(#a)"/>
+  <rect x="300" y="164" width="260" height="72" rx="10" fill="#fff" stroke="#94a3b8" stroke-width="1.5"/>
+  <text x="430" y="192" text-anchor="middle" font-size="14" font-weight="bold" font-family="Consolas, 'Courier New', monospace" fill="#0f172a">somchai : sales</text>
+  <text x="430" y="218" text-anchor="middle" font-size="14" font-family="Consolas, 'Courier New', monospace" fill="#334155">-rw-r--r-- *</text>
+  <rect x="300" y="250" width="260" height="38" rx="8" fill="#fef3c7" stroke="#b45309" stroke-width="1.5"/>
+  <text x="430" y="274" text-anchor="middle" font-size="13" font-weight="bold" fill="#b45309">กลุ่มถูก สิทธิ์ขึ้นกับ umask</text>
+  <rect x="580" y="60" width="260" height="70" rx="10" fill="#f1f5f9" stroke="#475569" stroke-width="1.5"/>
+  <text x="710" y="88" text-anchor="middle" font-size="14" font-weight="bold" fill="#0f172a">SGID + Default ACL</text>
+  <text x="710" y="112" text-anchor="middle" font-size="14" font-family="Consolas, 'Courier New', monospace" fill="#334155">drwxrws---+</text>
+  <line x1="710" y1="134" x2="710" y2="160" stroke="#475569" stroke-width="2" marker-end="url(#a)"/>
+  <rect x="580" y="164" width="260" height="72" rx="10" fill="#fff" stroke="#94a3b8" stroke-width="1.5"/>
+  <text x="710" y="192" text-anchor="middle" font-size="14" font-weight="bold" font-family="Consolas, 'Courier New', monospace" fill="#0f172a">somchai : sales</text>
+  <text x="710" y="218" text-anchor="middle" font-size="14" font-family="Consolas, 'Courier New', monospace" fill="#334155">-rw-rw----+</text>
+  <rect x="580" y="250" width="260" height="38" rx="8" fill="#f0fdfa" stroke="#0f766e" stroke-width="1.5"/>
+  <text x="710" y="274" text-anchor="middle" font-size="13" font-weight="bold" fill="#0f766e">แก้ได้ทุกครั้ง</text>
+  <text x="430" y="320" text-anchor="middle" font-size="12" fill="#475569">* เมื่อ umask เป็น 022 ถ้าเป็น 002 จะได้ -rw-rw-r--</text>
+</svg>
