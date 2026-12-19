@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="290" viewBox="0 0 860 290" font-family="Tahoma, 'Leelawadee UI', 'Noto Sans Thai', Sarabun, sans-serif">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker>
+    <marker id="g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#16a34a"/></marker>
+    <marker id="r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#dc2626"/></marker>
+    <marker id="b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#2563eb"/></marker>
+    <marker id="o" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#ea580c"/></marker>
+  </defs>
+  <rect width="860" height="290" rx="12" fill="#ffffff"/>
+  <text x="430" y="32" text-anchor="middle" font-size="18" font-weight="bold" fill="#0f172a">ทำไมเบราว์เซอร์เชื่อใบรับรอง</text>
+  <rect x="20" y="100" width="220" height="110" rx="10" fill="#fef3c7" stroke="#b45309" stroke-width="1.5"/>
+  <text x="130" y="136" text-anchor="middle" font-size="15" font-weight="bold" fill="#b45309">CA ของห้องเรียน</text>
+  <text x="130" y="162" text-anchor="middle" font-size="12" font-weight="bold" fill="#b91c1c">ca.key เก็บเป็นความลับ</text>
+  <text x="130" y="186" text-anchor="middle" font-size="12" fill="#334155">ca.crt แจกให้ทุกเครื่อง</text>
+  <rect x="340" y="100" width="200" height="110" rx="10" fill="#f0fdfa" stroke="#0f766e" stroke-width="1.5"/>
+  <text x="440" y="136" text-anchor="middle" font-size="15" font-weight="bold" fill="#0f766e">server01</text>
+  <text x="440" y="162" text-anchor="middle" font-size="13" font-family="Consolas, 'Courier New', monospace" fill="#334155">vecskill.crt</text>
+  <text x="440" y="186" text-anchor="middle" font-size="12" font-family="Consolas, 'Courier New', monospace" fill="#334155">SAN: *.vecskill.ovec</text>
+  <rect x="640" y="100" width="200" height="110" rx="10" fill="#eef2ff" stroke="#4338ca" stroke-width="1.5"/>
+  <text x="740" y="136" text-anchor="middle" font-size="15" font-weight="bold" fill="#4338ca">client01</text>
+  <text x="740" y="162" text-anchor="middle" font-size="12" fill="#334155">มี ca.crt ในรายการเชื่อถือ</text>
+  <text x="740" y="186" text-anchor="middle" font-size="12" fill="#334155">ตรวจชื่อ, CA, วันหมดอายุ</text>
+  <line x1="244" y1="155" x2="336" y2="155" stroke="#ea580c" stroke-width="2" marker-end="url(#o)"/>
+  <text x="290" y="144" text-anchor="middle" font-size="12" fill="#334155">ลงนาม</text>
+  <line x1="544" y1="155" x2="636" y2="155" stroke="#16a34a" stroke-width="2" marker-end="url(#g)"/>
+  <text x="590" y="144" text-anchor="middle" font-size="12" fill="#334155">แสดงใบรับรอง</text>
+  <path d="M130 210 V250 H740 V216" fill="none" stroke="#b45309" stroke-width="2" stroke-dasharray="6 5"/>
+  <text x="435" y="268" text-anchor="middle" font-size="13" font-weight="bold" fill="#b45309">ติดตั้ง ca.crt ไว้ล่วงหน้า</text>
+</svg>
