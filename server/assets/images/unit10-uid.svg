@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="310" viewBox="0 0 860 310" font-family="Tahoma, 'Leelawadee UI', 'Noto Sans Thai', Sarabun, sans-serif">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker>
+    <marker id="g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#16a34a"/></marker>
+    <marker id="r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#dc2626"/></marker>
+    <marker id="b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#2563eb"/></marker>
+    <marker id="o" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#ea580c"/></marker>
+  </defs>
+  <rect width="860" height="310" rx="12" fill="#ffffff"/>
+  <text x="430" y="32" text-anchor="middle" font-size="18" font-weight="bold" fill="#0f172a">NFS เชื่อเลข UID ที่เครื่องลูกส่งมา</text>
+  <rect x="20" y="60" width="340" height="210" rx="12" fill="#fff" stroke="#4338ca" stroke-width="1.5"/>
+  <text x="190" y="86" text-anchor="middle" font-size="14" font-weight="bold" fill="#4338ca">client01</text>
+  <rect x="500" y="60" width="340" height="210" rx="12" fill="#fff" stroke="#0f766e" stroke-width="1.5"/>
+  <text x="670" y="86" text-anchor="middle" font-size="14" font-weight="bold" fill="#0f766e">server01 เห็นเจ้าของไฟล์เป็น</text>
+  <rect x="36" y="104" width="308" height="40" rx="8" fill="#f0fdfa" stroke="#0f766e" stroke-width="1.5"/>
+  <text x="190" y="129" text-anchor="middle" font-size="13" font-weight="bold" fill="#0f766e">sysadmin (1000)</text>
+  <rect x="516" y="104" width="308" height="40" rx="8" fill="#f0fdfa" stroke="#0f766e" stroke-width="1.5"/>
+  <text x="670" y="129" text-anchor="middle" font-size="13" font-weight="bold" fill="#0f766e">sysadmin (1000)</text>
+  <line x1="348" y1="124" x2="512" y2="124" stroke="#475569" stroke-width="2" marker-end="url(#a)"/>
+  <rect x="36" y="158" width="308" height="40" rx="8" fill="#f1f5f9" stroke="#475569" stroke-width="1.5"/>
+  <text x="190" y="183" text-anchor="middle" font-size="13" font-weight="bold" fill="#475569">root (0)</text>
+  <rect x="516" y="158" width="308" height="40" rx="8" fill="#f1f5f9" stroke="#475569" stroke-width="1.5"/>
+  <text x="670" y="183" text-anchor="middle" font-size="13" font-weight="bold" fill="#475569">nobody (root_squash)</text>
+  <line x1="348" y1="178" x2="512" y2="178" stroke="#475569" stroke-width="2" marker-end="url(#a)"/>
+  <rect x="36" y="212" width="308" height="40" rx="8" fill="#fef2f2" stroke="#b91c1c" stroke-width="1.5"/>
+  <text x="190" y="237" text-anchor="middle" font-size="13" font-weight="bold" fill="#b91c1c">ผู้ใช้ใดก็ได้ที่มี UID 1001</text>
+  <rect x="516" y="212" width="308" height="40" rx="8" fill="#fef2f2" stroke="#b91c1c" stroke-width="1.5"/>
+  <text x="670" y="237" text-anchor="middle" font-size="13" font-weight="bold" fill="#b91c1c">somchai (1001)</text>
+  <line x1="348" y1="232" x2="512" y2="232" stroke="#475569" stroke-width="2" marker-end="url(#a)"/>
+</svg>

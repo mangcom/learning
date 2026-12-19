@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="300" viewBox="0 0 860 300" font-family="Tahoma, 'Leelawadee UI', 'Noto Sans Thai', Sarabun, sans-serif">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker>
+    <marker id="g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#16a34a"/></marker>
+    <marker id="r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#dc2626"/></marker>
+    <marker id="b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#2563eb"/></marker>
+    <marker id="o" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#ea580c"/></marker>
+  </defs>
+  <rect width="860" height="300" rx="12" fill="#ffffff"/>
+  <text x="430" y="32" text-anchor="middle" font-size="18" font-weight="bold" fill="#0f172a">Samba: ผ่านทั้งสองชั้นจึงถึงไฟล์</text>
+  <rect x="22" y="84" width="180" height="112" rx="10" fill="#f1f5f9" stroke="#475569" stroke-width="1.5"/>
+  <text x="112" y="118" text-anchor="middle" font-size="15" font-weight="bold" fill="#475569">ผู้ใช้</text>
+  <text x="112" y="148" text-anchor="middle" font-size="12" fill="#334155">Windows, Linux</text>
+  <text x="112" y="172" text-anchor="middle" font-size="12" fill="#334155">ชื่อและรหัส Samba</text>
+  <rect x="234" y="84" width="180" height="112" rx="10" fill="#eef2ff" stroke="#4338ca" stroke-width="1.5"/>
+  <text x="324" y="118" text-anchor="middle" font-size="15" font-weight="bold" fill="#4338ca">1. สิทธิ์ของแชร์</text>
+  <text x="324" y="148" text-anchor="middle" font-size="12" font-family="Consolas, 'Courier New', monospace" fill="#334155">valid users</text>
+  <text x="324" y="172" text-anchor="middle" font-size="12" font-family="Consolas, 'Courier New', monospace" fill="#334155">write list</text>
+  <line x1="204" y1="140" x2="230" y2="140" stroke="#475569" stroke-width="2" marker-end="url(#a)"/>
+  <rect x="446" y="84" width="180" height="112" rx="10" fill="#fef3c7" stroke="#b45309" stroke-width="1.5"/>
+  <text x="536" y="118" text-anchor="middle" font-size="15" font-weight="bold" fill="#b45309">2. สิทธิ์ของ Linux</text>
+  <text x="536" y="148" text-anchor="middle" font-size="12" fill="#334155">rwx และ ACL</text>
+  <text x="536" y="172" text-anchor="middle" font-size="12" fill="#334155">กลุ่ม sales</text>
+  <line x1="416" y1="140" x2="442" y2="140" stroke="#475569" stroke-width="2" marker-end="url(#a)"/>
+  <rect x="658" y="84" width="180" height="112" rx="10" fill="#f0fdfa" stroke="#0f766e" stroke-width="1.5"/>
+  <text x="748" y="118" text-anchor="middle" font-size="15" font-weight="bold" fill="#0f766e">ไฟล์</text>
+  <text x="748" y="148" text-anchor="middle" font-size="12" font-family="Consolas, 'Courier New', monospace" fill="#334155">/srv/data/share</text>
+  <text x="748" y="172" text-anchor="middle" font-size="12" font-family="Consolas, 'Courier New', monospace" fill="#334155">sales</text>
+  <line x1="628" y1="140" x2="654" y2="140" stroke="#475569" stroke-width="2" marker-end="url(#a)"/>
+  <text x="430" y="240" text-anchor="middle" font-size="14" font-weight="bold" fill="#334155">ผลที่ได้คือสิทธิ์ของชั้นที่เข้มกว่า</text>
+</svg>
