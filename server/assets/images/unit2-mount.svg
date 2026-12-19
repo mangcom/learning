@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="290" viewBox="0 0 860 290" font-family="Tahoma, 'Leelawadee UI', 'Noto Sans Thai', Sarabun, sans-serif">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker>
+    <marker id="g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#16a34a"/></marker>
+    <marker id="r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#dc2626"/></marker>
+    <marker id="b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#2563eb"/></marker>
+    <marker id="o" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#ea580c"/></marker>
+  </defs>
+  <rect width="860" height="290" rx="12" fill="#ffffff"/>
+  <text x="430" y="32" text-anchor="middle" font-size="18" font-weight="bold" fill="#0f172a">จากดิสก์เปล่าเป็นโฟลเดอร์ที่ใช้งานได้</text>
+  <rect x="20" y="72" width="178" height="84" rx="10" fill="#f1f5f9" stroke="#475569" stroke-width="1.5"/>
+  <text x="109" y="104" text-anchor="middle" font-size="15" font-weight="bold" fill="#475569">ดิสก์</text>
+  <text x="109" y="132" text-anchor="middle" font-size="13" font-family="Consolas, 'Courier New', monospace" fill="#334155">/dev/sdb</text>
+  <text x="109" y="182" text-anchor="middle" font-size="13" font-weight="bold" font-family="Consolas, 'Courier New', monospace" fill="#0f172a">lsblk</text>
+  <line x1="201" y1="114" x2="231" y2="114" stroke="#2563eb" stroke-width="2" marker-end="url(#b)"/>
+  <rect x="234" y="72" width="178" height="84" rx="10" fill="#eef2ff" stroke="#4338ca" stroke-width="1.5"/>
+  <text x="323" y="104" text-anchor="middle" font-size="15" font-weight="bold" fill="#4338ca">พาร์ทิชัน</text>
+  <text x="323" y="132" text-anchor="middle" font-size="13" font-family="Consolas, 'Courier New', monospace" fill="#334155">/dev/sdb1</text>
+  <text x="323" y="182" text-anchor="middle" font-size="13" font-weight="bold" font-family="Consolas, 'Courier New', monospace" fill="#0f172a">parted</text>
+  <line x1="415" y1="114" x2="445" y2="114" stroke="#2563eb" stroke-width="2" marker-end="url(#b)"/>
+  <rect x="448" y="72" width="178" height="84" rx="10" fill="#fef3c7" stroke="#b45309" stroke-width="1.5"/>
+  <text x="537" y="104" text-anchor="middle" font-size="15" font-weight="bold" fill="#b45309">ระบบไฟล์</text>
+  <text x="537" y="132" text-anchor="middle" font-size="13" font-family="Consolas, 'Courier New', monospace" fill="#334155">ext4 + UUID</text>
+  <text x="537" y="182" text-anchor="middle" font-size="13" font-weight="bold" font-family="Consolas, 'Courier New', monospace" fill="#0f172a">mkfs.ext4</text>
+  <line x1="629" y1="114" x2="659" y2="114" stroke="#2563eb" stroke-width="2" marker-end="url(#b)"/>
+  <rect x="662" y="72" width="178" height="84" rx="10" fill="#f0fdfa" stroke="#0f766e" stroke-width="1.5"/>
+  <text x="751" y="104" text-anchor="middle" font-size="15" font-weight="bold" fill="#0f766e">จุดเชื่อม</text>
+  <text x="751" y="132" text-anchor="middle" font-size="13" font-family="Consolas, 'Courier New', monospace" fill="#334155">/srv/data</text>
+  <text x="751" y="182" text-anchor="middle" font-size="13" font-weight="bold" font-family="Consolas, 'Courier New', monospace" fill="#0f172a">mount</text>
+  <rect x="20" y="212" width="820" height="46" rx="8" fill="#fff" stroke="#b91c1c" stroke-width="1.5" stroke-dasharray="6 4"/>
+  <text x="430" y="240" text-anchor="middle" font-size="13" font-weight="bold" fill="#b91c1c">/etc/fstab จดไว้ให้ mount เองทุกครั้งที่เปิดเครื่อง ถ้าจดผิดอาจเปิดเครื่องไม่ขึ้น</text>
+</svg>

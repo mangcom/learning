@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="350" viewBox="0 0 860 350" font-family="Tahoma, 'Leelawadee UI', 'Noto Sans Thai', Sarabun, sans-serif">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker>
+    <marker id="g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#16a34a"/></marker>
+    <marker id="r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#dc2626"/></marker>
+    <marker id="b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#2563eb"/></marker>
+    <marker id="o" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#ea580c"/></marker>
+  </defs>
+  <rect width="860" height="350" rx="12" fill="#ffffff"/>
+  <text x="430" y="32" text-anchor="middle" font-size="18" font-weight="bold" fill="#0f172a">โฟลเดอร์สำคัญใต้ /</text>
+  <rect x="370" y="52" width="120" height="40" rx="8" fill="#0f172a" stroke="#0f172a" stroke-width="1.5"/>
+  <text x="430" y="78" text-anchor="middle" font-size="18" font-weight="bold" font-family="Consolas, 'Courier New', monospace" fill="#fff">/</text>
+  <path d="M430 92V122M85 122H775" stroke="#94a3b8" stroke-width="1.5" fill="none"/>
+  <path d="M85 122V146" stroke="#94a3b8" stroke-width="1.5"/>
+  <rect x="20" y="146" width="130" height="62" rx="8" fill="#eef2ff" stroke="#4338ca" stroke-width="1.5"/>
+  <text x="85" y="172" text-anchor="middle" font-size="15" font-weight="bold" font-family="Consolas, 'Courier New', monospace" fill="#4338ca">/home</text>
+  <text x="85" y="194" text-anchor="middle" font-size="11" fill="#334155">บ้านของผู้ใช้</text>
+  <path d="M223 122V146" stroke="#94a3b8" stroke-width="1.5"/>
+  <rect x="158" y="146" width="130" height="62" rx="8" fill="#fef3c7" stroke="#b45309" stroke-width="1.5"/>
+  <text x="223" y="172" text-anchor="middle" font-size="15" font-weight="bold" font-family="Consolas, 'Courier New', monospace" fill="#b45309">/etc</text>
+  <text x="223" y="194" text-anchor="middle" font-size="11" fill="#334155">ไฟล์ตั้งค่า</text>
+  <path d="M361 122V146" stroke="#94a3b8" stroke-width="1.5"/>
+  <rect x="296" y="146" width="130" height="62" rx="8" fill="#f0fdfa" stroke="#0f766e" stroke-width="1.5"/>
+  <text x="361" y="172" text-anchor="middle" font-size="15" font-weight="bold" font-family="Consolas, 'Courier New', monospace" fill="#0f766e">/var</text>
+  <text x="361" y="194" text-anchor="middle" font-size="11" fill="#334155">ข้อมูลที่โตขึ้นเรื่อย ๆ</text>
+  <path d="M499 122V146" stroke="#94a3b8" stroke-width="1.5"/>
+  <rect x="434" y="146" width="130" height="62" rx="8" fill="#f0fdfa" stroke="#0f766e" stroke-width="1.5"/>
+  <text x="499" y="172" text-anchor="middle" font-size="15" font-weight="bold" font-family="Consolas, 'Courier New', monospace" fill="#0f766e">/srv</text>
+  <text x="499" y="194" text-anchor="middle" font-size="11" fill="#334155">ข้อมูลที่แชร์ให้ผู้อื่น</text>
+  <path d="M637 122V146" stroke="#94a3b8" stroke-width="1.5"/>
+  <rect x="572" y="146" width="130" height="62" rx="8" fill="#f1f5f9" stroke="#475569" stroke-width="1.5"/>
+  <text x="637" y="172" text-anchor="middle" font-size="15" font-weight="bold" font-family="Consolas, 'Courier New', monospace" fill="#475569">/usr</text>
+  <text x="637" y="194" text-anchor="middle" font-size="11" fill="#334155">โปรแกรม</text>
+  <path d="M775 122V146" stroke="#94a3b8" stroke-width="1.5"/>
+  <rect x="710" y="146" width="130" height="62" rx="8" fill="#f1f5f9" stroke="#475569" stroke-width="1.5"/>
+  <text x="775" y="172" text-anchor="middle" font-size="15" font-weight="bold" font-family="Consolas, 'Courier New', monospace" fill="#475569">/tmp</text>
+  <text x="775" y="194" text-anchor="middle" font-size="11" fill="#334155">ไฟล์ชั่วคราว</text>
+  <path d="M85 208V228" stroke="#94a3b8" stroke-width="1.5"/>
+  <text x="85" y="246" text-anchor="middle" font-size="12" font-weight="bold" fill="#4338ca">sysadmin/</text>
+  <path d="M223 208V228" stroke="#94a3b8" stroke-width="1.5"/>
+  <text x="223" y="246" text-anchor="middle" font-size="12" font-weight="bold" fill="#b45309">fstab, ssh/</text>
+  <path d="M361 208V228" stroke="#94a3b8" stroke-width="1.5"/>
+  <text x="361" y="246" text-anchor="middle" font-size="12" font-weight="bold" fill="#0f766e">log/, lib/</text>
+  <path d="M499 208V228" stroke="#94a3b8" stroke-width="1.5"/>
+  <text x="499" y="246" text-anchor="middle" font-size="12" font-weight="bold" fill="#0f766e">data/ (ดิสก์ลูกที่ 2)</text>
+  <path d="M637 208V228" stroke="#94a3b8" stroke-width="1.5"/>
+  <text x="637" y="246" text-anchor="middle" font-size="12" font-weight="bold" fill="#475569">bin/, sbin/</text>
+  <path d="M775 208V228" stroke="#94a3b8" stroke-width="1.5"/>
+  <text x="775" y="246" text-anchor="middle" font-size="12" font-weight="bold" fill="#475569">ล้างเองอัตโนมัติ</text>
+  <rect x="20" y="283" width="14" height="14" rx="3" fill="#0f766e" stroke="#0f766e" stroke-width="1.5"/>
+  <text x="44" y="296" font-size="13" font-weight="bold" fill="#0f172a">สำรองเสมอ: /home /etc /srv และข้อมูลของบริการใน /var/lib</text>
+  <rect x="20" y="313" width="14" height="14" rx="3" fill="#b91c1c" stroke="#b91c1c" stroke-width="1.5"/>
+  <text x="44" y="326" font-size="13" font-weight="bold" fill="#0f172a">ดิสก์เต็มบ่อยที่: /var/log และโฟลเดอร์ที่ผู้ใช้ส่งไฟล์เข้ามา</text>
+</svg>

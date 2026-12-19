@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="300" viewBox="0 0 860 300" font-family="Tahoma, 'Leelawadee UI', 'Noto Sans Thai', Sarabun, sans-serif">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker>
+    <marker id="g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#16a34a"/></marker>
+    <marker id="r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#dc2626"/></marker>
+    <marker id="b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#2563eb"/></marker>
+    <marker id="o" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#ea580c"/></marker>
+  </defs>
+  <rect width="860" height="300" rx="12" fill="#ffffff"/>
+  <text x="430" y="32" text-anchor="middle" font-size="18" font-weight="bold" fill="#0f172a">ทุกคำสั่งมีทางเข้าหนึ่งทาง ทางออกสองทาง</text>
+  <rect x="20" y="110" width="180" height="70" rx="10" fill="#eef2ff" stroke="#4338ca" stroke-width="1.5"/>
+  <text x="110" y="140" text-anchor="middle" font-size="13" font-weight="bold" fill="#4338ca">คีย์บอร์ด หรือไฟล์</text>
+  <text x="110" y="162" text-anchor="middle" font-size="12" font-family="Consolas, 'Courier New', monospace" fill="#334155">&lt; file</text>
+  <line x1="204" y1="145" x2="336" y2="145" stroke="#2563eb" stroke-width="2" marker-end="url(#b)"/>
+  <text x="270" y="132" text-anchor="middle" font-size="13" font-weight="bold" fill="#2563eb">0 stdin</text>
+  <rect x="340" y="96" width="180" height="98" rx="10" fill="#0f172a" stroke="#0f172a" stroke-width="1.5"/>
+  <text x="430" y="140" text-anchor="middle" font-size="16" font-weight="bold" fill="#fff">คำสั่ง</text>
+  <text x="430" y="166" text-anchor="middle" font-size="12" font-family="Consolas, 'Courier New', monospace" fill="#cbd5e1">ls docs /nofile</text>
+  <line x1="524" y1="122" x2="636" y2="92" stroke="#16a34a" stroke-width="2" marker-end="url(#g)"/>
+  <text x="574" y="88" text-anchor="middle" font-size="13" font-weight="bold" fill="#16a34a">1 stdout</text>
+  <line x1="524" y1="168" x2="636" y2="204" stroke="#ea580c" stroke-width="2" marker-end="url(#o)"/>
+  <text x="574" y="214" text-anchor="middle" font-size="13" font-weight="bold" fill="#ea580c">2 stderr</text>
+  <rect x="640" y="58" width="200" height="66" rx="10" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.5"/>
+  <text x="740" y="85" text-anchor="middle" font-size="14" font-weight="bold" fill="#166534">ผลลัพธ์</text>
+  <text x="740" y="108" text-anchor="middle" font-size="12" font-family="Consolas, 'Courier New', monospace" fill="#334155">&gt; out.txt</text>
+  <rect x="640" y="172" width="200" height="66" rx="10" fill="#fff7ed" stroke="#ea580c" stroke-width="1.5"/>
+  <text x="740" y="199" text-anchor="middle" font-size="14" font-weight="bold" fill="#9a3412">ข้อผิดพลาด</text>
+  <text x="740" y="222" text-anchor="middle" font-size="12" font-family="Consolas, 'Courier New', monospace" fill="#334155">2&gt; err.txt</text>
+  <text x="430" y="276" text-anchor="middle" font-size="13" font-weight="bold" fill="#0f172a">ถ้าไม่เปลี่ยนทิศ ทั้งสองทางออกจะขึ้นหน้าจอเหมือนกัน</text>
+</svg>

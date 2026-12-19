@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="310" viewBox="0 0 860 310" font-family="Tahoma, 'Leelawadee UI', 'Noto Sans Thai', Sarabun, sans-serif">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker>
+    <marker id="g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#16a34a"/></marker>
+    <marker id="r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#dc2626"/></marker>
+    <marker id="b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#2563eb"/></marker>
+    <marker id="o" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#ea580c"/></marker>
+  </defs>
+  <rect width="860" height="310" rx="12" fill="#ffffff"/>
+  <text x="430" y="32" text-anchor="middle" font-size="18" font-weight="bold" fill="#0f172a">ต่อท่อ: ผลของคำสั่งหนึ่งเป็นข้อมูลเข้าของคำสั่งถัดไป</text>
+  <rect x="14" y="60" width="150" height="58" rx="8" fill="#eef2ff" stroke="#4338ca" stroke-width="1.5"/>
+  <text x="89" y="84" text-anchor="middle" font-size="13" font-weight="bold" font-family="Consolas, 'Courier New', monospace" fill="#4338ca">grep ' 404 '</text>
+  <text x="89" y="106" text-anchor="middle" font-size="12" fill="#334155">กรองบรรทัด</text>
+  <rect x="14" y="134" width="150" height="110" rx="8" fill="#0f172a" stroke="#0f172a" stroke-width="1.5"/>
+  <text x="22" y="164" font-size="11" font-family="Consolas, 'Courier New', monospace" fill="#e2e8f0">.. /old.pdf .. 404</text>
+  <text x="22" y="192" font-size="11" font-family="Consolas, 'Courier New', monospace" fill="#e2e8f0">.. /promo .. 404</text>
+  <text x="22" y="220" font-size="11" font-family="Consolas, 'Courier New', monospace" fill="#e2e8f0">.. /old.pdf .. 404</text>
+  <line x1="165" y1="89" x2="182" y2="89" stroke="#2563eb" stroke-width="2" marker-end="url(#b)"/>
+  <rect x="184" y="60" width="150" height="58" rx="8" fill="#eef2ff" stroke="#4338ca" stroke-width="1.5"/>
+  <text x="259" y="84" text-anchor="middle" font-size="13" font-weight="bold" font-family="Consolas, 'Courier New', monospace" fill="#4338ca">awk '{print $7}'</text>
+  <text x="259" y="106" text-anchor="middle" font-size="12" fill="#334155">เลือกคอลัมน์</text>
+  <rect x="184" y="134" width="150" height="110" rx="8" fill="#0f172a" stroke="#0f172a" stroke-width="1.5"/>
+  <text x="192" y="164" font-size="11" font-family="Consolas, 'Courier New', monospace" fill="#e2e8f0">/old.pdf</text>
+  <text x="192" y="192" font-size="11" font-family="Consolas, 'Courier New', monospace" fill="#e2e8f0">/promo</text>
+  <text x="192" y="220" font-size="11" font-family="Consolas, 'Courier New', monospace" fill="#e2e8f0">/old.pdf</text>
+  <line x1="335" y1="89" x2="352" y2="89" stroke="#2563eb" stroke-width="2" marker-end="url(#b)"/>
+  <rect x="354" y="60" width="150" height="58" rx="8" fill="#eef2ff" stroke="#4338ca" stroke-width="1.5"/>
+  <text x="429" y="84" text-anchor="middle" font-size="13" font-weight="bold" font-family="Consolas, 'Courier New', monospace" fill="#4338ca">sort</text>
+  <text x="429" y="106" text-anchor="middle" font-size="12" fill="#334155">เรียงให้ติดกัน</text>
+  <rect x="354" y="134" width="150" height="110" rx="8" fill="#0f172a" stroke="#0f172a" stroke-width="1.5"/>
+  <text x="362" y="164" font-size="11" font-family="Consolas, 'Courier New', monospace" fill="#e2e8f0">/old.pdf</text>
+  <text x="362" y="192" font-size="11" font-family="Consolas, 'Courier New', monospace" fill="#e2e8f0">/old.pdf</text>
+  <text x="362" y="220" font-size="11" font-family="Consolas, 'Courier New', monospace" fill="#e2e8f0">/promo</text>
+  <line x1="505" y1="89" x2="522" y2="89" stroke="#2563eb" stroke-width="2" marker-end="url(#b)"/>
+  <rect x="524" y="60" width="150" height="58" rx="8" fill="#eef2ff" stroke="#4338ca" stroke-width="1.5"/>
+  <text x="599" y="84" text-anchor="middle" font-size="13" font-weight="bold" font-family="Consolas, 'Courier New', monospace" fill="#4338ca">uniq -c</text>
+  <text x="599" y="106" text-anchor="middle" font-size="12" fill="#334155">นับที่ติดกัน</text>
+  <rect x="524" y="134" width="150" height="110" rx="8" fill="#0f172a" stroke="#0f172a" stroke-width="1.5"/>
+  <text x="532" y="164" font-size="11" font-family="Consolas, 'Courier New', monospace" fill="#e2e8f0">2 /old.pdf</text>
+  <text x="532" y="192" font-size="11" font-family="Consolas, 'Courier New', monospace" fill="#e2e8f0">1 /promo</text>
+  <line x1="675" y1="89" x2="692" y2="89" stroke="#2563eb" stroke-width="2" marker-end="url(#b)"/>
+  <rect x="694" y="60" width="150" height="58" rx="8" fill="#eef2ff" stroke="#4338ca" stroke-width="1.5"/>
+  <text x="769" y="84" text-anchor="middle" font-size="13" font-weight="bold" font-family="Consolas, 'Courier New', monospace" fill="#4338ca">sort -rn</text>
+  <text x="769" y="106" text-anchor="middle" font-size="12" fill="#334155">มากไปน้อย</text>
+  <rect x="694" y="134" width="150" height="110" rx="8" fill="#0f172a" stroke="#0f172a" stroke-width="1.5"/>
+  <text x="702" y="164" font-size="11" font-family="Consolas, 'Courier New', monospace" fill="#e2e8f0">2 /old.pdf</text>
+  <text x="702" y="192" font-size="11" font-family="Consolas, 'Courier New', monospace" fill="#e2e8f0">1 /promo</text>
+  <text x="430" y="282" text-anchor="middle" font-size="14" font-weight="bold" fill="#0f172a">ตรวจผลทีละขั้นก่อนต่อขั้นถัดไป</text>
+</svg>

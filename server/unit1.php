@@ -752,6 +752,7 @@ sudo reboot</pre>
 
     <script src="../assets/js/script.js?v=<?php echo filemtime(__DIR__ . "/../assets/js/script.js"); ?>"></script>
     <script src="../assets/js/lightbox.js?v=<?php echo filemtime(__DIR__ . "/../assets/js/lightbox.js"); ?>"></script>
+    <script src="assets/js/practice-kit.js?v=<?php echo filemtime(__DIR__ . "/assets/js/practice-kit.js"); ?>"></script>
     <script src="assets/js/install-practice.js?v=<?php echo filemtime(__DIR__ . "/assets/js/install-practice.js"); ?>"></script>
 </body>
 
