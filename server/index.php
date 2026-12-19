@@ -106,9 +106,9 @@ $active_nav = "server"; // เปิดสถานะเมนูที่ว�
                         <div>
                             <span class="unit-badge" style="background:#f1f5f9; padding:3px 10px; border-radius:15px; font-size:0.8rem; font-weight:700;">สัปดาห์ที่ 6</span>
                             <h4 style="margin:8px 0 5px 0; color:#0f172a;">หน่วยที่ 6: DHCP Server</h4>
-                            <p style="font-size:0.85rem; color:#475569; margin:0;"><strong>ทฤษฎี:</strong> กระบวนการ DORA, Scope, Lease<br><strong>ปฏิบัติ:</strong> Kea, จอง IP, ทดสอบจาก Windows, ดูแพ็กเก็ตด้วย tcpdump</p>
+                            <p style="font-size:0.85rem; color:#475569; margin:0;"><strong>ทฤษฎี:</strong> กระบวนการ DORA, Scope, Lease<br><strong>ปฏิบัติ:</strong> Kea, จอง IP, ทดสอบจากเครื่องลูกข่าย, ดูแพ็กเก็ตด้วย tcpdump, NAT</p>
                         </div>
-                        <a href="unit8.php" class="btn-enter-unit" style="width:auto; white-space:nowrap; margin-left:20px;">บทเรียนเดิม ➔</a>
+                        <a href="unit6.php" class="btn-enter-unit" style="width:auto; white-space:nowrap; margin-left:20px;">ดูบทเรียน ➔</a>
                     </div>
 
                     <div class="unit-card-horizontal" style="background:#fff; border:1px solid #e2e8f0; padding:20px; border-radius:10px; display:flex; justify-content:space-between; align-items:center;">
