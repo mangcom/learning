@@ -1,6 +1,6 @@
 <?php
-$base_dir = "../"; // ถอยกลับ 1 ชั้นไปที่ Root เพื่อให้เรียกคอมโพเนนต์ได้ถูกต้อง
-$active_nav = "server"; // ไฮไลต์เมนูที่วิชา Server
+$base_dir = "../";
+$active_nav = "server";
 ?>
 <!DOCTYPE html>
 <html lang="th">
@@ -8,188 +8,689 @@ $active_nav = "server"; // ไฮไลต์เมนูที่วิชา S
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>หน่วยที่ 12: บริการกรองเว็บไซต์และตรวจรับรองตัวตน (Proxy & AAA Server)</title>
+    <title>หน่วยที่ 12: Container และ IoT Platform</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght=300;400;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="../assets/css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../assets/css/style.css?v=<?php echo filemtime(__DIR__ . "/../assets/css/style.css"); ?>">
+    <style>
+        .read-more { font-size: 0.9rem; color: #475569; background: #f0fdf4; border-left: 4px solid #04aa6d; padding: 8px 12px; border-radius: 6px; margin: 12px 0; }
+        .read-more a { color: #047857; font-weight: 600; }
+        .try-hint { font-size: 0.9rem; color: #1e3a8a; background: #eff6ff; border-left: 4px solid #2563eb; padding: 8px 12px; border-radius: 6px; margin: 12px 0; }
+        .ts-box { font-size: 0.95rem; color: #1e3a8a; background: #f8fafc; border: 1px solid #93c5fd; border-left: 4px solid #3178c6; padding: 12px 16px; border-radius: 6px; margin: 14px 0; }
+    </style>
 </head>
 
-<body style="background-color: #f8fafc;">
+<body>
 
     <?php include '../components/navbar.php'; ?>
 
-    <div class="page-header" style="background: #0f172a; color: #fff; padding: 40px 0 65px 0;">
+    <div class="page-header" style="background-color: var(--secondary); color: var(--white); padding: 40px 0;">
         <div class="container">
             <a href="index.php" class="back-link">
-                <span class="arrow-icon">⬅</span> <span>กลับสู่หน้าหลักวิชา Linux Server</span>
+                <span class="arrow-icon">⬅</span>
+                <span>กลับสู่หน้าหลักวิชา</span>
             </a>
-            <div style="margin-top: 15px;">
-                <span class="course-code" style="background: #10b981; color: #fff;">หน่วยที่ 12 (สัปดาห์ที่ 12)</span>
-                <h2 style="margin: 10px 0 5px 0; font-size: 1.8rem; font-weight: 700;">บริการกรองเว็บไซต์และตรวจรับรองตัวตน (Proxy & AAA Server)</h2>
-                <p style="color: #94a3b8; margin: 0; font-size: 0.95rem;">ควบคุมนโยบายการใช้งานอินเทอร์เน็ตในองค์กรผ่านระบบกรองเว็บไซต์ Squid Proxy พร้อมวางระบบศูนย์กลางตรวจสอบและพิสูจน์สิทธิ์เข้าถึงเครือข่ายระดับ Enterprise ด้วยสถาปัตยกรรม AAA และ FreeRADIUS</p>
-            </div>
+            <h2>หน่วยที่ 12: Container และ IoT Platform</h2>
+            <p>สัปดาห์ที่ 13 | เวลาเรียน 5 ชั่วโมง (ทฤษฎี 1 ชม. ปฏิบัติ 4 ชม.)</p>
         </div>
     </div>
 
     <div class="container">
-        <main>
-            <div class="content-area">
+        <div class="single-layout">
 
-                <section class="lesson-section class-card" style="background: #fff; padding: 30px; border-radius: 12px; border: 1px solid #e2e8f0; margin-bottom: 30px;">
-                    <h3 class="section-title">📘 ภาคทฤษฎี: นิยามเซิร์ฟเวอร์ตัวกลาง และสถาปัตยกรรมความปลอดภัย AAA</h3>
+            <section class="lesson-section">
+                <div class="key-concept-box">
+                    <strong>🎯 สารสำคัญ (Key Concepts)</strong>
+                    <p><strong>Container ลบแล้วสร้างใหม่ได้</strong> ข้อมูลที่ต้องเก็บอยู่ใน Volume</p>
+                    <p><strong>ระบุ IP ให้ทุกพอร์ต</strong> เพราะ Docker ไม่ผ่านกฎของ UFW</p>
+                    <p><strong>MQTT ต้องมีบัญชีและ ACL</strong> และ Broker อาจทิ้งข้อความโดยไม่บอก</p>
+                </div>
+            </section>
 
-                    <h4>1. นิยามและประเภทของเซิร์ฟเวอร์ตัวกลาง (Proxy Server)</h4>
-                    <p><strong>Proxy Server</strong> คือเครื่องคอมพิวเตอร์แม่ข่ายที่ทำหน้าที่เป็น "ตัวกลาง" คอยคั่นกลางระหว่างเครื่องคอมพิวเตอร์ของเครื่องลูกข่าย (Client) และเครือข่ายอินเทอร์เน็ตภายนอก โดยในทางวิศวกรรมระบบเครือข่ายจะแบ่ง Proxy ออกเป็นสองรูปแบบหลักที่มีทิศทางการทำงานตรงกันข้ามกันอย่างเด็ดขาด:</p>
+            <section class="lesson-section">
+                <h3>🎯 จุดประสงค์การเรียนรู้ (Learning Objectives)</h3>
+                <table class="grading-table" style="margin-top: 15px;">
+                    <tr><th width="25%">โดเมนการเรียนรู้</th><th>รายละเอียดจุดประสงค์การเรียนรู้</th></tr>
+                    <tr><td><strong>ด้านความรู้ (Knowledge - K)</strong></td><td>1. เปรียบเทียบ VM กับ Container ได้<br>2. อธิบาย Image, Container, Volume และ Compose ได้<br>3. อธิบาย MQTT, topic, QoS และหน้าที่ของ Broker ได้<br>4. เปรียบเทียบ Mosquitto กับ EMQX รวมถึงสัญญาอนุญาตได้</td></tr>
+                    <tr><td><strong>ด้านทักษะ (Practice - P)</strong></td><td>1. ติดตั้ง Docker และจำกัดพอร์ตที่เปิดได้<br>2. ติดตั้ง Mosquitto ที่มีรหัสผ่านและ ACL ด้วย Compose ได้<br>3. สร้าง Flow ใน Node-RED เพื่อประมวลผลและแจ้งเตือนได้<br>4. หาสาเหตุจาก Log และใช้ EMQX กับ Portainer ผ่าน SSH Tunnel ได้</td></tr>
+                    <tr><td><strong>ด้านเจตคติ (Attitude - A)</strong></td><td>1. ไม่เก็บความลับในไฟล์ที่เผยแพร่<br>2. ตรวจแหล่งที่มา รุ่น และสัญญาอนุญาตของ Image ก่อนใช้</td></tr>
+                </table>
+            </section>
 
-                    <ul style="padding-left: 20px; margin-bottom: 20px;">
-                        <li><strong>Forward Proxy (พร็อกซีขาออก):</strong> ทำหน้าที่ตั้งคั่นอยู่หน้าฝั่งเครื่องลูกข่ายภายในองค์กร เมื่อพนักงานจะเปิดเว็บ คำขอจะวิ่งมาที่ Forward Proxy ก่อน จากนั้น Proxy จะทำหน้าที่เดินออกไปดึงข้อมูลจากอินเทอร์เน็ตมาส่งต่อให้ มีประโยชน์หลักในการ **ทำระบบเก็บแคช (Caching) เพื่อประหยัดแบนด์วิดท์** และ **การทำระบบกรองเว็บไซต์ (Web Filtering)** เพื่อบล็อกไม่ให้พนักงานเข้าเว็บไซต์ที่ไม่เหมาะสมในเวลางาน</li>
-                        <li><strong>Reverse Proxy (พร็อกซีขาเข้า):</strong> ทำหน้าที่ตั้งคั่นอยู่หน้าฝั่งเครื่องเซิร์ฟเวอร์ที่ให้บริการ (เช่น เว็บเซิร์ฟเวอร์) เมื่อผู้ใช้จากอินเทอร์เน็ตภายนอกจะเข้ามาหาเว็บ คำขอจะวิ่งชน Reverse Proxy ก่อน เพื่อทำหน้าที่กระจายแรงกระแทก (Load Balancing), ซ่อนหมายเลขไอพีจริงหลังบ้าน (Security Isolation) และทำหน้าที่ถอดรหัสความปลอดภัย (SSL Termination)</li>
-                    </ul>
-
-                    <h4>2. เจาะลึกแนวคิดสถาปัตยกรรมความปลอดภัย AAA</h4>
-                    <p>ในการบริหารจัดการระบบเครือข่ายและเครื่องแม่ข่ายระดับสากล มาตรฐานการควบคุมและรักษาความปลอดภัยจะถูกควบคุมภายใต้สถาปัตยกรรม <strong>AAA (อ่านว่า ทริปเปิล-เอ)</strong> ซึ่งประกอบด้วย 3 เสาหลักที่ทำงานร่วมกันเป็นวงจรต่อเนื่องดังนี้:</p>
-
-                    <div class="step-box" style="margin: 20px 0; background: #fdfdfd; padding: 20px; border-radius: 8px; border: 1px solid #e2e8f0;">
-                        <ul style="list-style-type: none; padding: 0; margin: 0;">
-                            <li style="padding-bottom: 15px; border-bottom: 1px dashed #f1f5f9;">
-                                <strong style="color: #2563eb; font-size: 1.1rem;">1. Authentication (การพิสูจน์ตัวตน - Who are you?):</strong><br>
-                                <span style="font-size: 0.95rem; color: #334155;">ขั้นตอนการตรวจสอบว่าบุคคลหรืออุปกรณ์ที่พยายามเชื่อมต่อเข้ามาในระบบนั้นเป็นใครและเป็นตัวจริงหรือไม่ ผ่านการส่งหลักฐาน เช่น บัญชีผู้ใช้และรหัสผ่าน (Username/Password), ใบรับรองดิจิทัล (Digital Certificate) หรือระบบ OTP</span>
-                            </li>
-                            <li style="padding: 15px 0; border-bottom: 1px dashed #f1f5f9;">
-                                <strong style="color: #f59e0b; font-size: 1.1rem;">2. Authorization (การกำหนดสิทธิ์ - What can you do?):</strong><br>
-                                <span style="font-size: 0.95rem; color: #334155;">หลังจากผ่านสเต็ปแรกมาได้ ระบบจะทำการตรวจสอบว่าผู้ใช้คนนั้นมีอำนาจสิทธิ์เข้าถึงทรัพยากรส่วนไหนได้บ้าง เช่น พนักงานทั่วไปเข้าได้เฉพาะวงแลนอินเทอร์เน็ตภายนอก แต่แอดมินระบบจะได้รับสิทธิ์เข้าถึงเซิร์ฟเวอร์แกนหลักหรือการจัดสรรหมายเลขสิทธิ์วงแลนพิเศษ (VLAN Assignment)</span>
-                            </li>
-                            <li style="padding-top: 15px;">
-                                <strong style="color: #10b981; font-size: 1.1rem;">3. Accounting (การเก็บบันทึกประวัติ - What did you do?):</strong><br>
-                                <span style="font-size: 0.95rem; color: #334155;">กระบวนการติดตามเฝ้าระวังและบันทึกพฤติกรรมการใช้งานทั้งหมดลงในระบบฐานข้อมูลอย่างละเอียด เช่น เวลาที่เริ่มล็อกอิน, ปริมาณข้อมูลที่ดาวน์โหลด/อัปโหลด (Data Usage), เวลาที่ตัดการเชื่อมต่อ และประวัติคำสั่ง เพื่อใช้ในการตรวจสอบย้อนกลับ (Audit) และการคำนวณค่าบริการ</span>
-                            </li>
-                        </ul>
-                    </div>
-
-                    <p style="margin-top: 15px;">โปรโตคอลหลักที่ถูกพัฒนาขึ้นมาเพื่อขับเคลื่อนสถาปัตยกรรม AAA นี้ที่มีชื่อเสียงระดับโลกคือ <strong>RADIUS (Remote Authentication Dial-In User Service - พอร์ต UDP 1812 และ 1813)</strong> ซึ่งใช้ในการควบคุมการล็อกอินของอุปกรณ์เครือข่าย เช่น สวิตช์, เราเตอร์, VPN Gateway และจุดกระจายสัญญาณ Wi-Fi แบบ Enterprise WPA3</p>
-                </section>
-
-                <section class="lesson-section class-card" style="background: #fff; padding: 30px; border-radius: 12px; border: 1px solid #e2e8f0; margin-bottom: 30px;">
-                    <h3 class="section-title">💻 ภาคปฏิบัติ 1: การล็อกการเข้าถึงเว็บปลายทางผ่าน Squid Proxy</h3>
-                    <p>นักศึกษาจะได้ลงมือตั้งค่า <strong>Squid Proxy</strong> ซึ่งเป็น Forward Proxy ยอดนิยมระดับโลก เพื่อกรองและควบคุมพฤติกรรมการเล่นอินเทอร์เน็ตในวงแลนสำนักงาน</p>
-
-                    <h4 style="margin-top: 15px;">ขั้นตอนที่ 1: ติดตั้งบริการและจัดเตรียมไฟล์ควบคุมนโยบาย</h4>
-                    <div class="code-window">
-                        <div class="code-header"><span class="code-lang">Terminal</span></div>
-                        <pre>sudo apt update && sudo apt install squid -y
-# ปล่อยสร้างไฟล์สำหรับกรอกรายชื่อโดเมนเนมที่จะทำการบล็อก
-sudo nano /etc/squid/blocked_sites.txt</pre>
-                    </div>
-                    <p style="margin-top: 10px;">กรอกรายชื่อเว็บไซต์ที่ต้องการสั่งแบนลงในไฟล์ <code>blocked_sites.txt</code> บรรทัดละ 1 เว็บไซต์:</p>
-                    <div class="code-window" style="background: #0f172a; color: #f43f5e;">
-                        <pre>.facebook.com
-.youtube.com
-.gambling-website.net</pre>
-                    </div>
-
-                    <h4 style="margin-top: 25px;">ขั้นตอนที่ 2: ตั้งค่ากฎ Access Control List (ACL) ในไฟล์หลัก</h4>
-                    <p>เปิดไฟล์คอนฟิกหลัก <code>sudo nano /etc/squid/squid.conf</code> ค้นหาช่วงตำแหน่งการกำหนด ACL แล้วเขียนกฎแทรกเข้าไปด้านบน:</p>
-                    <div class="code-window">
-                        <div class="code-header"><span class="code-lang">squid.conf</span></div>
-                        <pre># 1. นิยามวงเครือข่ายภายในห้องแล็บของเรา
-acl lab_network src 192.168.10.0/24
-
-# 2. นิยามไฟล์รายชื่อโดเมนที่เราสั่งแบน
-acl banned_domains dstdomain "/etc/squid/blocked_sites.txt"
-
-# 3. สั่งการบังคับใช้กฎความปลอดภัย (สำคัญมาก: ลำดับการวางมีผลต่อการบังคับสิทธิ์)
-http_access deny banned_domains     # สั่งบล็อกเว็บไซต์ในตารางลิสต์ห้ามเข้าเด็ดขาด
-http_access allow lab_network       # อนุญาตให้กลุ่มเครื่องในแล็บเข้าเว็บอื่นที่เหลือได้
-http_access deny all                # ปฏิเสธการเชื่อมต่อนอกเหนือจากนี้</pre>
-                    </div>
-                    <div class="code-window" style="margin-top: 10px;">
-                        <div class="code-header"><span class="code-lang">Terminal</span></div>
-                        <pre>sudo squid -k reconfigure    # สั่งให้ซอฟต์แวร์อ่านและใช้กฎใหม่ทันทีโดยไม่ต้องรีสตาร์ทบริการ
-# พอร์ตมาตรฐานของ Squid Proxy ในการรอรับคำขอจาก Client คือพอร์ต 3128</pre>
-                    </div>
-
-                    <h4 style="margin-top: 25px;">ขั้นตอนที่ 3: การทดสอบตั้งค่าและการใช้งานฝั่งเครื่องลูกข่าย</h4>
-                    <p>เปิดเครื่องคอมพิวเตอร์ Client เข้าไปที่เมนูการตั้งค่า **Network Proxy** ของระบบปฏิบัติการหรือเว็บเบราว์เซอร์ ติ๊กเลือกใช้ Manual Proxy Configuration กรอกหมายเลขไอพีของเครื่องลินุกซ์เซิร์ฟเวอร์ของเรา และระบุพอร์ต <code>3128</code> จากนั้นทดสอบเปิดหน้าเว็บปกติจะพบว่าทำงานได้ แต่ถ้าเปิดเว็บตามรายชื่อในลิสต์จะถูกเซิร์ฟเวอร์ตีกลับข้อความแจ้งเตือนความปลอดภัยทันที</p>
-                </section>
-
-                <section class="lesson-section class-card" style="background: #fff; padding: 30px; border-radius: 12px; border: 1px solid #e2e8f0;">
-                    <h3 class="section-title">🔑 ภาคปฏิบัติ 2: ติดตั้งและทดสอบศูนย์กลางรับรองสิทธิ์ผู้ใช้ด้วย FreeRADIUS</h3>
-                    <p>เรียนรู้วิธีการจัดทำเซิร์ฟเวอร์ยืนยันสิทธิ์ตัวตนส่วนกลางเพื่อรองรับการพิสูจน์สิทธิ์เข้าใช้ระบบอินเทอร์เน็ตขององค์กร</p>
-
-                    <h4 style="margin-top: 15px;">ขั้นตอนที่ 1: ติดตั้งแพ็คเกจ FreeRADIUS และเครื่องมือทดสอบ</h4>
-                    <div class="code-window">
-                        <div class="code-header"><span class="code-lang">Terminal</span></div>
-                        <pre>sudo apt install freeradius freeradius-utils -y
-sudo systemctl stop freeradius    # ปิดบริการชั่วคราวเพื่อเตรียมเปิดรันในโหมดตรวจสอบ Debug</pre>
-                    </div>
-
-                    <h4 style="margin-top: 25px;">ขั้นตอนที่ 2: ประกาศรายชื่ออุปกรณ์เครือข่ายและผู้ใช้ที่มีสิทธิ์เข้าใช้งาน</h4>
-                    <p>เปิดไฟล์ลงทะเบียนเครื่องสวิตช์หรืออุปกรณ์กระจายสัญญาณ Wi-Fi (NAS Clients) ที่ <code>sudo nano /etc/freeradius/3.0/clients.conf</code>:</p>
-                    <div class="code-window">
-                        <div class="code-header"><span class="code-lang">clients.conf</span></div>
-                        <pre>client Core-Switch-HQ {
-    ipaddr      = 192.168.10.254        # เลขไอพีของอุปกรณ์เน็ตเวิร์กที่วิ่งเข้ามาถามข้อมูล
-    secret      = shared_secret_key_123 # รหัสผ่านลับส่วนกลางที่ตรงกันทั้งฝั่งเซิร์ฟเวอร์และสวิตช์
-}</pre>
-                    </div>
-
-                    <p style="margin-top: 25px;">เปิดไฟล์สร้างบัญชีผู้ใช้งานและรหัสผ่านส่วนบุคคลประจำเครื่องที่ <code>sudo nano /etc/freeradius/3.0/users</code> เลื่อนลงไปเขียนท้ายไฟล์:</p>
-                    <div class="code-window">
-                        <div class="code-header"><span class="code-lang">users</span></div>
-                        <pre># สร้างโปรไฟล์บัญชีนศ.สำหรับล็อกอินเข้าข่ายอินเทอร์เน็ตสำนักงาน
-student01  Cleartext-Password := "PasswordSecure2026"
-    Reply-Message = "ยินดีต้อนรับเข้าสู่ระบบเครือข่ายสถาบันศึกษา"
-
-staff01    Cleartext-Password := "StaffSecret99"
-    Reply-Message = "สิทธิ์การเข้าใช้งานประเภทบุคลากรผ่านการตรวจสอบสำเร็จ"</pre>
-                    </div>
-
-                    <h4 style="margin-top: 25px;">ขั้นตอนที่ 3: เปิดเซิร์ฟเวอร์ในโหมด Debug และยิงทดสอบคำสั่งจากส่วนกลาง</h4>
-                    <p>เพื่อให้เห็นความเคลื่อนไหวทางสัญญาณสถาปัตยกรรม AAA แอดมินสามารถเปิดรัน FreeRADIUS ในโหมดตรวจสอบข้อผิดพลาด (Debug Mode) ได้ดังนี้:</p>
-                    <div class="code-window">
-                        <div class="code-header"><span class="code-lang">Terminal (Window 1)</span></div>
-                        <pre>sudo freeradius -X   # เปิดระบบรันหน้าจอแสดงสัญญาณ Log การคุยตอบรับแพ็กเก็ตแบบเรียลไทม์</pre>
-                    </div>
-
-                    <p style="margin-top: 15px;">เปิดแท็บ Terminal ใหม่ขึ้นมาอีกหน้าต่างหนึ่ง แล้วสั่งยิงจำลองแพ็กเก็ตตรวจสอบด้วยเครื่องมือ <code>radtest</code>:</p>
-                    <div class="code-window">
-                        <div class="code-header"><span class="code-lang">Terminal (Window 2 - Simulation)</span></div>
-                        <pre># รูปแบบ: radtest [Username] [Password] [RADIUS-Server-IP] [Port] [Shared-Secret]
-radtest student01 PasswordSecure2026 localhost 0 testing123</pre>
-                    </div>
-
-                    <div class="analogy-box" style="background: #f0fdf4; border-left: 4px solid #16a34a; margin-top: 15px;">
-                        <strong>📊 การวิเคราะห์ผลลัพธ์จากการทดสอบความปลอดภัย:</strong><br>
-                        <ul style="margin: 5px 0 0 20px; font-size: 0.9rem; line-height: 1.6;">
-                            <li>หากรหัสผ่านถูกต้อง หน้าจอจะตอบกลับข้อความข้อมูลกลับมาว่า <strong>Received Access-Accept</strong> แสดงว่าระบบอนุมัติปล่อยผ่านสัญญาณ และจะแสดงข้อความต้อนรับในกล่อง Reply-Message</li>
-                            <li>หากนักศึกษาแกล้งกรอกรหัสผ่านผิด หน้าจอจะตอบกลับผลลัพธ์เป็น <strong>Received Access-Reject</strong> ซึ่งหมายความว่าสัญญาสิทธิ์ถูกบล็อกและปฏิเสธไม่ให้เปิดทางเข้าใช้งานเครือข่ายอย่างเด็ดขาด</li>
-                        </ul>
-                    </div>
-                </section>
+            <div class="key-concept-box">
+                <strong>🗺️ สารบัญหน่วยที่ 12</strong>
+                <ul style="margin: 10px 0 0 20px; line-height: 1.9;">
+                    <li><a href="#topic-12-1">เรื่องที่ 12.1: VM กับ Container</a></li>
+                    <li><a href="#topic-12-2">เรื่องที่ 12.2: Image, Container และ Volume</a></li>
+                    <li><a href="#topic-12-3">เรื่องที่ 12.3: Docker Compose</a></li>
+                    <li><a href="#topic-12-4">เรื่องที่ 12.4: Docker กับความปลอดภัย</a></li>
+                    <li><a href="#topic-12-5">เรื่องที่ 12.5: MQTT</a></li>
+                    <li><a href="#topic-12-6">เรื่องที่ 12.6: Mosquitto และ EMQX</a></li>
+                    <li><a href="#workshop">ปฏิบัติการ: วัดอุณหภูมิห้องเซิร์ฟเวอร์ (7 ขั้นตอน)</a></li>
+                    <li><a href="#review">คำถามทบทวน</a></li>
+                </ul>
             </div>
 
-            <aside>
-                <div class="sidebar-card">
-                    <h4>📋 ข้อมูลประจำหน่วย</h4>
-                    <p style="font-size: 0.9rem; color: #475569;">
-                        <strong>สัปดาห์ที่:</strong> 12<br>
-                        <strong>เวลาเรียน:</strong> 5 ชั่วโมง (ทฤษฎี 1, ปฏิบัติ 4)<br>
-                        <strong>เกณฑ์การประเมิน:</strong> คอนฟิกจัดโครงสร้าง ACL บน Squid บล็อกโดเมนตามโจทย์สำเร็จ (3 คะแนน) ใบงานการทดสอบสั่งล็อกอินผู้ใช้สิทธิ์ FreeRADIUS ผ่านคำสั่ง radtest ถูกต้อง (4 คะแนน) เอกสารวิเคราะห์การแกะสัญญาณล็อกอินประวัติ AAA (3 คะแนน)
-                    </p>
+            <div class="key-concept-box" style="border-left-color:#16a34a;">
+                <strong>▶ วิธีใช้ Try it Yourself</strong>
+                <p>หน่วยนี้มี<strong>แบบฝึก 3 ชุด</strong>ในหน้าเว็บ: ข้อมูลอยู่หรือหาย, หัวข้อ MQTT และการอ่านอาการ <strong>ทายก่อน</strong>แล้วค่อยกดดูคำตอบ</p>
+            </div>
+
+            <hr style="margin: 40px 0; border: 0; border-top: 1px dashed #cbd5e1;">
+
+            <section class="lesson-section">
+                <h3>📘 3. เนื้อหาทางทฤษฎีเชิงลึก (Theoretical Core)</h3>
+
+                <h4 class="topic-title" id="topic-12-1">เรื่องที่ 12.1: VM กับ Container</h4>
+<div class="image-container">
+    <div>
+        <figure class="custom-image-box" style="max-width: 860px;">
+            <img src="assets/images/unit12-vm-container.svg" alt="VM แต่ละเครื่องมี OS และ Kernel ของตนเองบน Hypervisor ส่วน Container บรรจุแอปกับไลบรารีและใช้ Kernel เดียวกันผ่าน Docker Engine" class="responsive-img">
+            <figcaption class="image-caption">
+                <strong>รูปที่ 12.1:</strong> ในทางปฏิบัติใช้คู่กัน: รัน Docker ใน VM เหมือนแล็บนี้
+                <span class="image-source">🔗 แหล่งอ้างอิงภาพ: ภาพประกอบจัดทำขึ้นสำหรับบทเรียนนี้</span>
+            </figcaption>
+        </figure>
+    </div>
+</div>
+                <h4 class="topic-title" id="topic-12-2">เรื่องที่ 12.2: Image, Container และ Volume</h4>
+                <table class="grading-table" style="margin: 15px 0;">
+                    <tr style="background:#f1f5f9;"><th width="16%">คำ</th><th width="48%">ความหมาย</th><th>คำสั่ง</th></tr>
+                    <tr><td>Image</td><td>แม่แบบที่อ่านได้อย่างเดียว ซ้อนกันเป็นชั้น</td><td><code class="inline-code">docker pull</code>, <code class="inline-code">docker images</code></td></tr>
+                    <tr><td>Container</td><td>Image ที่กำลังทำงาน มีชั้นเขียนได้ซึ่งหายเมื่อลบ</td><td><code class="inline-code">docker run</code>, <code class="inline-code">docker ps</code></td></tr>
+                    <tr><td>Volume</td><td>ที่เก็บข้อมูลที่อยู่ต่อเมื่อ container ถูกลบ</td><td><code class="inline-code">docker volume ls</code></td></tr>
+                    <tr><td>Registry</td><td>คลัง Image เช่น Docker Hub</td><td><code class="inline-code">docker login</code></td></tr>
+                </table>
+                <div id="life-practice"><p>แบบฝึกนี้ต้องเปิด JavaScript</p></div>
+                <h4 class="topic-title" id="topic-12-3">เรื่องที่ 12.3: Docker Compose</h4>
+                <p>เขียนทุก service, พอร์ต, Volume และค่าตั้งไว้ในไฟล์ <code class="inline-code">compose.yaml</code> ไฟล์เดียว เก็บใน Git ได้ และสร้างระบบเดิมซ้ำได้ด้วย <code class="inline-code">docker compose up -d</code> ใน network ของ Compose แต่ละ service <strong>เรียกกันด้วยชื่อ service</strong> ส่วนความลับแยกไว้ใน <code class="inline-code">.env</code> ซึ่งไม่เก็บใน Git</p>
+                <p>ระบุรุ่นของ Image ให้ชัด เช่น <code class="inline-code">2.1.4-alpine</code> ไม่ใช้ <code class="inline-code">latest</code> เพราะเครื่องที่ติดตั้งคนละวันอาจได้คนละรุ่น</p>
+                <h4 class="topic-title" id="topic-12-4">เรื่องที่ 12.4: Docker กับความปลอดภัย</h4>
+                        <ul style="margin-left: 20px; line-height: 1.8;">
+                            <li><strong>พอร์ตที่เปิดด้วย <code class="inline-code">-p</code> ไม่ผ่านกฎของ UFW</strong> เพราะ Docker เขียนกฎ iptables ของตนเองไว้ก่อน จึงต้องระบุ IP เช่น <code class="inline-code">127.0.0.1:1880:1880</code></li>
+                            <li><strong>กลุ่ม <code class="inline-code">docker</code> เท่ากับ root</strong> ผู้ที่สั่ง Docker ได้ อ่านและแก้ได้ทุกไฟล์ของเครื่อง</li>
+                            <li><strong>Image จากอินเทอร์เน็ตคือโปรแกรมของคนอื่น</strong> ใช้ของผู้พัฒนาโดยตรงหรือ Docker Official Image และอัปเดตสม่ำเสมอ</li>
+                        </ul>
+                <h4 class="topic-title" id="topic-12-5">เรื่องที่ 12.5: MQTT</h4>
+                <p><strong>MQTT</strong> เป็นโปรโตคอลขนาดเล็กสำหรับอุปกรณ์ IoT ผู้ส่ง (publish) และผู้รับ (subscribe) ไม่รู้จักกัน ทุกข้อความผ่าน <strong>Broker</strong> ตาม<strong>หัวข้อ (topic)</strong>:</p>
+<div class="image-container">
+    <div>
+        <figure class="custom-image-box" style="max-width: 860px;">
+            <img src="assets/images/unit12-iot.svg" alt="sensor01 ส่งอุณหภูมิไปที่ mosquitto, nodered รับไปประมวลผลและส่งแจ้งเตือนกลับ, viewer รับข้อมูล, ผู้ดูแลเข้า Node-RED ผ่าน SSH Tunnel" class="responsive-img">
+            <figcaption class="image-caption">
+                <strong>รูปที่ 12.2:</strong> ระบบที่จะสร้างในแล็บ
+                <span class="image-source">🔗 แหล่งอ้างอิงภาพ: ภาพประกอบจัดทำขึ้นสำหรับบทเรียนนี้</span>
+            </figcaption>
+        </figure>
+    </div>
+</div>
+                <div id="topic-practice"><p>แบบฝึกนี้ต้องเปิด JavaScript</p></div>
+                <table class="grading-table" style="margin: 15px 0;">
+                    <tr style="background:#f1f5f9;"><th width="12%">QoS</th><th width="40%">รับประกัน</th><th>เหมาะกับ</th></tr>
+                    <tr><td>0</td><td>ส่งครั้งเดียว อาจหาย</td><td>อุณหภูมิที่ส่งทุก 10 วินาที</td></tr>
+                    <tr><td>1</td><td>ถึงแน่นอน แต่อาจซ้ำ</td><td>การแจ้งเตือน</td></tr>
+                    <tr><td>2</td><td>ถึงครั้งเดียวพอดี ช้าที่สุด</td><td>คำสั่งที่ทำซ้ำไม่ได้</td></tr>
+                </table>
+                <h4 class="topic-title" id="topic-12-6">เรื่องที่ 12.6: Mosquitto และ EMQX</h4>
+                <table class="grading-table" style="margin: 15px 0;">
+                    <tr style="background:#f1f5f9;"><th width="24%"></th><th width="32%">Mosquitto</th><th>EMQX</th></tr>
+                    <tr><td>จุดเด่น</td><td>เล็กและง่าย ตั้งค่าด้วยไฟล์</td><td>มี Dashboard, API, Rule Engine, ทำ Cluster ได้</td></tr>
+                    <tr><td>RAM ที่วัดได้ในแล็บ</td><td>3 MB</td><td>304 MB</td></tr>
+                    <tr><td>เข้าโดยไม่ใช้ชื่อ (ค่าปกติ)</td><td>ไม่ได้ เมื่อเปิด listener</td><td><strong>ได้</strong> ต้องปิดเอง</td></tr>
+                    <tr><td>สัญญาอนุญาต</td><td>Open source (EPL/EDL)</td><td>BSL 1.1 ตั้งแต่รุ่น 5.9: ใช้ 1 node ได้ฟรีแต่ห้ามนำไปให้บริการต่อ, Cluster ต้องมี License</td></tr>
+                    <tr><td>เหมาะกับ</td><td>งานเล็ก, อุปกรณ์ปลายทาง</td><td>อุปกรณ์จำนวนมาก, ต้องดูแลผ่านหน้าเว็บ</td></tr>
+                </table>
+                <p>EMQX จึง<strong>ไม่ใช่ open source</strong> ตามนิยามทั่วไปแล้ว แต่ซอร์สยังเปิดให้อ่าน และแต่ละรุ่นจะเปลี่ยนเป็น Apache 2.0 หลัง 4 ปี อ่านสัญญาอนุญาตก่อนเลือกใช้ในองค์กรเสมอ</p>
+                <p><strong>ฝึกอ่านอาการก่อนลงมือทำ:</strong></p>
+                <div id="iot-practice"><p>แบบฝึกนี้ต้องเปิด JavaScript</p></div>
+            </section>
+
+            <hr style="margin: 40px 0; border: 0; border-top: 1px dashed #cbd5e1;">
+
+            <section class="lesson-section" id="workshop">
+                <h3>🛠️ 4. ปฏิบัติการทีละขั้นตอน: วัดอุณหภูมิห้องเซิร์ฟเวอร์</h3>
+                <p>ใช้ <strong>server01</strong> รัน container และ <strong>client01</strong> แทนเซนเซอร์ ผลลัพธ์มาจาก Ubuntu Server 26.04.1, Docker 29.1.3, Compose 2.40.3, Mosquitto 2.1.4, Node-RED 5.0.12, EMQX 6.3.3 และ Portainer 2.45.6</p>
+                <p>📦 ชุดไฟล์แล็บ: <a href="assets/lab/unit12-lab.tar.gz" download>unit12-lab.tar.gz</a> (4 KB) ส่วน Image ดาวน์โหลดรวมประมาณ 480 MB และใช้พื้นที่ราว 1.9 GB <strong>ผู้สอนควรให้ทยอยดาวน์โหลดก่อนเรียน</strong></p>
+                <p class="read-more">📖 อ้างอิงแล็บ: <a href="https://www.server-world.info/en/note?os=Ubuntu_26.04&amp;p=docker&amp;f=1" target="_blank" rel="noopener">Install Docker</a> และ <a href="https://www.server-world.info/en/note?os=Ubuntu_26.04&amp;p=docker&amp;f=7" target="_blank" rel="noopener">Use Docker Compose</a> จาก server-world.info (ภาษาอังกฤษ)</p>
+
+                <div class="step-box">
+                    <div class="step-num">ขั้นตอนที่ 1</div>
+                    <div class="step-detail">
+                        <strong>Docker: container แรก (30 นาที)</strong>
+                        <p>ทำ Snapshot ของ server01 ชื่อ <code class="inline-code">12-before-unit12</code> แล้วติดตั้ง:</p>
+<div class="code-window">
+    <div class="code-header">
+        <span class="code-lang">server01</span>
+        <button class="copy-icon-btn" onclick="copyCode(this)" title="คัดลอกโค้ด"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg></button>
+    </div>
+    <pre>sudo apt update
+sudo apt install docker.io docker-compose-v2
+sudo docker version
+sudo docker pull nginx:stable-alpine
+sudo docker images
+sudo docker run -d --name web1 -p 8088:80 nginx:stable-alpine
+sudo docker ps
+curl -s localhost:8088 | head -4</pre>
+</div>
+                        <p>ดูว่า container เป็นเพียง process ของเครื่อง ไม่ใช่เครื่องใหม่:</p>
+<div class="code-window">
+    <div class="code-header">
+        <span class="code-lang">server01</span>
+        <button class="copy-icon-btn" onclick="copyCode(this)" title="คัดลอกโค้ด"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg></button>
+    </div>
+    <pre>sudo docker exec web1 ps
+ps -ef | grep '[n]ginx: master'
+sudo docker logs web1 | tail -3
+sudo docker stats --no-stream</pre>
+</div>
+                        <p>ใน container เห็น nginx เป็น PID 1 แต่ server01 เห็น process เดียวกันด้วย PID อื่น และเห็น Nginx ของหน่วยที่ 8 อยู่คู่กัน แล็บนี้ใช้ <code class="inline-code">sudo docker</code> ตลอด <strong>ไม่เพิ่มผู้ใช้เข้ากลุ่ม <code class="inline-code">docker</code></strong> เพราะเท่ากับให้สิทธิ์ root โดยไม่ต้องใส่รหัสผ่าน</p>
+                        <div class="error-alert-box">
+                            <span class="error-title">⚠️ ปัญหาที่พบบ่อยในขั้นตอนนี้</span>
+                            <ul style="margin: 10px 0 0 20px;">
+                                <li><strong><code class="inline-code">permission denied while trying to connect to the docker API</code></strong>: ลืม <code class="inline-code">sudo</code></li>
+                                <li><strong><code class="inline-code">toomanyrequests</code></strong>: Docker Hub จำกัดจำนวนดาวน์โหลดต่อ IP ทั้งห้องใช้ IP เดียวกัน ให้ผู้สอนบันทึก Image ด้วย <code class="inline-code">docker save</code> แล้วแจกไฟล์ให้ <code class="inline-code">docker load</code></li>
+                            </ul>
+                        </div>
+                    </div>
                 </div>
 
-                <div class="sidebar-card" style="border-left: 4px solid #ef4444;">
-                    <h4>🚨 ความเสี่ยงทางระบบ: วิกฤตการณ์ Proxy Bypass และช่องโหว่รหัสผ่าน</h4>
-                    <p style="font-size: 0.85rem; color: #64748b; line-height: 1.5;">
-                        ข้อควรระวังอย่างยิ่งในการทำแลบนี้คือ การกรองด้วย Forward Proxy ในรูปแบบทั่วไป (Explicit Proxy) นั้น เครื่องลูกข่ายสามารถแอบหลบเลี่ยงกฎความปลอดภัยได้ง่ายมากเพียงแค่ดาวน์โหลดซอฟต์แวร์ <strong>VPN (Virtual Private Network)</strong> มาเปิดรัน ข้อมูลจะถูกเข้ารหัสอุโมงค์ทะลุผ่านพอร์ต Proxy ออกไปทันที แอดมินยุคใหม่จึงต้องทำควบคู่กับระบบไฟร์วอลล์ (UFW/iptables) บล็อกพอร์ตภายนอกทั้งหมด หรือยกระดับไปใช้แบบ Transparent Proxy ที่ดักสัญญาณกลางอากาศครับ
-                    </p>
+                <div class="step-box">
+                    <div class="step-num">ขั้นตอนที่ 2</div>
+                    <div class="step-detail">
+                        <strong>สองเรื่องที่พลาดบ่อย: Firewall และข้อมูลหาย (30 นาที)</strong>
+                        <p><strong>เรื่องที่ 1</strong> ไม่เคยเปิดพอร์ต 8088 ใน UFW ลองเข้าจาก client01:</p>
+<div class="code-window">
+    <div class="code-header">
+        <span class="code-lang">server01</span>
+        <button class="copy-icon-btn" onclick="copyCode(this)" title="คัดลอกโค้ด"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg></button>
+    </div>
+    <pre>sudo ufw status | grep 8088</pre>
+</div>
+<div class="code-window">
+    <div class="code-header">
+        <span class="code-lang">client01</span>
+        <button class="copy-icon-btn" onclick="copyCode(this)" title="คัดลอกโค้ด"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg></button>
+    </div>
+    <pre>curl -s -m 5 -o /dev/null -w '%{http_code}\n' http://server01.vecskill.ovec:8088</pre>
+</div>
+                        <p>ได้ <code class="inline-code">200</code> <strong>ทั้งที่ UFW ไม่ได้อนุญาต</strong> แก้ด้วยการระบุ IP ที่รับ:</p>
+<div class="code-window">
+    <div class="code-header">
+        <span class="code-lang">server01</span>
+        <button class="copy-icon-btn" onclick="copyCode(this)" title="คัดลอกโค้ด"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg></button>
+    </div>
+    <pre>sudo docker rm -f web1
+sudo docker run -d --name web1 -p 127.0.0.1:8088:80 nginx:stable-alpine</pre>
+</div>
+                        <p>client01 ต้องหมดเวลา แต่ <code class="inline-code">curl localhost:8088</code> บน server01 ยังได้</p>
+                        <p><strong>เรื่องที่ 2</strong> แก้หน้าเว็บใน container แล้วสร้างใหม่:</p>
+<div class="code-window">
+    <div class="code-header">
+        <span class="code-lang">server01</span>
+        <button class="copy-icon-btn" onclick="copyCode(this)" title="คัดลอกโค้ด"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg></button>
+    </div>
+    <pre>sudo docker exec web1 sh -c 'echo changed &gt; /usr/share/nginx/html/index.html'
+curl localhost:8088
+sudo docker rm -f web1
+sudo docker run -d --name web1 -p 127.0.0.1:8088:80 nginx:stable-alpine
+curl -s localhost:8088 | head -4</pre>
+</div>
+                        <p>คำว่า changed หายไป ทำซ้ำโดยเพิ่ม <code class="inline-code">-v site:/usr/share/nginx/html</code> ในคำสั่ง <code class="inline-code">run</code> <strong>ทั้งสองครั้ง</strong> คราวนี้ต้องอยู่ ลบของทดลองเมื่อเสร็จ:</p>
+<div class="code-window">
+    <div class="code-header">
+        <span class="code-lang">server01</span>
+        <button class="copy-icon-btn" onclick="copyCode(this)" title="คัดลอกโค้ด"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg></button>
+    </div>
+    <pre>sudo docker rm -f web1
+sudo docker volume rm site
+sudo docker rmi nginx:stable-alpine</pre>
+</div>
+                    </div>
                 </div>
-            </aside>
-        </main>
+
+                <div class="step-box">
+                    <div class="step-num">ขั้นตอนที่ 3</div>
+                    <div class="step-detail">
+                        <strong>Mosquitto ที่ต้องใช้รหัสผ่าน (45 นาที)</strong>
+<div class="code-window">
+    <div class="code-header">
+        <span class="code-lang">server01</span>
+        <button class="copy-icon-btn" onclick="copyCode(this)" title="คัดลอกโค้ด"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg></button>
+    </div>
+    <pre>cd ~
+tar -xzf unit12-lab.tar.gz
+cp -r unit12-lab/iot ~/iot
+cd ~/iot
+cat compose.yaml
+cat mosquitto/mosquitto.conf mosquitto/acl
+cp env.example .env
+chmod 600 .env</pre>
+</div>
+<div class="code-window">
+    <div class="code-header">
+        <span class="code-lang">compose.yaml</span>
+        <button class="copy-icon-btn" onclick="copyCode(this)" title="คัดลอกโค้ด"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg></button>
+    </div>
+    <pre># ระบบวัดอุณหภูมิห้องเซิร์ฟเวอร์: Mosquitto (MQTT) + Node-RED
+name: iot
+services:
+  mosquitto:
+    image: eclipse-mosquitto:2.1.4-alpine
+    restart: unless-stopped
+    ports:
+      - "${BIND_IP}:1883:1883"
+    volumes:
+      - ./mosquitto:/mosquitto/config:ro
+      - mosquitto-data:/mosquitto/data
+    mem_limit: 64m
+    logging: &amp;log
+      options: { max-size: "5m", max-file: "3" }
+
+  nodered:
+    image: nodered/node-red:5.0.12
+    restart: unless-stopped
+    depends_on: [mosquitto]
+    ports:
+      - "127.0.0.1:1880:1880"
+    environment:
+      TZ: Asia/Bangkok
+      MQTT_HOST: ${MQTT_HOST}
+      MQTT_PASS: ${MQTT_PASS}
+      ADMIN_HASH: ${ADMIN_HASH}
+      CRED_SECRET: ${CRED_SECRET}
+    volumes:
+      - nodered-data:/data
+      - ./nodered/settings.js:/data/settings.js:ro
+    mem_limit: 384m
+    logging: *log
+
+volumes:
+  mosquitto-data:
+  nodered-data:</pre>
+</div>
+                        <p>สร้างรหัสผ่านของ 3 บัญชี ใช้โปรแกรมใน Image จึงไม่ต้องติดตั้งบนเครื่อง:</p>
+<div class="code-window">
+    <div class="code-header">
+        <span class="code-lang">server01</span>
+        <button class="copy-icon-btn" onclick="copyCode(this)" title="คัดลอกโค้ด"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg></button>
+    </div>
+    <pre>sudo docker run --rm -it -v ./mosquitto:/c eclipse-mosquitto:2.1.4-alpine mosquitto_passwd -c /c/passwd sensor01
+sudo docker run --rm -it -v ./mosquitto:/c eclipse-mosquitto:2.1.4-alpine mosquitto_passwd /c/passwd nodered
+sudo docker run --rm -it -v ./mosquitto:/c eclipse-mosquitto:2.1.4-alpine mosquitto_passwd /c/passwd viewer
+sudo docker compose up -d mosquitto
+sudo docker compose ps</pre>
+</div>
+                        <p>สถานะเป็น <strong><code class="inline-code">Restarting</code></strong> หาสาเหตุเองก่อนอ่านต่อ:</p>
+<div class="code-window">
+    <div class="code-header">
+        <span class="code-lang">server01</span>
+        <button class="copy-icon-btn" onclick="copyCode(this)" title="คัดลอกโค้ด"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg></button>
+    </div>
+    <pre>sudo docker compose logs mosquitto | tail
+ls -l mosquitto
+sudo docker run --rm eclipse-mosquitto:2.1.4-alpine id mosquitto</pre>
+</div>
+                        <details style="border:1px solid #cbd5e1; border-radius:6px; padding:10px 14px; margin:10px 0; background:#fff;"><summary style="cursor:pointer; font-weight:600;">ดูสาเหตุและวิธีแก้</summary>
+                        <p>Log บอก <code class="inline-code">Unable to open pwfile</code> ไฟล์เป็นของ root สิทธิ์ 600 แต่โปรแกรมใน container ทำงานด้วย <strong>UID 1883</strong> เรื่องสิทธิ์ไฟล์ใช้เลข UID เดียวกันทั้งในและนอก container เหมือน NFS ในหน่วยที่ 10:</p>
+<div class="code-window">
+    <div class="code-header">
+        <span class="code-lang">server01</span>
+        <button class="copy-icon-btn" onclick="copyCode(this)" title="คัดลอกโค้ด"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg></button>
+    </div>
+    <pre>sudo chown 1883:1883 mosquitto/passwd
+sudo docker compose restart mosquitto
+sudo docker compose ps</pre>
+</div>
+                        </details>
+                        <p>ให้ client01 เป็นเซนเซอร์ เก็บรหัสในไฟล์แทนการพิมพ์ในคำสั่ง:</p>
+<div class="code-window">
+    <div class="code-header">
+        <span class="code-lang">client01</span>
+        <button class="copy-icon-btn" onclick="copyCode(this)" title="คัดลอกโค้ด"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg></button>
+    </div>
+    <pre>sudo apt install mosquitto-clients
+mkdir -p ~/.config
+install -m 600 /dev/null ~/.config/mosquitto_pub
+nano ~/.config/mosquitto_pub</pre>
+</div>
+<div class="code-window">
+    <div class="code-header">
+        <span class="code-lang">~/.config/mosquitto_pub</span>
+        <button class="copy-icon-btn" onclick="copyCode(this)" title="คัดลอกโค้ด"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg></button>
+    </div>
+    <pre>-h server01.vecskill.ovec
+-u sensor01
+-P รหัสของsensor01</pre>
+</div>
+                        <p>เปิดอีกหน้าต่างหนึ่งเป็น viewer (ใส่รหัสของ viewer) แล้วส่งค่าจากหน้าต่างแรก:</p>
+<div class="code-window">
+    <div class="code-header">
+        <span class="code-lang">client01 (หน้าต่างที่ 2)</span>
+        <button class="copy-icon-btn" onclick="copyCode(this)" title="คัดลอกโค้ด"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg></button>
+    </div>
+    <pre>mosquitto_sub -h server01.vecskill.ovec -u viewer -P รหัสของviewer -t 'room/#' -v</pre>
+</div>
+<div class="code-window">
+    <div class="code-header">
+        <span class="code-lang">client01 (หน้าต่างที่ 1)</span>
+        <button class="copy-icon-btn" onclick="copyCode(this)" title="คัดลอกโค้ด"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg></button>
+    </div>
+    <pre>mosquitto_pub -t room/server/temp -m 25
+mosquitto_pub -t room/office/temp -m 99
+mosquitto_pub -t room/office/temp -m 99 -q 1 -V 5 -d</pre>
+</div>
+                        <p>viewer เห็นเฉพาะ <code class="inline-code">room/server/temp 25</code> คำสั่งที่สอง<strong>ไม่แจ้งข้อผิดพลาดใดเลย</strong> ทั้งที่ ACL ปฏิเสธ คำสั่งที่สามใช้ MQTT 5 จึงเห็น <code class="inline-code">PUBACK ... RC:135</code> (Not authorized)</p>
+                        <div class="error-alert-box">
+                            <span class="error-title">⚠️ ปัญหาที่พบบ่อยในขั้นตอนนี้</span>
+                            <ul style="margin: 10px 0 0 20px;">
+                                <li><strong><code class="inline-code">Connection Refused: not authorised</code></strong>: รหัสผิด หรือไม่ได้ใส่ชื่อ</li>
+                                <li><strong>ข้อมูลนี้ยังไม่เข้ารหัส</strong>: พอร์ต 1883 ส่งรหัสผ่านเป็นข้อความธรรมดา ใช้เฉพาะวง LAB งานจริงใช้ 8883 พร้อม TLS</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="step-box">
+                    <div class="step-num">ขั้นตอนที่ 4</div>
+                    <div class="step-detail">
+                        <strong>Node-RED ประมวลผลและแจ้งเตือน (40 นาที)</strong>
+                        <p>Node-RED รันคำสั่งได้ทุกอย่างในตัวเอง จึงต้องมีรหัสผ่านก่อนเปิดใช้ สร้างค่าแฮชและค่าลับ:</p>
+<div class="code-window">
+    <div class="code-header">
+        <span class="code-lang">server01</span>
+        <button class="copy-icon-btn" onclick="copyCode(this)" title="คัดลอกโค้ด"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg></button>
+    </div>
+    <pre>cd ~/iot
+sudo docker run --rm -it --entrypoint node-red nodered/node-red:5.0.12 admin hash-pw
+openssl rand -hex 16
+nano .env</pre>
+</div>
+<div class="code-window">
+    <div class="code-header">
+        <span class="code-lang">.env</span>
+        <button class="copy-icon-btn" onclick="copyCode(this)" title="คัดลอกโค้ด"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg></button>
+    </div>
+    <pre>BIND_IP=192.168.10.10
+MQTT_HOST=mosquitto
+MQTT_PASS=รหัสของบัญชีnodered
+CRED_SECRET=ค่าจาก openssl
+ADMIN_HASH='ค่าแฮชที่ขึ้นต้นด้วย $2'</pre>
+</div>
+                        <p><strong>ต้องมี <code class="inline-code">' '</code> ครอบค่าแฮช</strong> ไม่เช่นนั้น Compose จะมอง <code class="inline-code">$</code> เป็นตัวแปร นำเข้า Flow ที่เตรียมไว้:</p>
+<div class="code-window">
+    <div class="code-header">
+        <span class="code-lang">server01</span>
+        <button class="copy-icon-btn" onclick="copyCode(this)" title="คัดลอกโค้ด"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg></button>
+    </div>
+    <pre>sudo docker compose up -d
+sudo docker compose cp nodered/flows.json nodered:/data/
+sudo docker compose cp nodered/flows_cred.json nodered:/data/
+sudo docker compose restart nodered
+sudo docker compose logs --tail 5 nodered</pre>
+</div>
+                        <p>ต้องเห็น <code class="inline-code">Connected to broker: nodered@mqtt://mosquitto:1883</code> ส่งค่าจาก client01 แล้วดูผล:</p>
+<div class="code-window">
+    <div class="code-header">
+        <span class="code-lang">client01</span>
+        <button class="copy-icon-btn" onclick="copyCode(this)" title="คัดลอกโค้ด"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg></button>
+    </div>
+    <pre>mosquitto_pub -t room/server/temp -m 26.5
+mosquitto_pub -t room/server/temp -m 33</pre>
+</div>
+<div class="code-window">
+    <div class="code-header">
+        <span class="code-lang">server01</span>
+        <button class="copy-icon-btn" onclick="copyCode(this)" title="คัดลอกโค้ด"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg></button>
+    </div>
+    <pre>curl localhost:1880/status
+sudo docker compose exec nodered cat /data/alerts.log
+curl -s -o /dev/null -w '%{http_code}\n' localhost:1880/flows</pre>
+</div>
+                        <p>ค่าล่าสุดคือ 33 มีหนึ่งบรรทัดใน <code class="inline-code">alerts.log</code> และหน้าต่าง viewer ได้ <code class="inline-code">room/alert</code> ส่วน <code class="inline-code">/flows</code> ต้องได้ <code class="inline-code">401</code> เปิดหน้าเว็บผ่าน Tunnel:</p>
+<div class="code-window">
+    <div class="code-header">
+        <span class="code-lang">PowerShell</span>
+        <button class="copy-icon-btn" onclick="copyCode(this)" title="คัดลอกโค้ด"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg></button>
+    </div>
+    <pre>ssh -L 1880:localhost:1880 server01</pre>
+</div>
+                        <ol style="margin-left: 20px; line-height: 1.8;">
+                            <li>เข้า <code class="inline-code">http://localhost:1880</code> ด้วย <code class="inline-code">admin</code></li>
+                            <li>ดับเบิลคลิก function <code class="inline-code">store and check</code> เปลี่ยนเกณฑ์จาก 30 เป็น 28 แล้วกด <strong>Deploy</strong></li>
+                            <li>ส่งค่า 29 จาก client01 ต้องมีการแจ้งเตือน</li>
+                            <li>เพิ่มเอง: ห้อง <code class="inline-code">office</code> ต้องแก้ไฟล์ใดบ้างจึงจะส่งค่าได้</li>
+                        </ol>
+                        <div class="error-alert-box">
+                            <span class="error-title">⚠️ ปัญหาที่พบบ่อยในขั้นตอนนี้</span>
+                            <ul style="margin: 10px 0 0 20px;">
+                                <li><strong>ล็อกอินไม่ได้</strong>: ค่าแฮชไม่ครบ ตรวจ <code class="inline-code">' '</code> ใน <code class="inline-code">.env</code> แล้ว <code class="inline-code">sudo docker compose up -d</code> (restart อย่างเดียวไม่อ่าน <code class="inline-code">.env</code> ใหม่)</li>
+                                <li><strong>Image <code class="inline-code">node-red</code> ไม่ทำคำสั่งที่ต่อท้าย</strong>: ต้องใช้ <code class="inline-code">--entrypoint</code> ไม่เช่นนั้นจะเปิด Node-RED ขึ้นมาแทน</li>
+                            </ul>
+                        </div>
+                <p class="read-more">📖 อ่านเพิ่ม: <a href="https://nodered.org/docs/user-guide/runtime/securing-node-red" target="_blank" rel="noopener">Securing Node-RED จากผู้พัฒนา</a> (ภาษาอังกฤษ)</p>
+                    </div>
+                </div>
+
+                <div class="step-box">
+                    <div class="step-num">ขั้นตอนที่ 5</div>
+                    <div class="step-detail">
+                        <strong>แก้ปัญหา: ไม่มีค่าใหม่จากเซนเซอร์ (35 นาที)</strong>
+<div class="code-window">
+    <div class="code-header">
+        <span class="code-lang">server01</span>
+        <button class="copy-icon-btn" onclick="copyCode(this)" title="คัดลอกโค้ด"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg></button>
+    </div>
+    <pre>cd ~/unit12-lab
+sudo bash break-iot.sh random</pre>
+</div>
+                        <ol style="margin-left: 20px; line-height: 1.8;">
+                            <li>client01: ส่งค่าใหม่ ดูว่าสำเร็จ ถูกปฏิเสธ หรือหมดเวลา</li>
+                            <li>server01 (ใน <code class="inline-code">~/iot</code>): <code class="inline-code">sudo docker compose ps</code> ดูสถานะและ IP ของพอร์ต</li>
+                            <li><code class="inline-code">sudo docker compose logs --tail 20</code> ดูทั้งสอง service แล้วตรวจ <code class="inline-code">.env</code> และ <code class="inline-code">mosquitto/acl</code></li>
+                        </ol>
+                        <p>ทำให้ครบโดยใช้เลข <code class="inline-code">1</code> ถึง <code class="inline-code">4</code> แทน <code class="inline-code">random</code> แก้ <code class="inline-code">.env</code> แล้วใช้ <code class="inline-code">sudo docker compose up -d</code> แก้ <code class="inline-code">acl</code> แล้วใช้ <code class="inline-code">restart</code></p>
+                        <details style="border:1px solid #cbd5e1; border-radius:6px; padding:10px 14px; margin:10px 0; background:#fff;"><summary style="cursor:pointer; font-weight:600;">ดูเฉลยหลังแก้ได้แล้ว</summary>
+                        <ul style="margin-left: 20px; line-height: 1.8;">
+                            <li><strong>แบบที่ 1 รหัสของ Node-RED</strong>: client01 ส่งได้ Log ของ mosquitto มี <code class="inline-code">Client nodered ... disconnected: not authorised</code> แก้ <code class="inline-code">MQTT_PASS</code></li>
+                            <li><strong>แบบที่ 2 ACL</strong>: ทุกอย่างดูปกติ ไม่มีข้อผิดพลาดใน Log ใช้ <code class="inline-code">-q 1 -V 5 -d</code> จึงเห็น <code class="inline-code">RC:135</code> หัวข้อของ sensor01 ใน <code class="inline-code">acl</code> ผิดห้อง</li>
+                            <li><strong>แบบที่ 3 พอร์ต</strong>: client01 หมดเวลา <code class="inline-code">docker compose ps</code> แสดง <code class="inline-code">127.0.0.1:1883</code> แก้ <code class="inline-code">BIND_IP</code></li>
+                            <li><strong>แบบที่ 4 ชื่อปลายทาง</strong>: Log ของ nodered มี <code class="inline-code">Connection failed to broker: nodered@mqtt://localhost:1883</code> แก้ <code class="inline-code">MQTT_HOST=mosquitto</code></li>
+                        </ul>
+                        </details>
+                        <p>จบแล้วคืนค่าด้วย <code class="inline-code">sudo bash break-iot.sh restore</code></p>
+                    </div>
+                </div>
+
+                <div class="step-box">
+                    <div class="step-num">ขั้นตอนที่ 6</div>
+                    <div class="step-detail">
+                        <strong>เสริม: EMQX และหน้าเว็บจัดการ (35 นาที)</strong>
+                        <p>รันคู่กับ Mosquitto ที่พอร์ต 1884 ตั้งรหัสของ Dashboard ตั้งแต่เริ่ม แทนรหัสเริ่มต้นที่ทุกคนรู้:</p>
+<div class="code-window">
+    <div class="code-header">
+        <span class="code-lang">server01</span>
+        <button class="copy-icon-btn" onclick="copyCode(this)" title="คัดลอกโค้ด"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg></button>
+    </div>
+    <pre>cp -r ~/unit12-lab/emqx ~/emqx
+cd ~/emqx
+install -m 600 /dev/null .env
+nano .env
+sudo docker compose up -d
+sudo docker compose ps</pre>
+</div>
+<div class="code-window">
+    <div class="code-header">
+        <span class="code-lang">.env</span>
+        <button class="copy-icon-btn" onclick="copyCode(this)" title="คัดลอกโค้ด"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg></button>
+    </div>
+    <pre>DASH_PASS=รหัสที่ตั้งเอง</pre>
+</div>
+                        <p>รอประมาณ 30 วินาทีจนเป็น <code class="inline-code">healthy</code> แล้วลองส่ง<strong>โดยไม่ใช้ชื่อ</strong> (ไฟล์ตั้งค่าของ client01 ใส่ชื่อให้ จึงชี้ไปโฟลเดอร์อื่นชั่วคราว):</p>
+<div class="code-window">
+    <div class="code-header">
+        <span class="code-lang">client01</span>
+        <button class="copy-icon-btn" onclick="copyCode(this)" title="คัดลอกโค้ด"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg></button>
+    </div>
+    <pre>XDG_CONFIG_HOME=/tmp mosquitto_pub -h server01.vecskill.ovec -p 1884 -t room/server/temp -m 1 -q 1 -d</pre>
+</div>
+                        <p>ได้ <code class="inline-code">CONNACK (0)</code> <strong>ใครก็ส่งได้</strong> ปิดด้วยบัญชีและ ACL สร้าง <code class="inline-code">users.csv</code> ชั่วคราว นำเข้า แล้วลบทั้งสองที่:</p>
+<div class="code-window">
+    <div class="code-header">
+        <span class="code-lang">~/emqx/users.csv</span>
+        <button class="copy-icon-btn" onclick="copyCode(this)" title="คัดลอกโค้ด"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg></button>
+    </div>
+    <pre>user_id,password,is_superuser
+sensor01,รหัสของsensor01,false
+viewer,รหัสของviewer,false</pre>
+</div>
+<div class="code-window">
+    <div class="code-header">
+        <span class="code-lang">server01</span>
+        <button class="copy-icon-btn" onclick="copyCode(this)" title="คัดลอกโค้ด"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg></button>
+    </div>
+    <pre>chmod 644 acl.conf auth.hocon
+sudo docker compose cp users.csv emqx:/opt/emqx/data/
+sudo docker compose cp acl.conf emqx:/opt/emqx/data/
+sudo docker compose cp auth.hocon emqx:/opt/emqx/data/
+sudo docker compose exec emqx emqx ctl conf load --merge /opt/emqx/data/auth.hocon
+sudo docker compose exec emqx rm /opt/emqx/data/users.csv
+rm users.csv</pre>
+</div>
+<div class="code-window">
+    <div class="code-header">
+        <span class="code-lang">acl.conf</span>
+        <button class="copy-icon-btn" onclick="copyCode(this)" title="คัดลอกโค้ด"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg></button>
+    </div>
+    <pre>%% สิทธิ์ของแต่ละบัญชี อ่านจากบนลงล่าง กฎแรกที่ตรงเป็นผู้ตัดสิน
+{allow, {username, "sensor01"}, publish, ["room/server/temp"]}.
+{allow, {username, "viewer"}, subscribe, ["room/#"]}.
+{deny, all}.</pre>
+</div>
+                        <p>ต้องเห็น <code class="inline-code">load authentication on cluster ok</code> และ <code class="inline-code">load authorization on cluster ok</code> ส่งแบบไม่ใช้ชื่ออีกครั้งต้องถูกปฏิเสธ แล้วทดสอบด้วยบัญชี:</p>
+<div class="code-window">
+    <div class="code-header">
+        <span class="code-lang">client01</span>
+        <button class="copy-icon-btn" onclick="copyCode(this)" title="คัดลอกโค้ด"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg></button>
+    </div>
+    <pre>mosquitto_pub -p 1884 -t room/server/temp -m 25 -q 1 -V 5 -d
+mosquitto_pub -p 1884 -t room/office/temp -m 25 -q 1 -V 5 -d</pre>
+</div>
+<div class="code-window">
+    <div class="code-header">
+        <span class="code-lang">server01</span>
+        <button class="copy-icon-btn" onclick="copyCode(this)" title="คัดลอกโค้ด"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg></button>
+    </div>
+    <pre>sudo docker compose logs --since 1m | grep authorization</pre>
+</div>
+                        <p>ข้อความที่สองได้ <code class="inline-code">RC:135</code> และ <strong>Log ของ EMQX บอกชื่อบัญชีและหัวข้อที่ถูกปฏิเสธ</strong> ซึ่ง Mosquitto ไม่บอก เปิด Dashboard:</p>
+<div class="code-window">
+    <div class="code-header">
+        <span class="code-lang">PowerShell</span>
+        <button class="copy-icon-btn" onclick="copyCode(this)" title="คัดลอกโค้ด"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg></button>
+    </div>
+    <pre>ssh -L 18083:localhost:18083 server01</pre>
+</div>
+                        <ol style="margin-left: 20px; line-height: 1.8;">
+                            <li>เข้า <code class="inline-code">http://localhost:18083</code> ด้วย <code class="inline-code">admin</code> และรหัสใน <code class="inline-code">.env</code></li>
+                            <li>เมนู <strong>Monitoring</strong>: เปิด <code class="inline-code">mosquitto_sub -p 1884</code> ค้างไว้ที่ client01 แล้วหาชื่อ viewer ในรายการ Clients และ Subscriptions</li>
+                            <li>เมนู <strong>Access Control</strong>: หาบัญชีที่นำเข้า และกฎจาก <code class="inline-code">acl.conf</code></li>
+                            <li>ใช้ <strong>WebSocket Client</strong> หรือ client01 ส่งค่า แล้วดูกราฟหน้าแรก</li>
+                            <li>เทียบ RAM ของสอง Broker: <code class="inline-code">sudo docker stats --no-stream</code></li>
+                        </ol>
+                        <p>หยุด EMQX เมื่อเสร็จ เพื่อคืน RAM: <code class="inline-code">sudo docker compose stop</code></p>
+                        <div class="error-alert-box">
+                            <span class="error-title">⚠️ ปัญหาที่พบบ่อยในขั้นตอนนี้</span>
+                            <ul style="margin: 10px 0 0 20px;">
+                                <li><strong>แก้ <code class="inline-code">DASH_PASS</code> แล้วรหัสไม่เปลี่ยน</strong>: ค่านี้ใช้เฉพาะการเริ่มครั้งแรก เปลี่ยนภายหลังใน Dashboard</li>
+                                <li><strong>Log มี <code class="inline-code">bootstrap_authn_built_in_database_failed</code> ทุกครั้งที่เริ่มใหม่</strong>: เพราะลบ <code class="inline-code">users.csv</code> แล้ว ไม่มีผลเสีย บัญชีที่นำเข้ายังอยู่ใน Volume</li>
+                                <li><strong><code class="inline-code">load schema check failed</code></strong>: แก้ <code class="inline-code">auth.hocon</code> ผิดรูปแบบ ข้อความบอกชื่อค่าที่ผิด ระบบยังใช้ค่าเดิมอยู่</li>
+                            </ul>
+                        </div>
+                <p class="read-more">📖 อ่านเพิ่ม: <a href="https://docs.emqx.com/en/emqx/latest/access-control/authn/mnesia.html" target="_blank" rel="noopener">EMQX: Use Built-in Database จากผู้พัฒนา</a> (ภาษาอังกฤษ)</p>
+                    </div>
+                </div>
+
+                <div class="step-box">
+                    <div class="step-num">ขั้นตอนที่ 7</div>
+                    <div class="step-detail">
+                        <strong>เสริม: Portainer ดูแล container ผ่านหน้าเว็บ (25 นาที)</strong>
+<div class="code-window">
+    <div class="code-header">
+        <span class="code-lang">server01</span>
+        <button class="copy-icon-btn" onclick="copyCode(this)" title="คัดลอกโค้ด"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg></button>
+    </div>
+    <pre>sudo docker volume create portainer_data
+sudo docker run -d --name portainer --restart unless-stopped -p 127.0.0.1:9443:9443 -v /var/run/docker.sock:/var/run/docker.sock -v portainer_data:/data portainer/portainer-ce:2.45.6
+sudo docker logs portainer 2&gt;&amp;1 | grep setup_token</pre>
+</div>
+<div class="code-window">
+    <div class="code-header">
+        <span class="code-lang">PowerShell</span>
+        <button class="copy-icon-btn" onclick="copyCode(this)" title="คัดลอกโค้ด"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg></button>
+    </div>
+    <pre>ssh -L 9443:localhost:9443 server01</pre>
+</div>
+                        <p>เปิด <code class="inline-code">https://localhost:9443</code> <strong>ภายใน 5 นาที</strong> (ใบรับรองสร้างเอง เบราว์เซอร์จะเตือน) ใส่ค่า setup token จาก Log แล้วตั้งผู้ดูแล:</p>
+                        <ol style="margin-left: 20px; line-height: 1.8;">
+                            <li>หา container ของ <code class="inline-code">iot</code> ดู Logs, Stats และ Volume เทียบกับคำสั่งที่ใช้มา</li>
+                            <li>หยุดและเริ่ม <code class="inline-code">mosquitto</code> จากหน้าเว็บ แล้วดู Log ของ Node-RED ว่าต่อกลับเองหรือไม่</li>
+                            <li>ตอบ: ทำไมผู้ที่เข้า Portainer ได้จึงเท่ากับเป็น root ของ server01 (คำใบ้: <code class="inline-code">docker.sock</code>)</li>
+                        </ol>
+                        <p>หยุดเมื่อเลิกใช้ด้วย <code class="inline-code">sudo docker stop portainer</code> ปิดเครื่อง ทำ Snapshot ชื่อ <code class="inline-code">12-container-iot</code> แล้วเปิดใหม่ ระบบ <code class="inline-code">iot</code> ต้องกลับมาเอง เพิ่มรายชื่อ service, พอร์ต, Volume และบัญชีใน <code class="inline-code">server01.md</code> <strong>ไม่ใส่รหัสผ่าน</strong></p>
+                        <div class="error-alert-box">
+                            <span class="error-title">⚠️ ปัญหาที่พบบ่อยในขั้นตอนนี้</span>
+                            <ul style="margin: 10px 0 0 20px;">
+                                <li><strong>หน้าเว็บแจ้งหมดเวลาตั้งค่า</strong>: <code class="inline-code">sudo docker restart portainer</code> แล้วอ่าน setup token จากบรรทัดล่าสุดของ Log</li>
+                            </ul>
+                        </div>
+                <p class="read-more">📖 อ่านเพิ่ม: <a href="https://docs.portainer.io/start/install-ce/server/docker/linux" target="_blank" rel="noopener">Install Portainer CE จากผู้พัฒนา</a> (ภาษาอังกฤษ)</p>
+                    </div>
+                </div>
+
+            </section>
+
+            <section class="lesson-section" id="review">
+                <h3>❓ คำถามทบทวน</h3>
+                <p>ตอบในใจก่อน แล้วคลิกเพื่อดูคำตอบ</p>
+                <details style="border:1px solid #cbd5e1; border-radius:6px; padding:10px 14px; margin:8px 0; background:#fff;"><summary style="cursor:pointer; font-weight:600;">container ใน docker compose เรียกกันด้วยอะไร และทำไมใช้ localhost ไม่ได้</summary><p style="margin:8px 0 0;">ใช้ชื่อ service เพราะ localhost ใน container คือตัว container นั้นเอง</p></details>
+                <details style="border:1px solid #cbd5e1; border-radius:6px; padding:10px 14px; margin:8px 0; background:#fff;"><summary style="cursor:pointer; font-weight:600;">ทำไมพอร์ตที่เปิดด้วย -p 8088:80 เข้าได้ทั้งที่ UFW ไม่อนุญาต</summary><p style="margin:8px 0 0;">Docker เขียนกฎ iptables ของตนเองซึ่งทำงานก่อนกฎของ UFW แก้ด้วยการระบุ IP เช่น 127.0.0.1:8088:80</p></details>
+                <details style="border:1px solid #cbd5e1; border-radius:6px; padding:10px 14px; margin:8px 0; background:#fff;"><summary style="cursor:pointer; font-weight:600;">docker compose down กับ down -v ต่างกันอย่างไร</summary><p style="margin:8px 0 0;">down ลบ container และ network ส่วน -v ลบ Volume ที่เก็บข้อมูลด้วย</p></details>
+                <details style="border:1px solid #cbd5e1; border-radius:6px; padding:10px 14px; margin:8px 0; background:#fff;"><summary style="cursor:pointer; font-weight:600;">room/+/temp รับ room/server/rack1/temp หรือไม่</summary><p style="margin:8px 0 0;">ไม่รับ เพราะ + แทนได้เพียงหนึ่งชั้น</p></details>
+                <details style="border:1px solid #cbd5e1; border-radius:6px; padding:10px 14px; margin:8px 0; background:#fff;"><summary style="cursor:pointer; font-weight:600;">ส่ง MQTT สำเร็จแต่ไม่มีใครได้รับ ควรสงสัยอะไร</summary><p style="margin:8px 0 0;">ACL ปฏิเสธโดยไม่แจ้ง ตรวจด้วย MQTT 5 (RC:135) หรือหัวข้อที่ส่งกับที่รับไม่ตรงกัน</p></details>
+                <details style="border:1px solid #cbd5e1; border-radius:6px; padding:10px 14px; margin:8px 0; background:#fff;"><summary style="cursor:pointer; font-weight:600;">เพิ่มผู้ใช้เข้ากลุ่ม docker มีความเสี่ยงอะไร</summary><p style="margin:8px 0 0;">ผู้ใช้นั้น mount โฟลเดอร์ใดของเครื่องเข้า container ก็ได้ จึงมีสิทธิ์เท่ากับ root</p></details>
+            </section>
+
+            <hr style="margin: 40px 0; border: 0; border-top: 1px dashed #cbd5e1;">
+
+            <section class="assignment-box">
+                <h3>📝 5. งานที่มอบหมายและเกณฑ์การประเมินผล</h3>
+                <p><strong>ใบงานที่ 12: ระบบ IoT สองห้อง</strong></p>
+                <br>
+                <p><strong>คำสั่ง:</strong> งานรายบุคคล ส่งก่อนเรียนสัปดาห์ที่ 14:</p>
+                <ul style="margin-left: 20px;">
+                    <li><strong>เพิ่มห้อง office</strong>: บัญชี <code class="inline-code">sensor02</code> ที่เขียนได้เฉพาะ <code class="inline-code">room/office/temp</code> และหลักฐานว่าเขียนหัวข้อของห้อง server ไม่ได้</li>
+                    <li><strong>แก้ Flow</strong> ให้ใช้เกณฑ์แจ้งเตือนต่างกันในแต่ละห้อง แนบภาพ Flow และข้อความแจ้งเตือน</li>
+                    <li><strong>ทดสอบการอยู่รอดของข้อมูล</strong>: <code class="inline-code">docker compose down</code> แล้ว <code class="inline-code">up -d</code> ตรวจว่า Flow และ <code class="inline-code">alerts.log</code> ยังอยู่ และอธิบายว่าเพราะอะไร</li>
+                    <li><strong>เปรียบเทียบ Mosquitto กับ EMQX</strong> สำหรับวิทยาลัยที่มีเซนเซอร์ 50 ตัว: RAM, การดูแล, สัญญาอนุญาต และข้อเสนอของตนเอง</li>
+                </ul>
+                <br>
+                <p><strong>📊 เกณฑ์การตัดคะแนน (คะแนนเต็ม 10 คะแนน):</strong></p>
+                <ul style="margin-left: 20px; font-size: 0.9rem; color: #78350f;">
+                    <li>• บัญชีและ ACL ของสองห้องถูกต้อง มีหลักฐานทั้งได้และไม่ได้ (3 คะแนน)</li>
+                    <li>• Flow แจ้งเตือนตามเกณฑ์ของแต่ละห้อง (3 คะแนน)</li>
+                    <li>• ทดสอบ Volume และอธิบายได้ (2 คะแนน)</li>
+                    <li>• เปรียบเทียบ Broker พร้อมเหตุผล (2 คะแนน)</li>
+                </ul>
+            </section>
+
+        </div>
     </div>
 
-    <script src="../assets/js/script.js"></script>
+    <script src="../assets/js/script.js?v=<?php echo filemtime(__DIR__ . "/../assets/js/script.js"); ?>"></script>
+    <script src="../assets/js/lightbox.js?v=<?php echo filemtime(__DIR__ . "/../assets/js/lightbox.js"); ?>"></script>
+    <script src="assets/js/practice-kit.js?v=<?php echo filemtime(__DIR__ . "/assets/js/practice-kit.js"); ?>"></script>
+    <script src="assets/js/container-practice.js?v=<?php echo filemtime(__DIR__ . "/assets/js/container-practice.js"); ?>"></script>
 </body>
 
 </html>

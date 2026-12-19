@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="330" viewBox="0 0 860 330" font-family="Tahoma, 'Leelawadee UI', 'Noto Sans Thai', Sarabun, sans-serif">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker>
+    <marker id="g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#16a34a"/></marker>
+    <marker id="r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#dc2626"/></marker>
+    <marker id="b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#2563eb"/></marker>
+    <marker id="o" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#ea580c"/></marker>
+  </defs>
+  <rect width="860" height="330" rx="12" fill="#ffffff"/>
+  <text x="430" y="32" text-anchor="middle" font-size="18" font-weight="bold" fill="#0f172a">VM กับ Container</text>
+  <text x="220" y="68" text-anchor="middle" font-size="15" font-weight="bold" fill="#334155">Virtual Machine</text>
+  <text x="640" y="68" text-anchor="middle" font-size="15" font-weight="bold" fill="#334155">Container</text>
+  <rect x="40" y="84" width="114" height="40" rx="8" fill="#eef2ff" stroke="#4338ca" stroke-width="1.5"/>
+  <text x="97" y="109" text-anchor="middle" font-size="13" font-weight="bold" fill="#4338ca">แอป</text>
+  <rect x="40" y="130" width="114" height="52" rx="8" fill="#fef3c7" stroke="#b45309" stroke-width="1.5"/>
+  <text x="97" y="161" text-anchor="middle" font-size="13" font-weight="bold" fill="#b45309">OS + Kernel</text>
+  <rect x="460" y="130" width="114" height="52" rx="8" fill="#eef2ff" stroke="#4338ca" stroke-width="1.5"/>
+  <text x="517" y="152" text-anchor="middle" font-size="13" font-weight="bold" fill="#4338ca">แอป</text>
+  <text x="517" y="171" text-anchor="middle" font-size="12" fill="#334155">+ ไลบรารี</text>
+  <rect x="162" y="84" width="114" height="40" rx="8" fill="#eef2ff" stroke="#4338ca" stroke-width="1.5"/>
+  <text x="219" y="109" text-anchor="middle" font-size="13" font-weight="bold" fill="#4338ca">แอป</text>
+  <rect x="162" y="130" width="114" height="52" rx="8" fill="#fef3c7" stroke="#b45309" stroke-width="1.5"/>
+  <text x="219" y="161" text-anchor="middle" font-size="13" font-weight="bold" fill="#b45309">OS + Kernel</text>
+  <rect x="582" y="130" width="114" height="52" rx="8" fill="#eef2ff" stroke="#4338ca" stroke-width="1.5"/>
+  <text x="639" y="152" text-anchor="middle" font-size="13" font-weight="bold" fill="#4338ca">แอป</text>
+  <text x="639" y="171" text-anchor="middle" font-size="12" fill="#334155">+ ไลบรารี</text>
+  <rect x="284" y="84" width="114" height="40" rx="8" fill="#eef2ff" stroke="#4338ca" stroke-width="1.5"/>
+  <text x="341" y="109" text-anchor="middle" font-size="13" font-weight="bold" fill="#4338ca">แอป</text>
+  <rect x="284" y="130" width="114" height="52" rx="8" fill="#fef3c7" stroke="#b45309" stroke-width="1.5"/>
+  <text x="341" y="161" text-anchor="middle" font-size="13" font-weight="bold" fill="#b45309">OS + Kernel</text>
+  <rect x="704" y="130" width="114" height="52" rx="8" fill="#eef2ff" stroke="#4338ca" stroke-width="1.5"/>
+  <text x="761" y="152" text-anchor="middle" font-size="13" font-weight="bold" fill="#4338ca">แอป</text>
+  <text x="761" y="171" text-anchor="middle" font-size="12" fill="#334155">+ ไลบรารี</text>
+  <rect x="40" y="188" width="358" height="36" rx="8" fill="#f1f5f9" stroke="#475569" stroke-width="1.5"/>
+  <text x="219" y="211" text-anchor="middle" font-size="13" font-weight="bold" fill="#475569">Hypervisor (VMware)</text>
+  <rect x="460" y="188" width="358" height="36" rx="8" fill="#f0fdfa" stroke="#0f766e" stroke-width="1.5"/>
+  <text x="639" y="211" text-anchor="middle" font-size="13" font-weight="bold" fill="#0f766e">Docker Engine + Kernel เดียวกัน</text>
+  <rect x="40" y="230" width="358" height="36" rx="8" fill="#f1f5f9" stroke="#475569" stroke-width="1.5"/>
+  <text x="219" y="253" text-anchor="middle" font-size="13" font-weight="bold" fill="#475569">ฮาร์ดแวร์ หรือ VM</text>
+  <rect x="460" y="230" width="358" height="36" rx="8" fill="#f1f5f9" stroke="#475569" stroke-width="1.5"/>
+  <text x="639" y="253" text-anchor="middle" font-size="13" font-weight="bold" fill="#475569">ฮาร์ดแวร์ หรือ VM</text>
+  <text x="219" y="292" text-anchor="middle" font-size="12" fill="#334155">แยกขาดกว่า ใช้ทรัพยากรมากกว่า</text>
+  <text x="639" y="292" text-anchor="middle" font-size="12" fill="#334155">เบาและเริ่มเร็ว แต่ใช้ Kernel ร่วมกัน</text>
+</svg>
