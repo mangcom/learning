@@ -141,9 +141,9 @@ $active_nav = "server"; // เปิดสถานะเมนูที่ว�
                         <div>
                             <span class="unit-badge" style="background:#f1f5f9; padding:3px 10px; border-radius:15px; font-size:0.8rem; font-weight:700;">สัปดาห์ที่ 10</span>
                             <h4 style="margin:8px 0 5px 0; color:#0f172a;">หน่วยที่ 9: Database Server</h4>
-                            <p style="font-size:0.85rem; color:#475569; margin:0;"><strong>ทฤษฎี:</strong> RDBMS, ผู้ใช้และสิทธิ์ในฐานข้อมูล, การสำรอง<br><strong>ปฏิบัติ:</strong> MariaDB, PostgreSQL, สำรองและกู้คืน | เสริม: phpMyAdmin</p>
+                            <p style="font-size:0.85rem; color:#475569; margin:0;"><strong>ทฤษฎี:</strong> RDBMS, ผู้ใช้และสิทธิ์ในฐานข้อมูล, การสำรอง<br><strong>ปฏิบัติ:</strong> MariaDB, PostgreSQL, สำรองและกู้คืน | หน้าเว็บ: phpMyAdmin, pgAdmin</p>
                         </div>
-                        <a href="unit10.php" class="btn-enter-unit" style="width:auto; white-space:nowrap; margin-left:20px;">บทเรียนเดิม ➔</a>
+                        <a href="unit9.php" class="btn-enter-unit" style="width:auto; white-space:nowrap; margin-left:20px;">ดูบทเรียน ➔</a>
                     </div>
 
                     <div class="unit-card-horizontal" style="background:#fff; border:1px solid #e2e8f0; padding:20px; border-radius:10px; display:flex; justify-content:space-between; align-items:center;">
