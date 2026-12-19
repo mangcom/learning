@@ -1,6 +1,6 @@
 <?php
-$base_dir = "../"; // ถอยกลับ 1 ชั้นไปที่ Root เพื่อให้เรียกคอมโพเนนต์ได้ถูกต้อง
-$active_nav = "server"; // ไฮไลต์เมนูที่วิชา Server
+$base_dir = "../";
+$active_nav = "server";
 ?>
 <!DOCTYPE html>
 <html lang="th">
@@ -8,220 +8,633 @@ $active_nav = "server"; // ไฮไลต์เมนูที่วิชา S
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>หน่วยที่ 7: บริการโดเมนเนม (DNS Server Infrastructure)</title>
+    <title>หน่วยที่ 7: DNS Server</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="../assets/css/style.css">
+    <link rel="stylesheet" href="../assets/css/style.css?v=<?php echo filemtime(__DIR__ . "/../assets/css/style.css"); ?>">
+    <style>
+        .read-more { font-size: 0.9rem; color: #475569; background: #f0fdf4; border-left: 4px solid #04aa6d; padding: 8px 12px; border-radius: 6px; margin: 12px 0; }
+        .read-more a { color: #047857; font-weight: 600; }
+        .try-hint { font-size: 0.9rem; color: #1e3a8a; background: #eff6ff; border-left: 4px solid #2563eb; padding: 8px 12px; border-radius: 6px; margin: 12px 0; }
+        .ts-box { font-size: 0.95rem; color: #1e3a8a; background: #f8fafc; border: 1px solid #93c5fd; border-left: 4px solid #3178c6; padding: 12px 16px; border-radius: 6px; margin: 14px 0; }
+    </style>
 </head>
 
-<body style="background-color: #f8fafc;">
+<body>
 
     <?php include '../components/navbar.php'; ?>
 
-    <div class="page-header" style="background: #0f172a; color: #fff; padding: 40px 0 65px 0;">
+    <div class="page-header" style="background-color: var(--secondary); color: var(--white); padding: 40px 0;">
         <div class="container">
             <a href="index.php" class="back-link">
-                <span class="arrow-icon">⬅</span> <span>กลับสู่หน้าหลักวิชา Linux Server</span>
+                <span class="arrow-icon">⬅</span>
+                <span>กลับสู่หน้าหลักวิชา</span>
             </a>
-            <div style="margin-top: 15px;">
-                <span class="course-code" style="background: #10b981; color: #fff;">หน่วยที่ 7 (สัปดาห์ที่ 7)</span>
-                <h2 style="margin: 10px 0 5px 0; font-size: 1.8rem; font-weight: 700;">บริการโดเมนเนม (DNS Server Infrastructure)</h2>
-                <p style="color: #94a3b8; margin: 0; font-size: 0.95rem;">ถอดรหัสกลไกการแปลงชื่อระบบอินเทอร์เน็ต เจาะลึกการคอนฟิกไฟล์ Bind9 เรียนรู้ทางเลือกยุคใหม่ด้วย Technitium DNS และไกด์ไลน์สู่การจดทะเบียนโดเมนระดับสากล</p>
-            </div>
+            <h2>หน่วยที่ 7: DNS Server</h2>
+            <p>สัปดาห์ที่ 7 | เวลาเรียน 5 ชั่วโมง (ทฤษฎี 1 ชม. ปฏิบัติ 4 ชม.)</p>
         </div>
     </div>
 
     <div class="container">
-        <main>
-            <div class="content-area">
+        <div class="single-layout">
 
-                <section class="lesson-section class-card" style="background: #fff; padding: 30px; border-radius: 12px; border: 1px solid #e2e8f0; margin-bottom: 30px;">
-                    <h3 class="section-title">📘 ภาคทฤษฎี: สถาปัตยกรรมโครงสร้างต้นไม้และขั้นตอนการทำงานของ DNS</h3>
+            <section class="lesson-section">
+                <div class="key-concept-box">
+                    <strong>🎯 สารสำคัญ (Key Concepts)</strong>
+                    <p><strong>จุดท้ายชื่อ</strong> ในไฟล์ Zone คือความต่างระหว่างใช้ได้กับใช้ไม่ได้</p>
+                    <p><strong>status ของ dig</strong> NXDOMAIN, REFUSED, SERVFAIL และ timed out ชี้สาเหตุคนละอย่าง</p>
+                    <p><strong>ตอบเฉพาะวงของเรา</strong> DNS ที่เปิดให้ทุกคนถามกลายเป็นเครื่องมือโจมตีผู้อื่น</p>
+                </div>
+            </section>
 
-                    <h4>1. ลำดับชั้นระบบ DNS Architecture (Hierarchical Name Space)</h4>
-                    <p>เนื่องจากบนโลกนี้มีเว็บไซต์มหาศาล ระบบ DNS จึงไม่สามารถเก็บข้อมูลทุกอย่างไว้ในคอมพิวเตอร์เครื่องเดียวได้ จึงออกแบบให้จัดเก็บแบบกระจายศูนย์ (Distributed Database) เรียงลำดับลงมาเป็นโครงสร้างต้นไม้กลับหัว:</p>
+            <section class="lesson-section">
+                <h3>🎯 จุดประสงค์การเรียนรู้ (Learning Objectives)</h3>
+                <table class="grading-table" style="margin-top: 15px;">
+                    <tr><th width="25%">โดเมนการเรียนรู้</th><th>รายละเอียดจุดประสงค์การเรียนรู้</th></tr>
+                    <tr><td><strong>ด้านความรู้ (Knowledge - K)</strong></td><td>1. อธิบายลำดับชั้นของชื่อและเส้นทางการถามชื่อได้<br>2. จำแนกระเบียน SOA, NS, A, CNAME และ PTR ได้<br>3. อธิบายผลของ TTL, Cache และ Serial ได้<br>4. อธิบายความต่างของ BIND, Webmin และ Technitium ได้</td></tr>
+                    <tr><td><strong>ด้านทักษะ (Practice - P)</strong></td><td>1. ติดตั้ง BIND และจำกัดผู้ใช้ตามวงเครือข่ายได้<br>2. สร้างและตรวจ Forward Zone และ Reverse Zone ได้<br>3. ทดสอบและหาสาเหตุด้วย dig และ Log ได้<br>4. จัดการ Zone ผ่านหน้าเว็บโดยเข้าทาง SSH Tunnel ได้</td></tr>
+                    <tr><td><strong>ด้านเจตคติ (Attitude - A)</strong></td><td>1. ตรวจไฟล์และเพิ่ม Serial ทุกครั้งก่อนโหลด<br>2. อ่านสคริปต์จากอินเทอร์เน็ตก่อนรันด้วยสิทธิ์ root</td></tr>
+                </table>
+            </section>
 
-                    <ul style="padding-left: 20px; margin-bottom: 20px;">
-                        <li><strong>Root Domain (.):</strong> จุดสูงสุดของลำดับชั้น (แฝงอยู่ท้ายสุดของโดเมนเสมอแต่เราไม่ต้องพิมพ์) บริหารโดยรูทเซิร์ฟเวอร์หลัก 13 ชุดทั่วโลก คอยชี้ทางไปหา TLD</li>
-                        <li><strong>Top-Level Domain (TLD):</strong> กลุ่มรหัสท้ายสุดของชื่อโดเมน แบ่งเป็น <em>gTLD</em> (เช่น .com, .net, .org) และ <em>ccTLD</em> ซึ่งเป็นโดเมนประจำประเทศ (เช่น .th, .jp, .uk)</li>
-                        <li><strong>Second-Level Domain:</strong> ชื่อแบรนด์หรือชื่อองค์กรที่ผู้ใช้อย่างเราขอลงทะเบียนจดสิทธิ์ครอบครอง (เช่น google, chula, company)</li>
-                        <li><strong>Subdomain:</strong> ชื่อเครื่องหรือบริการย่อยที่แอดมินองค์กรสร้างเพิ่มขึ้นมาเองได้อย่างอิสระ (เช่น www, mail, api, backend)</li>
-                    </ul>
-
-                    <h4>2. ขั้นตอนการทำงานของระบบ DNS (DNS Resolution Process)</h4>
-                    <p>เมื่อผู้ใช้งานเรียกเข้าหน้าเว็บไซต์ผ่านทางเบราว์เซอร์ ระบบเครือข่ายจะมีกลไกกระบวนการสืบค้นข้อมูลแบบย้อนกลับขึ้นไปตามลำดับชั้น (Recursive Query) เพื่อแกะรอยหาหมายเลขไอพีที่แท้จริง โดยมีขั้นตอนการทำงานทั้งหมด 9 ลำดับดังนี้:</p>
-
-                    <div class="img-wrapper">
-                        <img src="assets/images/how-to-dns-work.jpg" alt="DNS Recursive Query Input Process" class="responsive-img">
-                        <div class="image-caption">แผนผังจำลองขั้นตอนกระบวนการทำสืบค้นสิทธิ์ชื่อโดเมน (DNS Recursive Query) สู่ปลายทางเว็บเซิร์ฟเวอร์</div>
-                    </div>
-
-                    <div class="step-box" style="margin-top: 20px; background-color: #fdfdfd;">
-                        <ol style="padding-left: 20px; font-size: 0.95rem; line-height: 1.7;">
-                            <li style="margin-bottom: 8px;"><strong>User requests:</strong> ผู้ใช้งานพิมพ์ชื่อโดเมน <code class="inline-code">www.bncc.ac.th</code> บนเว็บเบราว์เซอร์ เครื่องคอมพิวเตอร์จะส่งคำถามไปถามตัวกระจายสัญญาณส่วนท้องถิ่นหรือ <strong>Local DNS Resolver</strong> (เช่น ตัวเซิร์ฟเวอร์ของ ISP หรือเราเตอร์ภายในตึก)</li>
-                            <li style="margin-bottom: 8px;"><strong>Resolver queries Root:</strong> ในกรณีที่ Local DNS Resolver ไม่มีข้อมูลเก็บไว้ในหน่วยความจำสำรอง (Cache Check) มันจะทำหน้าที่วิ่งไปยื่นคำถามถามเซิร์ฟเวอร์จุดสูงสุดของโลก หรือ <strong>Root Name Servers</strong></li>
-                            <li style="margin-bottom: 8px;"><strong>Root responds:</strong> Root Name Server จะตรวจสอบนามสกุลส่วนท้าย แล้วส่งข้อมูลตอบกลับมาเป็นรายชื่อกลุ่มเครื่องที่มีหน้าที่ดูแลนามสกุลประเทศนั้นๆ นั่นคือ <strong>TLD Name Servers (.th)</strong></li>
-                            <li style="margin-bottom: 8px;"><strong>Resolver queries TLD:</strong> Local DNS Resolver รับข้อมูลมาแล้ว จึงส่งคำถามต่อไปยังเครื่องบริการ <strong>TLD Name Server (.th)</strong> ทันที</li>
-                            <li style="margin-bottom: 8px;"><strong>TLD responds:</strong> เครื่อง TLD Name Server (.th) ค้นหาประวัติแล้วตอบกลับพร้อมส่งสิทธิ์ชี้พิกัดไปยังเซิร์ฟเวอร์ผู้ถือแผนผังตัวจริงตัวสุดท้าย หรือ <strong>Authoritative Name Server</strong> ที่รับผิดชอบโดเมน <code class="inline-code">bncc.ac.th</code></li>
-                            <li style="margin-bottom: 8px;"><strong>Resolver queries authoritative server:</strong> Local DNS Resolver เดินหน้าส่งคำถามไปถามเครื่อง <strong>Authoritative Name Server</strong> ของ <code class="inline-code">bncc.ac.th</code> โดยตรง</li>
-                            <li style="margin-bottom: 8px;"><strong>Authoritative returns A Record:</strong> เครื่อง Authoritative Name Server ค้นเจอระเบียนแผนผังภายในโซน แล้วส่งคำตอบกลับมาเป็นข้อความ <strong>A Record</strong> เพื่อระบุหมายเลขพิกัดไอพีแอดเดรสปลายทางคือ <code class="inline-code">110.78.30.114</code></li>
-                            <li style="margin-bottom: 8px;"><strong>Resolver returns IP:</strong> ตัว Local DNS Resolver นำหมายเลขไอพี <code class="inline-code">110.78.30.114</code> ที่ได้ ส่งมอบคืนกลับไปให้แก่โปรแกรมเว็บเบราว์เซอร์ของผู้ใช้ พร้อมทำการเซฟเก็บเข้าฐานข้อมูล Cache ของตนเองเพื่อความรวดเร็วในการถามซ้ำครั้งต่อไป</li>
-                            <li style="margin-bottom: 8px;"><strong>Successfully connected:</strong> โปรแกรมเว็บเบราว์เซอร์รับทราบพิกัดตัวเลข จึงทำการส่งแพ็กเก็ตข้อมูลวิ่งตรงไปเปิดการเชื่อมต่อเชื่อมโยงกับเครื่อง <strong>BNCC Web Server</strong> ตัวจริงเพื่อดึงข้อมูลหน้าเว็บมาแสดงผลบนจอภาพเป็นอันเสร็จสิ้นภารกิจ</li>
-                        </ol>
-                    </div>
-
-                    <h4 style="margin-top: 25px;">3. ระเบียนบันทึกหลัก (Core Resource Records) ที่แอดมินต้องรู้</h4>
-                    <p>ภายในตารางแผนผังการแปลงชื่อ (Zone File) จะบรรทัดข้อมูลประเภทต่างๆ ทำหน้าที่เฉพาะทางในการจับคู่ผลลัพธ์:</p>
-                    <table class="grading-table" style="margin: 15px 0; background: #f8fafc;">
-                        <thead>
-                            <tr style="background: #cbd5e1;">
-                                <th style="padding: 10px; width: 20%; text-align: center;">ประเภท Record</th>
-                                <th style="padding: 10px; width: 30%;">ชื่อเต็มกลไก</th>
-                                <th style="padding: 10px;">หน้าที่การทำงานหลัก</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            <tr>
-                                <td style="text-align: center;"><strong>A Record</strong></td>
-                                <td>Address Record</td>
-                                <td>ทำหน้าที่แปลงจาก "ชื่อโฮสต์" ไปเป็น "หมายเลข IPv4" (เช่น www -> 192.168.10.10)</td>
-                            </tr>
-                            <tr>
-                                <td style="text-align: center;"><strong>CNAME</strong></td>
-                                <td>Canonical Name</td>
-                                <td>สร้างชื่อเล่น (Alias) เพื่อชี้พุ่งไปหาอีกชื่อหนึ่ง (เช่น web -> ชี้ไปหา www.company.local)</td>
-                            </tr>
-                            <tr>
-                                <td style="text-align: center;"><strong>MX Record</strong></td>
-                                <td>Mail Exchanger</td>
-                                <td>ระบุพิกัดไอพีหรือชื่อเครื่องของ "เซิร์ฟเวอร์รับส่งอีเมล" ประจำโดเมน (มีค่า Priority คอยจัดลำดับความสำคัญ)</td>
-                            </tr>
-                            <tr>
-                                <td style="text-align: center;"><strong>NS Record</strong></td>
-                                <td>Name Server</td>
-                                <td>บอกว่าเซิร์ฟเวอร์เครื่องใดทำหน้าที่เป็นผู้ถือแผนผังคำตอบตัวจริง (Authoritative Server) ของโดเมนนี้</td>
-                            </tr>
-                        </tbody>
-                    </table>
-                </section>
-
-                <section class="lesson-section class-card" style="background: #fff; padding: 30px; border-radius: 12px; border: 1px solid #e2e8f0; margin-bottom: 30px;">
-                    <h3 class="section-title">💻 ภาคปฏิบัติ 1: การลงมือคอนฟิก BIND9 แบบดั้งเดิม (Text-Based)</h3>
-                    <p><strong>BIND9 (Berkeley Internet Name Domain)</strong> คือซอฟต์แวร์ DNS Server ที่เป็นมาตรฐานและเก่าแก่ที่สุดบนระบบปฏิบัติการลินุกซ์</p>
-
-                    <h4 style="margin-top: 15px;">ขั้นตอนที่ 1: ประกาศชื่อโซนในไฟล์หลัก</h4>
-                    <p>เปิดไฟล์ <code>/etc/bind/named.conf.local</code> เพื่อบอก Bind9 ว่าเราจะรับผิดชอบดูแลชื่อโดเมนองค์กรภายในชื่อ <code>company.local</code></p>
-                    <div class="code-window">
-                        <div class="code-header"><span class="code-lang">named.conf.local</span></div>
-                        <pre>zone "company.local" {
-    type master;
-    file "/etc/bind/db.company.local";
-};</pre>
-                    </div>
-
-                    <h4 style="margin-top: 25px;">ขั้นตอนที่ 2: เขียนผังข้อมูล Zone File ตัวจริง</h4>
-                    <p>สร้างไฟล์ขึ้นมาใหม่ตามพาทที่ระบุไว้ <code>sudo nano /etc/bind/db.company.local</code> และลงรายละเอียดระเบียบ Record:</p>
-                    <div class="code-window">
-                        <div class="code-header"><span class="code-lang">db.company.local</span></div>
-                        <pre>$TTL    604800
-@       IN      SOA     ns1.company.local. admin.company.local. (
-                              2         ; Serial
-                         604800         ; Refresh
-                          86400         ; Retry
-                        2419200         ; Expire
-                         604800 )       ; Negative Cache TTL
-;
-@       IN      NS      ns1.company.local.
-ns1     IN      A       192.168.10.10
-www     IN      A       192.168.10.100
-mail    IN      A       192.168.10.200
-web     IN      CNAME   www
-company.local. IN MX 10 mail.company.local.</pre>
-                    </div>
-
-                    <h4 style="margin-top: 25px;">ขั้นตอนที่ 3: ทดสอบและสั่งรันระบบ</h4>
-                    <p>พิมพ์คำสั่งตรวจสอบไวยากรณ์ว่าเขียนผิดหรือไม่ หากไม่มีข้อความฟ้องเออร์เรอร์ ให้สั่งรีสตาร์ทบริการทันที:</p>
-                    <div class="code-window">
-                        <div class="code-header"><span class="code-lang">Terminal</span></div>
-                        <pre>sudo named-checkzone company.local /etc/bind/db.company.local
-sudo systemctl restart bind9</pre>
-                    </div>
-                </section>
-
-                <section class="lesson-section class-card" style="background: #fff; padding: 30px; border-radius: 12px; border: 1px solid #e2e8f0; margin-bottom: 30px;">
-                    <h3 class="section-title">🌐 ภาคปฏิบัติ 2: ทางเลือกยุคใหม่ด้วย Technitium DNS (Web GUI)</h3>
-                    <p>สำหรับวิศวกรระบบยุคใหม่ <strong>Technitium DNS</strong> ถือเป็นโซลูชันระดับ Open-source ยอดนิยมที่ถูกหยิบยกขึ้นมาเป็นพระเอก (ตามบันทึกของ Technitium Blog) เนื่องจากเปิดโอกาสให้แอดมินสามารถบริหารจัดการตั้งค่า DNS, ทำบล็อกโฆษณา (Ad Blocker) และดูสถิติกราฟความปลอดภัยได้ผ่านหน้าต่างอินเตอร์เฟส Web GUI ที่สวยงามโดยไม่ต้องเปิดพิมพ์โค้ดไฟล์ข้อความ</p>
-
-                    <h4 style="margin-top: 20px;">1. วิธีสั่งติดตั้งด่วนผ่านสคริปต์อัตโนมัติบน Ubuntu:</h4>
-                    <div class="code-window">
-                        <div class="code-header"><span class="code-lang">Terminal</span></div>
-                        <pre>curl -sSL https://technitium.com/dns/install.sh | sudo bash</pre>
-                    </div>
-
-                    <h4 style="margin-top: 25px;">2. ขั้นตอนการเข้าใช้งานและบริหารจัดการผ่าน GUI:</h4>
-                    <ul style="padding-left: 20px;">
-                        <li><strong>การเข้าสู่ระบบ:</strong> เปิดเว็บเบราว์เซอร์ไปที่พิกัดไอพีเซิร์ฟเวอร์ตามด้วย <strong>Port 5380</strong> (เช่น <code>http://192.168.10.10:5380</code>) พร้อมกำหนดรหัสผ่านแอดมินในครั้งแรก</li>
-                        <li><strong>การสร้างโซนโดเมน:</strong> คลิกไปที่เมนูแท็บ <strong>Zones</strong> ➔ กดปุ่ม <strong>Add Zone</strong> ➔ พิมพ์ชื่อชื่อโดเมนที่ต้องการลงไป เช่น <code>office.local</code></li>
-                        <li><strong>การเพิ่ม Record:</strong> เมื่อกดเข้าไปในชื่อโซน จะเจอปุ่มสว่างสดใสให้กด <strong>Add Record</strong> แอดมินสามารถเลือกประเภทในดรอปดาวน์เมนูได้ทันที (A, CNAME, MX) กรอกข้อมูลในช่องกล่องข้อความแล้วกดบันทึก ระบบจะปรับตารางและอัปเดตกระจายสัญญาณให้พอร์ต 53 ทันทีโดยไม่ต้องกดรีสตาร์ทบริการเหมือน Bind9</li>
-                    </ul>
-                </section>
-
-                <section class="lesson-section class-card" style="background: #fff; padding: 30px; border-radius: 12px; border: 1px solid #e2e8f0;">
-                    <h3 class="section-title">🏢 คู่มือสู่โลกความจริง: ขั้นตอนการจดทะเบียนหรือซื้อโดเมนเนมใช้งานจริง</h3>
-                    <p>ชื่อนามสกุลลงท้ายระบบปิด `.local` หรือ `.test` ใช้รันได้เฉพาะห้องแลบฝึกฝน หากต้องการเปิดธุรกิจบริการสู่สายตาประชากรโลก ต้องผ่านขั้นตอนการจดทะเบียนอย่างถูกต้องตามกฎหมายไอที:</p>
-
-                    <h4 style="margin-top: 20px;">📌 รูปแบบที่ 1: การจดโดเมนสากลทั่วไป (.com / .net / .org)</h4>
-                    <p>เป็นการจดทะเบียนเสรี ใครๆ ก็สามารถเป็นเจ้าของได้ผ่านผู้ให้บริการระดับ Registrar ทั่วไป (เช่น Namecheap, GoDaddy, Hostinger, หรือผู้ให้บริการโฮสติ้งไทย)</p>
-                    <div class="step-box">
-                        <strong>🛠️ 4 ขั้นตอนกระบวนการจดเสรี:</strong>
-                        <ol style="margin-top: 5px; padding-left: 20px;">
-                            <li><strong>Check Availability:</strong> เข้าหน้าเว็บผู้ให้บริการ พิมพ์ค้นหาชื่อที่ต้องการเพื่อตรวจสอบว่าติดสิทธิ์มีคนอื่นซื้อไปแล้วหรือยัง</li>
-                            <li><strong>Enter WHOIS Information:</strong> กรอกข้อมูลชื่อ-ที่อยู่ และอีเมลที่ติดต่อได้จริงของผู้ถือครองสิทธิ์ (เพื่อบันทึกลงฐานข้อมูลกลาง ICANN)</li>
-                            <li><strong>Payment:</strong> ชำระค่าธรรมเนียมรักษาสิทธิ์ (เฉลี่ยประมาณ 350 - 600 บาทต่อปี ขึ้นอยู่กับค่าเงินและส่วนลด)</li>
-                            <li><strong>Assign Nameservers (NS):</strong> จุดสำคัญที่สุด! เมื่อได้สิทธิ์ครอบครองแล้ว ให้เข้าไปที่แดชบอร์ด แล้วแก้ไขค่า <strong>Nameservers</strong> ให้ชี้มาที่หมายเลขไอพีเครื่องเซิร์ฟเวอร์ของเรา หรือชี้ไปที่ Cloudflare เพื่อเริ่มเปิดใช้งานผังการแปลงชื่อจริง</li>
-                        </ol>
-                    </div>
-
-                    <h4 style="margin-top: 25px;">📌 รูปแบบที่ 2: การจดโดเมนเฉพาะประเทศของไทย (.th / .co.th / .ac.th)</h4>
-                    <p>บริหารจัดสรรดูแลโดยหน่วยงาน <strong>THNIC (มูลนิธิศูนย์สารสนเทศเครือข่ายไทย)</strong> โดเมนประเภทนี้มีความน่าเชื่อถือสูงมากเนื่องจาก <em>"ไม่สามารถสุ่มสี่สุ่มห้าจดได้"</em> ต้องยื่นหลักฐานทางกฎหมายรองรับตามสิทธิ์เงื่อนไขที่เข้มงวด:</p>
-
-                    <ul style="list-style-type: square; padding-left: 20px; margin-bottom: 15px;">
-                        <li><strong>.co.th (Commercial):</strong> สำหรับนิติบุคคล/บริษัท ห้ามจดชื่อมั่ว ต้องเป็นชื่อที่พ้องหรือตรงกับ <strong>"หนังสือรับรองการจดทะเบียนบริษัท (พค.0401)"</strong> หรือเครื่องหมายการค้าเท่านั้น</li>
-                        <li><strong>.ac.th (Academic):</strong> สำหรับสถาบันการศึกษา ต้องแนบ <strong>"หนังสือจัดตั้งโรงเรียน/วิทยาลัย"</strong> ที่ออกโดยกระทรวงศึกษาธิการ</li>
-                        <li><strong>.in.th (Individual/Company):</strong> สำหรับบุคคลทั่วไปหรือองค์กร ใช้เพียงสำเนาบัตรประชาชนในการจดสิทธิ์</li>
-                    </ul>
-
-                    <div class="step-box" style="border-left: 4px solid #10b981;">
-                        <strong>🛠️ ขั้นตอนการยื่นจดกับ THNIC หรือตัวแทน (เช่น THNIC Registrar):</strong>
-                        <p style="margin: 5px 0 0 0; font-size: 0.9rem; line-height: 1.5;">
-                            สมัครสมาชิกเปิดบัญชีผู้ใช้ ➔ เลือกชื่อโดเมน ➔ <strong>อัปโหลดไฟล์เอกสารทางกฎหมายข้างต้นเข้าสู่ระบบ</strong> ➔ เจ้าหน้าที่มนุษย์ของ THNIC จะทำการตรวจสอบความถูกต้องภายใน 1-2 วันทำการ ➔ เมื่อได้รับการอนุมัติจึงจะได้รับลิงก์ชำระเงิน และเปิดให้เข้าตั้งค่าจัดแจงตารางพิกัด Nameservers สู่เครือข่ายโลกอินเทอร์เน็ต
-                        </p>
-                    </div>
-                </section>
+            <div class="key-concept-box">
+                <strong>🗺️ สารบัญหน่วยที่ 7</strong>
+                <ul style="margin: 10px 0 0 20px; line-height: 1.9;">
+                    <li><a href="#topic-7-1">เรื่องที่ 7.1: DNS และลำดับชั้นของชื่อ</a></li>
+                    <li><a href="#topic-7-2">เรื่องที่ 7.2: เมื่อถามชื่อ เกิดอะไรขึ้น</a></li>
+                    <li><a href="#topic-7-3">เรื่องที่ 7.3: Zone และระเบียน (Record)</a></li>
+                    <li><a href="#topic-7-4">เรื่องที่ 7.4: TTL, Cache และ Serial</a></li>
+                    <li><a href="#topic-7-5">เรื่องที่ 7.5: ความปลอดภัยของ DNS</a></li>
+                    <li><a href="#topic-7-6">เรื่องที่ 7.6: อ่านผลของ dig</a></li>
+                    <li><a href="#workshop">ปฏิบัติการ: DNS ของ vecskill.ovec (8 ขั้นตอน)</a></li>
+                    <li><a href="#review">คำถามทบทวน</a></li>
+                </ul>
             </div>
 
-            <aside>
-                <div class="sidebar-card">
-                    <h4>📋 ข้อมูลประจำหน่วย</h4>
-                    <p style="font-size: 0.9rem; color: #475569;">
-                        <strong>สัปดาห์ที่:</strong> 7<br>
-                        <strong>เวลาเรียน:</strong> 5 ชั่วโมง (ทฤษฎี 1, ปฏิบัติ 4)<br>
-                        <strong>เกณฑ์การประเมิน:</strong> โครงสร้างตารางแก้ไของค์ประกอบ Bind9 สมบูรณ์ (4 คะแนน) ผลแลบ Technitium GUI (4 คะแนน) สอบอธิบายสิทธิ์เอกสารจดโดเมน (2 คะแนน)
-                    </p>
+            <div class="key-concept-box" style="border-left-color:#16a34a;">
+                <strong>▶ วิธีใช้ Try it Yourself</strong>
+                <p>หน่วยนี้มี<strong>แบบฝึก 3 ชุด</strong>ในหน้าเว็บ: เส้นทางการถามชื่อ, อ่านระเบียนใน Zone และอ่านผล dig <strong>ทายก่อน</strong>แล้วค่อยกดดูคำตอบ</p>
+            </div>
+
+            <hr style="margin: 40px 0; border: 0; border-top: 1px dashed #cbd5e1;">
+
+            <section class="lesson-section">
+                <h3>📘 3. เนื้อหาทางทฤษฎีเชิงลึก (Theoretical Core)</h3>
+
+                <h4 class="topic-title" id="topic-7-1">เรื่องที่ 7.1: DNS และลำดับชั้นของชื่อ</h4>
+                <p><strong>DNS (Domain Name System)</strong> แปลงชื่อเป็น IP ผู้ใช้จำ <code class="inline-code">www.vecskill.ovec</code> แทนตัวเลข และเมื่อย้ายเครื่องแม่ข่ายก็แก้ IP ที่เดียว ใช้พอร์ต <strong>53 ทั้ง UDP และ TCP</strong> (UDP สำหรับคำถามทั่วไป TCP เมื่อคำตอบยาว) ชื่อเต็มเรียกว่า <strong>FQDN</strong> และอ่านลำดับชั้นจากขวาไปซ้าย:</p>
+<div class="image-container">
+    <div>
+        <figure class="custom-image-box" style="max-width: 860px;">
+            <img src="assets/images/unit7-tree.svg" alt="Root แตกเป็น th, com และ ovec ซึ่งใช้ภายใน ใต้ ovec มี vecskill.ovec และชื่อ server01, client01, www" class="responsive-img">
+            <figcaption class="image-caption">
+                <strong>รูปที่ 7.1:</strong> แต่ละชั้นมอบหมายให้ผู้อื่นดูแลชั้นถัดไป
+                <span class="image-source">🔗 แหล่งอ้างอิงภาพ: ภาพประกอบจัดทำขึ้นสำหรับบทเรียนนี้</span>
+            </figcaption>
+        </figure>
+    </div>
+</div>
+                <p><code class="inline-code">.ovec</code> ไม่มีอยู่ในอินเทอร์เน็ต จึงใช้ได้เฉพาะในแล็บ งานจริงใช้ชื่อย่อยของโดเมนที่จดทะเบียนแล้ว เช่น <code class="inline-code">office.example.co.th</code> หรือ <code class="inline-code">.internal</code> ซึ่งสงวนไว้สำหรับเครือข่ายภายใน โดเมน <code class="inline-code">.th</code> จดผ่าน THNIC หรือตัวแทน โดย <code class="inline-code">.ac.th</code> สำหรับสถานศึกษาและ <code class="inline-code">.co.th</code> สำหรับนิติบุคคล ต้องมีเอกสารรับรอง</p>
+                <h4 class="topic-title" id="topic-7-2">เรื่องที่ 7.2: เมื่อถามชื่อ เกิดอะไรขึ้น</h4>
+<div class="image-container">
+    <div>
+        <figure class="custom-image-box" style="max-width: 860px;">
+            <img src="assets/images/unit7-flow.svg" alt="client01 ถาม server01 ที่พอร์ต 53 ถ้าเป็น vecskill.ovec ตอบเอง ถ้ามีใน Cache ตอบจาก Cache ชื่ออื่นถามต่อ Forwarder 1.1.1.1" class="responsive-img">
+            <figcaption class="image-caption">
+                <strong>รูปที่ 7.2:</strong> server01 ทำสองหน้าที่: เจ้าของ Zone และผู้ถามแทนลูกข่าย
+                <span class="image-source">🔗 แหล่งอ้างอิงภาพ: ภาพประกอบจัดทำขึ้นสำหรับบทเรียนนี้</span>
+            </figcaption>
+        </figure>
+    </div>
+</div>
+                <table class="grading-table" style="margin: 15px 0;">
+                    <tr style="background:#f1f5f9;"><th width="28%">บทบาท</th><th>ความหมาย</th></tr>
+                    <tr><td>Authoritative</td><td>เป็นเจ้าของ Zone ตอบจากข้อมูลของตนเอง (<code class="inline-code">aa</code> ในผล dig)</td></tr>
+                    <tr><td>Recursive</td><td>ถามแทนลูกข่ายจนได้คำตอบ แล้วจำไว้ใน Cache</td></tr>
+                    <tr><td>Forwarder</td><td>DNS ตัวอื่นที่เราส่งคำถามต่อไปให้</td></tr>
+                </table>
+                <div id="lookup-practice"><p>แบบฝึกนี้ต้องเปิด JavaScript</p></div>
+                <h4 class="topic-title" id="topic-7-3">เรื่องที่ 7.3: Zone และระเบียน (Record)</h4>
+                <p><strong>Zone</strong> คือส่วนของชื่อที่เราดูแล เก็บเป็นไฟล์ข้อความ แต่ละบรรทัดคือหนึ่งระเบียน:</p>
+                <table class="grading-table" style="margin: 15px 0;">
+                    <tr style="background:#f1f5f9;"><th width="17%">ระเบียน</th><th width="41%">ใช้ทำอะไร</th><th>ตัวอย่าง</th></tr>
+                    <tr><td><code class="inline-code">SOA</code></td><td>ข้อมูลประจำ Zone รวมถึง <strong>Serial</strong></td><td>บรรทัดแรกเสมอ</td></tr>
+                    <tr><td><code class="inline-code">NS</code></td><td>DNS ที่ดูแล Zone นี้</td><td><code class="inline-code">@ IN NS server01.vecskill.ovec.</code></td></tr>
+                    <tr><td><code class="inline-code">A</code> / <code class="inline-code">AAAA</code></td><td>ชื่อไปเป็น IPv4 / IPv6</td><td><code class="inline-code">client01 IN A 192.168.10.50</code></td></tr>
+                    <tr><td><code class="inline-code">CNAME</code></td><td>ชื่อเล่นของอีกชื่อหนึ่ง</td><td><code class="inline-code">www IN CNAME server01.vecskill.ovec.</code></td></tr>
+                    <tr><td><code class="inline-code">PTR</code></td><td>IP กลับเป็นชื่อ อยู่ใน Reverse Zone</td><td><code class="inline-code">50 IN PTR client01.vecskill.ovec.</code></td></tr>
+                    <tr><td><code class="inline-code">MX</code>, <code class="inline-code">TXT</code></td><td>แม่ข่ายอีเมล, ข้อความยืนยัน เช่น SPF</td><td>ใช้กับโดเมนจริง</td></tr>
+                </table>
+                <p><strong>จุดท้ายชื่อสำคัญที่สุด:</strong> ชื่อที่ไม่มีจุดท้าย BIND จะต่อชื่อ Zone ให้เสมอ</p>
+                <div id="zone-practice"><p>แบบฝึกนี้ต้องเปิด JavaScript</p></div>
+                <h4 class="topic-title" id="topic-7-4">เรื่องที่ 7.4: TTL, Cache และ Serial</h4>
+                <p><strong>TTL</strong> คือจำนวนวินาทีที่ผู้อื่นจำคำตอบได้ ตั้ง 3600 แล้วเปลี่ยน IP ผู้ใช้บางคนจะยังได้ IP เก่านานถึงหนึ่งชั่วโมง ก่อนย้ายเครื่องจึงลด TTL ล่วงหน้า</p>
+                <p><strong>Serial</strong> บอกรุ่นของ Zone นิยมเขียนเป็นวันที่ตามด้วยลำดับ เช่น <code class="inline-code">2026121901</code> แก้ไฟล์แล้วต้องเพิ่มทุกครั้ง เพราะ DNS สำรอง (Secondary) ดูเลขนี้เพื่อตัดสินใจคัดลอก ถ้าลืม เครื่องหลักยังตอบค่าใหม่ แต่เครื่องสำรองจะตอบค่าเก่าต่อไป</p>
+                <h4 class="topic-title" id="topic-7-5">เรื่องที่ 7.5: ความปลอดภัยของ DNS</h4>
+                <table class="grading-table" style="margin: 15px 0;">
+                    <tr style="background:#f1f5f9;"><th width="20%">ความเสี่ยง</th><th width="42%">ผลที่เกิด</th><th>วิธีป้องกัน</th></tr>
+                    <tr><td>Open Resolver</td><td>ผู้อื่นใช้เครื่องเราถามแทน เพื่อโจมตีเหยื่อด้วยคำตอบขนาดใหญ่</td><td><code class="inline-code">allow-recursion</code> เฉพาะวงของเรา</td></tr>
+                    <tr><td>Zone Transfer</td><td>ผู้อื่นดึงรายชื่อเครื่องทั้งหมดไปได้</td><td><code class="inline-code">allow-transfer { none; }</code></td></tr>
+                    <tr><td>คำตอบปลอม</td><td>ผู้ใช้ถูกพาไปเว็บหลอก</td><td><code class="inline-code">dnssec-validation auto</code> ตรวจลายเซ็นดิจิทัล</td></tr>
+                </table>
+                <h4 class="topic-title" id="topic-7-6">เรื่องที่ 7.6: อ่านผลของ dig</h4>
+                <p>อาการ "เข้าเว็บไม่ได้" แบบเดียวกันมีหลายสาเหตุ ช่อง <code class="inline-code">status</code> ของ <code class="inline-code">dig</code> แยกให้ได้ทันที:</p>
+                <table class="grading-table" style="margin: 15px 0;">
+                    <tr style="background:#f1f5f9;"><th width="24%">ผล</th><th>ความหมาย</th></tr>
+                    <tr><td><code class="inline-code">NOERROR</code></td><td>ตอบได้ ถ้า <code class="inline-code">ANSWER: 0</code> แปลว่ามีชื่อแต่ไม่มีระเบียนชนิดที่ถาม</td></tr>
+                    <tr><td><code class="inline-code">NXDOMAIN</code></td><td>ไม่มีชื่อนี้</td></tr>
+                    <tr><td><code class="inline-code">REFUSED</code></td><td>แม่ข่ายไม่อนุญาตให้ผู้ถามรายนี้</td></tr>
+                    <tr><td><code class="inline-code">SERVFAIL</code></td><td>แม่ข่ายมีปัญหา เช่น Zone โหลดไม่ได้ หรือลายเซ็น DNSSEC ผิด</td></tr>
+                    <tr><td><code class="inline-code">timed out</code></td><td>ไม่มีคำตอบกลับมาเลย เช่น ถูก Firewall กัน</td></tr>
+                </table>
+                <div id="dig-practice"><p>แบบฝึกนี้ต้องเปิด JavaScript</p></div>
+            </section>
+
+            <hr style="margin: 40px 0; border: 0; border-top: 1px dashed #cbd5e1;">
+
+            <section class="lesson-section" id="workshop">
+                <h3>🛠️ 4. ปฏิบัติการทีละขั้นตอน: DNS ของ vecskill.ovec</h3>
+                <p>ใช้ <strong>server01</strong> และ <strong>client01</strong> จากหน่วยที่ 6 Kea แจก DNS เป็น <code class="inline-code">192.168.10.10</code> ไว้แล้ว หน่วยนี้จะทำให้มีผู้ตอบจริง ผลลัพธ์มาจาก Ubuntu Server 26.04.1 และ BIND 9.20.24 ขั้นตอนที่ 1–6 เป็นงานหลัก ขั้นตอนที่ 7–8 เป็น<strong>ความรู้เสริม</strong>เรื่องเครื่องมือหน้าเว็บ</p>
+                <p>📦 ชุดไฟล์แล็บ: <a href="assets/lab/unit7-lab.tar.gz" download>unit7-lab.tar.gz</a> (2 KB) มีไฟล์ตั้งค่า, Zone ตัวอย่าง และสคริปต์สร้างปัญหา</p>
+                <p class="read-more">📖 อ้างอิงแล็บ: <a href="https://www.server-world.info/en/note?os=Ubuntu_26.04&amp;p=dns&amp;f=1" target="_blank" rel="noopener">BIND: Configure for Internal Network</a> และ <a href="https://www.server-world.info/en/note?os=Ubuntu_26.04&amp;p=dns&amp;f=3" target="_blank" rel="noopener">BIND: Zone Files</a> จาก server-world.info (ภาษาอังกฤษ)</p>
+
+                <div class="step-box">
+                    <div class="step-num">ขั้นตอนที่ 1</div>
+                    <div class="step-detail">
+                        <strong>ติดตั้ง BIND และดูค่าเริ่มต้น (20 นาที)</strong>
+                        <p>ทำ Snapshot ของ server01 ชื่อ <code class="inline-code">07-before-unit7</code> แล้วติดตั้ง บริการชื่อ <strong><code class="inline-code">named</code></strong>:</p>
+<div class="code-window">
+    <div class="code-header">
+        <span class="code-lang">server01</span>
+        <button class="copy-icon-btn" onclick="copyCode(this)" title="คัดลอกโค้ด"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg></button>
+    </div>
+    <pre>sudo apt update
+sudo apt install bind9 bind9-utils
+systemctl status named
+ls -l /etc/bind
+cat /etc/bind/named.conf
+sudo ss -lntup | grep ':53 '</pre>
+</div>
+                        <p><code class="inline-code">named</code> รอรับทุกการ์ดทันที รวมทั้งการ์ด NAT ส่วน <code class="inline-code">127.0.0.53</code> เป็นของ <code class="inline-code">systemd-resolved</code> ซึ่งเป็นตัวถาม DNS ของเครื่องเอง ใช้คนละหมายเลขจึงอยู่ร่วมกันได้ ถามจาก client01:</p>
+<div class="code-window">
+    <div class="code-header">
+        <span class="code-lang">client01</span>
+        <button class="copy-icon-btn" onclick="copyCode(this)" title="คัดลอกโค้ด"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg></button>
+    </div>
+    <pre>dig +time=2 +tries=1 server01.vecskill.ovec</pre>
+</div>
+                        <p>ต้องขึ้น <code class="inline-code">timed out</code> เพราะ UFW ยังไม่เปิดพอร์ต 53 และ BIND ยังไม่รู้จัก Zone ของเรา</p>
+                    </div>
                 </div>
 
-                <div class="sidebar-card" style="border-left: 4px solid #f59e0b;">
-                    <h4>💡 ข้อเท็จจริงน่าจำ: พอร์ตเครือข่าย DNS</h4>
-                    <p style="font-size: 0.85rem; color: #64748b; line-height: 1.5;">
-                        โดยปกติระบบ DNS จะรับส่งข้อมูลคำถาม-คำตอบขนาดเล็กผ่าน <strong>Port 53 โปรโตคอล UDP</strong> เป็นหลักเพราะต้องการความรวดเร็วสูงสุด แต่ถ้าหากเป็นการแลกเปลี่ยนคัดลอกตารางผังขนาดใหญ่ระหว่างเซิร์ฟเวอร์หลักไปเซิร์ฟเวอร์สำรอง (Zone Transfer) ระบบจะสลับไปเรียกใช้ <strong>Port 53 โปรโตคอล TCP</strong> แทนเพื่อคุมความถูกต้องปลอดภัยของข้อมูลครับ
-                    </p>
+                <div class="step-box">
+                    <div class="step-num">ขั้นตอนที่ 2</div>
+                    <div class="step-detail">
+                        <strong>กำหนดว่าใครถามได้ (35 นาที)</strong>
+<div class="code-window">
+    <div class="code-header">
+        <span class="code-lang">server01</span>
+        <button class="copy-icon-btn" onclick="copyCode(this)" title="คัดลอกโค้ด"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg></button>
+    </div>
+    <pre>sudo cp /etc/bind/named.conf.options /etc/bind/named.conf.options.org
+sudo nano /etc/bind/named.conf.options</pre>
+</div>
+<div class="code-window">
+    <div class="code-header">
+        <span class="code-lang">/etc/bind/named.conf.options</span>
+        <button class="copy-icon-btn" onclick="copyCode(this)" title="คัดลอกโค้ด"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg></button>
+    </div>
+    <pre>acl lab { 127.0.0.0/8; 192.168.10.0/24; };
+
+options {
+    directory "/var/cache/bind";
+    listen-on { 127.0.0.1; 192.168.10.10; };
+    listen-on-v6 { none; };
+
+    allow-query { lab; };
+    recursion yes;
+    allow-recursion { lab; };
+    allow-transfer { none; };
+
+    forwarders { 1.1.1.1; 8.8.8.8; };
+    dnssec-validation auto;
+};</pre>
+</div>
+                <table class="grading-table" style="margin: 15px 0;">
+                    <tr style="background:#f1f5f9;"><th width="36%">บรรทัด</th><th>ความหมาย</th></tr>
+                    <tr><td><code class="inline-code">acl lab</code></td><td>ตั้งชื่อให้กลุ่มหมายเลข: เครื่องตนเองและวง LAB</td></tr>
+                    <tr><td><code class="inline-code">listen-on</code></td><td>ไม่รอรับที่การ์ด NAT</td></tr>
+                    <tr><td><code class="inline-code">allow-query</code>, <code class="inline-code">allow-recursion</code></td><td>ตอบและถามแทนเฉพาะกลุ่ม lab ป้องกัน Open Resolver</td></tr>
+                    <tr><td><code class="inline-code">forwarders</code></td><td>ชื่ออื่นส่งไปถามที่นี่ ถ้าวิทยาลัยปิดพอร์ต 53 ขาออก ให้ใช้ DNS ของวิทยาลัย หรือ Gateway ของ VMware ที่เห็นใน <code class="inline-code">resolvectl status ens32</code></td></tr>
+                    <tr><td><code class="inline-code">dnssec-validation auto</code></td><td>ปฏิเสธคำตอบที่ลายเซ็นผิด</td></tr>
+                </table>
+<div class="code-window">
+    <div class="code-header">
+        <span class="code-lang">server01</span>
+        <button class="copy-icon-btn" onclick="copyCode(this)" title="คัดลอกโค้ด"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg></button>
+    </div>
+    <pre>sudo named-checkconf
+sudo systemctl restart named
+sudo ss -lntu | grep ':53 '
+sudo ufw allow in on ens33 to any port 53 comment DNS</pre>
+</div>
+                        <p><code class="inline-code">named-checkconf</code> ที่<strong>ไม่แสดงอะไร</strong>แปลว่าผ่าน ทดสอบจาก client01:</p>
+<div class="code-window">
+    <div class="code-header">
+        <span class="code-lang">client01</span>
+        <button class="copy-icon-btn" onclick="copyCode(this)" title="คัดลอกโค้ด"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg></button>
+    </div>
+    <pre>dig archive.ubuntu.com
+dig archive.ubuntu.com | grep 'Query time'</pre>
+</div>
+                        <p>เวลาครั้งแรกหลักร้อยมิลลิวินาที ครั้งที่สองเกือบ 0 เพราะมาจาก Cache ตอนนี้ client01 ใช้ <code class="inline-code">sudo apt update</code> ได้แล้ว</p>
+                        <div class="error-alert-box">
+                            <span class="error-title">⚠️ ปัญหาที่พบบ่อยในขั้นตอนนี้</span>
+                            <ul style="margin: 10px 0 0 20px;">
+                                <li><strong><code class="inline-code">missing ';' before ...</code></strong>: ทุกรายการในวงเล็บปีกกาและท้ายวงเล็บต้องมี <code class="inline-code">;</code> ดูเลขบรรทัดในข้อความ</li>
+                                <li><strong><code class="inline-code">SERVFAIL</code> ทุกชื่อในอินเทอร์เน็ต</strong>: Forwarder ติดต่อไม่ได้ ทดลอง <code class="inline-code">dig @1.1.1.1 archive.ubuntu.com</code> บน server01 หรือเวลาเครื่องผิดจนตรวจลายเซ็นไม่ผ่าน ดู <code class="inline-code">timedatectl</code></li>
+                            </ul>
+                        </div>
+                    </div>
                 </div>
-            </aside>
-        </main>
+
+                <div class="step-box">
+                    <div class="step-num">ขั้นตอนที่ 3</div>
+                    <div class="step-detail">
+                        <strong>สร้าง Forward Zone: ชื่อเป็น IP (45 นาที)</strong>
+<div class="code-window">
+    <div class="code-header">
+        <span class="code-lang">server01</span>
+        <button class="copy-icon-btn" onclick="copyCode(this)" title="คัดลอกโค้ด"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg></button>
+    </div>
+    <pre>sudo nano /etc/bind/named.conf.local
+sudo nano /etc/bind/db.vecskill.ovec</pre>
+</div>
+<div class="code-window">
+    <div class="code-header">
+        <span class="code-lang">/etc/bind/named.conf.local (เพิ่ม)</span>
+        <button class="copy-icon-btn" onclick="copyCode(this)" title="คัดลอกโค้ด"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg></button>
+    </div>
+    <pre>zone "vecskill.ovec" {
+    type primary;
+    file "/etc/bind/db.vecskill.ovec";
+};</pre>
+</div>
+<div class="code-window">
+    <div class="code-header">
+        <span class="code-lang">/etc/bind/db.vecskill.ovec</span>
+        <button class="copy-icon-btn" onclick="copyCode(this)" title="คัดลอกโค้ด"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg></button>
+    </div>
+    <pre>$TTL 3600
+@         IN  SOA    server01.vecskill.ovec. admin.vecskill.ovec. (
+                     2026121901  ; Serial
+                     3600        ; Refresh
+                     900         ; Retry
+                     604800      ; Expire
+                     300 )       ; Negative cache
+@         IN  NS     server01.vecskill.ovec.
+server01  IN  A      192.168.10.10
+client01  IN  A      192.168.10.50
+www       IN  CNAME  server01.vecskill.ovec.
+files     IN  CNAME  server01.vecskill.ovec.</pre>
+</div>
+                        <ul style="margin-left: 20px; line-height: 1.8;">
+                            <li><code class="inline-code">@</code> แทนชื่อ Zone คือ <code class="inline-code">vecskill.ovec.</code></li>
+                            <li><code class="inline-code">admin.vecskill.ovec.</code> คืออีเมล admin@vecskill.ovec เขียนจุดแทน @</li>
+                            <li><code class="inline-code">;</code> ในไฟล์ Zone คือหมายเหตุ ต่างจากไฟล์ตั้งค่าที่ <code class="inline-code">;</code> คือจบคำสั่ง</li>
+                            <li><code class="inline-code">www</code> และ <code class="inline-code">files</code> เตรียมไว้ใช้ในหน่วยที่ 8 และ 10</li>
+                        </ul>
+<div class="code-window">
+    <div class="code-header">
+        <span class="code-lang">server01</span>
+        <button class="copy-icon-btn" onclick="copyCode(this)" title="คัดลอกโค้ด"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg></button>
+    </div>
+    <pre>sudo named-checkzone vecskill.ovec /etc/bind/db.vecskill.ovec
+sudo named-checkconf -z
+sudo systemctl reload named
+dig @192.168.10.10 www.vecskill.ovec</pre>
+</div>
+<div class="code-window">
+    <div class="code-header">
+        <span class="code-lang">ผลที่ได้ (ตัดบางบรรทัด)</span>
+        <button class="copy-icon-btn" onclick="copyCode(this)" title="คัดลอกโค้ด"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg></button>
+    </div>
+    <pre>zone vecskill.ovec/IN: loaded serial 2026121901
+OK
+
+;; -&gt;&gt;HEADER&lt;&lt;- opcode: QUERY, status: NOERROR, id: 60647
+;; flags: qr aa rd ra; QUERY: 1, ANSWER: 2, AUTHORITY: 0, ADDITIONAL: 1
+;; ANSWER SECTION:
+www.vecskill.ovec.	3600	IN	CNAME	server01.vecskill.ovec.
+server01.vecskill.ovec.	3600	IN	A	192.168.10.10</pre>
+</div>
+                        <div class="error-alert-box">
+                            <span class="error-title">⚠️ ปัญหาที่พบบ่อยในขั้นตอนนี้</span>
+                            <ul style="margin: 10px 0 0 20px;">
+                                <li><strong><code class="inline-code">bad dotted quad</code></strong>: IP ผิดรูปแบบ ดูเลขบรรทัดหลังชื่อไฟล์</li>
+                                <li><strong><code class="inline-code">file not found</code></strong> หรือ <strong><code class="inline-code">permission denied</code></strong>: ชื่อไฟล์ใน <code class="inline-code">named.conf.local</code> ไม่ตรง หรือวางไฟล์นอก <code class="inline-code">/etc/bind</code> ซึ่ง AppArmor ไม่ให้อ่าน</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="step-box">
+                    <div class="step-num">ขั้นตอนที่ 4</div>
+                    <div class="step-detail">
+                        <strong>สร้าง Reverse Zone: IP เป็นชื่อ (25 นาที)</strong>
+                        <p>ใช้ใน Log, การตรวจสอบอีเมล และคำสั่งวินิจฉัย ชื่อ Zone คือสามกลุ่มแรกของ IP <strong>เขียนย้อนกลับ</strong> ตามด้วย <code class="inline-code">.in-addr.arpa</code>:</p>
+<div class="code-window">
+    <div class="code-header">
+        <span class="code-lang">/etc/bind/named.conf.local (เพิ่ม)</span>
+        <button class="copy-icon-btn" onclick="copyCode(this)" title="คัดลอกโค้ด"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg></button>
+    </div>
+    <pre>zone "10.168.192.in-addr.arpa" {
+    type primary;
+    file "/etc/bind/db.192.168.10";
+};</pre>
+</div>
+<div class="code-window">
+    <div class="code-header">
+        <span class="code-lang">/etc/bind/db.192.168.10</span>
+        <button class="copy-icon-btn" onclick="copyCode(this)" title="คัดลอกโค้ด"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg></button>
+    </div>
+    <pre>$TTL 3600
+@    IN  SOA  server01.vecskill.ovec. admin.vecskill.ovec. (
+              2026121901 3600 900 604800 300 )
+@    IN  NS   server01.vecskill.ovec.
+10   IN  PTR  server01.vecskill.ovec.
+50   IN  PTR  client01.vecskill.ovec.</pre>
+</div>
+<div class="code-window">
+    <div class="code-header">
+        <span class="code-lang">server01</span>
+        <button class="copy-icon-btn" onclick="copyCode(this)" title="คัดลอกโค้ด"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg></button>
+    </div>
+    <pre>sudo named-checkzone 10.168.192.in-addr.arpa /etc/bind/db.192.168.10
+sudo systemctl reload named
+dig @192.168.10.10 -x 192.168.10.50 +short</pre>
+</div>
+<div class="code-window">
+    <div class="code-header">
+        <span class="code-lang">ผลที่ได้ (บรรทัดท้าย)</span>
+        <button class="copy-icon-btn" onclick="copyCode(this)" title="คัดลอกโค้ด"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg></button>
+    </div>
+    <pre>client01.vecskill.ovec.</pre>
+</div>
+                        <div class="error-alert-box">
+                            <span class="error-title">⚠️ ปัญหาที่พบบ่อยในขั้นตอนนี้</span>
+                            <ul style="margin: 10px 0 0 20px;">
+                                <li><strong>ได้ <code class="inline-code">client01.vecskill.ovec.10.168.192.in-addr.arpa.</code></strong>: ลืมจุดท้ายชื่อในระเบียน PTR</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="step-box">
+                    <div class="step-num">ขั้นตอนที่ 5</div>
+                    <div class="step-detail">
+                        <strong>ให้ทุกเครื่องใช้ชื่อ (30 นาที)</strong>
+                        <p>client01 ได้ DNS จาก Kea แล้ว ทดสอบให้ครบทั้งกรณีที่มีและไม่มีชื่อ:</p>
+<div class="code-window">
+    <div class="code-header">
+        <span class="code-lang">client01</span>
+        <button class="copy-icon-btn" onclick="copyCode(this)" title="คัดลอกโค้ด"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg></button>
+    </div>
+    <pre>resolvectl status ens32
+ping -c 2 server01.vecskill.ovec
+host 192.168.10.10
+dig nothere.vecskill.ovec | grep status
+dig @192.168.10.10 vecskill.ovec axfr</pre>
+</div>
+                        <p>ชื่อที่ไม่มีต้องได้ <code class="inline-code">NXDOMAIN</code> และการขอทั้ง Zone ต้องได้ <code class="inline-code">Transfer failed.</code></p>
+                        <p>server01 เองยังถาม DNS ของ VMware จึงไม่รู้จัก client01 กำหนดให้การ์ด LAB ใช้ BIND:</p>
+<div class="code-window">
+    <div class="code-header">
+        <span class="code-lang">server01</span>
+        <button class="copy-icon-btn" onclick="copyCode(this)" title="คัดลอกโค้ด"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg></button>
+    </div>
+    <pre>resolvectl query client01.vecskill.ovec
+sudo netplan set ethernets.ens33.nameservers.addresses=[192.168.10.10]
+sudo netplan set ethernets.ens33.nameservers.search=[vecskill.ovec]
+sudo netplan apply
+resolvectl query client01.vecskill.ovec</pre>
+</div>
+<div class="code-window">
+    <div class="code-header">
+        <span class="code-lang">ผลที่ได้ ก่อนและหลัง</span>
+        <button class="copy-icon-btn" onclick="copyCode(this)" title="คัดลอกโค้ด"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg></button>
+    </div>
+    <pre>client01.vecskill.ovec: Name 'client01.vecskill.ovec' not found
+
+client01.vecskill.ovec: 192.168.10.50                       -- link: ens33</pre>
+</div>
+                        <p>ฝึกเพิ่มเครื่อง: เพิ่ม <code class="inline-code">printer01 IN A 192.168.10.51</code> พร้อม PTR <strong>เพิ่ม Serial ทั้งสองไฟล์</strong> ตรวจ แล้วโหลดเฉพาะ Zone นั้น:</p>
+<div class="code-window">
+    <div class="code-header">
+        <span class="code-lang">server01</span>
+        <button class="copy-icon-btn" onclick="copyCode(this)" title="คัดลอกโค้ด"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg></button>
+    </div>
+    <pre>sudo named-checkzone vecskill.ovec /etc/bind/db.vecskill.ovec
+sudo rndc reload vecskill.ovec
+sudo journalctl -u named -n 3 -o cat --no-pager
+dig @192.168.10.10 +short printer01.vecskill.ovec</pre>
+</div>
+                        <p>ถ้าลืมเพิ่ม Serial จะเห็นคำเตือน <code class="inline-code">zone serial (2026121901) unchanged. zone may fail to transfer to secondaries.</code></p>
+                        <div class="error-alert-box">
+                            <span class="error-title">⚠️ ปัญหาที่พบบ่อยในขั้นตอนนี้</span>
+                            <ul style="margin: 10px 0 0 20px;">
+                                <li><strong>แก้ Zone แล้ว client01 ยังได้ค่าเก่า</strong>: <code class="inline-code">systemd-resolved</code> ของ client01 จำไว้ ล้างด้วย <code class="inline-code">sudo resolvectl flush-caches</code> (Windows ใช้ <code class="inline-code">ipconfig /flushdns</code>)</li>
+                                <li><strong><code class="inline-code">ping server01</code> แบบชื่อสั้นใช้ไม่ได้บน client01</strong>: Ubuntu Server ไม่นำชื่อโดเมนจาก DHCP มาต่อให้ ใช้ชื่อเต็ม</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="step-box">
+                    <div class="step-num">ขั้นตอนที่ 6</div>
+                    <div class="step-detail">
+                        <strong>แก้ปัญหา: เปิด www.vecskill.ovec ไม่ได้ (35 นาที)</strong>
+<div class="code-window">
+    <div class="code-header">
+        <span class="code-lang">server01</span>
+        <button class="copy-icon-btn" onclick="copyCode(this)" title="คัดลอกโค้ด"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg></button>
+    </div>
+    <pre>cd ~
+tar -xzf unit7-lab.tar.gz
+cd unit7-lab
+sudo bash break-dns.sh random</pre>
+</div>
+                        <p>สี่แบบให้อาการเดียวกันในสายตาผู้ใช้ แต่ <code class="inline-code">dig</code> จาก client01 ให้ผลต่างกันทุกแบบ:</p>
+                        <ol style="margin-left: 20px; line-height: 1.8;">
+                            <li>client01: <code class="inline-code">dig www.vecskill.ovec</code> ดู <code class="inline-code">status</code> และ ANSWER SECTION</li>
+                            <li>client01: <code class="inline-code">dig archive.ubuntu.com</code> ชื่อภายนอกเสียด้วยหรือไม่</li>
+                            <li>server01: <code class="inline-code">systemctl is-active named</code> และ <code class="inline-code">sudo named-checkconf -z</code></li>
+                            <li>server01: <code class="inline-code">sudo journalctl -u named -n 20 -o cat</code> และ <code class="inline-code">sudo ufw status numbered</code></li>
+                        </ol>
+                        <p>ทำให้ครบโดยใช้เลข <code class="inline-code">1</code> ถึง <code class="inline-code">4</code> แทน <code class="inline-code">random</code></p>
+                        <details style="border:1px solid #cbd5e1; border-radius:6px; padding:10px 14px; margin:10px 0; background:#fff;"><summary style="cursor:pointer; font-weight:600;">ดูเฉลยหลังแก้ได้แล้ว</summary>
+                        <ul style="margin-left: 20px; line-height: 1.8;">
+                            <li><strong>แบบที่ 1 ขาดจุดท้ายชื่อ</strong>: <code class="inline-code">NXDOMAIN</code> แต่เห็น CNAME ไปที่ <code class="inline-code">server01.vecskill.ovec.vecskill.ovec.</code> <strong><code class="inline-code">named-checkzone</code> บอกว่า OK</strong> เพราะไวยากรณ์ถูก จึงต้องทดสอบด้วย dig เสมอ</li>
+                            <li><strong>แบบที่ 2 IP ผิดรูปแบบ</strong>: <code class="inline-code">SERVFAIL</code> ทั้ง Zone แม้ผิดบรรทัดเดียว <code class="inline-code">named</code> ยัง active และ <code class="inline-code">named-checkconf -z</code> แสดง <code class="inline-code">bad dotted quad</code> พร้อมเลขบรรทัด</li>
+                            <li><strong>แบบที่ 3 allow-query แคบเกินไป</strong>: <code class="inline-code">REFUSED</code> และ Log ขึ้น <code class="inline-code">query 'www.vecskill.ovec/A/IN' denied</code> ถามจาก server01 เองใช้ได้</li>
+                            <li><strong>แบบที่ 4 UFW</strong>: <code class="inline-code">timed out</code> ทุกชื่อ มีกฎ DENY พอร์ต 53 อยู่เหนือกฎ ALLOW ลบด้วย <code class="inline-code">sudo ufw delete deny 53</code></li>
+                        </ul>
+                        </details>
+                        <p>จบแล้วคืนค่าด้วย <code class="inline-code">sudo bash break-dns.sh restore</code> ปิดเครื่อง แล้วทำ Snapshot ชื่อ <code class="inline-code">07-dns</code> <strong>ก่อน</strong>เริ่มความรู้เสริม เพิ่มรายชื่อเครื่องและกฎ UFW ใน <code class="inline-code">server01.md</code></p>
+                    </div>
+                </div>
+
+                <div class="step-box">
+                    <div class="step-num">ขั้นตอนที่ 7</div>
+                    <div class="step-detail">
+                        <strong>เสริม: จัดการ BIND ผ่าน Webmin (25 นาที)</strong>
+                        <p><strong>Webmin</strong> เป็นหน้าเว็บดูแล Linux ทั้งเครื่อง แก้<strong>ไฟล์เดียวกัน</strong>กับที่เราแก้ด้วยมือ ไม่มีใน Repository ของ Ubuntu จึงเพิ่ม Repository ของผู้พัฒนาก่อน ดาวน์โหลดสคริปต์มา<strong>อ่านก่อนรัน</strong>:</p>
+<div class="code-window">
+    <div class="code-header">
+        <span class="code-lang">server01</span>
+        <button class="copy-icon-btn" onclick="copyCode(this)" title="คัดลอกโค้ด"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg></button>
+    </div>
+    <pre>curl -o webmin-setup-repo.sh https://raw.githubusercontent.com/webmin/webmin/master/webmin-setup-repo.sh
+less webmin-setup-repo.sh
+sudo sh webmin-setup-repo.sh
+cat /etc/apt/sources.list.d/webmin-stable.list
+sudo apt install webmin --install-recommends
+systemctl is-active webmin</pre>
+</div>
+                        <p>ดาวน์โหลดประมาณ 32 MB Webmin รอรับพอร์ต 10000 ทุกการ์ด <strong>ไม่ต้องเปิดใน UFW</strong> เข้าผ่าน SSH Tunnel แบบเดียวกับ Cockpit:</p>
+<div class="code-window">
+    <div class="code-header">
+        <span class="code-lang">PowerShell</span>
+        <button class="copy-icon-btn" onclick="copyCode(this)" title="คัดลอกโค้ด"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg></button>
+    </div>
+    <pre>ssh -L 10000:localhost:10000 server01</pre>
+</div>
+                        <ol style="margin-left: 20px; line-height: 1.8;">
+                            <li>เปิด <code class="inline-code">https://localhost:10000</code> เบราว์เซอร์เตือนเพราะใบรับรองสร้างเอง ยอมรับได้เพราะเป็นเครื่องของเราผ่าน Tunnel</li>
+                            <li>เข้าด้วยบัญชี <code class="inline-code">sysadmin</code> ซึ่งมีสิทธิ์ sudo</li>
+                            <li>ไปที่ <strong>Servers &gt; BIND DNS Server</strong> ต้องเห็น <code class="inline-code">vecskill.ovec</code> ใน <strong>Existing DNS Zones</strong></li>
+                            <li>เปิด Zone เลือก <strong>IPv4 Address</strong> เพิ่ม <code class="inline-code">camera01</code> เป็น <code class="inline-code">192.168.10.52</code> เลือก <strong>Update reverse?</strong> เป็น Yes</li>
+                            <li>กด <strong>Check Records</strong> แล้ว <strong>Apply Changes</strong></li>
+                        </ol>
+<div class="code-window">
+    <div class="code-header">
+        <span class="code-lang">server01</span>
+        <button class="copy-icon-btn" onclick="copyCode(this)" title="คัดลอกโค้ด"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg></button>
+    </div>
+    <pre>sudo tail -n 4 /etc/bind/db.vecskill.ovec
+sudo grep -i serial /etc/bind/db.vecskill.ovec
+dig @192.168.10.10 +short camera01.vecskill.ovec</pre>
+</div>
+                        <p>เทียบไฟล์ก่อนและหลัง: ระเบียนใหม่อยู่ที่ใด และ Serial เปลี่ยนหรือไม่ Webmin มีสิทธิ์ root ทั้งเครื่อง ผู้ที่ได้รหัสผ่านจึงได้ทั้งเครื่อง ถ้าไม่ใช้ประจำให้หยุดด้วย <code class="inline-code">sudo systemctl disable --now webmin</code></p>
+                <p class="read-more">📖 อ่านเพิ่ม: <a href="https://webmin.com/download/" target="_blank" rel="noopener">Webmin: Download and Install (ภาษาอังกฤษ)</a> (ภาษาอังกฤษ)</p>
+                    </div>
+                </div>
+
+                <div class="step-box">
+                    <div class="step-num">ขั้นตอนที่ 8</div>
+                    <div class="step-detail">
+                        <strong>เสริม: Technitium DNS Server (25 นาที)</strong>
+                        <p><strong>Technitium DNS</strong> เป็นโปรแกรม DNS อีกตัวหนึ่ง (GPLv3) มีหน้าเว็บในตัว ดูสถิติคำถามและบล็อกโฆษณาหรือเว็บอันตรายได้ ต่างจาก Webmin ตรงที่<strong>ไม่ได้ใช้ BIND</strong> และใช้พอร์ต 53 เหมือนกัน จึงติดตั้งบน <strong>client01</strong> ห้ามติดตั้งบน server01:</p>
+                <table class="grading-table" style="margin: 15px 0;">
+                    <tr style="background:#f1f5f9;"><th width="14%"></th><th width="28%">BIND 9</th><th width="28%">Webmin</th><th>Technitium</th></tr>
+                    <tr><td>คืออะไร</td><td>ชื่อบริการ <code class="inline-code">named</code></td><td>หน้าเว็บที่แก้ไฟล์ของ BIND</td><td>โปรแกรม DNS แยกต่างหาก</td></tr>
+                    <tr><td>ติดตั้ง</td><td>Repository ของ Ubuntu</td><td>Repository ของผู้พัฒนา</td><td>สคริปต์ของผู้พัฒนา + .NET 10</td></tr>
+                    <tr><td>เก็บข้อมูล</td><td>ไฟล์ข้อความใน <code class="inline-code">/etc/bind</code></td><td>ไฟล์เดียวกับ BIND</td><td><code class="inline-code">/etc/dns</code> แก้ผ่านหน้าเว็บ</td></tr>
+                    <tr><td>เหมาะกับ</td><td>แม่ข่ายขององค์กร, ทำซ้ำด้วยไฟล์</td><td>ผู้ดูแลที่ใช้ BIND อยู่แล้ว</td><td>สำนักงานเล็ก, บ้าน, งานบล็อกโดเมน</td></tr>
+                </table>
+                        <p>ปิด client01 ทำ Snapshot ชื่อ <code class="inline-code">07-before-technitium</code> แล้วเปิดใหม่ เพราะสคริปต์จะ<strong>ปิด <code class="inline-code">systemd-resolved</code> และเขียน <code class="inline-code">/etc/resolv.conf</code> ใหม่</strong>:</p>
+<div class="code-window">
+    <div class="code-header">
+        <span class="code-lang">client01</span>
+        <button class="copy-icon-btn" onclick="copyCode(this)" title="คัดลอกโค้ด"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg></button>
+    </div>
+    <pre>curl -o technitium-install.sh https://download.technitium.com/dns/install.sh
+less technitium-install.sh
+sudo sh technitium-install.sh
+systemctl is-active dns
+sudo ss -lntup | grep -E ':53 |:5380'
+cat /etc/resolv.conf</pre>
+</div>
+                        <p>เว็บของผู้พัฒนาแนะนำ <code class="inline-code">curl ... | sudo bash</code> ซึ่งรันสคริปต์ด้วยสิทธิ์ root โดยไม่ได้อ่าน จึงแยกเป็นสามคำสั่ง ใช้พื้นที่ประมาณ 130 MB หน้าเว็บเป็น HTTP ธรรมดาที่พอร์ต 5380 จึงเข้าผ่าน Tunnel:</p>
+<div class="code-window">
+    <div class="code-header">
+        <span class="code-lang">PowerShell</span>
+        <button class="copy-icon-btn" onclick="copyCode(this)" title="คัดลอกโค้ด"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg></button>
+    </div>
+    <pre>ssh -L 5380:localhost:5380 client01</pre>
+</div>
+                        <ol style="margin-left: 20px; line-height: 1.8;">
+                            <li>เปิด <code class="inline-code">http://localhost:5380</code> รหัสเริ่มต้นตามเอกสารคือ <code class="inline-code">admin</code> / <code class="inline-code">admin</code> <strong>เปลี่ยนทันที</strong>ก่อนทำอย่างอื่น</li>
+                            <li>แท็บ <strong>Zones</strong> กด <strong>Add Zone</strong> ใส่ <code class="inline-code">lab.ovec</code> ชนิด <strong>Primary Zone</strong></li>
+                            <li>กด <strong>Add Record</strong> ใส่ Name <code class="inline-code">demo</code> Type A ค่า <code class="inline-code">192.168.10.60</code></li>
+                            <li>แท็บ <strong>Blocked</strong> ใส่ <code class="inline-code">example.com</code> แล้วกด <strong>Block</strong></li>
+                        </ol>
+<div class="code-window">
+    <div class="code-header">
+        <span class="code-lang">client01</span>
+        <button class="copy-icon-btn" onclick="copyCode(this)" title="คัดลอกโค้ด"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg></button>
+    </div>
+    <pre>dig @localhost +short demo.lab.ovec
+dig @localhost +short example.com
+dig @localhost www.vecskill.ovec | grep status</pre>
+</div>
+                        <p>เทียบ <code class="inline-code">example.com</code> กับคำตอบของ server01 และอธิบายว่าทำไม <code class="inline-code">www.vecskill.ovec</code> จึงไม่พบ (คำใบ้: Technitium เครื่องนี้ไม่รู้จัก Zone ของ server01) แล้วลองแก้ด้วย <strong>Conditional Forwarder Zone</strong></p>
+                        <p><strong>จบแล้วย้อน client01 กลับไปที่ Snapshot <code class="inline-code">07-before-technitium</code></strong> เพราะหน่วยถัดไปต้องใช้ DNS ของ server01</p>
+                        <div class="error-alert-box">
+                            <span class="error-title">⚠️ ปัญหาที่พบบ่อยในขั้นตอนนี้</span>
+                            <ul style="margin: 10px 0 0 20px;">
+                                <li><strong><code class="inline-code">Address already in use</code></strong>: มีโปรแกรมอื่นใช้พอร์ต 53 เช่น ติดตั้งบน server01 ที่มี BIND ตรวจด้วย <code class="inline-code">sudo ss -lntup | grep ':53 '</code></li>
+                                <li><strong>หน้าเว็บยังเปิดไม่ได้ทันทีหลังติดตั้ง</strong>: รอให้ .NET เริ่มครั้งแรกสักครู่</li>
+                            </ul>
+                        </div>
+                <p class="read-more">📖 อ่านเพิ่ม: <a href="https://blog.technitium.com/2017/11/running-dns-server-on-ubuntu-linux.html" target="_blank" rel="noopener">Technitium: Running DNS Server on Ubuntu Linux (ภาษาอังกฤษ)</a> (ภาษาอังกฤษ)</p>
+                    </div>
+                </div>
+
+            </section>
+
+            <section class="lesson-section" id="review">
+                <h3>❓ คำถามทบทวน</h3>
+                <p>ตอบในใจก่อน แล้วคลิกเพื่อดูคำตอบ</p>
+                <details style="border:1px solid #cbd5e1; border-radius:6px; padding:10px 14px; margin:8px 0; background:#fff;"><summary style="cursor:pointer; font-weight:600;">เขียน www IN CNAME server01.vecskill.ovec โดยไม่มีจุดท้าย ผลเป็นอย่างไร</summary><p style="margin:8px 0 0;">BIND ต่อชื่อ Zone ให้ กลายเป็น server01.vecskill.ovec.vecskill.ovec. ซึ่งไม่มีอยู่ จึงได้ NXDOMAIN แม้ named-checkzone จะบอกว่า OK</p></details>
+                <details style="border:1px solid #cbd5e1; border-radius:6px; padding:10px 14px; margin:8px 0; background:#fff;"><summary style="cursor:pointer; font-weight:600;">SERVFAIL กับ NXDOMAIN ต่างกันอย่างไร</summary><p style="margin:8px 0 0;">SERVFAIL คือแม่ข่ายหาคำตอบไม่ได้เพราะมีปัญหา เช่น Zone โหลดไม่ได้ ส่วน NXDOMAIN คือตอบได้แน่ชัดว่าไม่มีชื่อนี้</p></details>
+                <details style="border:1px solid #cbd5e1; border-radius:6px; padding:10px 14px; margin:8px 0; background:#fff;"><summary style="cursor:pointer; font-weight:600;">ทำไมต้องจำกัด allow-recursion</summary><p style="margin:8px 0 0;">ไม่ให้ผู้อื่นใช้เครื่องเราเป็น Open Resolver เพื่อขยายการโจมตีไปยังเหยื่อ</p></details>
+                <details style="border:1px solid #cbd5e1; border-radius:6px; padding:10px 14px; margin:8px 0; background:#fff;"><summary style="cursor:pointer; font-weight:600;">แก้ Zone แล้วลืมเพิ่ม Serial จะเกิดอะไร</summary><p style="margin:8px 0 0;">เครื่องหลักตอบค่าใหม่ แต่ DNS สำรองคิดว่าไม่มีการเปลี่ยนแปลงจึงตอบค่าเก่า</p></details>
+                <details style="border:1px solid #cbd5e1; border-radius:6px; padding:10px 14px; margin:8px 0; background:#fff;"><summary style="cursor:pointer; font-weight:600;">จะย้ายเว็บไป IP ใหม่คืนวันเสาร์ ควรเตรียม DNS อย่างไร</summary><p style="margin:8px 0 0;">ลด TTL เช่น เหลือ 300 วินาที ล่วงหน้าอย่างน้อยเท่ากับ TTL เดิม ย้ายแล้วแก้ระเบียน A และเพิ่มค่า TTL กลับภายหลัง</p></details>
+                <details style="border:1px solid #cbd5e1; border-radius:6px; padding:10px 14px; margin:8px 0; background:#fff;"><summary style="cursor:pointer; font-weight:600;">ติดตั้ง Technitium บน server01 ที่มี BIND อยู่แล้วจะเกิดอะไร</summary><p style="margin:8px 0 0;">ทั้งสองใช้พอร์ต 53 จึงขัดกัน ตัวที่เริ่มทีหลังเปิดพอร์ตไม่ได้ ส่วน Webmin ติดตั้งร่วมกับ BIND ได้เพราะเป็นเพียงหน้าเว็บจัดการ</p></details>
+            </section>
+
+            <hr style="margin: 40px 0; border: 0; border-top: 1px dashed #cbd5e1;">
+
+            <section class="assignment-box">
+                <h3>📝 5. งานที่มอบหมายและเกณฑ์การประเมินผล</h3>
+                <p><strong>ใบงานที่ 7: DNS ภายในของบริษัท</strong></p>
+                <br>
+                <p><strong>คำสั่ง:</strong> งานรายบุคคล ส่งก่อนสอบปฏิบัติกลางภาคสัปดาห์ที่ 8:</p>
+                <ul style="margin-left: 20px;">
+                    <li><strong>Zone ของบริษัท</strong> อย่างน้อย 6 ชื่อ มีทั้ง A และ CNAME พร้อม Reverse Zone ที่ตรงกัน และผลตรวจของ <code class="inline-code">named-checkconf -z</code></li>
+                    <li><strong>หลักฐานจาก client01</strong>: ถามชื่อได้, ถาม IP กลับเป็นชื่อได้, ชื่อที่ไม่มีได้ NXDOMAIN และ Zone Transfer ถูกปฏิเสธ</li>
+                    <li><strong>รายงานเหตุเสีย</strong> 2 แบบจากขั้นตอนที่ 6 ระบุ status ที่เห็น สาเหตุ และวิธีแก้</li>
+                    <li><strong>เปรียบเทียบเครื่องมือ</strong> ไม่เกิน 8 บรรทัด: BIND, Webmin และ Technitium ควรเลือกใช้ตัวใดกับบริษัทนี้ เพราะเหตุใด</li>
+                </ul>
+                <br>
+                <p><strong>📊 เกณฑ์การตัดคะแนน (คะแนนเต็ม 10 คะแนน):</strong></p>
+                <ul style="margin-left: 20px; font-size: 0.9rem; color: #78350f;">
+                    <li>• Zone ทั้งสองทิศทางถูกต้องและตรงกัน (4 คะแนน)</li>
+                    <li>• หลักฐานจาก client01 ครบ 4 กรณี (3 คะแนน)</li>
+                    <li>• รายงานเหตุเสียอ้าง status และหลักฐานถูกต้อง (2 คะแนน)</li>
+                    <li>• เปรียบเทียบเครื่องมือมีเหตุผลรองรับ (1 คะแนน)</li>
+                </ul>
+            </section>
+
+        </div>
     </div>
 
-    <script src="../assets/js/script.js"></script>
+    <script src="../assets/js/script.js?v=<?php echo filemtime(__DIR__ . "/../assets/js/script.js"); ?>"></script>
+    <script src="../assets/js/lightbox.js?v=<?php echo filemtime(__DIR__ . "/../assets/js/lightbox.js"); ?>"></script>
+    <script src="assets/js/practice-kit.js?v=<?php echo filemtime(__DIR__ . "/assets/js/practice-kit.js"); ?>"></script>
+    <script src="assets/js/dns-practice.js?v=<?php echo filemtime(__DIR__ . "/assets/js/dns-practice.js"); ?>"></script>
 </body>
 
 </html>
