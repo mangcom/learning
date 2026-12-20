@@ -13,7 +13,7 @@
   <text x="110" y="120" text-anchor="middle" font-size="12" fill="#334155">ดาวน์โหลดแพ็กเกจ</text>
   <rect x="20" y="220" width="180" height="64" rx="10" fill="#f1f5f9" stroke="#475569" stroke-width="1.5"/>
   <text x="110" y="248" text-anchor="middle" font-size="15" font-weight="bold" fill="#475569">Windows ของเรา</text>
-  <text x="110" y="270" text-anchor="middle" font-size="12" fill="#334155">เข้า SSH และหน้าเว็บ</text>
+  <text x="110" y="270" text-anchor="middle" font-size="12" fill="#334155">172.16.3.2 เข้า SSH</text>
   <rect x="260" y="145" width="150" height="64" rx="10" fill="#fef3c7" stroke="#b45309" stroke-width="1.5"/>
   <text x="335" y="173" text-anchor="middle" font-size="13" font-weight="bold" fill="#b45309">วง NAT (VMnet8)</text>
   <text x="335" y="195" text-anchor="middle" font-size="12" fill="#334155">Gateway 172.16.3.1</text>
@@ -31,6 +31,6 @@
   <line x1="642" y1="252" x2="696" y2="252" stroke="#16a34a" stroke-width="2" marker-end="url(#g)"/>
   <rect x="700" y="220" width="140" height="64" rx="10" fill="#f0fdfa" stroke="#0f766e" stroke-width="1.5"/>
   <text x="770" y="248" text-anchor="middle" font-size="14" font-weight="bold" fill="#0f766e">เครื่องลูกข่าย</text>
-  <text x="770" y="270" text-anchor="middle" font-size="12" fill="#334155">วง LAB</text>
+  <text x="770" y="270" text-anchor="middle" font-size="12" fill="#334155">192.168.10.50</text>
   <text x="560" y="124" text-anchor="middle" font-size="12" fill="#475569">มี default route ทางเดียว</text>
 </svg>
