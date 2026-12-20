@@ -486,3 +486,15 @@ pre[data-code] .hljs-selector-pseudo {
     content: attr(data-s);
   }
 }
+
+/* จอเล็ก: ชื่อกล่องที่กดรันได้อยู่คนละบรรทัดกับปุ่ม */
+@media (max-width: 640px) {
+  .code-window:is([data-run-ts], [data-run-node], [data-run-sql], [data-run-git]) .code-header {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .code-window:is([data-run-ts], [data-run-node], [data-run-sql], [data-run-git]) .code-lang {
+    flex: 1 0 100%;
+  }
+}

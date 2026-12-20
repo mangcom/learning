@@ -394,6 +394,7 @@
         msg(output, "err", "✖ เปิดฐานข้อมูลไม่สำเร็จ: " + e.message + " (ตรวจการเชื่อมต่ออินเทอร์เน็ต แล้วลองใหม่)");
       } finally {
         runBtn.disabled = false;
+        if (window.Notify) Notify.result(win, [output]);
       }
     });
 

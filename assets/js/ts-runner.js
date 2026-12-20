@@ -642,6 +642,7 @@
         write("err", "❌ " + error.name + ": " + error.message);
       } finally {
         runBtn.disabled = fastBtn.disabled = false;
+        if (window.Notify) Notify.result(win, [previewWrap, output]);
       }
     }
 

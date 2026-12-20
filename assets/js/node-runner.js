@@ -1822,6 +1822,7 @@
           write("muted", "(โค้ดทำงานแล้ว แต่ยังไม่มีข้อความจาก console.log)");
           waiting = out.lastChild;
         }
+        if (rt === runtime && window.Notify) Notify.result(win, [out, filesBox, client]);
       }, 100);
     });
     const restore = () => {

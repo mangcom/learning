@@ -45,5 +45,64 @@ window.Notify = (function () {
     if (r.isConfirmed) again();
   }
 
-  return { ask, toast, tell, busy, reset, score };
+  /* ---------- ผลการรันโค้ด: แสดงในกล่องกลางจอ พร้อมกับผลใต้กล่องโค้ด ---------- */
+  const OFF = "run-dialog-off";
+  const saved = () => { try { return localStorage.getItem(OFF) === "1"; } catch { return false; } };
+  const save = (off) => { try { if (off) localStorage.setItem(OFF, "1"); else localStorage.removeItem(OFF); } catch { /* เบราว์เซอร์ไม่ให้จำค่า */ } };
+
+  // ย้ายผลตัวจริงเข้ากล่องเพื่อให้ยังคลิกและพิมพ์ได้ ระหว่างนั้นใต้กล่องโค้ดเป็นสำเนา ปิดแล้วย้ายกลับที่เดิม
+  function openResult(win, parts) {
+    const body = document.createElement("div"), label = win.querySelector(".code-lang");
+    body.style.cssText = "text-align:left; font-size:1rem; max-height:68vh; overflow:auto; border:1px solid #cbd5e1; border-radius:8px;";
+    const copies = parts.map((part) => {
+      const copy = part.cloneNode(true);
+      copy.inert = true;
+      // id และ name ซ้ำทำให้ label และ radio ของตัวจริงทำงานผิด
+      [copy, ...copy.querySelectorAll("[id], [name]")].forEach((e) => { e.removeAttribute("id"); e.removeAttribute("name"); });
+      part.replaceWith(copy);
+      body.append(part);
+      return copy;
+    });
+    let back = false;
+    const restore = () => { if (back) return; back = true; watch.disconnect(); copies.forEach((copy, i) => copy.replaceWith(parts[i])); };
+    const foot = document.createElement("label"), box = document.createElement("input");
+    box.type = "checkbox"; box.checked = saved(); box.style.marginRight = "8px";
+    box.onchange = () => save(box.checked);
+    foot.style.cursor = "pointer";
+    foot.append(box, "ครั้งต่อไปแสดงเฉพาะใต้กล่องโค้ด (เปิดกล่องนี้ได้จากปุ่ม ⤢ ขยายผล)");
+    const head = () => {
+      const t = Swal.getTitle(), bad = !!body.querySelector(".err, .type-err");
+      if (!t) return;
+      const text = (bad ? "✖ มีข้อผิดพลาด: " : "▶ ผลการรัน: ") + (label ? label.textContent.trim() : "");
+      if (t.textContent !== text) t.textContent = text;
+      t.style.cssText = `font-size:1.15rem; padding:16px 48px 0 20px; text-align:left; color:${bad ? "#b91c1c" : "#166534"};`;
+    };
+    const watch = new MutationObserver(head);
+    watch.observe(body, { childList: true, subtree: true });
+    Swal.fire({
+      ...base, title: "ผลการรัน", html: body, footer: foot, width: "min(960px, 96vw)", padding: "0 0 12px", showCloseButton: true, confirmButtonText: "ปิด",
+      stopKeydownPropagation: false, // ให้ปุ่มลูกศรและ Enter ไปถึง Terminal และช่องกรอกในผลการรัน
+      didOpen: () => { Swal.getHtmlContainer().style.cssText = "display:block; margin:0; padding:12px 16px 0; overflow:visible;"; head(); },
+      didDestroy: restore
+    });
+  }
+
+  // เรียกหลังรันเสร็จ: เพิ่มปุ่มขยายผลครั้งแรก แล้วเปิดกล่องถ้าผู้เรียนไม่ได้ปิดไว้
+  function result(win, parts) {
+    if (!has()) return;
+    // ส่งไปทุกส่วนรวมถึงส่วนที่ยังซ่อนอยู่ เช่น ช่องส่งคำขอที่ขึ้นมาเมื่อเซิร์ฟเวอร์เปิดเสร็จ
+    const all = parts.filter(Boolean), shown = () => all.some((p) => !p.hidden && p.isConnected);
+    let big = win.querySelector(".run-expand");
+    if (!big) {
+      big = document.createElement("button");
+      big.type = "button"; big.className = "run-expand"; big.textContent = "⤢ ขยายผล";
+      big.style.cssText = "background:transparent; color:#cbd5e1; border:1px solid #525252; border-radius:6px; padding:4px 10px; font-size:0.75rem; cursor:pointer; font-family:inherit;";
+      const copy = win.querySelector(".copy-icon-btn");
+      if (copy) copy.before(big); else win.querySelector(".code-header").append(big);
+    }
+    big.onclick = () => { if (shown()) openResult(win, all); else toast("ยังไม่มีผล กดรันก่อน", "info"); };
+    if (!saved() && shown() && !document.querySelector(".swal2-popup:not(.swal2-toast)")) openResult(win, all);
+  }
+
+  return { ask, toast, tell, busy, reset, score, result };
 })();
