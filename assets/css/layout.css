@@ -362,3 +362,84 @@ main,
     content: ">> ";
   }
 }
+
+/* ─── สีของโค้ด (assets/js/code-color.js) ─── */
+pre[data-code],
+pre[data-code] * {
+  font-family: Consolas, Menlo, "DejaVu Sans Mono", monospace;
+  font-style: normal;
+}
+/* ชื่อไฟล์ใน Linux แยกตัวพิมพ์เล็กใหญ่ จึงแสดงตามจริง */
+.code-window:has(pre[data-code]) .code-lang {
+  text-transform: none;
+  letter-spacing: 0;
+}
+pre[data-code="plain"] {
+  color: #cbd5e1;
+}
+.cc-ps::before {
+  content: attr(data-h);
+  color: #4ade80;
+}
+.cc-ps::after {
+  content: attr(data-d);
+  color: #60a5fa;
+}
+.cc-win::after {
+  color: #94a3b8;
+}
+.cc-cmd,
+pre[data-code] .hljs-title,
+pre[data-code] .hljs-section {
+  color: #fde047;
+}
+.cc-opt,
+pre[data-code] .hljs-attr,
+pre[data-code] .hljs-attribute {
+  color: #7dd3fc;
+}
+.cc-str,
+pre[data-code] .hljs-string,
+pre[data-code] .hljs-regexp {
+  color: #fdba74;
+}
+.cc-com,
+pre[data-code] .hljs-comment,
+pre[data-code] .hljs-quote {
+  color: #94a3b8;
+}
+.cc-var,
+pre[data-code] .hljs-variable,
+pre[data-code] .hljs-template-variable {
+  color: #c4b5fd;
+}
+.cc-key,
+.cc-op,
+pre[data-code] .hljs-keyword,
+pre[data-code] .hljs-meta {
+  color: #f0abfc;
+}
+.cc-doc {
+  color: #fed7aa;
+}
+pre[data-code] .hljs-number,
+pre[data-code] .hljs-literal {
+  color: #bef264;
+}
+pre[data-code] .hljs-type,
+pre[data-code] .hljs-built_in,
+pre[data-code] .hljs-tag,
+pre[data-code] .hljs-name,
+pre[data-code] .hljs-selector-class,
+pre[data-code] .hljs-bullet {
+  color: #5eead4;
+}
+@media (max-width: 768px) {
+  /* จอเล็ก ย่อ prompt ให้เหลือที่แสดงคำสั่ง */
+  .cc-ps::before {
+    content: none;
+  }
+  .cc-ps::after {
+    content: attr(data-s);
+  }
+}
