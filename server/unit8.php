@@ -74,7 +74,7 @@ $active_nav = "server";
 
             <div class="key-concept-box" style="border-left-color:#16a34a;">
                 <strong>▶ วิธีใช้ Try it Yourself</strong>
-                <p>หน่วยนี้มี<strong>แบบฝึก 3 ชุด</strong>ในหน้าเว็บ: เลือก Virtual Host, ตรวจใบรับรอง และอ่านหลักฐานเว็บเสีย <strong>ทายก่อน</strong>แล้วค่อยกดดูคำตอบ</p>
+                <p>หน่วยนี้มี<strong>แบบฝึก 3 ชุด</strong>ในหน้าเว็บ: เลือก Virtual Host, ตรวจใบรับรอง และอ่านหลักฐานเว็บเสีย และมี<strong>ภาพเคลื่อนไหว TLS</strong> ในเรื่องที่ 8.4 ให้กดดูทีละขั้น <strong>ทายก่อน</strong>แล้วค่อยกดดูคำตอบ</p>
             </div>
 
             <hr style="margin: 40px 0; border: 0; border-top: 1px dashed #cbd5e1;">
@@ -127,6 +127,9 @@ $active_nav = "server";
                     <tr><td>CA ขององค์กร</td><td>ต้องติดตั้ง ca.crt ในทุกเครื่อง</td><td>ระบบภายใน และแล็บนี้</td></tr>
                     <tr><td>Self-signed</td><td>ไม่มีใครรับรอง เบราว์เซอร์เตือนเสมอ</td><td>ทดสอบชั่วคราว</td></tr>
                 </table>
+                <p>ก่อนเบราว์เซอร์ส่งคำขอแรก ทั้งสองฝ่ายทำ <strong>TLS Handshake</strong> เพื่อตกลงกุญแจและตรวจใบรับรอง ตัวอย่างนี้คือ <code class="inline-code">https://www.vecskill.ovec</code> ที่จะสร้างในปฏิบัติการ ดูว่าแต่ละขั้น<strong>ผู้ดักฟังเห็นอะไร</strong>:</p>
+                <div id="tls-animation"><p>ภาพเคลื่อนไหวนี้ต้องเปิด JavaScript</p></div>
+                <div class="try-hint">🧪 <strong>ลองทำ:</strong> หลังจบขั้นตอนที่ 5 ของปฏิบัติการ ใช้ <code class="inline-code">curl -v https://www.vecskill.ovec</code> บน client01 แล้วจับคู่บรรทัด <code class="inline-code">TLS handshake</code> กับขั้นในภาพ ถ้าเพิ่ม <code class="inline-code">--tls-max 1.2</code> จะเห็นข้อความต่างไปและมี Handshake เพิ่มอีกหนึ่งรอบ</div>
                 <div id="cert-practice"><p>แบบฝึกนี้ต้องเปิด JavaScript</p></div>
                 <h4 class="topic-title" id="topic-8-5">เรื่องที่ 8.5: เลือกใช้ Nginx, Apache, Caddy หรือ NPM</h4>
                 <table class="grading-table" style="margin: 15px 0;">
@@ -786,6 +789,8 @@ sudo cat ~/npm/data/nginx/proxy_host/1.conf</pre>
     <script src="../assets/js/script.js?v=<?php echo filemtime(__DIR__ . "/../assets/js/script.js"); ?>"></script>
     <script src="../assets/js/lightbox.js?v=<?php echo filemtime(__DIR__ . "/../assets/js/lightbox.js"); ?>"></script>
     <script src="assets/js/practice-kit.js?v=<?php echo filemtime(__DIR__ . "/assets/js/practice-kit.js"); ?>"></script>
+    <script src="assets/js/flow-player.js?v=<?php echo filemtime(__DIR__ . "/assets/js/flow-player.js"); ?>"></script>
+    <script src="assets/js/tls-animation.js?v=<?php echo filemtime(__DIR__ . "/assets/js/tls-animation.js"); ?>"></script>
     <script src="assets/js/webserver-practice.js?v=<?php echo filemtime(__DIR__ . "/assets/js/webserver-practice.js"); ?>"></script>
 </body>
 

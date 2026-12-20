@@ -8,7 +8,7 @@
    })
    hops  = ช่วงที่วิ่งต่อกัน แต่ละช่วงมีหลายเส้นพร้อมกันได้ [[ [จาก, ถึง, ป้าย?, สี?], ... ], ...]
    glow  = เครื่องที่เรืองแสงเมื่อข้อความไปถึง ค่าว่างเป็นสีเขียว มีข้อความเป็นสีเทาและแทนคำรอง
-   state = ค่าในการ์ดหลังจบฉาก ขึ้นต้นด้วย - แสดงเป็นสีเทา
+   state = ค่าในการ์ดหลังจบฉาก ขึ้นต้นด้วย - แสดงเป็นสีเทา  before = ค่าก่อนข้อความไปถึง (ปกติใช้ของฉากก่อนหน้า)
    rows  = [ช่อง, ค่า, ความหมาย, เน้น] หรือ ["#หัวข้อ"] */
 (function () {
   // จอคอม (1100px ขึ้นไป): ค่าของสองเครื่องและข้อมูลในข้อความเรียงเป็น 4 คอลัมน์ให้เห็นในจอเดียว
@@ -114,13 +114,13 @@ window.FlowPlayer = function (id, cfg) {
     return names.map((n) => { const v = el("span", "flex:1; min-width:0; overflow-wrap:anywhere;"); c.append(box("flow-cell", el("span", "", n), v)); return v; });
   });
   const put = (span, raw) => { const off = raw[0] === "-", v = off ? raw.slice(1) : raw; span.textContent = v; span.style.fontFamily = /[ก-๙]/.test(v) ? "inherit" : MONO; span.style.color = off ? "#64748b" : "#166534"; span.style.fontWeight = off ? "400" : "700"; };
-  const state = (n) => {
-    S[n].state.forEach((vals, i) => vals.forEach((v, j) => put(cells[i][j], v)));
+  const state = (n, vals0) => {
+    (vals0 || S[n].state).forEach((vals, i) => vals.forEach((v, j) => put(cells[i][j], v)));
     Object.keys(N).forEach((k) => { N[k].sub.textContent = (S[n].subs || {})[k] || cfg.nodes[k][2]; });
   };
 
   const fly = async (s, [from, to, label, color], ms, mine) => {
-    const p = el("div", `${CENTER} white-space:nowrap; padding:4px 9px; border-radius:6px; background:${color || s.color}; color:#fff; font-size:0.8rem; font-weight:700; z-index:2; box-shadow:0 2px 6px rgba(15,23,42,.35);`, "✉ " + (label || s.pkt));
+    const p = el("div", `${CENTER} white-space:nowrap; padding:4px 9px; border-radius:6px; background:${color || s.color}; color:#fff; font-size:0.8rem; font-weight:700; z-index:2; box-shadow:0 2px 6px rgba(15,23,42,.35);`, (/^🔒/.test(label || s.pkt) ? "" : "✉ ") + (label || s.pkt));
     p.className = "flow-pkt"; place(p, to); stage.append(p);
     const [a, b] = [spot(from), spot(to)];
     if (!still.matches) await p.animate([{ left: a[0], top: a[1] }, { left: b[0], top: b[1] }], { duration: ms, easing: "ease-in-out" }).finished.catch(() => {});
@@ -132,12 +132,12 @@ window.FlowPlayer = function (id, cfg) {
     const mine = ++run, s = S[n]; clearTimeout(timer); now = n; clear(); controls();
     title.textContent = s.title; title.style.color = s.color; words.show(n); rows.show(n); kind.textContent = s.kind || ""; kind.style.color = s.color;
     parts.forEach((p, i) => { const on = (s.lit || []).includes(i); p.style.background = on ? "#fde68a" : ""; p.style.color = on ? "#0f172a" : "#64748b"; });
-    state(s.pkt ? Math.max(0, n - 1) : n);
+    if (s.before) state(n, s.before); else state(s.pkt ? Math.max(0, n - 1) : n);
     if (s.pkt) {
       for (const hop of s.hops) { await Promise.all(hop.map((h) => fly(s, h, slow ? 1800 : 1000, mine))); if (mine !== run) return; }
       state(n);
-      Object.entries(s.glow || {}).forEach(([k, t]) => { N[k].d.style.boxShadow = `0 0 0 5px ${t ? "#cbd5e1" : "#86efac"}`; if (t) N[k].sub.textContent = t; });
     }
+    Object.entries(s.glow || {}).forEach(([k, t]) => { N[k].d.style.boxShadow = `0 0 0 5px ${t ? "#cbd5e1" : "#86efac"}`; if (t) N[k].sub.textContent = t; });
     if (!playing) return;
     if (n === END) { playing = false; controls(); return; }
     timer = setTimeout(() => go(n + 1), n === 0 ? 600 : slow ? 12000 : 6000);
