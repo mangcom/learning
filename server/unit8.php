@@ -131,6 +131,18 @@ $active_nav = "server";
                 <div id="tls-animation"><p>ภาพเคลื่อนไหวนี้ต้องเปิด JavaScript</p></div>
                 <div class="try-hint">🧪 <strong>ลองทำ:</strong> หลังจบขั้นตอนที่ 5 ของปฏิบัติการ ใช้ <code class="inline-code">curl -v https://www.vecskill.ovec</code> บน client01 แล้วจับคู่บรรทัด <code class="inline-code">TLS handshake</code> กับขั้นในภาพ ถ้าเพิ่ม <code class="inline-code">--tls-max 1.2</code> จะเห็นข้อความต่างไปและมี Handshake เพิ่มอีกหนึ่งรอบ</div>
                 <div id="cert-practice"><p>แบบฝึกนี้ต้องเปิด JavaScript</p></div>
+                <div style="border:1px solid #a5b4fc; border-left:5px solid #4338ca; border-radius:6px; background:#eef2ff; padding:12px 16px; margin:16px 0;">
+                <p style="margin:0 0 6px;"><strong>🌐 Private กับ Public IP: เปิดเว็บให้คนนอกเข้าได้อย่างไร</strong></p>
+                <p>เว็บในแล็บเข้าได้เฉพาะในวง เพราะ server01 มีแต่ Private IP ถ้าต้องการให้ทุกคนเข้าได้ มีสามทาง:</p>
+                <table class="grading-table" style="margin: 15px 0;">
+                    <tr style="background:#f1f5f9;"><th width="26%">วิธี</th><th width="36%">ใครมี Public IP</th><th>ข้อควรรู้</th></tr>
+                    <tr><td>เช่าเครื่องบน Cloud</td><td>ได้ Public IP ของเครื่องเอง</td><td>เปิดเฉพาะ 80 และ 443 ชี้ DNS มาที่ IP นี้</td></tr>
+                    <tr><td>Port Forwarding ที่ Router</td><td>Router มี Public IP แล้วส่งพอร์ต 80, 443 มาที่ Private IP ของเว็บ</td><td>ใช้ไม่ได้ถ้าผู้ให้บริการใช้ CGNAT</td></tr>
+                    <tr><td>Reverse Proxy หรือ Tunnel</td><td>เครื่องที่มี Public IP รับแทน แล้วส่งต่อเข้ามา</td><td>เครื่องเว็บและฐานข้อมูลอยู่หลัง Private IP ได้ทั้งหมด</td></tr>
+                </table>
+                <p><strong>Let's Encrypt ตรวจจากอินเทอร์เน็ต</strong> วิธีทั่วไปจะเรียกพอร์ต 80 ของชื่อเว็บ จึงต้องเข้าถึงได้ผ่าน Public IP เว็บที่มีแต่ Private IP ใช้วิธียืนยันผ่าน DNS หรือ CA ภายในแทน และถ้าใน Log ทุกคำขอมาจาก IP เดียวกัน อาจเป็น IP ของ Proxy หรือคนทั้งองค์กรที่ออกด้วย Public IP เดียวกัน</p>
+                <p style="margin:6px 0 0; font-size:0.9rem;">ทบทวน: <a href="unit4.php#topic-4-7">เรื่องที่ 4.7 Private IP กับ Public IP</a></p>
+                </div>
                 <h4 class="topic-title" id="topic-8-5">เรื่องที่ 8.5: เลือกใช้ Nginx, Apache, Caddy หรือ NPM</h4>
                 <table class="grading-table" style="margin: 15px 0;">
                     <tr style="background:#f1f5f9;"><th width="14%"></th><th width="20%">Nginx</th><th width="22%">Apache</th><th width="22%">Caddy</th><th>NPM</th></tr>

@@ -95,6 +95,11 @@ $active_nav = "server";
                 </table>
                 <p><strong>SMB 1 เลิกใช้แล้ว</strong> เป็นช่องทางที่มัลแวร์ WannaCry ใช้แพร่กระจายในปี 2017 Samba รุ่นปัจจุบันปิดไว้ตั้งแต่ต้น อย่าเปิดเพื่อให้อุปกรณ์เก่าใช้ได้</p>
                 <div id="pick-practice"><p>แบบฝึกนี้ต้องเปิด JavaScript</p></div>
+                <div style="border:1px solid #a5b4fc; border-left:5px solid #4338ca; border-radius:6px; background:#eef2ff; padding:12px 16px; margin:16px 0;">
+                <p style="margin:0 0 6px;"><strong>🌐 Private กับ Public IP: แชร์ไฟล์เฉพาะในองค์กร</strong></p>
+                <p><strong>ห้ามเปิด SMB (445) หรือ NFS (2049) บน Public IP</strong> ทั้งสองออกแบบสำหรับเครือข่ายภายใน NFS แบบในแล็บเชื่อ IP ของลูกข่ายโดยไม่ถามรหัส ส่วน SMB เป็นช่องที่มัลแวร์เรียกค่าไถ่ WannaCry ใช้แพร่กระจายในปี 2017 ให้จำกัดด้วย UFW เป็นวง Private เช่น <code class="inline-code">from 192.168.10.0/24</code> และให้คนที่อยู่นอกองค์กรต่อ VPN ก่อน ซึ่งทำให้เครื่องของเขาได้ Private IP ในวงของเรา</p>
+                <p style="margin:6px 0 0; font-size:0.9rem;">ทบทวน: <a href="unit4.php#topic-4-7">เรื่องที่ 4.7 Private IP กับ Public IP</a></p>
+                </div>
                 <h4 class="topic-title" id="topic-10-3">เรื่องที่ 10.3: สิทธิ์ซ้อนกันสองชั้น</h4>
 <div class="image-container">
     <div>

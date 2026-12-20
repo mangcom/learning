@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="390" viewBox="0 0 860 390" font-family="Tahoma, 'Leelawadee UI', 'Noto Sans Thai', Sarabun, sans-serif">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker>
+    <marker id="g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#16a34a"/></marker>
+    <marker id="r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#dc2626"/></marker>
+    <marker id="b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#2563eb"/></marker>
+    <marker id="o" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#ea580c"/></marker>
+  </defs>
+  <rect width="860" height="390" rx="12" fill="#ffffff"/>
+  <text x="430" y="32" text-anchor="middle" font-size="18" font-weight="bold" fill="#0f172a">Private IP ออกอินเทอร์เน็ตได้ เพราะถูกเปลี่ยนเป็น Public IP ระหว่างทาง</text>
+  <rect x="14" y="62" width="590" height="222" rx="12" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.5"/>
+  <text x="30" y="86" font-size="13" font-weight="bold" fill="#475569">ฝั่ง Private: ใช้ซ้ำกับที่อื่นได้</text>
+  <rect x="30" y="110" width="150" height="84" rx="10" fill="#eef2ff" stroke="#4338ca" stroke-width="1.5"/>
+  <text x="105" y="140" text-anchor="middle" font-size="15" font-weight="bold" fill="#4338ca">server01</text>
+  <text x="105" y="164" text-anchor="middle" font-size="13" font-family="Consolas, 'Courier New', monospace" fill="#334155">172.16.3.10</text>
+  <text x="105" y="183" text-anchor="middle" font-size="12" font-weight="bold" fill="#4338ca">Private</text>
+  <rect x="234" y="110" width="150" height="84" rx="10" fill="#fef3c7" stroke="#b45309" stroke-width="1.5"/>
+  <text x="309" y="140" text-anchor="middle" font-size="14" font-weight="bold" fill="#b45309">Windows (VMware)</text>
+  <text x="309" y="164" text-anchor="middle" font-size="13" font-family="Consolas, 'Courier New', monospace" fill="#334155">10.0.5.20</text>
+  <text x="309" y="183" text-anchor="middle" font-size="12" font-weight="bold" fill="#b45309">Private</text>
+  <rect x="438" y="110" width="150" height="84" rx="10" fill="#fef3c7" stroke="#b45309" stroke-width="1.5"/>
+  <text x="513" y="140" text-anchor="middle" font-size="15" font-weight="bold" fill="#b45309">Router</text>
+  <text x="513" y="164" text-anchor="middle" font-size="13" font-family="Consolas, 'Courier New', monospace" fill="#334155">203.0.113.25</text>
+  <text x="513" y="183" text-anchor="middle" font-size="12" font-weight="bold" fill="#b91c1c">Public</text>
+  <rect x="690" y="110" width="154" height="84" rx="10" fill="#f0fdfa" stroke="#0f766e" stroke-width="1.5"/>
+  <text x="767" y="140" text-anchor="middle" font-size="14" font-weight="bold" fill="#0f766e">เว็บในอินเทอร์เน็ต</text>
+  <text x="767" y="164" text-anchor="middle" font-size="13" font-family="Consolas, 'Courier New', monospace" fill="#334155">198.51.100.80</text>
+  <text x="767" y="183" text-anchor="middle" font-size="12" font-weight="bold" fill="#b91c1c">Public</text>
+  <line x1="184" y1="152" x2="230" y2="152" stroke="#2563eb" stroke-width="2" marker-end="url(#b)"/>
+  <line x1="388" y1="152" x2="434" y2="152" stroke="#2563eb" stroke-width="2" marker-end="url(#b)"/>
+  <line x1="592" y1="152" x2="686" y2="152" stroke="#2563eb" stroke-width="2" marker-end="url(#b)"/>
+  <text x="105" y="224" text-anchor="middle" font-size="12" fill="#475569">ต้นทาง</text>
+  <text x="105" y="244" text-anchor="middle" font-size="13" font-weight="bold" font-family="Consolas, 'Courier New', monospace" fill="#4338ca">172.16.3.10</text>
+  <text x="309" y="224" text-anchor="middle" font-size="12" fill="#475569">NAT ครั้งที่ 1 เปลี่ยนเป็น</text>
+  <text x="309" y="244" text-anchor="middle" font-size="13" font-weight="bold" font-family="Consolas, 'Courier New', monospace" fill="#b45309">10.0.5.20</text>
+  <text x="513" y="224" text-anchor="middle" font-size="12" fill="#475569">NAT ครั้งที่ 2 เปลี่ยนเป็น</text>
+  <text x="513" y="244" text-anchor="middle" font-size="13" font-weight="bold" font-family="Consolas, 'Courier New', monospace" fill="#b91c1c">203.0.113.25</text>
+  <text x="767" y="224" text-anchor="middle" font-size="12" fill="#475569">เห็นผู้มาเยือนเป็น</text>
+  <text x="767" y="244" text-anchor="middle" font-size="13" font-weight="bold" font-family="Consolas, 'Courier New', monospace" fill="#b91c1c">203.0.113.25</text>
+  <path d="M767 290 V318 H610" fill="none" stroke="#b91c1c" stroke-width="2" stroke-dasharray="6 5"/>
+  <rect x="250" y="300" width="360" height="36" rx="8" fill="#fef2f2" stroke="#b91c1c" stroke-width="1.5"/>
+  <text x="430" y="323" text-anchor="middle" font-size="13" font-weight="bold" fill="#b91c1c">ขอเข้ามาเอง: Router ไม่รู้ว่าจะส่งให้เครื่องใด</text>
+  <text x="430" y="366" text-anchor="middle" font-size="14" font-weight="bold" fill="#0f172a">คำตอบกลับมาได้เพราะ Router จำไว้ว่าใครเป็นผู้ถาม</text>
+</svg>

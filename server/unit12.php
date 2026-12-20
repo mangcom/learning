@@ -112,6 +112,20 @@ $active_nav = "server";
                             <li><strong>กลุ่ม <code class="inline-code">docker</code> เท่ากับ root</strong> ผู้ที่สั่ง Docker ได้ อ่านและแก้ได้ทุกไฟล์ของเครื่อง</li>
                             <li><strong>Image จากอินเทอร์เน็ตคือโปรแกรมของคนอื่น</strong> ใช้ของผู้พัฒนาโดยตรงหรือ Docker Official Image และอัปเดตสม่ำเสมอ</li>
                         </ul>
+                <div style="border:1px solid #a5b4fc; border-left:5px solid #4338ca; border-radius:6px; background:#eef2ff; padding:12px 16px; margin:16px 0;">
+                <p style="margin:0 0 6px;"><strong>🌐 Private กับ Public IP: <code class="inline-code">-p 8088:80</code> เปิดให้ใครบ้าง</strong></p>
+                <table class="grading-table" style="margin: 15px 0;">
+                    <tr style="background:#f1f5f9;"><th width="32%">เขียนแบบนี้</th><th width="32%">รอรับที่</th><th>ใครเข้าได้</th></tr>
+                    <tr><td><code class="inline-code">-p 8088:80</code></td><td>ทุก IP ของเครื่อง รวม Public IP ถ้ามี</td><td>ทั้งอินเทอร์เน็ต แม้ UFW จะไม่ได้เปิด</td></tr>
+                    <tr><td><code class="inline-code">-p 192.168.10.10:8088:80</code></td><td>Private IP ฝั่ง LAB</td><td>เฉพาะวง LAB</td></tr>
+                    <tr><td><code class="inline-code">-p 127.0.0.1:8088:80</code></td><td>ในเครื่องเท่านั้น</td><td>ผ่าน Reverse Proxy หรือ SSH Tunnel</td></tr>
+                </table>
+                        <ul style="margin-left: 20px; line-height: 1.8;">
+                            <li><strong>Container ก็มี Private IP ของตนเอง</strong> ปกติอยู่ในช่วง 172.17.0.0/16 ขึ้นไป ออกอินเทอร์เน็ตได้ด้วย NAT ของ Docker ถ้าองค์กรใช้วงซ้ำกับ Docker จะเข้าเครื่องในวงนั้นไม่ได้ เปลี่ยนช่วงได้ใน <code class="inline-code">/etc/docker/daemon.json</code></li>
+                            <li><strong>MQTT พอร์ต 1883 ไม่เข้ารหัส</strong> ใช้เฉพาะในวง Private เซนเซอร์ที่ส่งผ่านอินเทอร์เน็ตต้องใช้ TLS ที่พอร์ต 8883 และมีรหัสประจำเครื่อง</li>
+                        </ul>
+                <p style="margin:6px 0 0; font-size:0.9rem;">ทบทวน: <a href="unit4.php#topic-4-7">เรื่องที่ 4.7 Private IP กับ Public IP</a></p>
+                </div>
                 <h4 class="topic-title" id="topic-12-5">เรื่องที่ 12.5: MQTT</h4>
                 <p><strong>MQTT</strong> เป็นโปรโตคอลขนาดเล็กสำหรับอุปกรณ์ IoT ผู้ส่ง (publish) และผู้รับ (subscribe) ไม่รู้จักกัน ทุกข้อความผ่าน <strong>Broker</strong> ตาม<strong>หัวข้อ (topic)</strong>:</p>
 <div class="image-container">

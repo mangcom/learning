@@ -125,6 +125,15 @@ $active_nav = "server";
                 </table>
                 <p><strong>Firewall</strong> ตัดสินว่าข้อมูลใดเข้าเครื่องได้ หลักคือ<strong>ปฏิเสธไว้ก่อน แล้วเปิดเฉพาะที่ใช้</strong> Ubuntu มี <strong>UFW</strong> ซึ่งเขียนกฎให้ระบบกรองใน Kernel อีกต่อหนึ่ง กฎอ่านจากบนลงล่าง และใช้ข้อแรกที่ตรง:</p>
                 <div id="ufw-practice"><p>แบบฝึกนี้ต้องเปิด JavaScript</p></div>
+                <div style="border:1px solid #a5b4fc; border-left:5px solid #4338ca; border-radius:6px; background:#eef2ff; padding:12px 16px; margin:16px 0;">
+                <p style="margin:0 0 6px;"><strong>🌐 Private กับ Public IP: ใครเข้าถึงพอร์ตของเราได้</strong></p>
+                <p>server01 ในแล็บใช้ 172.16.3.10 ซึ่งเป็น Private คนจากอินเทอร์เน็ตจึงเข้ามาตรง ๆ ไม่ได้ แต่ถ้าเช่าเครื่องบน Cloud ที่มี <strong>Public IP ทุกพอร์ตที่เปิดจะถูกทั้งโลกลองทันที</strong> ต้องตั้งกุญแจและ UFW ให้เสร็จก่อนเปิดบริการอื่น</p>
+                        <ul style="margin-left: 20px; line-height: 1.8;">
+                            <li><strong>กฎ <code class="inline-code">from 172.16.3.0/24</code> ใช้ได้เฉพาะคนในวงเดียวกัน</strong> ถ้าเครื่องอยู่บนอินเทอร์เน็ต ต้นทางที่เห็นคือ Public IP ของผู้ใช้ ต้องเขียนกฎด้วย IP นั้น</li>
+                            <li><strong>คนทั้งองค์กรออกด้วย Public IP เดียวกัน</strong> Fail2ban แบนหนึ่งคนที่กรอกผิด เท่ากับแบนทั้งองค์กร ใส่ IP ขององค์กรไว้ใน <code class="inline-code">ignoreip</code> ได้</li>
+                        </ul>
+                <p style="margin:6px 0 0; font-size:0.9rem;">ทบทวน: <a href="unit4.php#topic-4-7">เรื่องที่ 4.7 Private IP กับ Public IP</a></p>
+                </div>
                 <h4 class="topic-title" id="topic-5-5">เรื่องที่ 5.5: Fail2ban และการอ่านอาการ</h4>
                 <p><strong>Fail2ban</strong> อ่าน Log แล้วแบน IP ที่ยืนยันตัวตนผิดซ้ำภายในเวลาที่กำหนด ค่าตั้งต้นของ Ubuntu คือผิด 5 ครั้งใน 10 นาที แบน 10 นาที เป็นชั้นเสริม ไม่ใช่สิ่งทดแทนการปิดรหัสผ่าน:</p>
 <div class="image-container">

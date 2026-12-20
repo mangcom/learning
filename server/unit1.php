@@ -195,6 +195,11 @@ $active_nav = "server";
 </div>
                 <p><strong>ห้ามใช้ Bridged ทดลอง DHCP Server</strong> เพราะเครื่องของเราจะแจก IP ผิด ๆ ให้เครื่องอื่นในวิทยาลัย จนผู้อื่นใช้อินเทอร์เน็ตไม่ได้ วิชานี้จึงแยกวงภายในไว้ตั้งแต่สัปดาห์แรก</p>
                 <div id="net-practice"><p>แบบฝึกนี้ต้องเปิด JavaScript</p></div>
+                <div style="border:1px solid #a5b4fc; border-left:5px solid #4338ca; border-radius:6px; background:#eef2ff; padding:12px 16px; margin:16px 0;">
+                <p style="margin:0 0 6px;"><strong>🌐 Private กับ Public IP: VM ของเราใช้แบบใด</strong></p>
+                <p>ทุกแบบในตารางให้ <strong>Private IP</strong> แก่ VM ซึ่งใช้ได้เฉพาะในวงของตนเอง แบบ NAT ได้ IP จาก VMware (เช่น 172.16.3.x) แบบ Bridged ได้จาก Router ของวิทยาลัย คำว่า “เครื่องอื่นเห็น” จึงหมายถึงเครื่อง<strong>ในวง LAN เดียวกัน</strong> ไม่ใช่ทั้งอินเทอร์เน็ต ออกอินเทอร์เน็ตได้เพราะ Router แปลงเป็น Public IP ให้ขาออก</p>
+                <p style="margin:6px 0 0; font-size:0.9rem;">ทบทวน: <a href="unit4.php#topic-4-7">เรื่องที่ 4.7 Private IP กับ Public IP</a></p>
+                </div>
                 <h4 class="topic-title" id="topic-1-6">เรื่องที่ 1.6: Snapshot, Clone และ Backup</h4>
                 <table class="grading-table" style="margin: 15px 0;">
                     <tr style="background:#f1f5f9;"><th width="14%">วิธี</th><th width="34%">คืออะไร</th><th width="18%">ใช้เมื่อ</th><th>ข้อควรระวัง</th></tr>

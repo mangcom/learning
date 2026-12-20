@@ -52,7 +52,7 @@ $active_nav = "server";
                 <h3>🎯 จุดประสงค์การเรียนรู้ (Learning Objectives)</h3>
                 <table class="grading-table" style="margin-top: 15px;">
                     <tr><th width="25%">โดเมนการเรียนรู้</th><th>รายละเอียดจุดประสงค์การเรียนรู้</th></tr>
-                    <tr><td><strong>ด้านความรู้ (Knowledge - K)</strong></td><td>1. อธิบายหน้าที่ของ IP, Subnet, Gateway และ DNS ได้<br>2. อธิบายโครงสร้างไฟล์ Netplan และเหตุผลที่ใช้ netplan try ได้<br>3. อธิบาย Repository, Dependency และความต่างของ remove กับ purge ได้<br>4. แยกความหมายของ active กับ enabled ได้<br>5. แปลความหมายรหัสข้อผิดพลาดของ systemd ที่พบบ่อยได้</td></tr>
+                    <tr><td><strong>ด้านความรู้ (Knowledge - K)</strong></td><td>1. อธิบายหน้าที่ของ IP, Subnet, Gateway และ DNS ได้<br>2. แยก Private IP กับ Public IP และอธิบายหน้าที่ของ NAT ได้<br>3. อธิบายโครงสร้างไฟล์ Netplan และเหตุผลที่ใช้ netplan try ได้<br>4. อธิบาย Repository, Dependency และความต่างของ remove กับ purge ได้<br>5. แยกความหมายของ active กับ enabled ได้<br>6. แปลความหมายรหัสข้อผิดพลาดของ systemd ที่พบบ่อยได้</td></tr>
                     <tr><td><strong>ด้านทักษะ (Practice - P)</strong></td><td>1. ตั้ง IP คงที่ ชื่อเต็ม และเวลาของเครื่องแม่ข่ายได้<br>2. ติดตั้ง ตรวจ และลบแพ็กเกจด้วย apt ได้<br>3. เขียนไฟล์ Unit ให้บริการเริ่มเองและเริ่มใหม่เมื่อล้มได้<br>4. หาสาเหตุที่บริการไม่ทำงานด้วย systemctl, journalctl และ ss ได้</td></tr>
                     <tr><td><strong>ด้านเจตคติ (Attitude - A)</strong></td><td>1. สำรองไฟล์และเตรียมทางย้อนกลับก่อนแก้<br>2. ติดตั้งเฉพาะที่จำเป็นจากแหล่งที่เชื่อถือได้</td></tr>
                 </table>
@@ -67,6 +67,7 @@ $active_nav = "server";
                     <li><a href="#topic-4-4">เรื่องที่ 4.4: แพ็กเกจ Repository และ Dependency</a></li>
                     <li><a href="#topic-4-5">เรื่องที่ 4.5: บริการและ systemd</a></li>
                     <li><a href="#topic-4-6">เรื่องที่ 4.6: อ่าน Log ด้วย journalctl</a></li>
+                    <li><a href="#topic-4-7">เรื่องที่ 4.7: Private IP กับ Public IP</a></li>
                     <li><a href="#workshop">ปฏิบัติการ: เตรียม server01 ให้พร้อมเปิดบริการ (8 ขั้นตอน)</a></li>
                     <li><a href="#review">คำถามทบทวน</a></li>
                 </ul>
@@ -74,7 +75,7 @@ $active_nav = "server";
 
             <div class="key-concept-box" style="border-left-color:#16a34a;">
                 <strong>▶ วิธีใช้ Try it Yourself</strong>
-                <p>หน่วยนี้มี<strong>แบบฝึก 3 ชุด</strong>ในหน้าเว็บ: อยู่วงเดียวกันหรือไม่, เครือข่ายขาดค่าใด และจำลองคำสั่ง systemctl <strong>ทายก่อน</strong>แล้วค่อยกดดูคำตอบ</p>
+                <p>หน่วยนี้มี<strong>แบบฝึก 4 ชุด</strong>ในหน้าเว็บ: อยู่วงเดียวกันหรือไม่, เครือข่ายขาดค่าใด, จำลองคำสั่ง systemctl และแยก Private กับ Public IP <strong>ทายก่อน</strong>แล้วค่อยกดดูคำตอบ</p>
             </div>
 
             <hr style="margin: 40px 0; border: 0; border-top: 1px dashed #cbd5e1;">
@@ -106,6 +107,7 @@ $active_nav = "server";
 </div>
                 <p>ใส่ Gateway ที่การ์ดเดียว ถ้าใส่ทั้งสองใบ เครื่องอาจส่งข้อมูลออกผิดทางไปยังวง LAB ซึ่งไม่มีอินเทอร์เน็ต เมื่อต่อไม่ได้ให้ไล่จากใกล้ไปไกล: มี IP ไหม ถึง Gateway ไหม ออกนอกวงได้ไหม แปลงชื่อได้ไหม</p>
                 <div id="netcheck-practice"><p>แบบฝึกนี้ต้องเปิด JavaScript</p></div>
+                <p>IP ทั้งหมดในหน่วยนี้เป็นแบบ <strong>Private</strong> ซึ่งคนนอกเข้ามาตรง ๆ ไม่ได้ เรื่องนี้สำคัญกับทุกบริการที่จะเปิดในหน่วยต่อไป อ่านใน <a href="#topic-4-7">เรื่องที่ 4.7</a></p>
                 <h4 class="topic-title" id="topic-4-2">เรื่องที่ 4.2: Netplan และไฟล์ YAML</h4>
                 <p>Ubuntu Server ตั้งเครือข่ายด้วยไฟล์ใน <code class="inline-code">/etc/netplan/</code> โปรแกรม Netplan แปลงไฟล์นี้ให้ <strong>systemd-networkd</strong> ไปตั้งค่าจริง ไฟล์เขียนด้วย YAML ซึ่งใช้<strong>การย่อหน้าด้วยเว้นวรรค</strong>บอกว่าอะไรอยู่ใต้อะไร ใช้ Tab ไม่ได้ และย่อหน้าไม่เท่ากันถือว่าผิด</p>
                 <p>ตั้งเครือข่ายจากระยะไกลผิดหนึ่งบรรทัดอาจหลุดจากเครื่องทันที <code class="inline-code">netplan try</code> จึงใช้ค่าใหม่ชั่วคราว ถ้าไม่กดยืนยันในเวลาที่กำหนดจะย้อนกลับเอง</p>
@@ -161,6 +163,81 @@ $active_nav = "server";
                     <tr><td><code class="inline-code">status=217/USER</code></td><td>ไม่มีผู้ใช้ที่ระบุใน User</td></tr>
                     <tr><td><code class="inline-code">status=1/FAILURE</code></td><td>โปรแกรมเริ่มแล้วแต่จบเพราะข้อผิดพลาดของตนเอง ต้องอ่านข้อความก่อนหน้า</td></tr>
                 </table>
+                <h4 class="topic-title" id="topic-4-7">เรื่องที่ 4.7: Private IP กับ Public IP</h4>
+                <p><strong>Public IP</strong> เหมือนเบอร์โทรของบริษัท ไม่ซ้ำกันทั้งโลกและใครก็โทรหาได้ <strong>Private IP</strong> เหมือนเบอร์ต่อภายใน ทุกบริษัทมีเบอร์ 101 ได้ แต่คนนอกกดเบอร์ต่อตรง ๆ ไม่ได้ เครื่องทุกเครื่องในวิชานี้ใช้ Private IP:</p>
+                <table class="grading-table" style="margin: 15px 0;">
+                    <tr style="background:#f1f5f9;"><th width="20%">เรื่อง</th><th width="40%">Private IP</th><th>Public IP</th></tr>
+                    <tr><td>ใช้ได้ที่ใด</td><td>เฉพาะในวงของตนเอง</td><td>ทั้งอินเทอร์เน็ต</td></tr>
+                    <tr><td>ซ้ำกันได้ไหม</td><td>ได้ ทุกองค์กรใช้ช่วงเดียวกัน</td><td>ไม่ได้ หมายเลขเดียวมีผู้ใช้ที่เดียว</td></tr>
+                    <tr><td>ได้มาอย่างไร</td><td>เลือกเอง ไม่เสียค่าใช้จ่าย</td><td>ผู้ให้บริการอินเทอร์เน็ตหรือ Cloud จัดสรรให้</td></tr>
+                    <tr><td>คนนอกเข้ามาตรง ๆ</td><td>ไม่ได้</td><td>ได้ทุกพอร์ตที่เปิด และถูกสแกนตลอดเวลา</td></tr>
+                    <tr><td>ตัวอย่าง</td><td>172.16.3.10 ของ server01</td><td>8.8.8.8 ของ Google</td></tr>
+                </table>
+                <p><strong>ช่วงที่ต้องจำ</strong> มีเพียงสามช่วงแรกที่เป็น Private:</p>
+                <table class="grading-table" style="margin: 15px 0;">
+                    <tr style="background:#f1f5f9;"><th width="22%">ช่วง</th><th width="34%">ตั้งแต่ถึง</th><th>ใช้ทำอะไร</th></tr>
+                    <tr><td><code class="inline-code">10.0.0.0/8</code></td><td>10.0.0.0 ถึง 10.255.255.255</td><td><strong>Private</strong> องค์กรใหญ่และ Cloud</td></tr>
+                    <tr><td><code class="inline-code">172.16.0.0/12</code></td><td>172.16.0.0 ถึง <strong>172.31</strong>.255.255</td><td><strong>Private</strong> วง NAT ของแล็บนี้ และ Docker</td></tr>
+                    <tr><td><code class="inline-code">192.168.0.0/16</code></td><td>192.168.0.0 ถึง 192.168.255.255</td><td><strong>Private</strong> บ้าน และวง LAB</td></tr>
+                    <tr><td><code class="inline-code">127.0.0.0/8</code></td><td>127.0.0.1</td><td>เครื่องตนเองเท่านั้น (localhost)</td></tr>
+                    <tr><td><code class="inline-code">169.254.0.0/16</code></td><td>169.254.x.x</td><td>ตั้งเองเมื่อหา DHCP ไม่พบ เห็นบน Windows แปลว่ามีปัญหา</td></tr>
+                    <tr><td><code class="inline-code">100.64.0.0/10</code></td><td>100.64.0.0 ถึง 100.127.255.255</td><td>ผู้ให้บริการใช้ภายใน (CGNAT) ไม่ใช่ Public</td></tr>
+                    <tr><td><code class="inline-code">203.0.113.0/24</code></td><td>203.0.113.x</td><td>สงวนไว้เขียนตัวอย่าง บทเรียนนี้ใช้แทน Public IP</td></tr>
+                </table>
+                <p><strong>จุดที่ผิดบ่อย</strong>: 172.16 ถึง 172.31 เท่านั้นที่เป็น Private ส่วน 172.32.0.1 และ 192.169.1.1 เป็น Public ที่มีเจ้าของ</p>
+                <p><strong>NAT</strong> คือการเปลี่ยน IP ต้นทางเมื่อข้อมูลออกนอกวง หลายร้อยเครื่องจึงใช้ Public IP เดียวกันได้ server01 ของเราผ่าน NAT อย่างน้อยสองครั้งก่อนถึงอินเทอร์เน็ต (IP ของ Windows และ Router ในรูปเป็นตัวอย่าง):</p>
+<div class="image-container">
+    <div>
+        <figure class="custom-image-box" style="max-width: 860px;">
+            <img src="assets/images/unit4-nat.svg" alt="server01 หมายเลข 172.16.3.10 ส่งออกผ่าน Windows ที่ VMware แปลงเป็น 10.0.5.20 แล้ว Router แปลงเป็น Public IP 203.0.113.25 เว็บปลายทางเห็นเพียง 203.0.113.25 ส่วนการขอเข้ามาเองจากภายนอก Router ไม่รู้ว่าจะส่งให้เครื่องใด" class="responsive-img">
+            <figcaption class="image-caption">
+                <strong>รูปที่ 4.4:</strong> ออกได้ แต่คนนอกเริ่มเข้ามาเองไม่ได้
+                <span class="image-source">🔗 แหล่งอ้างอิงภาพ: ภาพประกอบจัดทำขึ้นสำหรับบทเรียนนี้</span>
+            </figcaption>
+        </figure>
+    </div>
+</div>
+                <p><strong>ให้คนนอกเข้ามาได้อย่างไร</strong> เมื่อเครื่องมีแต่ Private IP:</p>
+                <table class="grading-table" style="margin: 15px 0;">
+                    <tr style="background:#f1f5f9;"><th width="24%">วิธี</th><th width="44%">ทำงานอย่างไร</th><th>เหมาะกับ</th></tr>
+                    <tr><td>Port Forwarding</td><td>ตั้งที่ Router: พอร์ต 443 ของ Public IP ส่งให้ 192.168.10.10</td><td>เปิดเว็บจากในองค์กร ต้องคุม Router ได้</td></tr>
+                    <tr><td>Reverse Proxy หรือ Jump Server</td><td>เครื่องเดียวมีทั้งสองวง รับจากข้างนอกแล้วส่งต่อ</td><td>องค์กรทั่วไป (หน่วยที่ 5 และ 8)</td></tr>
+                    <tr><td>VPN</td><td>ผู้ใช้ได้ Private IP ในวงของเรา เหมือนมานั่งในองค์กร</td><td>พนักงานทำงานจากบ้าน</td></tr>
+                    <tr><td>เช่าเครื่องบน Cloud</td><td>ได้ Public IP มาพร้อมเครื่อง</td><td>เปิดเว็บให้ลูกค้า</td></tr>
+                </table>
+                <p>ถ้า IP ที่ Router ได้รับเป็น 100.64.x.x ถึง 100.127.x.x หรือไม่ตรงกับที่เว็บภายนอกเห็น มักแปลว่าผู้ให้บริการใช้ <strong>CGNAT</strong> Port Forwarding ที่ Router ของเราอย่างเดียวจะใช้ไม่ได้ ต้องขอ Public IP หรือใช้วิธีอื่น</p>
+                <p><strong>บริการใดควรอยู่ฝั่งใด</strong> ใช้ตารางนี้ทบทวนได้ทุกหน่วยต่อจากนี้:</p>
+                <table class="grading-table" style="margin: 15px 0;">
+                    <tr style="background:#f1f5f9;"><th width="24%">บริการ</th><th width="32%">บน Public IP</th><th>แทนที่ด้วยหรือข้อควรทำ</th></tr>
+                    <tr><td>เว็บ 80, 443</td><td>เปิดได้</td><td>ผ่าน Reverse Proxy และ HTTPS (หน่วยที่ 8)</td></tr>
+                    <tr><td>DNS 53</td><td>เฉพาะ DNS ที่ประกาศโดเมนของตนเอง</td><td>ตัวที่หาชื่อให้คนในองค์กรต้องอยู่ฝั่ง Private (หน่วยที่ 7)</td></tr>
+                    <tr><td>SSH 22</td><td>เฉพาะ Jump Server และใช้กุญแจเท่านั้น</td><td>เครื่องอื่นรับจาก Jump Server (หน่วยที่ 5)</td></tr>
+                    <tr><td>DHCP 67</td><td>ไม่เปิด</td><td>ใช้ได้เฉพาะในวงอยู่แล้ว (หน่วยที่ 6)</td></tr>
+                    <tr><td>ฐานข้อมูล 3306, 5432</td><td><strong>ห้าม</strong></td><td>127.0.0.1 หรือ Private IP (หน่วยที่ 9)</td></tr>
+                    <tr><td>SMB 445, NFS 2049</td><td><strong>ห้าม</strong></td><td>คนนอกใช้ VPN (หน่วยที่ 10)</td></tr>
+                    <tr><td>Squid 3128, RADIUS 1812</td><td><strong>ห้าม</strong></td><td>เฉพาะวงในองค์กร (หน่วยที่ 11)</td></tr>
+                    <tr><td>MQTT 1883</td><td><strong>ห้าม</strong></td><td>ผ่านอินเทอร์เน็ตใช้ 8883 ที่มี TLS (หน่วยที่ 12)</td></tr>
+                    <tr><td>หน้าดูแลระบบและเฝ้าดู</td><td><strong>ห้าม</strong></td><td>เข้าผ่าน SSH Tunnel หรือ VPN (หน่วยที่ 5 และ 13)</td></tr>
+                </table>
+                <p><strong>Private ไม่ได้แปลว่าปลอดภัย</strong> NAT กันเพียงการเริ่มติดต่อจากภายนอก เครื่องในวงเดียวกันที่ติดมัลแวร์ยังโจมตีเราได้ ทุกเครื่องจึงต้องมี Firewall ของตนเอง และถ้าใช้ <strong>IPv6</strong> เครื่องมักได้ Public IP ตรง ๆ โดยไม่มี NAT กั้น (ขึ้นต้นด้วย 2 หรือ 3) ส่วน <code class="inline-code">fe80::</code> ใช้ได้เฉพาะในสายเดียวกัน และ <code class="inline-code">fd..</code> เทียบเท่า Private</p>
+                <p><strong>ดูด้วยตนเอง</strong> เทียบ IP ที่เครื่องมีกับ IP ที่อินเทอร์เน็ตเห็น:</p>
+<div class="code-window">
+    <div class="code-header">
+        <span class="code-lang">server01</span>
+        <button class="copy-icon-btn" onclick="copyCode(this)" title="คัดลอกโค้ด"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg></button>
+    </div>
+    <pre>ip -br -4 address
+ip route get 1.1.1.1
+curl -4 https://ifconfig.me; echo</pre>
+</div>
+                <table class="grading-table" style="margin: 15px 0;">
+                    <tr style="background:#f1f5f9;"><th width="36%">คำสั่ง</th><th>บอกอะไร</th></tr>
+                    <tr><td><code class="inline-code">ip -br -4 address</code></td><td>Private IP ของทุกการ์ด <code class="inline-code">-br</code> แสดงแบบย่อ <code class="inline-code">-4</code> เฉพาะ IPv4</td></tr>
+                    <tr><td><code class="inline-code">ip route get 1.1.1.1</code></td><td>ถ้าจะไปที่นี่จะออกการ์ดใด: <code class="inline-code">via</code> คือ Gateway และ <code class="inline-code">src</code> คือ IP ต้นทางที่ใช้</td></tr>
+                    <tr><td><code class="inline-code">curl -4 https://ifconfig.me</code></td><td>เว็บภายนอกตอบว่าเห็นเราเป็น IP ใด คือ <strong>Public IP</strong> ของวิทยาลัยหรือบ้าน ไม่ตรงกับสองคำสั่งแรก</td></tr>
+                </table>
+                <p>เปิด <code class="inline-code">https://ifconfig.me</code> บน Windows และเครื่องของเพื่อนในห้องด้วย มักได้หมายเลขเดียวกันทุกเครื่อง เพราะออกทาง Router ตัวเดียวกัน <strong>อย่าเผยแพร่ Public IP ในรายงานหรือภาพหน้าจอ</strong> ให้ปิดสองชุดท้าย</p>
+                <div id="ipclass-practice"><p>แบบฝึกนี้ต้องเปิด JavaScript</p></div>
             </section>
 
             <hr style="margin: 40px 0; border: 0; border-top: 1px dashed #cbd5e1;">
@@ -727,6 +804,8 @@ LISTEN 0      4096               *:9090            *:*    users:(("systemd",pid=
                 <p>ตอบในใจก่อน แล้วคลิกเพื่อดูคำตอบ</p>
                 <details style="border:1px solid #cbd5e1; border-radius:6px; padding:10px 14px; margin:8px 0; background:#fff;"><summary style="cursor:pointer; font-weight:600;">ping 8.8.8.8 ได้ แต่ apt update ขึ้น Temporary failure resolving ควรตรวจค่าใด</summary><p style="margin:8px 0 0;">DNS เพราะออกอินเทอร์เน็ตด้วยตัวเลขได้แล้ว ตรวจ nameservers ใน Netplan และ resolvectl status</p></details>
                 <details style="border:1px solid #cbd5e1; border-radius:6px; padding:10px 14px; margin:8px 0; background:#fff;"><summary style="cursor:pointer; font-weight:600;">ทำไมใส่ Gateway ที่การ์ด LAB ด้วยไม่ได้</summary><p style="margin:8px 0 0;">Default route ใช้ทางเดียว ถ้ามีสองทาง เครื่องอาจส่งข้อมูลออกทาง LAB ซึ่งไม่มีอินเทอร์เน็ต ทำให้ต่อได้บ้างไม่ได้บ้าง</p></details>
+                <details style="border:1px solid #cbd5e1; border-radius:6px; padding:10px 14px; margin:8px 0; background:#fff;"><summary style="cursor:pointer; font-weight:600;">เปิดเว็บที่ 172.16.3.10 แล้ว เพื่อนที่บ้านเข้าไม่ได้ เพราะอะไร</summary><p style="margin:8px 0 0;">เป็น Private IP ใช้ได้เฉพาะในวง NAT ของเรา ต้องมี Public IP แล้วส่งต่อเข้ามาด้วย Port Forwarding, Reverse Proxy หรือ VPN</p></details>
+                <details style="border:1px solid #cbd5e1; border-radius:6px; padding:10px 14px; margin:8px 0; background:#fff;"><summary style="cursor:pointer; font-weight:600;">172.20.5.1 กับ 172.40.5.1 ต่างกันอย่างไร</summary><p style="margin:8px 0 0;">172.20 อยู่ในช่วง 172.16 ถึง 172.31 จึงเป็น Private ส่วน 172.40 อยู่นอกช่วง เป็น Public ที่มีเจ้าของ</p></details>
                 <details style="border:1px solid #cbd5e1; border-radius:6px; padding:10px 14px; margin:8px 0; background:#fff;"><summary style="cursor:pointer; font-weight:600;">netplan try ดีกว่า netplan apply อย่างไร และต้องระวังอะไร</summary><p style="margin:8px 0 0;">ย้อนกลับเองถ้าไม่ยืนยัน จึงไม่ติดอยู่นอกเครื่อง แต่ไฟล์ที่แก้ยังอยู่และจะมีผลเมื่อเปิดเครื่องใหม่</p></details>
                 <details style="border:1px solid #cbd5e1; border-radius:6px; padding:10px 14px; margin:8px 0; background:#fff;"><summary style="cursor:pointer; font-weight:600;">apt update กับ apt upgrade ต่างกันอย่างไร</summary><p style="margin:8px 0 0;">update โหลดเฉพาะรายชื่อรุ่นล่าสุด upgrade ติดตั้งรุ่นใหม่จริง จึงต้อง update ก่อนเสมอ</p></details>
                 <details style="border:1px solid #cbd5e1; border-radius:6px; padding:10px 14px; margin:8px 0; background:#fff;"><summary style="cursor:pointer; font-weight:600;">บริการเป็น active แต่ disabled หมายความว่าอะไร</summary><p style="margin:8px 0 0;">กำลังทำงานอยู่ แต่จะไม่เริ่มเองเมื่อเปิดเครื่องใหม่ แก้ด้วย systemctl enable</p></details>

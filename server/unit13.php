@@ -118,6 +118,11 @@ $active_nav = "server";
                     <tr><td>RTO</td><td>ต้องกลับมาใช้งานได้ภายในเวลาเท่าใด</td><td>การซ้อมกู้คืน</td></tr>
                 </table>
                 <p><strong>ชุดสำรองที่ไม่เคยลองกู้ ยังไม่นับว่ามี</strong> และ RAID หรือ Snapshot ในเครื่องเดียวกันไม่ใช่การสำรอง เพราะเครื่องเสียแล้วหายพร้อมกัน</p>
+                <div style="border:1px solid #a5b4fc; border-left:5px solid #4338ca; border-radius:6px; background:#eef2ff; padding:12px 16px; margin:16px 0;">
+                <p style="margin:0 0 6px;"><strong>🌐 Private กับ Public IP: สำเนานอกสถานที่</strong></p>
+                <p>เมื่อส่งชุดสำรองไปที่อื่น ข้อมูลต้องผ่านอินเทอร์เน็ต ให้ส่งผ่าน SSH หรือ VPN เสมอ <strong>ฝ่ายที่มีแต่ Private IP เป็นผู้เริ่มติดต่อได้ฝ่ายเดียว</strong> เครื่องเก็บที่อยู่นอกองค์กรจึงมาดึงเองตรง ๆ ไม่ได้ ต้องต่อ VPN ก่อน หรือเปลี่ยนเป็นให้เราส่งออกไปแล้วตั้งให้ปลายทางลบหรือเขียนทับไม่ได้</p>
+                <p style="margin:6px 0 0; font-size:0.9rem;">ทบทวน: <a href="unit4.php#topic-4-7">เรื่องที่ 4.7 Private IP กับ Public IP</a></p>
+                </div>
                 <h4 class="topic-title" id="topic-13-4">เรื่องที่ 13.4: rsync</h4>
                 <p><code class="inline-code">rsync</code> คัดลอกเฉพาะส่วนที่ต่างจากครั้งก่อน ใช้ผ่าน SSH ได้ ตัวเลือกที่ใช้บ่อย: <code class="inline-code">-a</code> รักษาสิทธิ์และเวลา, <code class="inline-code">-v</code> แสดงรายการ, <code class="inline-code">-n</code> ทดลองโดยไม่ทำจริง ระวังสองเรื่อง:</p>
                         <ul style="margin-left: 20px; line-height: 1.8;">
@@ -139,6 +144,11 @@ $active_nav = "server";
                 <p>เตือนเฉพาะเรื่องที่<strong>ต้องมีคนลงมือทำ</strong> และใช้ <code class="inline-code">for:</code> รอให้แน่ใจก่อน ถ้าเตือนบ่อยเกินไปผู้ดูแลจะเลิกอ่าน นอกจากเตือนเมื่อ "ล้มเหลว" ต้องเตือนเมื่อ <strong>"ไม่มีความสำเร็จนานเกินไป"</strong> ด้วย เพราะงานที่ไม่ได้เริ่มเลยไม่มีวันล้มเหลว</p>
                 <p><strong>ฝึกอ่านอาการก่อนลงมือทำ:</strong></p>
                 <div id="ops-practice"><p>แบบฝึกนี้ต้องเปิด JavaScript</p></div>
+                <div style="border:1px solid #a5b4fc; border-left:5px solid #4338ca; border-radius:6px; background:#eef2ff; padding:12px 16px; margin:16px 0;">
+                <p style="margin:0 0 6px;"><strong>🌐 Private กับ Public IP: หน้าเฝ้าดูไม่ใช่เว็บสาธารณะ</strong></p>
+                <p>Prometheus, Alertmanager และ node exporter ไม่มีหน้าเข้าระบบเป็นค่าตั้งต้น ใครเข้าถึงได้จะเห็นข้อมูลทั้งเครื่อง จึงเปิดเฉพาะ <code class="inline-code">127.0.0.1</code> หรือ Private IP การตรวจว่าเว็บใช้ได้จริงจากมุมของลูกค้า ต้องตรวจจาก<strong>ภายนอก</strong>ผ่าน Public IP ด้วย เพราะตรวจจากข้างในจะไม่เห็นว่า Router หรือ DNS สาธารณะเสีย</p>
+                <p style="margin:6px 0 0; font-size:0.9rem;">ทบทวน: <a href="unit4.php#topic-4-7">เรื่องที่ 4.7 Private IP กับ Public IP</a></p>
+                </div>
             </section>
 
             <hr style="margin: 40px 0; border: 0; border-top: 1px dashed #cbd5e1;">

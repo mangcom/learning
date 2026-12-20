@@ -118,6 +118,11 @@ $active_nav = "server";
     </div>
 </div>
                 <div id="gate-practice"><p>แบบฝึกนี้ต้องเปิด JavaScript</p></div>
+                <div style="border:1px solid #a5b4fc; border-left:5px solid #4338ca; border-radius:6px; background:#eef2ff; padding:12px 16px; margin:16px 0;">
+                <p style="margin:0 0 6px;"><strong>🌐 Private กับ Public IP: ฐานข้อมูลอยู่ฝั่ง Private เสมอ</strong></p>
+                <p>ผู้ใช้เว็บไม่ได้คุยกับฐานข้อมูลโดยตรง มีเพียงโปรแกรมเว็บที่คุย ฐานข้อมูลจึงไม่จำเป็นต้องมี Public IP เลย ให้รอรับที่ <code class="inline-code">127.0.0.1</code> เมื่ออยู่เครื่องเดียวกับเว็บ หรือ Private IP เช่น 192.168.10.10 เมื่ออยู่คนละเครื่อง <strong><code class="inline-code">0.0.0.0</code> บนเครื่องที่มี Public IP คือเปิดให้ทั้งโลกลองรหัสผ่าน</strong> ผู้ดูแลที่อยู่นอกองค์กรให้เข้าผ่าน <a href="unit5.php#topic-5-6">SSH Tunnel</a> หรือ VPN</p>
+                <p style="margin:6px 0 0; font-size:0.9rem;">ทบทวน: <a href="unit4.php#topic-4-7">เรื่องที่ 4.7 Private IP กับ Public IP</a></p>
+                </div>
                 <h4 class="topic-title" id="topic-9-5">เรื่องที่ 9.5: สำรองที่กู้คืนได้จริง</h4>
                 <table class="grading-table" style="margin: 15px 0;">
                     <tr style="background:#f1f5f9;"><th width="16%">แบบ</th><th width="50%">วิธี</th><th>เหมาะกับ</th></tr>

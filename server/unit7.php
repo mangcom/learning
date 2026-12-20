@@ -148,6 +148,21 @@ $active_nav = "server";
                     <tr><td>Zone Transfer</td><td>ผู้อื่นดึงรายชื่อเครื่องทั้งหมดไปได้</td><td><code class="inline-code">allow-transfer { none; }</code></td></tr>
                     <tr><td>คำตอบปลอม</td><td>ผู้ใช้ถูกพาไปเว็บหลอก</td><td><code class="inline-code">dnssec-validation auto</code> ตรวจลายเซ็นดิจิทัล</td></tr>
                 </table>
+                <div style="border:1px solid #a5b4fc; border-left:5px solid #4338ca; border-radius:6px; background:#eef2ff; padding:12px 16px; margin:16px 0;">
+                <p style="margin:0 0 6px;"><strong>🌐 Private กับ Public IP: ชื่อควรชี้ไป IP แบบใด</strong></p>
+                <table class="grading-table" style="margin: 15px 0;">
+                    <tr style="background:#f1f5f9;"><th width="26%">DNS</th><th width="42%">ระเบียน A ชี้ไปที่</th><th>ใครใช้ได้</th></tr>
+                    <tr><td>DNS ภายใน (แล็บนี้)</td><td><code class="inline-code">www.vecskill.ovec → 192.168.10.10</code></td><td>เฉพาะเครื่องในวงที่ถาม server01</td></tr>
+                    <tr><td>DNS สาธารณะ</td><td><code class="inline-code">www.pornchai.in.th →</code> Public IP</td><td>ทุกคนในอินเทอร์เน็ต</td></tr>
+                </table>
+                        <ul style="margin-left: 20px; line-height: 1.8;">
+                            <li><strong>อย่าใส่ Private IP ใน DNS สาธารณะ</strong> คนนอกได้ IP ไปก็เข้าไม่ได้ และยังรู้ผังเครือข่ายภายใน</li>
+                            <li><strong>คนในและคนนอกใช้ชื่อเดียวกันแต่ได้ IP ต่างกันได้</strong> เรียกว่า Split DNS คนในได้ Private IP คนนอกได้ Public IP ใน BIND ใช้ <code class="inline-code">view</code></li>
+                            <li><strong>ชื่อย้อนกลับ</strong>ของ Private IP เช่น <code class="inline-code">10.168.192.in-addr.arpa</code> เราสร้างเอง ส่วนของ Public IP ต้องให้ผู้ให้บริการที่เป็นเจ้าของ IP ตั้งให้</li>
+                            <li><strong>เครื่องที่เปิด DNS บน Public IP ห้ามเป็น Open Resolver</strong> ให้ตอบเฉพาะโดเมนของตนเอง</li>
+                        </ul>
+                <p style="margin:6px 0 0; font-size:0.9rem;">ทบทวน: <a href="unit4.php#topic-4-7">เรื่องที่ 4.7 Private IP กับ Public IP</a></p>
+                </div>
                 <h4 class="topic-title" id="topic-7-6">เรื่องที่ 7.6: อ่านผลของ dig</h4>
                 <p>อาการ "เข้าเว็บไม่ได้" แบบเดียวกันมีหลายสาเหตุ ช่อง <code class="inline-code">status</code> ของ <code class="inline-code">dig</code> แยกให้ได้ทันที:</p>
                 <table class="grading-table" style="margin: 15px 0;">

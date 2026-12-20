@@ -124,6 +124,20 @@ $active_nav = "server";
                 <div id="radius-animation"><p>ภาพเคลื่อนไหวนี้ต้องเปิด JavaScript</p></div>
                 <p>ภาพนี้ไม่มี Accounting เพราะ Squid ไม่ส่งข้อมูลการใช้งานให้ RADIUS อุปกรณ์อื่น เช่น Wi-Fi และ VPN ส่ง <code class="inline-code">Accounting-Request</code> ชนิด Start และ Stop มาที่พอร์ต 1813 ซึ่งจะจำลองด้วย <code class="inline-code">radclient</code> ในปฏิบัติการ</p>
                 <p>RADIUS ผ่าน UDP ซ่อนเฉพาะรหัสผ่านด้วย MD5 ซึ่งอ่อนแอ ปี 2024 พบช่องโหว่ <strong>BlastRADIUS</strong> ที่ปลอมคำตอบ Accept ได้ จึงต้องใช้ค่าลับยาวแบบสุ่ม ใช้ <code class="inline-code">Message-Authenticator</code> และอยู่ในวงที่ควบคุมได้ ข้ามเครือข่ายให้ใช้ RADIUS over TLS หรือ VPN</p>
+                <div style="border:1px solid #a5b4fc; border-left:5px solid #4338ca; border-radius:6px; background:#eef2ff; padding:12px 16px; margin:16px 0;">
+                <p style="margin:0 0 6px;"><strong>🌐 Private กับ Public IP: ใครเห็น IP ใด</strong></p>
+                <table class="grading-table" style="margin: 15px 0;">
+                    <tr style="background:#f1f5f9;"><th width="22%">ผู้บันทึก</th><th width="28%">เห็นต้นทางเป็น</th><th>ความหมาย</th></tr>
+                    <tr><td>Squid</td><td>192.168.10.50</td><td>Private IP ของลูกข่าย จึงรู้ว่าเป็นเครื่องใด</td></tr>
+                    <tr><td>เว็บปลายทาง</td><td>Public IP ขององค์กร</td><td>ทุกคนในองค์กรดูเหมือนคนเดียวกัน</td></tr>
+                </table>
+                        <ul style="margin-left: 20px; line-height: 1.8;">
+                            <li><strong>ได้รับแจ้งว่า Public IP ขององค์กรทำผิด</strong> ต้องมีเวลาและพอร์ตต้นทางด้วย แล้วเทียบกับ Log ภายในจึงจะรู้ว่าเป็นเครื่องใด นี่คือเหตุผลที่ต้องเก็บ Log และตั้งเวลาให้ตรง</li>
+                            <li><strong>ห้ามเปิด Squid (3128) บน Public IP ให้ทุกคน</strong> ผู้อื่นจะใช้เครื่องเราเป็นทางผ่าน และความผิดจะชี้มาที่ Public IP ของเรา</li>
+                            <li><strong>RADIUS (1812)</strong> อยู่ฝั่ง Private เช่นกัน เฉพาะอุปกรณ์ที่ลงทะเบียนเป็น client เท่านั้นที่ควรเข้าถึง</li>
+                        </ul>
+                <p style="margin:6px 0 0; font-size:0.9rem;">ทบทวน: <a href="unit4.php#topic-4-7">เรื่องที่ 4.7 Private IP กับ Public IP</a></p>
+                </div>
                 <h4 class="topic-title" id="topic-11-6">เรื่องที่ 11.6: ประวัติการใช้งานกับกฎหมาย</h4>
                 <p>พ.ร.บ.คอมพิวเตอร์ให้ผู้ให้บริการเก็บข้อมูลจราจรอย่างน้อย 90 วัน ขณะเดียวกันประวัติการเข้าเว็บเป็น<strong>ข้อมูลส่วนบุคคล</strong>ตาม PDPA องค์กรจึงต้องแจ้งผู้ใช้ จำกัดผู้ที่ดูได้ และลบเมื่อพ้นกำหนด</p>
                 <p><strong>ฝึกอ่านอาการก่อนลงมือทำ:</strong></p>

@@ -114,6 +114,16 @@ $active_nav = "server";
                 </table>
                 <div id="pool-practice"><p>แบบฝึกนี้ต้องเปิด JavaScript</p></div>
                 <p>เครื่องแม่ข่ายควรตั้ง IP คงที่ในเครื่องเอง ส่วนเครื่องพิมพ์และกล้องใช้ Reservation สะดวกกว่า เพราะแก้ได้จากที่เดียว</p>
+                <div style="border:1px solid #a5b4fc; border-left:5px solid #4338ca; border-radius:6px; background:#eef2ff; padding:12px 16px; margin:16px 0;">
+                <p style="margin:0 0 6px;"><strong>🌐 Private กับ Public IP: DHCP แจก Private IP</strong></p>
+                <p>องค์กรเลือกวงเองได้โดยไม่ต้องขอใคร จากสามช่วงที่สงวนไว้ วง LAB ใช้ 192.168.10.0/24 เมื่อวางแผนให้ดูสองเรื่อง:</p>
+                        <ul style="margin-left: 20px; line-height: 1.8;">
+                            <li><strong>อย่าใช้ช่วงที่ไม่ใช่ Private</strong> เช่น 172.32.0.0/16 หรือ 192.169.0.0/16 เพราะมีเจ้าของจริง เครื่องของเราจะเข้าเว็บของเจ้าของช่วงนั้นไม่ได้</li>
+                            <li><strong>เลี่ยง 192.168.0.0/24 และ 192.168.1.0/24</strong> ซึ่ง Router ตามบ้านใช้เป็นค่าตั้งต้น เมื่อพนักงานต่อ VPN จากบ้าน สองวงจะซ้ำกันจนเข้าเครื่องในองค์กรไม่ได้</li>
+                        </ul>
+                <p>IP ที่ Kea แจกออกอินเทอร์เน็ตเองไม่ได้ ขั้นตอนที่ 8 จึงต้องตั้ง <strong>MASQUERADE</strong> ให้ server01 แปลงต้นทางก่อนส่งออก</p>
+                <p style="margin:6px 0 0; font-size:0.9rem;">ทบทวน: <a href="unit4.php#topic-4-7">เรื่องที่ 4.7 Private IP กับ Public IP</a></p>
+                </div>
                 <h4 class="topic-title" id="topic-6-4">เรื่องที่ 6.4: Lease: เช่า ไม่ใช่ให้ขาด</h4>
                 <p>IP ที่ได้มีอายุ เรียกว่า <strong>Lease</strong> เมื่อผ่านไปครึ่งหนึ่งลูกข่ายจะขอต่ออายุเอง ผู้ใช้จึงไม่รู้สึกอะไร ถ้าแม่ข่ายหยุด ลูกข่ายยังใช้ IP เดิมได้จนหมดอายุ:</p>
                 <table class="grading-table" style="margin: 15px 0;">
