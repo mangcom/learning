@@ -75,7 +75,7 @@ $active_nav = "server";
 
             <div class="key-concept-box" style="border-left-color:#16a34a;">
                 <strong>▶ วิธีใช้ Try it Yourself</strong>
-                <p>หน่วยนี้มี<strong>แบบฝึก 3 ชุด</strong>ในหน้าเว็บ: กุญแจใดให้ใครได้, ลำดับกฎ UFW และอาการเมื่อเข้าไม่ได้ <strong>ทายก่อน</strong>แล้วค่อยกดดูคำตอบ เรื่องที่ 5.7 อธิบาย <strong>Jump Server ทีละคำสั่งและพารามิเตอร์</strong> และกลับมาลงมือทำได้เมื่อมี client01 ในหน่วยที่ 6</p>
+                <p>หน่วยนี้มี<strong>แบบฝึก 3 ชุด</strong>ในหน้าเว็บ: กุญแจใดให้ใครได้, ลำดับกฎ UFW และอาการเมื่อเข้าไม่ได้ <strong>ทายก่อน</strong>แล้วค่อยกดดูคำตอบ เรื่องที่ 5.7 มี<strong>ภาพเคลื่อนไหว</strong>และอธิบาย <strong>Jump Server ทีละคำสั่งและพารามิเตอร์</strong> และกลับมาลงมือทำได้เมื่อมี client01 ในหน่วยที่ 6</p>
             </div>
 
             <hr style="margin: 40px 0; border: 0; border-top: 1px dashed #cbd5e1;">
@@ -166,6 +166,8 @@ $active_nav = "server";
         </figure>
     </div>
 </div>
+                <p>กดดูทีละขั้นว่าคำสั่งเดียวทำอะไรกับเครื่องใดบ้าง ปุ่มสามปุ่มสุดท้ายคือกรณีที่เข้าไม่ได้:</p>
+                <div id="jump-animation"><p>ภาพเคลื่อนไหวนี้ต้องเปิด JavaScript</p></div>
                 <table class="grading-table" style="margin: 15px 0;">
                     <tr style="background:#f1f5f9;"><th width="34%">วิธี</th><th>กุญแจส่วนตัวอยู่ที่ใด</th><th>สรุป</th></tr>
                     <tr><td>เข้า server01 แล้วพิมพ์ <code class="inline-code">ssh client01</code> ต่อ</td><td>ต้องวางกุญแจส่วนตัวไว้บน server01 ใครยึดเครื่องนี้ได้จะได้กุญแจไปด้วย</td><td>ไม่ควรใช้</td></tr>
@@ -1168,6 +1170,8 @@ sudo bash break-remote.sh random</pre>
     <script src="../assets/js/script.js?v=<?php echo filemtime(__DIR__ . "/../assets/js/script.js"); ?>"></script>
     <script src="../assets/js/lightbox.js?v=<?php echo filemtime(__DIR__ . "/../assets/js/lightbox.js"); ?>"></script>
     <script src="assets/js/practice-kit.js?v=<?php echo filemtime(__DIR__ . "/assets/js/practice-kit.js"); ?>"></script>
+    <script src="assets/js/flow-player.js?v=<?php echo filemtime(__DIR__ . "/assets/js/flow-player.js"); ?>"></script>
+    <script src="assets/js/jump-animation.js?v=<?php echo filemtime(__DIR__ . "/assets/js/jump-animation.js"); ?>"></script>
     <script src="assets/js/remote-practice.js?v=<?php echo filemtime(__DIR__ . "/assets/js/remote-practice.js"); ?>"></script>
 </body>
 
