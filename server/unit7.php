@@ -74,7 +74,7 @@ $active_nav = "server";
 
             <div class="key-concept-box" style="border-left-color:#16a34a;">
                 <strong>▶ วิธีใช้ Try it Yourself</strong>
-                <p>หน่วยนี้มี<strong>แบบฝึก 3 ชุด</strong>ในหน้าเว็บ: เส้นทางการถามชื่อ, อ่านระเบียนใน Zone และอ่านผล dig <strong>ทายก่อน</strong>แล้วค่อยกดดูคำตอบ</p>
+                <p>หน่วยนี้มี<strong>แบบฝึก 3 ชุด</strong>ในหน้าเว็บ: เส้นทางการถามชื่อ, อ่านระเบียนใน Zone และอ่านผล dig และมี<strong>ภาพเคลื่อนไหวการถามชื่อ</strong>ในเรื่องที่ 7.2 ให้กดดูทีละขั้น <strong>ทายก่อน</strong>แล้วค่อยกดดูคำตอบ</p>
             </div>
 
             <hr style="margin: 40px 0; border: 0; border-top: 1px dashed #cbd5e1;">
@@ -114,6 +114,11 @@ $active_nav = "server";
                     <tr><td>Recursive</td><td>ถามแทนลูกข่ายจนได้คำตอบ แล้วจำไว้ใน Cache</td></tr>
                     <tr><td>Forwarder</td><td>DNS ตัวอื่นที่เราส่งคำถามต่อไปให้</td></tr>
                 </table>
+                <p>ถ้า server01 <strong>ไม่ใช้ Forwarder</strong> ต้องไล่ถามเองตั้งแต่ Root ตัวอย่างต่อไปนี้หา Host ชื่อ <code class="inline-code">learning</code> ในโดเมนจริง <code class="inline-code">pornchai.in.th</code> ซึ่งเป็นที่อยู่ของเว็บบทเรียนนี้ คำตอบแต่ละชั้นมาจาก <code class="inline-code">dig</code> เมื่อ 20 ธันวาคม 2569:</p>
+                <div id="dns-animation"><p>ภาพเคลื่อนไหวนี้ต้องเปิด JavaScript</p></div>
+                <p><strong>เทียบกับแล็บของเรา:</strong> server01 ตั้ง <code class="inline-code">forwarders</code> เป็น 1.1.1.1 จึงส่งคำถามครั้งเดียว แล้ว 1.1.1.1 เป็นผู้ไล่ถามขั้นที่ 2 ถึง 7 แทน</p>
+                <p><strong>รายละเอียดที่ภาพย่อไว้:</strong> BIND รุ่นปัจจุบันถามแต่ละชั้นเท่าที่จำเป็น เช่น ถาม Root เพียง <code class="inline-code">th.</code> ไม่บอกชื่อเต็ม เพื่อความเป็นส่วนตัว (QNAME Minimization) และถามกุญแจ DNSSEC เพิ่มเพื่อตรวจลายเซ็น ส่วน <code class="inline-code">dig +trace</code> ส่งชื่อเต็มทุกชั้นเหมือนในภาพ</p>
+                <div class="try-hint">🧪 <strong>ลองทำ:</strong> ไล่ถามเองทีละชั้นจาก server01 ด้วย <code class="inline-code">dig -4 +trace +nodnssec learning.pornchai.in.th</code> แล้วจับคู่แต่ละช่วงกับขั้นในภาพ ชื่อเครื่องที่ตอบอาจต่างไปเพราะสุ่มเลือก ถ้าไม่มีคำตอบ เครือข่ายอาจปิดพอร์ต 53 ขาออก</div>
                 <div id="lookup-practice"><p>แบบฝึกนี้ต้องเปิด JavaScript</p></div>
                 <h4 class="topic-title" id="topic-7-3">เรื่องที่ 7.3: Zone และระเบียน (Record)</h4>
                 <p><strong>Zone</strong> คือส่วนของชื่อที่เราดูแล เก็บเป็นไฟล์ข้อความ แต่ละบรรทัดคือหนึ่งระเบียน:</p>
@@ -634,6 +639,8 @@ dig @localhost www.vecskill.ovec | grep status</pre>
     <script src="../assets/js/script.js?v=<?php echo filemtime(__DIR__ . "/../assets/js/script.js"); ?>"></script>
     <script src="../assets/js/lightbox.js?v=<?php echo filemtime(__DIR__ . "/../assets/js/lightbox.js"); ?>"></script>
     <script src="assets/js/practice-kit.js?v=<?php echo filemtime(__DIR__ . "/assets/js/practice-kit.js"); ?>"></script>
+    <script src="assets/js/flow-player.js?v=<?php echo filemtime(__DIR__ . "/assets/js/flow-player.js"); ?>"></script>
+    <script src="assets/js/dns-animation.js?v=<?php echo filemtime(__DIR__ . "/assets/js/dns-animation.js"); ?>"></script>
     <script src="assets/js/dns-practice.js?v=<?php echo filemtime(__DIR__ . "/assets/js/dns-practice.js"); ?>"></script>
 </body>
 

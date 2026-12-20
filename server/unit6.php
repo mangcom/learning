@@ -629,6 +629,7 @@ sysctl net.ipv4.ip_forward</pre>
     <script src="../assets/js/script.js?v=<?php echo filemtime(__DIR__ . "/../assets/js/script.js"); ?>"></script>
     <script src="../assets/js/lightbox.js?v=<?php echo filemtime(__DIR__ . "/../assets/js/lightbox.js"); ?>"></script>
     <script src="assets/js/practice-kit.js?v=<?php echo filemtime(__DIR__ . "/assets/js/practice-kit.js"); ?>"></script>
+    <script src="assets/js/flow-player.js?v=<?php echo filemtime(__DIR__ . "/assets/js/flow-player.js"); ?>"></script>
     <script src="assets/js/dora-animation.js?v=<?php echo filemtime(__DIR__ . "/assets/js/dora-animation.js"); ?>"></script>
     <script src="assets/js/dhcp-practice.js?v=<?php echo filemtime(__DIR__ . "/assets/js/dhcp-practice.js"); ?>"></script>
 </body>
