@@ -16,7 +16,7 @@
   const trip = (a, b) => [[[a, b]]];
 
   window.FlowPlayer("dns-animation", {
-    title: "ถามหา learning.pornchai.in.th", height: 300,
+    title: "ถามหา learning.pornchai.in.th", height: 300, short: 215,
     name: ["learning", ".pornchai", ".in", ".th", "."],
     nodes: { client: ["client01", "#4338ca", "192.168.10.50", 14, 50], server: ["server01", "#0f766e", "192.168.10.10", 48, 50], root: ["Root (.)", "#b91c1c", "198.41.0.4", 85, 16], th: [".th", "#b45309", "203.159.64.64", 85, 50], cf: ["Cloudflare", "#7c3aed", "172.64.33.144", 85, 84] },
     lines: [["client", "server"], ["server", "root"], ["server", "th"], ["server", "cf"]],

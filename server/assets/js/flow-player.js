@@ -1,6 +1,7 @@
 /* ตัวเล่นภาพเคลื่อนไหวของข้อความในเครือข่าย ใช้ร่วมกันทุกหน่วย (ต้องโหลด practice-kit.js ก่อน)
    FlowPlayer(id, {
-     title, height, name?,                      name = ส่วนของชื่อที่เน้นได้ด้วย lit ของแต่ละฉาก
+     title, height, short, name?,  short = ความสูงเวทีบนจอคอม
+                                                name = ส่วนของชื่อที่เน้นได้ด้วย lit ของแต่ละฉาก
      nodes: { key: [ชื่อ, สี, คำรอง, x%, y%] }, lines: [[key, key]],
      cards: [[หัวข้อ, สี, [ชื่อช่อง]]],
      scenes: [{ tab, title, text, color, pkt, hops, kind, glow, subs, lit, state, rows }]
@@ -9,6 +10,61 @@
    glow  = เครื่องที่เรืองแสงเมื่อข้อความไปถึง ค่าว่างเป็นสีเขียว มีข้อความเป็นสีเทาและแทนคำรอง
    state = ค่าในการ์ดหลังจบฉาก ขึ้นต้นด้วย - แสดงเป็นสีเทา
    rows  = [ช่อง, ค่า, ความหมาย, เน้น] หรือ ["#หัวข้อ"] */
+(function () {
+  // จอคอม (1100px ขึ้นไป): ค่าของสองเครื่องและข้อมูลในข้อความเรียงเป็น 4 คอลัมน์ให้เห็นในจอเดียว
+  // แท็บเล็ตและโทรศัพท์: การ์ดแถวละสองหรือหนึ่งใบ ข้อมูลในข้อความอยู่ด้านล่าง
+  const css = document.createElement("style");
+  css.textContent = `
+.flow-stage { position:relative; background:#f8fafc; overflow:hidden; }
+.flow-say { padding:12px 14px; border-top:1px solid #cbd5e1; }
+.flow-cards { display:flex; flex-wrap:wrap; gap:10px; padding:12px 14px; border-top:1px solid #cbd5e1; background:#f8fafc; }
+.flow-card { flex:1 1 260px; min-width:0; padding:8px 12px; background:#fff; font-size:0.86rem; line-height:1.6; }
+.flow-cell { display:flex; gap:8px; }
+.flow-cell > :first-child { flex:0 0 84px; color:#475569; }
+.flow-head { padding:8px 14px; background:#1e293b; color:#fff; font-weight:700; font-size:0.9rem; }
+.flow-sec { padding:5px 14px; background:#e2e8f0; font-weight:700; font-size:0.84rem; }
+.flow-row { display:flex; flex-wrap:wrap; gap:0 12px; padding:5px 14px; border-top:1px solid #e2e8f0; font-size:0.86rem; line-height:1.55; }
+.flow-row > :nth-child(1) { flex:0 0 165px; color:#334155; }
+.flow-row > :nth-child(2) { flex:1 1 170px; min-width:0; }
+.flow-row > :nth-child(3) { flex:1 1 210px; color:#475569; }
+@media (min-width:1100px) {
+  .flow-bars { display:flex; flex-wrap:wrap; background:#f1f5f9; border-bottom:1px solid #cbd5e1; }
+  .flow-bars > div { border-bottom:0 !important; padding:7px 12px !important; gap:6px !important; }
+  .flow-bars button { padding:4px 9px !important; font-size:0.82rem !important; }
+  .flow-say { padding:8px 14px; }
+  .flow-info { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.15fr); border-top:1px solid #cbd5e1; }
+  .flow-cards { flex-wrap:nowrap; padding:8px; gap:8px; border-top:0; }
+  .flow-card { flex:1 1 0; padding:6px 10px; font-size:0.8rem; }
+  .flow-cell { flex-wrap:wrap; gap:0 8px; }
+  .flow-cell > :first-child { flex:0 0 auto; min-width:58px; }
+  .flow-data { border-left:1px solid #cbd5e1; }
+  .flow-head { padding:5px 10px; font-size:0.82rem; }
+  .flow-scene { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.15fr); align-items:start; }
+  .flow-scene > :only-child { grid-column:1 / -1; }
+  .flow-scene > :nth-child(2) { border-left:1px solid #cbd5e1; }
+  .flow-sec { padding:3px 10px; font-size:0.8rem; }
+  .flow-row { gap:0 8px; padding:2px 10px; font-size:0.79rem; line-height:1.42; }
+  .flow-row > :nth-child(1) { flex:0 0 auto; }
+  .flow-row > :nth-child(2) { flex:1 1 auto; text-align:right; font-size:0.79rem !important; }
+  .flow-row > :nth-child(3) { flex:1 0 100%; font-size:0.75rem; }
+}
+/* จอใหญ่: ขยายตัวอักษรให้อ่านจากหลังห้องได้ */
+@media (min-width:1600px) and (min-height:850px) {
+  .flow-card, .flow-sec { font-size:0.9rem; }
+  .flow-row, .flow-row > :nth-child(2) { font-size:0.88rem !important; }
+  .flow-row > :nth-child(3) { font-size:0.82rem; }
+}
+/* จอเตี้ย เช่น 1366x768: บีบระยะให้เห็นครบมากที่สุด */
+@media (min-width:1100px) and (max-height:800px) {
+  .flow-say { padding:4px 14px; }
+  .flow-bars > div { padding:4px 10px !important; }
+  .flow-head { padding:3px 10px; }
+  .flow-sec { padding:1px 10px; }
+  .flow-row { padding:1px 10px; line-height:1.3; }
+}`;
+  document.head.append(css);
+})();
+
 window.FlowPlayer = function (id, cfg) {
   "use strict";
   const root = document.getElementById(id);
@@ -19,7 +75,9 @@ window.FlowPlayer = function (id, cfg) {
   let now = 0, playing = false, slow = false, run = 0, timer = 0;
 
   // เวทีวางตำแหน่งเป็นเปอร์เซ็นต์ จึงย่อได้บนโทรศัพท์
-  const stage = el("div", `position:relative; height:${cfg.height}px; background:#f8fafc; overflow:hidden;`), N = {};
+  const stage = el("div", ""), N = {}, box = (cls, ...kids) => { const d = el("div", ""); d.className = cls; d.append(...kids); return d; };
+  const wide = window.matchMedia("(min-width:1100px)"), low = window.matchMedia("(max-height:800px)"), size = () => { stage.style.height = (!wide.matches ? cfg.height : low.matches ? cfg.short - 30 : cfg.short) + "px"; };
+  stage.className = "flow-stage"; size(); [wide, low].forEach((m) => m.addEventListener("change", size));
   stage.setAttribute("aria-hidden", "true");
   const at = (k) => [cfg.nodes[k][3] + "%", cfg.nodes[k][4] + "%"], spot = (k) => [`clamp(48px, ${at(k)[0]}, calc(100% - 48px))`, at(k)[1]], place = (e, k) => { [e.style.left, e.style.top] = spot(k); };
   stage.innerHTML = '<svg width="100%" height="100%" style="position:absolute; inset:0;"><g stroke="#94a3b8" stroke-width="2">' + cfg.lines.map(([a, b]) => `<line x1="${at(a)[0]}" y1="${at(a)[1]}" x2="${at(b)[0]}" y2="${at(b)[1]}"/>`).join("") + "</g></svg>";
@@ -31,26 +89,29 @@ window.FlowPlayer = function (id, cfg) {
 
   // วางทุกฉากซ้อนในช่องเดียวกัน ความสูงจึงคงที่และหน้าเว็บไม่กระตุกขณะเล่น
   const stack = (make) => { const g = el("div", "display:grid;"), items = S.map((s) => { const d = make(s); d.style.gridArea = "1 / 1"; d.style.minWidth = "0"; g.append(d); return d; }); return { g, show: (n) => items.forEach((d, i) => { d.style.visibility = i === n ? "visible" : "hidden"; }) }; };
-  const caption = el("div", "padding:12px 14px; border-top:1px solid #cbd5e1;"), title = el("div", "font-weight:700; font-size:1.02rem;"), live = el("div", "");
+  const caption = box("flow-say"), title = el("div", "font-weight:700; font-size:1.02rem;"), live = el("div", ""), line = el("div", "display:flex; flex-wrap:wrap; align-items:baseline; gap:2px 14px; margin-bottom:2px;");
   live.setAttribute("aria-live", "polite"); live.append(title);
   const parts = (cfg.name || []).map((p) => el("span", "padding:2px 3px; border-radius:4px;", p));
-  if (parts.length) { const n = el("div", `font-family:${MONO}; font-size:1.05rem; font-weight:700; margin-bottom:6px; overflow-wrap:anywhere;`); n.append(...parts); caption.append(n); }
-  const words = stack((s) => el("div", "line-height:1.65; font-size:0.94rem;", s.text)); caption.append(live, words.g);
+  if (parts.length) { const n = el("div", `font-family:${MONO}; font-size:1.05rem; font-weight:700; overflow-wrap:anywhere;`); n.append(...parts); line.append(n); }
+  const words = stack((s) => el("div", "line-height:1.65; font-size:0.94rem;", s.text)); line.append(live); caption.append(line, words.g);
 
+  // หัวข้อสุดท้าย (DHCP หรือ DNS) แยกเป็นคอลัมน์ขวา หัวข้อก่อนหน้ารวมอยู่คอลัมน์ซ้าย
   const rows = stack((s) => {
-    const d = el("div", "");
-    s.rows.forEach(([k, v, why, hot]) => {
-      if (k[0] === "#") { d.append(el("div", "padding:5px 14px; background:#e2e8f0; font-weight:700; font-size:0.84rem;", k.slice(1))); return; }
-      const r = el("div", `display:flex; flex-wrap:wrap; gap:0 12px; padding:5px 14px; border-top:1px solid #e2e8f0; font-size:0.86rem; line-height:1.55; ${hot ? "background:#fef9c3;" : ""}`);
-      r.append(el("span", "flex:0 0 165px; color:#334155;", k), el("span", `flex:1 1 170px; font-weight:700; font-family:${MONO}; white-space:pre-line; overflow-wrap:anywhere;`, v), el("span", "flex:1 1 210px; color:#475569;", why)); d.append(r);
+    const cols = [el("div", ""), el("div", "")], last = s.rows.map((r) => r[0][0]).lastIndexOf("#");
+    s.rows.forEach(([k, v, why, hot], i) => {
+      const col = cols[last > 0 && i >= last ? 1 : 0];
+      if (k[0] === "#") { col.append(box("flow-sec", k.slice(1))); return; }
+      const r = box("flow-row", el("span", "", k), el("span", `font-weight:700; font-family:${MONO}; white-space:pre-line; overflow-wrap:anywhere;`, v), el("span", "", why));
+      if (hot) r.style.background = "#fef9c3";
+      col.append(r);
     });
-    return d;
+    return box("flow-scene", ...cols.filter((c) => c.childNodes.length));
   });
 
-  const cards = el("div", "display:flex; flex-wrap:wrap; gap:10px; padding:12px 14px; border-top:1px solid #cbd5e1; background:#f8fafc;");
+  const cards = box("flow-cards");
   const cells = cfg.cards.map(([head, color, names]) => {
-    const c = el("div", `flex:1 1 260px; min-width:0; padding:8px 12px; border-left:4px solid ${color}; background:#fff; font-size:0.86rem; line-height:1.6;`); c.append(el("strong", `color:${color};`, head)); cards.append(c);
-    return names.map((n) => { const r = el("div", "display:flex; gap:8px;"), v = el("span", "flex:1; min-width:0; overflow-wrap:anywhere;"); r.append(el("span", "flex:0 0 84px; color:#475569;", n), v); c.append(r); return v; });
+    const c = box("flow-card", el("strong", `color:${color};`, head)); c.style.borderLeft = `4px solid ${color}`; cards.append(c);
+    return names.map((n) => { const v = el("span", "flex:1; min-width:0; overflow-wrap:anywhere;"); c.append(box("flow-cell", el("span", "", n), v)); return v; });
   });
   const put = (span, raw) => { const off = raw[0] === "-", v = off ? raw.slice(1) : raw; span.textContent = v; span.style.fontFamily = /[ก-๙]/.test(v) ? "inherit" : MONO; span.style.color = off ? "#64748b" : "#166534"; span.style.fontWeight = off ? "400" : "700"; };
   const state = (n) => {
@@ -95,6 +156,6 @@ window.FlowPlayer = function (id, cfg) {
   }
 
   frame(root);
-  root.replaceChildren(top, tabs, stage, caption, cards, el("div", "padding:8px 14px; background:#1e293b; color:#fff; font-weight:700; font-size:0.9rem;", "ข้อมูลในข้อความนี้ (แถวสีเหลืองคือจุดสำคัญ)"), rows.g);
+  root.replaceChildren(box("flow-bars", top, tabs), stage, caption, box("flow-info", cards, box("flow-data", box("flow-head", "ข้อมูลในข้อความนี้ (แถวสีเหลืองคือจุดสำคัญ)"), rows.g)));
   go(0);
 };

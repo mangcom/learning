@@ -45,7 +45,7 @@
   ];
 
   window.FlowPlayer("dora-animation", {
-    title: "DORA ทีละขั้น", height: 250,
+    title: "DORA ทีละขั้น", height: 250, short: 190,
     nodes: { client: ["client01", "#4338ca", "ไม่มี IP", 16, 34], sw: ["สวิตช์", "#64748b", "วง LAB", 50, 34], server: ["server01", "#0f766e", "192.168.10.10", 84, 34], other: ["เครื่องอื่น", "#64748b", "ไม่เกี่ยวข้อง", 50, 82] },
     lines: [["client", "server"], ["sw", "other"]],
     cards: [["ค่าบนการ์ดของ client01", "#4338ca", ["MAC", "IP", "Mask", "Gateway", "DNS", "Lease", "สถานะ"]], ["สมุดของ server01 (Kea)", "#0f766e", ["Pool", ".100", "Lease"]]],
