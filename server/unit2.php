@@ -100,6 +100,7 @@ $active_nav = "server";
                     <tr><td><code class="inline-code">Ctrl+R</code></td><td>ค้นคำสั่งที่เคยพิมพ์</td></tr>
                     <tr><td><code class="inline-code">Ctrl+C</code></td><td>หยุดคำสั่งที่กำลังทำงาน</td></tr>
                 </table>
+                <p class="read-more">🧰 คำสั่งแยกหมวดพร้อมวิธีใช้ขั้นสูง รวมทั้ง vim, sed และเครือข่าย อยู่ในหน่วยเสริม <a href="commands.php">ชุดคำสั่งที่ต้องใช้</a></p>
                 <h4 class="topic-title" id="topic-2-2">เรื่องที่ 2.2: โครงสร้างระบบไฟล์ (FHS)</h4>
                 <p>Windows แยกแต่ละไดรฟ์เป็น <code class="inline-code">C:</code> และ <code class="inline-code">D:</code> ส่วน Linux มีต้นไม้เดียวเริ่มที่ <code class="inline-code">/</code> ดิสก์ทุกลูกจะถูกนำมาต่อเข้ากับโฟลเดอร์ในต้นไม้นี้ มาตรฐาน <strong>Filesystem Hierarchy Standard (FHS)</strong> กำหนดว่าอะไรควรอยู่ที่ใด:</p>
 <div class="image-container">

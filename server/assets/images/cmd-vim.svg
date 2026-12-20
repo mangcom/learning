@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="330" viewBox="0 0 860 330" font-family="Tahoma, 'Leelawadee UI', 'Noto Sans Thai', Sarabun, sans-serif">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker>
+    <marker id="g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#16a34a"/></marker>
+    <marker id="r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#dc2626"/></marker>
+    <marker id="b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#2563eb"/></marker>
+    <marker id="o" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#ea580c"/></marker>
+  </defs>
+  <rect width="860" height="330" rx="12" fill="#ffffff"/>
+  <text x="430" y="32" text-anchor="middle" font-size="18" font-weight="bold" fill="#0f172a">vim มีสามโหมด: กลับไปตั้งหลักด้วย Esc เสมอ</text>
+  <rect x="320" y="120" width="220" height="96" rx="12" fill="#eef2ff" stroke="#4338ca" stroke-width="1.5"/>
+  <text x="430" y="152" text-anchor="middle" font-size="17" font-weight="bold" font-family="Consolas, 'Courier New', monospace" fill="#4338ca">NORMAL</text>
+  <text x="430" y="176" text-anchor="middle" font-size="13" fill="#334155">ปุ่มคือคำสั่ง</text>
+  <text x="430" y="197" text-anchor="middle" font-size="12" fill="#334155">dd ลบ  yy คัดลอก  u ย้อน</text>
+  <rect x="30" y="120" width="180" height="96" rx="12" fill="#f0fdfa" stroke="#0f766e" stroke-width="1.5"/>
+  <text x="120" y="152" text-anchor="middle" font-size="17" font-weight="bold" font-family="Consolas, 'Courier New', monospace" fill="#0f766e">INSERT</text>
+  <text x="120" y="176" text-anchor="middle" font-size="13" fill="#334155">พิมพ์ข้อความ</text>
+  <text x="120" y="197" text-anchor="middle" font-size="12" font-family="Consolas, 'Courier New', monospace" fill="#334155">-- INSERT --</text>
+  <rect x="650" y="120" width="180" height="96" rx="12" fill="#fef3c7" stroke="#b45309" stroke-width="1.5"/>
+  <text x="740" y="152" text-anchor="middle" font-size="17" font-weight="bold" font-family="Consolas, 'Courier New', monospace" fill="#b45309">COMMAND</text>
+  <text x="740" y="176" text-anchor="middle" font-size="13" fill="#334155">สั่งทั้งไฟล์</text>
+  <text x="740" y="197" text-anchor="middle" font-size="12" font-family="Consolas, 'Courier New', monospace" fill="#334155">:wq  :%s  /คำ</text>
+  <line x1="316" y1="146" x2="214" y2="146" stroke="#16a34a" stroke-width="2" marker-end="url(#g)"/>
+  <text x="265" y="136" text-anchor="middle" font-size="13" font-weight="bold" font-family="Consolas, 'Courier New', monospace" fill="#16a34a">i  a  o</text>
+  <line x1="214" y1="190" x2="316" y2="190" stroke="#2563eb" stroke-width="2" marker-end="url(#b)"/>
+  <text x="265" y="208" text-anchor="middle" font-size="13" font-weight="bold" fill="#2563eb">Esc</text>
+  <line x1="544" y1="146" x2="646" y2="146" stroke="#ea580c" stroke-width="2" marker-end="url(#o)"/>
+  <text x="595" y="136" text-anchor="middle" font-size="13" font-weight="bold" fill="#ea580c">:  หรือ  /</text>
+  <line x1="646" y1="190" x2="544" y2="190" stroke="#2563eb" stroke-width="2" marker-end="url(#b)"/>
+  <text x="595" y="208" text-anchor="middle" font-size="13" font-weight="bold" fill="#2563eb">Enter, Esc</text>
+  <rect x="330" y="56" width="200" height="36" rx="8" fill="#f1f5f9" stroke="#475569" stroke-width="1.5"/>
+  <text x="430" y="79" text-anchor="middle" font-size="13" font-weight="bold" fill="#475569">เปิดไฟล์: vim app.conf</text>
+  <line x1="430" y1="94" x2="430" y2="117" stroke="#475569" stroke-width="2" marker-end="url(#a)"/>
+  <text x="430" y="262" text-anchor="middle" font-size="15" font-weight="bold" fill="#0f172a">บันทึกแล้วออก  :wq        ออกโดยไม่บันทึก  :q!</text>
+  <text x="430" y="294" text-anchor="middle" font-size="13" fill="#334155">ไม่รู้ว่าอยู่โหมดใด ให้กด Esc สองครั้ง แล้วเริ่มใหม่จาก NORMAL</text>
+</svg>

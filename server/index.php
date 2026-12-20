@@ -182,6 +182,15 @@ $active_nav = "server"; // เปิดสถานะเมนูที่ว�
                         <a href="unit13.php" class="btn-enter-unit" style="width:auto; white-space:nowrap; margin-left:20px;">ดูบทเรียน ➔</a>
                     </div>
 
+                    <div class="unit-card-horizontal" style="background:#f0fdf4; border:1px solid #86efac; padding:20px; border-radius:10px; display:flex; justify-content:space-between; align-items:center;">
+                        <div>
+                            <span class="unit-badge" style="background:#dcfce7; color:#166534; padding:3px 10px; border-radius:15px; font-size:0.8rem; font-weight:700;">หน่วยเสริม | ใช้ได้ทุกสัปดาห์</span>
+                            <h4 style="margin:8px 0 5px 0; color:#0f172a;">ชุดคำสั่งที่ต้องใช้: คลังคำสั่ง 14 หมวด พร้อมวิธีใช้ขั้นสูง</h4>
+                            <p style="font-size:0.85rem; color:#475569; margin:0;"><strong>เนื้อหา:</strong> ไฟล์, ข้อความ, Process, tar, ดิสก์, สิทธิ์, แพ็กเกจ, บริการ, เครือข่าย และงานระยะไกล<br><strong>ฝึก:</strong> nano, vim, sed, awk, kill, tmux และไล่ปัญหาเครือข่าย</p>
+                        </div>
+                        <a href="commands.php" class="btn-enter-unit" style="width:auto; white-space:nowrap; margin-left:20px;">ดูบทเรียน ➔</a>
+                    </div>
+
                     <div class="unit-card-horizontal" style="background:#fff; border:1px solid #e2e8f0; padding:20px; border-radius:10px; display:flex; justify-content:space-between; align-items:center;">
                         <div>
                             <span class="unit-badge" style="background:#f1f5f9; padding:3px 10px; border-radius:15px; font-size:0.8rem; font-weight:700;">สัปดาห์ที่ 15</span>

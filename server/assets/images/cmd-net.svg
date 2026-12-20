@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="330" viewBox="0 0 860 330" font-family="Tahoma, 'Leelawadee UI', 'Noto Sans Thai', Sarabun, sans-serif">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker>
+    <marker id="g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#16a34a"/></marker>
+    <marker id="r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#dc2626"/></marker>
+    <marker id="b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#2563eb"/></marker>
+    <marker id="o" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#ea580c"/></marker>
+  </defs>
+  <rect width="860" height="330" rx="12" fill="#ffffff"/>
+  <text x="430" y="32" text-anchor="middle" font-size="18" font-weight="bold" fill="#0f172a">เครือข่ายเสียที่ชั้นใด ให้ตรวจจากล่างขึ้นบน</text>
+  <rect x="30" y="276" width="170" height="36" rx="8" fill="#f1f5f9" stroke="#475569" stroke-width="1.5"/>
+  <text x="115" y="300" text-anchor="middle" font-size="14" font-weight="bold" fill="#475569">1 การ์ดและ IP</text>
+  <text x="225" y="300" font-size="14" font-weight="bold" font-family="Consolas, 'Courier New', monospace" fill="#0f172a">ip -br a</text>
+  <text x="500" y="300" font-size="13" fill="#334155">ไม่มี IP: Netplan, DHCP, สาย</text>
+  <rect x="30" y="232" width="170" height="36" rx="8" fill="#eef2ff" stroke="#4338ca" stroke-width="1.5"/>
+  <text x="115" y="256" text-anchor="middle" font-size="14" font-weight="bold" fill="#4338ca">2 Gateway</text>
+  <text x="225" y="256" font-size="14" font-weight="bold" font-family="Consolas, 'Courier New', monospace" fill="#0f172a">ping 172.16.3.1</text>
+  <text x="500" y="256" font-size="13" fill="#334155">ไม่ตอบ: คนละวง หรือสายหลุด</text>
+  <rect x="30" y="188" width="170" height="36" rx="8" fill="#eef2ff" stroke="#4338ca" stroke-width="1.5"/>
+  <text x="115" y="212" text-anchor="middle" font-size="14" font-weight="bold" fill="#4338ca">3 ออกนอกวง</text>
+  <text x="225" y="212" font-size="14" font-weight="bold" font-family="Consolas, 'Courier New', monospace" fill="#0f172a">ping 1.1.1.1</text>
+  <text x="500" y="212" font-size="13" fill="#334155">ไม่ตอบ: default route, NAT</text>
+  <rect x="30" y="144" width="170" height="36" rx="8" fill="#fef3c7" stroke="#b45309" stroke-width="1.5"/>
+  <text x="115" y="168" text-anchor="middle" font-size="14" font-weight="bold" fill="#b45309">4 ชื่อ</text>
+  <text x="225" y="168" font-size="14" font-weight="bold" font-family="Consolas, 'Courier New', monospace" fill="#0f172a">dig +short ชื่อเว็บ</text>
+  <text x="500" y="168" font-size="13" fill="#334155">ไม่มีผล: DNS Server, Zone</text>
+  <rect x="30" y="100" width="170" height="36" rx="8" fill="#f0fdfa" stroke="#0f766e" stroke-width="1.5"/>
+  <text x="115" y="124" text-anchor="middle" font-size="14" font-weight="bold" fill="#0f766e">5 พอร์ต</text>
+  <text x="225" y="124" font-size="14" font-weight="bold" font-family="Consolas, 'Courier New', monospace" fill="#0f172a">nc -zv ชื่อเว็บ 443</text>
+  <text x="500" y="124" font-size="13" fill="#334155">refused: ไม่มีผู้รับ   timed out: Firewall</text>
+  <rect x="30" y="56" width="170" height="36" rx="8" fill="#f0fdfa" stroke="#0f766e" stroke-width="1.5"/>
+  <text x="115" y="80" text-anchor="middle" font-size="14" font-weight="bold" fill="#0f766e">6 โปรแกรม</text>
+  <text x="225" y="80" font-size="14" font-weight="bold" font-family="Consolas, 'Courier New', monospace" fill="#0f172a">curl -I https://ชื่อเว็บ</text>
+  <text x="500" y="80" font-size="13" fill="#334155">4xx, 5xx: ดู Log ของบริการ</text>
+</svg>
