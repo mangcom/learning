@@ -76,7 +76,7 @@ $active_nav = "server";
 
             <div class="key-concept-box" style="border-left-color:#16a34a;">
                 <strong>▶ วิธีใช้ Try it Yourself</strong>
-                <p>หน่วยนี้มี<strong>แบบฝึก 3 ชุด</strong>ในหน้าเว็บ: เรียงขั้นตอน DORA, วางแผนช่วง IP และอ่านหลักฐาน และมี<strong>ภาพเคลื่อนไหว DORA</strong> ในเรื่องที่ 6.2 ให้กดดูทีละขั้น เรื่องที่ 6.7 อธิบาย <strong>Config ทีละพารามิเตอร์</strong> เปิดอ่านคู่กับปฏิบัติการได้ <strong>ทายก่อน</strong>แล้วค่อยกดดูคำตอบ</p>
+                <p>หน่วยนี้มี<strong>แบบฝึก 3 ชุด</strong>ในหน้าเว็บ: เรียงขั้นตอน DORA, วางแผนช่วง IP และอ่านหลักฐาน และมี<strong>ภาพเคลื่อนไหว</strong> DORA ในเรื่องที่ 6.2 และป้าย VLAN ในเรื่องที่ 6.8 ให้กดดูทีละขั้น เรื่องที่ 6.7 อธิบาย <strong>Config ทีละพารามิเตอร์</strong> เปิดอ่านคู่กับปฏิบัติการได้ <strong>ทายก่อน</strong>แล้วค่อยกดดูคำตอบ</p>
             </div>
 
             <hr style="margin: 40px 0; border: 0; border-top: 1px dashed #cbd5e1;">
@@ -392,6 +392,8 @@ $active_nav = "server";
                     <tr><td>4</td><td>Kea</td><td>คำขอมาจาก <code class="inline-code">vlan20</code> ซึ่งมี IP 192.168.20.10 จึงเลือก Subnet 192.168.20.0/24</td></tr>
                     <tr><td>5</td><td>ขากลับ</td><td>ออกทาง <code class="inline-code">vlan20</code> ติดป้าย 20 แล้ว Switch แกะป้ายก่อนส่งถึงเครื่อง</td></tr>
                 </table>
+                <p>ภาพเคลื่อนไหวต่อไปนี้แสดงว่าป้ายถูก<strong>ติดและแกะ</strong>ที่จุดใด เลขในวงเล็บเหลี่ยม เช่น <code class="inline-code">[20]</code> คือป้ายที่ติดอยู่บนเฟรม สามปุ่มท้ายแสดงสามวงพร้อมกันและสองกรณีที่ตั้งค่าผิด:</p>
+                <div id="vlan-animation"><p>ภาพเคลื่อนไหวนี้ต้องเปิด JavaScript</p></div>
                 <p><strong>ส่วนที่ 1: Switch</strong> ตัวอย่างคำสั่งแบบ Cisco ยี่ห้ออื่นใช้คำว่า Tagged แทน Trunk และ Untagged แทน Access:</p>
 <div class="code-window">
     <div class="code-header">
@@ -539,7 +541,7 @@ INFO  DHCP4_LEASE_ALLOC ... lease 192.168.30.100 has been allocated for 300 seco
 
 00:0c:29:aa:20:50 &gt; ff:ff:ff:ff:ff:ff, ethertype 802.1Q (0x8100), length 348: vlan 20, p 0, ... 0.0.0.0.68 &gt; 255.255.255.255.67: BOOTP/DHCP, Request</pre>
 </div>
-                <p><code class="inline-code">-e</code> ทำให้ tcpdump แสดงป้าย เห็น <code class="inline-code">vlan 20</code> แปลว่า Trunk ส่งป้ายมาถึงแล้ว</p>
+                <p><code class="inline-code">-e</code> ทำให้ tcpdump แสดงป้าย เห็น <code class="inline-code">vlan 20</code> แปลว่า Trunk ส่งป้ายมาถึงแล้ว ถ้าเปลี่ยนเป็น <code class="inline-code">-i vlan20</code> จะเห็นคำขอเดียวกันแต่ไม่มีป้าย เพราะ Linux แกะออกแล้ว</p>
                 <p><strong>เมื่อไม่ได้ผล ให้ดูอาการ:</strong></p>
                 <table class="grading-table" style="margin: 15px 0;">
                     <tr style="background:#f1f5f9;"><th width="48%">อาการ</th><th>สาเหตุ</th></tr>
@@ -1062,6 +1064,7 @@ sysctl net.ipv4.ip_forward</pre>
     <script src="assets/js/practice-kit.js?v=<?php echo filemtime(__DIR__ . "/assets/js/practice-kit.js"); ?>"></script>
     <script src="assets/js/flow-player.js?v=<?php echo filemtime(__DIR__ . "/assets/js/flow-player.js"); ?>"></script>
     <script src="assets/js/dora-animation.js?v=<?php echo filemtime(__DIR__ . "/assets/js/dora-animation.js"); ?>"></script>
+    <script src="assets/js/vlan-animation.js?v=<?php echo filemtime(__DIR__ . "/assets/js/vlan-animation.js"); ?>"></script>
     <script src="assets/js/dhcp-practice.js?v=<?php echo filemtime(__DIR__ . "/assets/js/dhcp-practice.js"); ?>"></script>
 </body>
 
