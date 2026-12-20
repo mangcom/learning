@@ -1,0 +1,4 @@
+# ไฟล์ข้อมูลของแผงควบคุม ห้ามเปิดผ่านเว็บ
+<FilesMatch "\.(log|lock|sqlite|sqlite-journal)$">
+    Require all denied
+</FilesMatch>

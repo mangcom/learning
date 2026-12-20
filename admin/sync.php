@@ -129,7 +129,8 @@ $logLines = array_reverse(sync_log_tail(20));
 
     <div class="container" style="max-width: 900px; margin: 40px auto;">
 
-        <div style="text-align:right; margin-bottom:15px;">
+        <div style="display:flex; flex-wrap:wrap; gap:8px 16px; justify-content:space-between; margin-bottom:15px;">
+            <span style="font-size:0.95rem;"><strong>🔄 Sync จาก GitHub</strong> · <a href="stats.php" style="color:#1d4ed8;">📊 สถิติการเข้าดู</a> · <a href="../index.php" style="color:#1d4ed8;">🏠 หน้าเว็บ</a></span>
             <a href="logout.php" style="color:#64748b; font-size:0.9rem; text-decoration:none;">ออกจากระบบ ➔</a>
         </div>
 

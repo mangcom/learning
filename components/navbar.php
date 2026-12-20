@@ -25,6 +25,7 @@ $nav_current = $nav_courses[$active_nav] ?? null;
 <script defer src="<?php echo $base_dir; ?>assets/vendor/sweetalert2/sweetalert2.all.min.js?v=11.26.28"></script>
 <script defer src="<?php echo $base_dir; ?>assets/js/notify.js?v=<?php echo filemtime(__DIR__ . '/../assets/js/notify.js'); ?>"></script>
 <?php endif; ?>
+<script defer src="<?php echo $base_dir; ?>assets/js/view-counter.js?v=<?php echo filemtime(__DIR__ . '/../assets/js/view-counter.js'); ?>" data-url="<?php echo $base_dir; ?>counter.php" data-page="<?php echo $nav_current ? $active_nav . '/' . basename($_SERVER['SCRIPT_NAME'], '.php') : 'home'; ?>"></script>
 
 <nav class="main-navbar" aria-label="เมนูหลัก">
     <div class="nav-brand">

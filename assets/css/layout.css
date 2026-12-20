@@ -498,3 +498,10 @@ pre[data-code] .hljs-selector-pseudo {
     flex: 1 0 100%;
   }
 }
+
+/* จำนวนครั้งที่เข้าดู (assets/js/view-counter.js) */
+.page-header .view-count {
+  color: #cbd5e1;
+  font-size: 0.85rem;
+  margin: 12px 0 0;
+}

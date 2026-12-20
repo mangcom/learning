@@ -8,7 +8,7 @@ $active_nav = "home"; // เปิดสถานะเมนูที่หน�
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>คลังระบบแผนการจัดการเรียนรู้ฐานสมรรถนะ ครูพรชัย ไอทีบางนา</title>
+    <title>คลังการจัดการเรียนรู้ฐานสมรรถนะ ครูพรชัย ไอทีบางนา</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;600;700&display=swap" rel="stylesheet">
@@ -21,8 +21,9 @@ $active_nav = "home"; // เปิดสถานะเมนูที่หน�
 
     <div class="page-header" style="background: #1e293b; color: #fff; padding: 50px 0; text-align: center;">
         <div class="container">
-            <h2 style="margin: 0; font-size: 2.2rem; font-weight: 700;">คลังแผนการจัดการเรียนรู้ฐานสมรรถนะ</h2>
+            <h2 style="margin: 0; font-size: 2.2rem; font-weight: 700;">คลังการจัดการเรียนรู้ฐานสมรรถนะ</h2>
             <p style="color: #94a3b8; margin: 10px 0 0 0; font-size: 1.1rem;">หลักสูตรระดับประกาศนียบัตรวิชาชีพชั้นสูง (ปวส.) แผนกวิชาเทคโนโลยีสารสนเทศ</p>
+            <p style="color: #cbd5e1; margin: 6px 0 0 0; font-size: 1rem;">โดยนายพรชัย ตุ่นแก้ว หัวหน้าแผนกวิชาเทคโนโลยีสารสนเทศ วิทยาลัยพณิชยการบางนา</p>
         </div>
     </div>
 

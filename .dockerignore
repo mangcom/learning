@@ -3,4 +3,5 @@
 .env
 .env.example
 admin/sync.log
+admin/data
 docker-compose.yml
