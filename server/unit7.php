@@ -67,6 +67,7 @@ $active_nav = "server";
                     <li><a href="#topic-7-4">เรื่องที่ 7.4: TTL, Cache และ Serial</a></li>
                     <li><a href="#topic-7-5">เรื่องที่ 7.5: ความปลอดภัยของ DNS</a></li>
                     <li><a href="#topic-7-6">เรื่องที่ 7.6: อ่านผลของ dig</a></li>
+                    <li><a href="#topic-7-7">เรื่องที่ 7.7: อ่าน Config ของ BIND ทีละพารามิเตอร์</a></li>
                     <li><a href="#workshop">ปฏิบัติการ: DNS ของ vecskill.ovec (8 ขั้นตอน)</a></li>
                     <li><a href="#review">คำถามทบทวน</a></li>
                 </ul>
@@ -74,7 +75,7 @@ $active_nav = "server";
 
             <div class="key-concept-box" style="border-left-color:#16a34a;">
                 <strong>▶ วิธีใช้ Try it Yourself</strong>
-                <p>หน่วยนี้มี<strong>แบบฝึก 3 ชุด</strong>ในหน้าเว็บ: เส้นทางการถามชื่อ, อ่านระเบียนใน Zone และอ่านผล dig และมี<strong>ภาพเคลื่อนไหวการถามชื่อ 2 ตัวอย่าง</strong>ในเรื่องที่ 7.2 ให้กดดูทีละขั้น <strong>ทายก่อน</strong>แล้วค่อยกดดูคำตอบ</p>
+                <p>หน่วยนี้มี<strong>แบบฝึก 3 ชุด</strong>ในหน้าเว็บ: เส้นทางการถามชื่อ, อ่านระเบียนใน Zone และอ่านผล dig และมี<strong>ภาพเคลื่อนไหวการถามชื่อ 2 ตัวอย่าง</strong>ในเรื่องที่ 7.2 ให้กดดูทีละขั้น เรื่องที่ 7.7 อธิบาย <strong>Config ทีละพารามิเตอร์</strong> เปิดอ่านคู่กับปฏิบัติการได้ <strong>ทายก่อน</strong>แล้วค่อยกดดูคำตอบ</p>
             </div>
 
             <hr style="margin: 40px 0; border: 0; border-top: 1px dashed #cbd5e1;">
@@ -158,6 +159,311 @@ $active_nav = "server";
                     <tr><td><code class="inline-code">timed out</code></td><td>ไม่มีคำตอบกลับมาเลย เช่น ถูก Firewall กัน</td></tr>
                 </table>
                 <div id="dig-practice"><p>แบบฝึกนี้ต้องเปิด JavaScript</p></div>
+                <h4 class="topic-title" id="topic-7-7">เรื่องที่ 7.7: อ่าน Config ของ BIND ทีละพารามิเตอร์</h4>
+                <p>BIND แบ่งไฟล์ตามหน้าที่ อ่านบรรทัดหัวข้อเพื่อรู้หน้าที่ แล้วคลิกเพื่อดูว่าใส่ค่าใดได้และแต่ละค่าทำงานอย่างไร ข้อความผิดพลาดที่ยกมาได้จากการใส่ค่าผิดจริงใน BIND 9.20:</p>
+                <table class="grading-table" style="margin: 15px 0;">
+                    <tr style="background:#f1f5f9;"><th width="30%">ไฟล์</th><th width="36%">ตอบคำถามว่า</th><th>ระวัง</th></tr>
+                    <tr><td><code class="inline-code">named.conf.options</code></td><td>แม่ข่ายทำงานอย่างไร ใครถามได้</td><td><code class="inline-code">;</code> คือจบคำสั่ง ขาดไม่ได้</td></tr>
+                    <tr><td><code class="inline-code">named.conf.local</code></td><td>ดูแล Zone ใดบ้าง</td><td><code class="inline-code">;</code> คือจบคำสั่ง ขาดไม่ได้</td></tr>
+                    <tr><td><code class="inline-code">db.vecskill.ovec</code></td><td>ชื่อและ IP ใน Zone</td><td><code class="inline-code">;</code> คือเริ่มหมายเหตุ</td></tr>
+                </table>
+                <p><strong>ส่วนที่ 1: <code class="inline-code">named.conf.options</code> ใครถามได้ และหาคำตอบจากที่ใด</strong></p>
+                <p><button type="button" class="cfg-all" style="padding:6px 14px; border:1px solid #94a3b8; border-radius:6px; background:#f8fafc; cursor:pointer; font:inherit;" onclick="var d=[].slice.call(this.closest('section').querySelectorAll('details.cfg-param')),o=d.some(function(x){return !x.open});d.forEach(function(x){x.open=o});[].forEach.call(this.closest('section').querySelectorAll('.cfg-all'),function(b){b.textContent=o?'ปิดคำอธิบายทั้งหมด':'เปิดคำอธิบายทั้งหมด'})">เปิดคำอธิบายทั้งหมด</button></p>
+                <details class="cfg-param" style="border:1px solid #cbd5e1; border-radius:6px; margin:6px 0; background:#fff; overflow:hidden;"><summary style="cursor:pointer; padding:9px 14px; justify-content:flex-start; gap:10px;"><span style="flex:1; text-align:left; min-width:0; font-weight:400;"><strong style="white-space:normal;"><code class="inline-code">acl</code></strong> &nbsp;ตั้งชื่อให้กลุ่มหมายเลข</span></summary>
+                <div style="padding:10px 14px;">
+                <p>เขียนกลุ่มครั้งเดียวแล้วใช้ชื่อซ้ำได้ทุกบรรทัด เพิ่มวงใหม่ก็แก้ที่เดียว ต้องประกาศก่อนนำไปใช้</p>
+                <p><strong>ในแล็บใช้:</strong> <code class="inline-code">acl lab</code> มี <code class="inline-code">127.0.0.0/8</code> และ <code class="inline-code">192.168.10.0/24</code></p>
+                <table class="grading-table" style="margin: 15px 0;">
+                    <tr style="background:#f1f5f9;"><th width="38%">ใส่ค่า</th><th>ทำงานอย่างไร</th></tr>
+                    <tr><td><code class="inline-code">192.168.10.50</code></td><td>เครื่องเดียว</td></tr>
+                    <tr><td><code class="inline-code">192.168.10.0/24</code></td><td>ทั้งวง ต้องเป็นหมายเลขวง ถ้าเขียน <code class="inline-code">192.168.10.10/24</code> ได้ <code class="inline-code">address/prefix length mismatch</code></td></tr>
+                    <tr><td><code class="inline-code">!192.168.10.66</code></td><td>ยกเว้นเครื่องนี้ ต้องวาง<strong>ก่อน</strong>วงใหญ่ เพราะอ่านจากซ้ายและหยุดที่รายการแรกที่ตรง</td></tr>
+                    <tr><td><code class="inline-code">any</code> / <code class="inline-code">none</code></td><td>ทุกเครื่อง / ไม่มีเลย มีมาให้แล้ว</td></tr>
+                    <tr><td><code class="inline-code">localhost</code></td><td>IP ทุกหมายเลขของเครื่องนี้เอง มีมาให้แล้ว</td></tr>
+                    <tr><td><code class="inline-code">localnets</code></td><td>ทุกวงที่เครื่องนี้ต่ออยู่ <strong>รวมวง NAT</strong> จึงตั้งกลุ่มเองชัดเจนกว่า</td></tr>
+                </table>
+                <p>⚠️ พิมพ์ชื่อกลุ่มไม่ตรงได้ <code class="inline-code">undefined ACL 'lab'</code> ค่าเหล่านี้ใช้ได้กับ <code class="inline-code">listen-on</code> และทุกบรรทัดที่ขึ้นต้นด้วย <code class="inline-code">allow-</code></p>
+                </div>
+                </details>
+                <details class="cfg-param" style="border:1px solid #cbd5e1; border-radius:6px; margin:6px 0; background:#fff; overflow:hidden;"><summary style="cursor:pointer; padding:9px 14px; justify-content:flex-start; gap:10px;"><span style="flex:1; text-align:left; min-width:0; font-weight:400;"><strong style="white-space:normal;"><code class="inline-code">directory</code></strong> &nbsp;โฟลเดอร์ทำงานของ BIND</span></summary>
+                <div style="padding:10px 14px;">
+                <p>ชื่อไฟล์ที่ไม่ขึ้นต้นด้วย <code class="inline-code">/</code> จะหาจากโฟลเดอร์นี้</p>
+                <p><strong>ในแล็บใช้:</strong> <code class="inline-code">/var/cache/bind</code> ค่าที่ Ubuntu ตั้งมาให้</p>
+                <table class="grading-table" style="margin: 15px 0;">
+                    <tr style="background:#f1f5f9;"><th width="38%">ใส่ค่า</th><th>ทำงานอย่างไร</th></tr>
+                    <tr><td><code class="inline-code">"/var/cache/bind"</code></td><td>BIND เขียนได้ ใช้เก็บไฟล์ที่ BIND สร้างเอง</td></tr>
+                    <tr><td>ตำแหน่งอื่น</td><td>ต้องให้สิทธิ์บัญชี <code class="inline-code">bind</code> และแก้ AppArmor ด้วย จึงไม่ควรเปลี่ยน</td></tr>
+                </table>
+                <p>⚠️ ถ้าเขียน <code class="inline-code">file "db.vecskill.ovec"</code> โดยไม่มี <code class="inline-code">/etc/bind/</code> BIND จะไปหาที่นี่แล้วไม่พบ</p>
+                </div>
+                </details>
+                <details class="cfg-param" style="border:1px solid #cbd5e1; border-radius:6px; margin:6px 0; background:#fff; overflow:hidden;"><summary style="cursor:pointer; padding:9px 14px; justify-content:flex-start; gap:10px;"><span style="flex:1; text-align:left; min-width:0; font-weight:400;"><strong style="white-space:normal;"><code class="inline-code">listen-on, listen-on-v6</code></strong> &nbsp;รอรับคำถามที่ IP ใดของเครื่องนี้</span></summary>
+                <div style="padding:10px 14px;">
+                <p>คือ IP <strong>ของ server01</strong> ไม่ใช่ของผู้ถาม เปรียบเหมือนเลือกว่าจะเปิดประตูบานใด</p>
+                <p><strong>ในแล็บใช้:</strong> <code class="inline-code">127.0.0.1</code> และ <code class="inline-code">192.168.10.10</code> ส่วน IPv6 เป็น <code class="inline-code">none</code></p>
+                <table class="grading-table" style="margin: 15px 0;">
+                    <tr style="background:#f1f5f9;"><th width="38%">ใส่ค่า</th><th>ทำงานอย่างไร</th></tr>
+                    <tr><td><code class="inline-code">any</code> (ค่าเริ่มต้น)</td><td>ทุกการ์ด รวมการ์ด NAT</td></tr>
+                    <tr><td><code class="inline-code">127.0.0.1; 192.168.10.10;</code></td><td>เฉพาะเครื่องตนเองและวง LAB</td></tr>
+                    <tr><td><code class="inline-code">none</code></td><td>ไม่รับเลย ใช้กับ <code class="inline-code">listen-on-v6</code> เมื่อไม่ได้ใช้ IPv6</td></tr>
+                    <tr><td><code class="inline-code">listen-on port 5353 ...</code></td><td>เปลี่ยนพอร์ตจาก 53 ใช้ตอนทดสอบเท่านั้น เพราะลูกข่ายทั่วไปถามแต่พอร์ต 53</td></tr>
+                </table>
+                <p>⚠️ ใส่ IP ที่เครื่องนี้ไม่มี BIND จะไม่ได้เปิดพอร์ต ตรวจด้วย <code class="inline-code">sudo ss -lntu | grep ':53 '</code></p>
+                </div>
+                </details>
+                <details class="cfg-param" style="border:1px solid #cbd5e1; border-radius:6px; margin:6px 0; background:#fff; overflow:hidden;"><summary style="cursor:pointer; padding:9px 14px; justify-content:flex-start; gap:10px;"><span style="flex:1; text-align:left; min-width:0; font-weight:400;"><strong style="white-space:normal;"><code class="inline-code">allow-query</code></strong> &nbsp;ใครถามได้</span></summary>
+                <div style="padding:10px 14px;">
+                <p>ตรวจ IP <strong>ของผู้ถาม</strong> เปรียบเหมือนยามหน้าประตู ผู้ที่ไม่อยู่ในรายการได้ <code class="inline-code">REFUSED</code></p>
+                <p><strong>ในแล็บใช้:</strong> <code class="inline-code">lab</code></p>
+                <table class="grading-table" style="margin: 15px 0;">
+                    <tr style="background:#f1f5f9;"><th width="38%">ใส่ค่า</th><th>ทำงานอย่างไร</th></tr>
+                    <tr><td><code class="inline-code">any</code> (ค่าเริ่มต้น)</td><td>ทุกคน ใช้กับ DNS ที่เปิดโดเมนให้อินเทอร์เน็ตถาม</td></tr>
+                    <tr><td><code class="inline-code">lab</code></td><td>เฉพาะกลุ่มที่ตั้งไว้</td></tr>
+                    <tr><td><code class="inline-code">localhost</code></td><td>เฉพาะ server01 เอง ลูกข่ายจะถูกปฏิเสธ</td></tr>
+                </table>
+                <p>⚠️ เขียนใน <code class="inline-code">zone</code> ได้ด้วย และจะแทนค่าใน <code class="inline-code">options</code> สำหรับ Zone นั้น</p>
+                </div>
+                </details>
+                <details class="cfg-param" style="border:1px solid #cbd5e1; border-radius:6px; margin:6px 0; background:#fff; overflow:hidden;"><summary style="cursor:pointer; padding:9px 14px; justify-content:flex-start; gap:10px;"><span style="flex:1; text-align:left; min-width:0; font-weight:400;"><strong style="white-space:normal;"><code class="inline-code">recursion</code></strong> &nbsp;ช่วยหาชื่อที่ไม่ใช่ของเราหรือไม่</span></summary>
+                <div style="padding:10px 14px;">
+                <p>คือบทบาท Recursive ในเรื่องที่ 7.2</p>
+                <p><strong>ในแล็บใช้:</strong> <code class="inline-code">yes</code> เพราะ client01 ต้องเปิดเว็บภายนอกได้</p>
+                <table class="grading-table" style="margin: 15px 0;">
+                    <tr style="background:#f1f5f9;"><th width="38%">ใส่ค่า</th><th>ทำงานอย่างไร</th></tr>
+                    <tr><td><code class="inline-code">yes</code> (ค่าเริ่มต้น)</td><td>หาให้จนได้คำตอบ แล้วเก็บใน Cache</td></tr>
+                    <tr><td><code class="inline-code">no</code></td><td>ตอบเฉพาะ Zone ของตนเอง ชื่ออื่นได้ <code class="inline-code">REFUSED</code> ใช้กับ DNS สาธารณะของโดเมน</td></tr>
+                </table>
+                </div>
+                </details>
+                <details class="cfg-param" style="border:1px solid #cbd5e1; border-radius:6px; margin:6px 0; background:#fff; overflow:hidden;"><summary style="cursor:pointer; padding:9px 14px; justify-content:flex-start; gap:10px;"><span style="flex:1; text-align:left; min-width:0; font-weight:400;"><strong style="white-space:normal;"><code class="inline-code">allow-recursion</code></strong> &nbsp;ใครใช้บริการหาชื่อภายนอกได้</span></summary>
+                <div style="padding:10px 14px;">
+                <p>แคบกว่า <code class="inline-code">allow-query</code> อีกชั้น มีผลเมื่อ <code class="inline-code">recursion yes</code></p>
+                <p><strong>ในแล็บใช้:</strong> <code class="inline-code">lab</code></p>
+                <table class="grading-table" style="margin: 15px 0;">
+                    <tr style="background:#f1f5f9;"><th width="38%">ใส่ค่า</th><th>ทำงานอย่างไร</th></tr>
+                    <tr><td><code class="inline-code">lab</code></td><td>เฉพาะวงของเรา</td></tr>
+                    <tr><td>ไม่ใส่</td><td>ถ้าไม่ได้ตั้งค่า <code class="inline-code">allow-</code> อื่นไว้ด้วย จะเป็น <code class="inline-code">localnets</code> กับ <code class="inline-code">localhost</code></td></tr>
+                    <tr><td><code class="inline-code">any</code></td><td>กลายเป็น Open Resolver ถูกใช้โจมตีผู้อื่นได้ <strong>ห้ามใช้</strong></td></tr>
+                </table>
+                </div>
+                </details>
+                <details class="cfg-param" style="border:1px solid #cbd5e1; border-radius:6px; margin:6px 0; background:#fff; overflow:hidden;"><summary style="cursor:pointer; padding:9px 14px; justify-content:flex-start; gap:10px;"><span style="flex:1; text-align:left; min-width:0; font-weight:400;"><strong style="white-space:normal;"><code class="inline-code">allow-transfer</code></strong> &nbsp;ใครคัดลอกทั้ง Zone ไปได้</span></summary>
+                <div style="padding:10px 14px;">
+                <p>การคัดลอกทั้ง Zone (AXFR) ให้รายชื่อเครื่องทั้งหมด จึงควรให้เฉพาะ DNS สำรอง</p>
+                <p><strong>ในแล็บใช้:</strong> <code class="inline-code">none</code> เพราะยังไม่มี DNS สำรอง</p>
+                <table class="grading-table" style="margin: 15px 0;">
+                    <tr style="background:#f1f5f9;"><th width="38%">ใส่ค่า</th><th>ทำงานอย่างไร</th></tr>
+                    <tr><td><code class="inline-code">none</code></td><td>ไม่ให้ใคร ได้ <code class="inline-code">Transfer failed.</code></td></tr>
+                    <tr><td><code class="inline-code">192.168.10.11</code></td><td>ให้เฉพาะ DNS สำรองเครื่องนี้</td></tr>
+                    <tr><td><code class="inline-code">any</code></td><td>ทุกคนเห็นผังเครื่องขององค์กร</td></tr>
+                </table>
+                </div>
+                </details>
+                <details class="cfg-param" style="border:1px solid #cbd5e1; border-radius:6px; margin:6px 0; background:#fff; overflow:hidden;"><summary style="cursor:pointer; padding:9px 14px; justify-content:flex-start; gap:10px;"><span style="flex:1; text-align:left; min-width:0; font-weight:400;"><strong style="white-space:normal;"><code class="inline-code">forwarders, forward</code></strong> &nbsp;ส่งคำถามต่อให้ใคร</span></summary>
+                <div style="padding:10px 14px;">
+                <p>ใช้กับชื่อที่ไม่ใช่ Zone ของเราและไม่มีใน Cache</p>
+                <p><strong>ในแล็บใช้:</strong> <code class="inline-code">1.1.1.1</code> และ <code class="inline-code">8.8.8.8</code> ไม่ได้ใส่ <code class="inline-code">forward</code> จึงเป็น <code class="inline-code">first</code></p>
+                <table class="grading-table" style="margin: 15px 0;">
+                    <tr style="background:#f1f5f9;"><th width="38%">ใส่ค่า</th><th>ทำงานอย่างไร</th></tr>
+                    <tr><td><code class="inline-code">forwarders</code> มี IP</td><td>ส่งไปถามเครื่องเหล่านี้ ไม่ต้องไล่จาก Root เอง</td></tr>
+                    <tr><td>ไม่ใส่ หรือรายการว่าง</td><td>ไล่ถามเองจาก Root เหมือนภาพเคลื่อนไหวในเรื่องที่ 7.2</td></tr>
+                    <tr><td><code class="inline-code">forward first;</code> (ค่าเริ่มต้น)</td><td>ถาม Forwarder ก่อน ถ้าไม่ได้คำตอบจึงไล่ถามเอง</td></tr>
+                    <tr><td><code class="inline-code">forward only;</code></td><td>ถามเฉพาะ Forwarder ไม่ได้ก็จบ เหมาะกับที่ซึ่งปิดพอร์ต 53 ขาออก</td></tr>
+                </table>
+                <p>⚠️ ใส่ได้เฉพาะ IP ไม่ใช่ชื่อ ถ้ามี <code class="inline-code">forward only</code> แต่ไม่มีรายชื่อได้ <code class="inline-code">no matching 'forwarders' statement</code></p>
+                </div>
+                </details>
+                <details class="cfg-param" style="border:1px solid #cbd5e1; border-radius:6px; margin:6px 0; background:#fff; overflow:hidden;"><summary style="cursor:pointer; padding:9px 14px; justify-content:flex-start; gap:10px;"><span style="flex:1; text-align:left; min-width:0; font-weight:400;"><strong style="white-space:normal;"><code class="inline-code">dnssec-validation</code></strong> &nbsp;ตรวจลายเซ็นของคำตอบหรือไม่</span></summary>
+                <div style="padding:10px 14px;">
+                <p>ป้องกันการได้ IP ปลอมระหว่างทาง มีผลกับโดเมนที่ลงลายเซ็นไว้เท่านั้น</p>
+                <p><strong>ในแล็บใช้:</strong> <code class="inline-code">auto</code></p>
+                <table class="grading-table" style="margin: 15px 0;">
+                    <tr style="background:#f1f5f9;"><th width="38%">ใส่ค่า</th><th>ทำงานอย่างไร</th></tr>
+                    <tr><td><code class="inline-code">auto</code> (ค่าเริ่มต้น)</td><td>ตรวจโดยใช้กุญแจของ Root ที่ BIND มีมาให้ คำตอบที่ลายเซ็นผิดได้ <code class="inline-code">SERVFAIL</code></td></tr>
+                    <tr><td><code class="inline-code">yes</code></td><td>ตรวจ แต่ต้องใส่กุญแจเอง (<code class="inline-code">trust-anchors</code>) มิฉะนั้นได้คำเตือนและใช้ไม่ได้ตามต้องการ</td></tr>
+                    <tr><td><code class="inline-code">no</code></td><td>ไม่ตรวจ เชื่อทุกคำตอบ ใช้หาสาเหตุชั่วคราวเท่านั้น</td></tr>
+                </table>
+                <p>⚠️ เวลาของเครื่องผิดมากจะตรวจลายเซ็นไม่ผ่านทุกชื่อ ดู <code class="inline-code">timedatectl</code> ก่อนคิดจะปิดค่านี้</p>
+                </div>
+                </details>
+                <details class="cfg-param" style="border:1px solid #cbd5e1; border-radius:6px; margin:6px 0; background:#fff; overflow:hidden;"><summary style="cursor:pointer; padding:9px 14px; justify-content:flex-start; gap:10px;"><span style="flex:1; text-align:left; min-width:0; font-weight:400;"><strong style="white-space:normal;"><code class="inline-code">max-cache-size, querylog</code></strong> &nbsp;ค่าอื่นที่พบบ่อย (ไม่ได้ใช้ในแล็บ)</span></summary>
+                <div style="padding:10px 14px;">
+                <p>เขียนใน <code class="inline-code">options</code> เช่นกัน</p>
+                <table class="grading-table" style="margin: 15px 0;">
+                    <tr style="background:#f1f5f9;"><th width="38%">ใส่ค่า</th><th>ทำงานอย่างไร</th></tr>
+                    <tr><td><code class="inline-code">max-cache-size 256m;</code></td><td>จำกัดหน่วยความจำของ Cache เหมาะกับเครื่องที่มี RAM น้อย</td></tr>
+                    <tr><td><code class="inline-code">querylog yes;</code></td><td>จดทุกคำถามลง Log ดีตอนหาสาเหตุ แต่ Log โตเร็วและเป็นข้อมูลส่วนบุคคล เปิดชั่วคราวได้ด้วย <code class="inline-code">sudo rndc querylog on</code></td></tr>
+                </table>
+                </div>
+                </details>
+                <p><strong>ส่วนที่ 2: <code class="inline-code">named.conf.local</code> ดูแล Zone ใดบ้าง</strong></p>
+                <details class="cfg-param" style="border:1px solid #cbd5e1; border-radius:6px; margin:6px 0; background:#fff; overflow:hidden;"><summary style="cursor:pointer; padding:9px 14px; justify-content:flex-start; gap:10px;"><span style="flex:1; text-align:left; min-width:0; font-weight:400;"><strong style="white-space:normal;"><code class="inline-code">zone</code></strong> &nbsp;ชื่อ Zone ที่ดูแล</span></summary>
+                <div style="padding:10px 14px;">
+                <p>ชื่อนี้คือสิ่งที่ BIND ต่อท้ายให้ชื่อที่ไม่มีจุดในไฟล์ Zone</p>
+                <p><strong>ในแล็บใช้:</strong> <code class="inline-code">vecskill.ovec</code> และ <code class="inline-code">10.168.192.in-addr.arpa</code></p>
+                <table class="grading-table" style="margin: 15px 0;">
+                    <tr style="background:#f1f5f9;"><th width="38%">ใส่ค่า</th><th>ทำงานอย่างไร</th></tr>
+                    <tr><td><code class="inline-code">"vecskill.ovec"</code></td><td>Forward Zone ชื่อเป็น IP</td></tr>
+                    <tr><td><code class="inline-code">"10.168.192.in-addr.arpa"</code></td><td>Reverse Zone ของ 192.168.10.0/24 เขียนสามกลุ่มแรกย้อนกลับ</td></tr>
+                    <tr><td><code class="inline-code">"168.192.in-addr.arpa"</code></td><td>Reverse Zone ของทั้ง 192.168.0.0/16 ในไฟล์จึงเขียน <code class="inline-code">50.10</code> แทน <code class="inline-code">50</code></td></tr>
+                </table>
+                </div>
+                </details>
+                <details class="cfg-param" style="border:1px solid #cbd5e1; border-radius:6px; margin:6px 0; background:#fff; overflow:hidden;"><summary style="cursor:pointer; padding:9px 14px; justify-content:flex-start; gap:10px;"><span style="flex:1; text-align:left; min-width:0; font-weight:400;"><strong style="white-space:normal;"><code class="inline-code">type</code></strong> &nbsp;เครื่องนี้มีบทบาทใดต่อ Zone</span></summary>
+                <div style="padding:10px 14px;">
+                <p>กำหนดว่าข้อมูลมาจากที่ใด</p>
+                <p><strong>ในแล็บใช้:</strong> <code class="inline-code">primary</code></p>
+                <table class="grading-table" style="margin: 15px 0;">
+                    <tr style="background:#f1f5f9;"><th width="38%">ใส่ค่า</th><th>ทำงานอย่างไร</th></tr>
+                    <tr><td><code class="inline-code">primary</code></td><td>ตัวหลัก อ่านจากไฟล์ที่เราแก้เอง เอกสารเก่าเขียน <code class="inline-code">master</code> ยังใช้ได้</td></tr>
+                    <tr><td><code class="inline-code">secondary</code></td><td>ตัวสำรอง คัดลอกจากตัวหลัก ต้องมี <code class="inline-code">primaries</code> บอก IP ตัวหลัก เอกสารเก่าเขียน <code class="inline-code">slave</code></td></tr>
+                    <tr><td><code class="inline-code">forward</code></td><td>ไม่เก็บข้อมูล ส่งคำถามของ Zone นี้ไปให้ DNS อื่น เช่น DNS ของสาขา</td></tr>
+                    <tr><td><code class="inline-code">hint</code></td><td>รายชื่อ Root สำหรับเริ่มไล่ถาม มีมาให้แล้ว ไม่ต้องเขียน</td></tr>
+                </table>
+                <p>⚠️ ตัวสำรองที่ไม่มีที่คัดลอกได้ <code class="inline-code">missing 'primaries' entry</code></p>
+                </div>
+                </details>
+                <details class="cfg-param" style="border:1px solid #cbd5e1; border-radius:6px; margin:6px 0; background:#fff; overflow:hidden;"><summary style="cursor:pointer; padding:9px 14px; justify-content:flex-start; gap:10px;"><span style="flex:1; text-align:left; min-width:0; font-weight:400;"><strong style="white-space:normal;"><code class="inline-code">file</code></strong> &nbsp;ไฟล์ที่เก็บระเบียน</span></summary>
+                <div style="padding:10px 14px;">
+                <p>ชื่อไฟล์ตั้งอย่างไรก็ได้ นิยมขึ้นต้นด้วย <code class="inline-code">db.</code> ตามด้วยชื่อ Zone</p>
+                <p><strong>ในแล็บใช้:</strong> <code class="inline-code">/etc/bind/db.vecskill.ovec</code></p>
+                <table class="grading-table" style="margin: 15px 0;">
+                    <tr style="background:#f1f5f9;"><th width="38%">ใส่ค่า</th><th>ทำงานอย่างไร</th></tr>
+                    <tr><td><code class="inline-code">/etc/bind/...</code></td><td>ไฟล์ที่คนแก้ BIND อ่านได้อย่างเดียว เหมาะกับ <code class="inline-code">primary</code></td></tr>
+                    <tr><td><code class="inline-code">/var/cache/bind/...</code> หรือใส่แต่ชื่อไฟล์</td><td>BIND เขียนได้ เหมาะกับ <code class="inline-code">secondary</code> ซึ่งคัดลอกมาเก็บเอง</td></tr>
+                </table>
+                <p>⚠️ <code class="inline-code">primary</code> ที่ไม่มีบรรทัดนี้ได้ <code class="inline-code">missing 'file' entry</code></p>
+                </div>
+                </details>
+                <details class="cfg-param" style="border:1px solid #cbd5e1; border-radius:6px; margin:6px 0; background:#fff; overflow:hidden;"><summary style="cursor:pointer; padding:9px 14px; justify-content:flex-start; gap:10px;"><span style="flex:1; text-align:left; min-width:0; font-weight:400;"><strong style="white-space:normal;"><code class="inline-code">allow-update, notify</code></strong> &nbsp;ค่าอื่นที่พบบ่อย (ไม่ได้ใช้ในแล็บ)</span></summary>
+                <div style="padding:10px 14px;">
+                <p>เขียนใน <code class="inline-code">zone</code></p>
+                <table class="grading-table" style="margin: 15px 0;">
+                    <tr style="background:#f1f5f9;"><th width="38%">ใส่ค่า</th><th>ทำงานอย่างไร</th></tr>
+                    <tr><td><code class="inline-code">allow-update</code></td><td>ใครเพิ่มหรือลบระเบียนผ่านเครือข่ายได้ ปกติไม่มีใครได้ ใช้เมื่อให้ DHCP เพิ่มชื่อเครื่องให้เอง</td></tr>
+                    <tr><td><code class="inline-code">notify yes;</code> (ค่าเริ่มต้น)</td><td>แจ้ง DNS สำรองทันทีเมื่อ Serial เพิ่ม</td></tr>
+                    <tr><td><code class="inline-code">notify no;</code></td><td>ไม่แจ้ง ตัวสำรองรู้เมื่อครบเวลา Refresh</td></tr>
+                </table>
+                </div>
+                </details>
+                <p><strong>ส่วนที่ 3: ไฟล์ Zone</strong> ทุกบรรทัดมีรูปแบบเดียวกันคือ <code class="inline-code">ชื่อ TTL IN ชนิด ค่า</code> โดยละ TTL ได้</p>
+                <table class="grading-table" style="margin: 15px 0;">
+                    <tr style="background:#f1f5f9;"><th>ชื่อ</th><th>TTL</th><th>Class</th><th>ชนิด</th><th>ค่า</th></tr>
+                    <tr><td><code class="inline-code">www</code></td><td></td><td><code class="inline-code">IN</code></td><td><code class="inline-code">CNAME</code></td><td><code class="inline-code">server01.vecskill.ovec.</code></td></tr>
+                    <tr><td><code class="inline-code">web</code></td><td><code class="inline-code">60</code></td><td><code class="inline-code">IN</code></td><td><code class="inline-code">A</code></td><td><code class="inline-code">192.168.10.20</code></td></tr>
+                    <tr><td>(เว้นว่าง)</td><td></td><td><code class="inline-code">IN</code></td><td><code class="inline-code">A</code></td><td><code class="inline-code">192.168.10.21</code></td></tr>
+                </table>
+                <details class="cfg-param" style="border:1px solid #cbd5e1; border-radius:6px; margin:6px 0; background:#fff; overflow:hidden;"><summary style="cursor:pointer; padding:9px 14px; justify-content:flex-start; gap:10px;"><span style="flex:1; text-align:left; min-width:0; font-weight:400;"><strong style="white-space:normal;"><code class="inline-code">$TTL</code></strong> &nbsp;เวลาที่ผู้อื่นจำคำตอบได้ ถ้าบรรทัดนั้นไม่ได้ระบุเอง</span></summary>
+                <div style="padding:10px 14px;">
+                <p>ใช้วินาที หรือใช้หน่วย <code class="inline-code">m</code> นาที <code class="inline-code">h</code> ชั่วโมง <code class="inline-code">d</code> วัน <code class="inline-code">w</code> สัปดาห์ เช่น <code class="inline-code">1h</code></p>
+                <p><strong>ในแล็บใช้:</strong> <code class="inline-code">3600</code> คือ 1 ชั่วโมง</p>
+                <table class="grading-table" style="margin: 15px 0;">
+                    <tr style="background:#f1f5f9;"><th width="38%">ใส่ค่า</th><th>ทำงานอย่างไร</th></tr>
+                    <tr><td><code class="inline-code">60</code>–<code class="inline-code">300</code></td><td>เปลี่ยน IP แล้วมีผลเร็ว แต่ถูกถามบ่อย ใช้ก่อนย้ายเครื่อง</td></tr>
+                    <tr><td><code class="inline-code">3600</code>–<code class="inline-code">86400</code></td><td>ใช้งานปกติ</td></tr>
+                    <tr><td><code class="inline-code">0</code></td><td>ห้ามจำ ต้องถามใหม่ทุกครั้ง</td></tr>
+                    <tr><td>ไม่มีบรรทัดนี้</td><td>เตือน <code class="inline-code">no TTL specified; using SOA MINTTL instead</code> แล้วใช้ค่าตัวท้ายของ SOA</td></tr>
+                </table>
+                </div>
+                </details>
+                <details class="cfg-param" style="border:1px solid #cbd5e1; border-radius:6px; margin:6px 0; background:#fff; overflow:hidden;"><summary style="cursor:pointer; padding:9px 14px; justify-content:flex-start; gap:10px;"><span style="flex:1; text-align:left; min-width:0; font-weight:400;"><strong style="white-space:normal;"><code class="inline-code">ช่องชื่อ</code></strong> &nbsp;ระเบียนนี้เป็นของชื่อใด</span></summary>
+                <div style="padding:10px 14px;">
+                <p>ช่องแรกของบรรทัด</p>
+                <p><strong>ในแล็บใช้:</strong> <code class="inline-code">@</code>, <code class="inline-code">server01</code>, <code class="inline-code">client01</code>, <code class="inline-code">www</code>, <code class="inline-code">files</code></p>
+                <table class="grading-table" style="margin: 15px 0;">
+                    <tr style="background:#f1f5f9;"><th width="38%">ใส่ค่า</th><th>ทำงานอย่างไร</th></tr>
+                    <tr><td><code class="inline-code">@</code></td><td>ตัว Zone เอง คือ <code class="inline-code">vecskill.ovec.</code></td></tr>
+                    <tr><td><code class="inline-code">www</code></td><td>ไม่มีจุดท้าย จึงต่อชื่อ Zone ให้เป็น <code class="inline-code">www.vecskill.ovec.</code></td></tr>
+                    <tr><td><code class="inline-code">www.vecskill.ovec.</code></td><td>มีจุดท้าย ใช้ตามที่เขียน ได้ผลเหมือนกัน</td></tr>
+                    <tr><td>เว้นว่าง</td><td>ใช้ชื่อเดียวกับบรรทัดบน</td></tr>
+                    <tr><td><code class="inline-code">*</code></td><td>ทุกชื่อที่ไม่ได้เขียนไว้ สะดวกแต่ทำให้พิมพ์ชื่อผิดก็ยังได้คำตอบ</td></tr>
+                </table>
+                </div>
+                </details>
+                <details class="cfg-param" style="border:1px solid #cbd5e1; border-radius:6px; margin:6px 0; background:#fff; overflow:hidden;"><summary style="cursor:pointer; padding:9px 14px; justify-content:flex-start; gap:10px;"><span style="flex:1; text-align:left; min-width:0; font-weight:400;"><strong style="white-space:normal;"><code class="inline-code">IN</code></strong> &nbsp;ชนิดของเครือข่าย</span></summary>
+                <div style="padding:10px 14px;">
+                <p>ย่อมาจาก Internet</p>
+                <p><strong>ในแล็บใช้:</strong> <code class="inline-code">IN</code></p>
+                <table class="grading-table" style="margin: 15px 0;">
+                    <tr style="background:#f1f5f9;"><th width="38%">ใส่ค่า</th><th>ทำงานอย่างไร</th></tr>
+                    <tr><td><code class="inline-code">IN</code></td><td>ใช้ค่านี้เสมอ ละได้แต่นิยมเขียนให้ชัด</td></tr>
+                </table>
+                </div>
+                </details>
+                <details class="cfg-param" style="border:1px solid #cbd5e1; border-radius:6px; margin:6px 0; background:#fff; overflow:hidden;"><summary style="cursor:pointer; padding:9px 14px; justify-content:flex-start; gap:10px;"><span style="flex:1; text-align:left; min-width:0; font-weight:400;"><strong style="white-space:normal;"><code class="inline-code">SOA</code></strong> &nbsp;ข้อมูลประจำ Zone มีหนึ่งรายการ</span></summary>
+                <div style="padding:10px 14px;">
+                <p>สองค่าแรกคือ DNS ตัวหลักและอีเมลผู้ดูแล (เขียนจุดแทน @) ตัวเลขในวงเล็บต้องเรียงตามนี้ ตัวที่ 2 ถึง 4 มีผลกับ DNS สำรองเท่านั้น</p>
+                <p><strong>ในแล็บใช้:</strong> ตัวหลัก <code class="inline-code">server01</code>, อีเมล <code class="inline-code">admin@vecskill.ovec</code> และตัวเลข 5 ตัว</p>
+                <table class="grading-table" style="margin: 15px 0;">
+                    <tr style="background:#f1f5f9;"><th width="38%">ลำดับและค่าในแล็บ</th><th>ทำงานอย่างไร</th></tr>
+                    <tr><td>1. Serial <code class="inline-code">2026121901</code></td><td>รุ่นของ Zone เป็นปีเดือนวันตามด้วยลำดับ 2 หลัก ต้องเพิ่มทุกครั้งที่แก้ สูงสุด 4294967295 ถ้าใส่ลำดับ 3 หลักได้ <code class="inline-code">out of range</code></td></tr>
+                    <tr><td>2. Refresh <code class="inline-code">3600</code></td><td>ตัวสำรองมาถามทุกกี่วินาทีว่า Serial เปลี่ยนหรือไม่</td></tr>
+                    <tr><td>3. Retry <code class="inline-code">900</code></td><td>ถ้าติดต่อตัวหลักไม่ได้ ลองใหม่ทุกกี่วินาที ควรน้อยกว่า Refresh</td></tr>
+                    <tr><td>4. Expire <code class="inline-code">604800</code></td><td>ติดต่อไม่ได้นานเท่านี้ (7 วัน) ตัวสำรองหยุดตอบ เพราะข้อมูลอาจเก่าเกินไป ควรมากกว่า Refresh รวม Retry มาก</td></tr>
+                    <tr><td>5. Negative cache <code class="inline-code">300</code></td><td>ให้ผู้อื่นจำคำตอบว่า "ไม่มีชื่อนี้" นานเท่าใด ถ้าตั้งนาน เพิ่มชื่อใหม่แล้วบางเครื่องจะยังไม่พบ</td></tr>
+                </table>
+                </div>
+                </details>
+                <details class="cfg-param" style="border:1px solid #cbd5e1; border-radius:6px; margin:6px 0; background:#fff; overflow:hidden;"><summary style="cursor:pointer; padding:9px 14px; justify-content:flex-start; gap:10px;"><span style="flex:1; text-align:left; min-width:0; font-weight:400;"><strong style="white-space:normal;"><code class="inline-code">NS</code></strong> &nbsp;DNS เครื่องใดดูแล Zone นี้</span></summary>
+                <div style="padding:10px 14px;">
+                <p>ต้องมีอย่างน้อยหนึ่งรายการ งานจริงควรมีสองเครื่อง</p>
+                <p><strong>ในแล็บใช้:</strong> <code class="inline-code">server01.vecskill.ovec.</code></p>
+                <table class="grading-table" style="margin: 15px 0;">
+                    <tr style="background:#f1f5f9;"><th width="38%">ใส่ค่า</th><th>ทำงานอย่างไร</th></tr>
+                    <tr><td>ชื่อเครื่อง</td><td>ต้องมีระเบียน <code class="inline-code">A</code> ของชื่อนั้นใน Zone ด้วย ไม่มีได้ <code class="inline-code">has no address records</code> และ Zone ไม่โหลด</td></tr>
+                    <tr><td>IP</td><td>ใช้ไม่ได้ ได้ <code class="inline-code">appears to be an address</code></td></tr>
+                    <tr><td>ชื่อที่เป็น CNAME</td><td>ใช้ไม่ได้ ได้ <code class="inline-code">is a CNAME (illegal)</code></td></tr>
+                </table>
+                </div>
+                </details>
+                <details class="cfg-param" style="border:1px solid #cbd5e1; border-radius:6px; margin:6px 0; background:#fff; overflow:hidden;"><summary style="cursor:pointer; padding:9px 14px; justify-content:flex-start; gap:10px;"><span style="flex:1; text-align:left; min-width:0; font-weight:400;"><strong style="white-space:normal;"><code class="inline-code">A, AAAA</code></strong> &nbsp;ชื่อไปเป็น IP</span></summary>
+                <div style="padding:10px 14px;">
+                <p><code class="inline-code">A</code> ใช้กับ IPv4 ส่วน <code class="inline-code">AAAA</code> ใช้กับ IPv6</p>
+                <p><strong>ในแล็บใช้:</strong> <code class="inline-code">server01</code> เป็น <code class="inline-code">192.168.10.10</code> และ <code class="inline-code">client01</code> เป็น <code class="inline-code">192.168.10.50</code></p>
+                <table class="grading-table" style="margin: 15px 0;">
+                    <tr style="background:#f1f5f9;"><th width="38%">ใส่ค่า</th><th>ทำงานอย่างไร</th></tr>
+                    <tr><td>หนึ่ง IP</td><td>ตอบ IP นั้น</td></tr>
+                    <tr><td>หลายบรรทัดชื่อเดียวกัน</td><td>ตอบครบทุก IP โดยสลับลำดับ เป็นการกระจายผู้ใช้อย่างง่าย แต่ไม่รู้ว่าเครื่องใดเสีย</td></tr>
+                    <tr><td>IP ผิดรูปแบบ</td><td>ได้ <code class="inline-code">bad dotted quad</code> และไม่โหลด<strong>ทั้ง Zone</strong></td></tr>
+                </table>
+                </div>
+                </details>
+                <details class="cfg-param" style="border:1px solid #cbd5e1; border-radius:6px; margin:6px 0; background:#fff; overflow:hidden;"><summary style="cursor:pointer; padding:9px 14px; justify-content:flex-start; gap:10px;"><span style="flex:1; text-align:left; min-width:0; font-weight:400;"><strong style="white-space:normal;"><code class="inline-code">CNAME</code></strong> &nbsp;ชื่อเล่นที่ชี้ไปยังชื่ออื่น</span></summary>
+                <div style="padding:10px 14px;">
+                <p>เปลี่ยน IP ของ server01 ที่เดียว ชื่อเล่นทั้งหมดเปลี่ยนตาม</p>
+                <p><strong>ในแล็บใช้:</strong> <code class="inline-code">www</code> และ <code class="inline-code">files</code> ชี้ไป <code class="inline-code">server01</code></p>
+                <table class="grading-table" style="margin: 15px 0;">
+                    <tr style="background:#f1f5f9;"><th width="38%">ใส่ค่า</th><th>ทำงานอย่างไร</th></tr>
+                    <tr><td>ชื่อเต็มมีจุดท้าย</td><td>ชี้ไปยังชื่อนั้น อยู่คนละโดเมนก็ได้</td></tr>
+                    <tr><td>ชื่อเต็มที่ลืมจุด</td><td>กลายเป็น <code class="inline-code">server01.vecskill.ovec.vecskill.ovec.</code> การตรวจไฟล์บอกว่าผ่านแต่ใช้ไม่ได้</td></tr>
+                    <tr><td>IP</td><td>ใช้ไม่ได้ตามต้องการ เพราะจะถูกอ่านเป็นชื่อ ให้ใช้ <code class="inline-code">A</code></td></tr>
+                </table>
+                <p>⚠️ ชื่อที่เป็น CNAME มีระเบียนอื่นร่วมไม่ได้ จึงใช้กับ <code class="inline-code">@</code> ไม่ได้ด้วย มิฉะนั้นได้ <code class="inline-code">CNAME and other data</code></p>
+                </div>
+                </details>
+                <details class="cfg-param" style="border:1px solid #cbd5e1; border-radius:6px; margin:6px 0; background:#fff; overflow:hidden;"><summary style="cursor:pointer; padding:9px 14px; justify-content:flex-start; gap:10px;"><span style="flex:1; text-align:left; min-width:0; font-weight:400;"><strong style="white-space:normal;"><code class="inline-code">PTR</code></strong> &nbsp;IP กลับเป็นชื่อ ใช้ใน Reverse Zone</span></summary>
+                <div style="padding:10px 14px;">
+                <p>ช่องชื่อคือเลขกลุ่มสุดท้ายของ IP</p>
+                <p><strong>ในแล็บใช้:</strong> <code class="inline-code">10</code> เป็น <code class="inline-code">server01.vecskill.ovec.</code> และ <code class="inline-code">50</code> เป็น <code class="inline-code">client01.vecskill.ovec.</code></p>
+                <table class="grading-table" style="margin: 15px 0;">
+                    <tr style="background:#f1f5f9;"><th width="38%">ใส่ค่า</th><th>ทำงานอย่างไร</th></tr>
+                    <tr><td>ชื่อเต็มมีจุดท้าย</td><td>ถูกต้อง หนึ่ง IP ควรมีชื่อเดียว</td></tr>
+                    <tr><td>ลืมจุดท้าย</td><td>ได้ <code class="inline-code">client01.vecskill.ovec.10.168.192.in-addr.arpa.</code></td></tr>
+                </table>
+                </div>
+                </details>
+                <details class="cfg-param" style="border:1px solid #cbd5e1; border-radius:6px; margin:6px 0; background:#fff; overflow:hidden;"><summary style="cursor:pointer; padding:9px 14px; justify-content:flex-start; gap:10px;"><span style="flex:1; text-align:left; min-width:0; font-weight:400;"><strong style="white-space:normal;"><code class="inline-code">MX, TXT</code></strong> &nbsp;ระเบียนอื่นที่พบบ่อย (ไม่ได้ใช้ในแล็บ)</span></summary>
+                <div style="padding:10px 14px;">
+                <p>ใช้เมื่อโดเมนรับส่งอีเมลหรือต้องยืนยันความเป็นเจ้าของ</p>
+                <table class="grading-table" style="margin: 15px 0;">
+                    <tr style="background:#f1f5f9;"><th width="38%">ใส่ค่า</th><th>ทำงานอย่างไร</th></tr>
+                    <tr><td><code class="inline-code">@ IN MX 10 mail</code></td><td>อีเมลของโดเมนส่งไปที่ <code class="inline-code">mail</code> ตัวเลขคือลำดับ <strong>เลขน้อยมาก่อน</strong> เช่น 10 เป็นตัวหลัก 20 เป็นตัวสำรอง</td></tr>
+                    <tr><td><code class="inline-code">@ IN TXT "v=spf1 mx -all"</code></td><td>ข้อความอิสระในเครื่องหมายคำพูด ตัวอย่างนี้บอกว่าเฉพาะเครื่องใน MX ส่งอีเมลแทนโดเมนได้</td></tr>
+                </table>
+                </div>
+                </details>
+                <p><strong>หลังแก้ไฟล์:</strong> แก้ <code class="inline-code">options</code> ให้ตรวจด้วย <code class="inline-code">named-checkconf</code> แล้ว <code class="inline-code">restart</code> ส่วนแก้ไฟล์ Zone ให้เพิ่ม Serial ตรวจด้วย <code class="inline-code">named-checkzone</code> แล้ว <code class="inline-code">sudo rndc reload</code> ซึ่งไม่ต้องหยุดบริการ</p>
+                <p class="read-more">📖 อ่านเพิ่ม: <a href="https://bind9.readthedocs.io/en/v9.20.24/reference.html" target="_blank" rel="noopener">BIND 9: Configuration Reference</a> (ภาษาอังกฤษ)</p>
             </section>
 
             <hr style="margin: 40px 0; border: 0; border-top: 1px dashed #cbd5e1;">
@@ -238,6 +544,7 @@ options {
                     <tr><td><code class="inline-code">forwarders</code></td><td>ชื่ออื่นส่งไปถามที่นี่ ถ้าวิทยาลัยปิดพอร์ต 53 ขาออก ให้ใช้ DNS ของวิทยาลัย หรือ Gateway ของ VMware ที่เห็นใน <code class="inline-code">resolvectl status ens32</code></td></tr>
                     <tr><td><code class="inline-code">dnssec-validation auto</code></td><td>ปฏิเสธคำตอบที่ลายเซ็นผิด</td></tr>
                 </table>
+                        <p>ตารางนี้สรุปเฉพาะหน้าที่ ค่าอื่นที่ใส่ได้และผลของแต่ละค่าอยู่ใน <a href="#topic-7-7">เรื่องที่ 7.7</a></p>
 <div class="code-window">
     <div class="code-header">
         <span class="code-lang">server01</span>
@@ -313,6 +620,7 @@ files     IN  CNAME  server01.vecskill.ovec.</pre>
                             <li><code class="inline-code">admin.vecskill.ovec.</code> คืออีเมล admin@vecskill.ovec เขียนจุดแทน @</li>
                             <li><code class="inline-code">;</code> ในไฟล์ Zone คือหมายเหตุ ต่างจากไฟล์ตั้งค่าที่ <code class="inline-code">;</code> คือจบคำสั่ง</li>
                             <li><code class="inline-code">www</code> และ <code class="inline-code">files</code> เตรียมไว้ใช้ในหน่วยที่ 8 และ 10</li>
+                            <li>ความหมายของตัวเลขแต่ละตัวใน SOA และระเบียนแต่ละชนิดอยู่ใน <a href="#topic-7-7">เรื่องที่ 7.7</a></li>
                         </ul>
 <div class="code-window">
     <div class="code-header">

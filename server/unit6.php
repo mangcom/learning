@@ -67,6 +67,7 @@ $active_nav = "server";
                     <li><a href="#topic-6-4">เรื่องที่ 6.4: Lease: เช่า ไม่ใช่ให้ขาด</a></li>
                     <li><a href="#topic-6-5">เรื่องที่ 6.5: Kea DHCP</a></li>
                     <li><a href="#topic-6-6">เรื่องที่ 6.6: แม่ข่าย DHCP แปลกปลอม</a></li>
+                    <li><a href="#topic-6-7">เรื่องที่ 6.7: อ่าน Config ของ Kea ทีละพารามิเตอร์</a></li>
                     <li><a href="#workshop">ปฏิบัติการ: แจก IP ให้ทั้งวง LAB (8 ขั้นตอน)</a></li>
                     <li><a href="#review">คำถามทบทวน</a></li>
                 </ul>
@@ -74,7 +75,7 @@ $active_nav = "server";
 
             <div class="key-concept-box" style="border-left-color:#16a34a;">
                 <strong>▶ วิธีใช้ Try it Yourself</strong>
-                <p>หน่วยนี้มี<strong>แบบฝึก 3 ชุด</strong>ในหน้าเว็บ: เรียงขั้นตอน DORA, วางแผนช่วง IP และอ่านหลักฐาน และมี<strong>ภาพเคลื่อนไหว DORA</strong> ในเรื่องที่ 6.2 ให้กดดูทีละขั้น <strong>ทายก่อน</strong>แล้วค่อยกดดูคำตอบ</p>
+                <p>หน่วยนี้มี<strong>แบบฝึก 3 ชุด</strong>ในหน้าเว็บ: เรียงขั้นตอน DORA, วางแผนช่วง IP และอ่านหลักฐาน และมี<strong>ภาพเคลื่อนไหว DORA</strong> ในเรื่องที่ 6.2 ให้กดดูทีละขั้น เรื่องที่ 6.7 อธิบาย <strong>Config ทีละพารามิเตอร์</strong> เปิดอ่านคู่กับปฏิบัติการได้ <strong>ทายก่อน</strong>แล้วค่อยกดดูคำตอบ</p>
             </div>
 
             <hr style="margin: 40px 0; border: 0; border-top: 1px dashed #cbd5e1;">
@@ -137,6 +138,237 @@ $active_nav = "server";
     </div>
 </div>
                 <div id="evidence-practice"><p>แบบฝึกนี้ต้องเปิด JavaScript</p></div>
+                <h4 class="topic-title" id="topic-6-7">เรื่องที่ 6.7: อ่าน Config ของ Kea ทีละพารามิเตอร์</h4>
+                <p>ไฟล์ <code class="inline-code">/etc/kea/kea-dhcp4.conf</code> ที่จะเขียนในปฏิบัติการมีสี่ส่วน อ่านบรรทัดหัวข้อเพื่อรู้หน้าที่ แล้วคลิกเพื่อดูว่าใส่ค่าใดได้และแต่ละค่าทำงานอย่างไร ข้อความผิดพลาดที่ยกมาได้จากการใส่ค่าผิดจริงใน Kea 3.0.3</p>
+                <table class="grading-table" style="margin: 15px 0;">
+                    <tr style="background:#f1f5f9;"><th width="16%">ชนิดของค่า</th><th width="26%">วิธีเขียน</th><th width="22%">ถูก</th><th>ผิดบ่อย</th></tr>
+                    <tr><td>ตัวเลข</td><td>ไม่มีเครื่องหมายคำพูด</td><td><code class="inline-code">600</code></td><td><code class="inline-code">"600"</code> ได้ <code class="inline-code">expecting integer</code></td></tr>
+                    <tr><td>จริง/เท็จ</td><td><code class="inline-code">true</code> หรือ <code class="inline-code">false</code></td><td><code class="inline-code">true</code></td><td><code class="inline-code">"true"</code> ได้ <code class="inline-code">expecting boolean</code></td></tr>
+                    <tr><td>ข้อความ, IP</td><td>อยู่ใน <code class="inline-code">" "</code></td><td><code class="inline-code">"192.168.10.10"</code></td><td>ลืมคำพูดได้ <code class="inline-code">Syntax check failed</code></td></tr>
+                    <tr><td>รายการ</td><td>อยู่ใน <code class="inline-code">[ ]</code> คั่นด้วย <code class="inline-code">,</code></td><td><code class="inline-code">[ "ens33" ]</code></td><td>มีค่าเดียวก็ต้องใส่ <code class="inline-code">[ ]</code></td></tr>
+                    <tr><td>กลุ่มค่า</td><td>อยู่ใน {} เป็นคู่ชื่อกับค่า</td><td><code class="inline-code">"id": 1</code></td><td>พิมพ์ชื่อผิดได้ <code class="inline-code">got unexpected keyword</code></td></tr>
+                </table>
+                <p><strong>ส่วนที่ 1: รอรับที่ใด และจดบันทึกไว้ที่ใด</strong></p>
+                <p><button type="button" class="cfg-all" style="padding:6px 14px; border:1px solid #94a3b8; border-radius:6px; background:#f8fafc; cursor:pointer; font:inherit;" onclick="var d=[].slice.call(this.closest('section').querySelectorAll('details.cfg-param')),o=d.some(function(x){return !x.open});d.forEach(function(x){x.open=o});[].forEach.call(this.closest('section').querySelectorAll('.cfg-all'),function(b){b.textContent=o?'ปิดคำอธิบายทั้งหมด':'เปิดคำอธิบายทั้งหมด'})">เปิดคำอธิบายทั้งหมด</button></p>
+                <details class="cfg-param" style="border:1px solid #cbd5e1; border-radius:6px; margin:6px 0; background:#fff; overflow:hidden;"><summary style="cursor:pointer; padding:9px 14px; justify-content:flex-start; gap:10px;"><span style="flex:1; text-align:left; min-width:0; font-weight:400;"><strong style="white-space:normal;"><code class="inline-code">interfaces</code></strong> &nbsp;การ์ดที่ Kea รอรับคำขอ</span></summary>
+                <div style="padding:10px 14px;">
+                <p>เป็นค่าที่กำหนดว่าใครจะได้ IP จากเรา ถ้าผิดการ์ดจะกลายเป็น DHCP แปลกปลอมในวงของผู้อื่น</p>
+                <p><strong>ในแล็บใช้:</strong> <code class="inline-code">[ "ens33" ]</code> คือการ์ดวง LAB</p>
+                <table class="grading-table" style="margin: 15px 0;">
+                    <tr style="background:#f1f5f9;"><th width="38%">ใส่ค่า</th><th>ทำงานอย่างไร</th></tr>
+                    <tr><td><code class="inline-code">[ "ens33" ]</code></td><td>รับเฉพาะการ์ดนี้ เครื่องในวงอื่นไม่เห็นเราเลย</td></tr>
+                    <tr><td><code class="inline-code">[ "ens33", "ens34" ]</code></td><td>รับหลายการ์ด ต้องมี <code class="inline-code">subnet4</code> ของทุกวง</td></tr>
+                    <tr><td><code class="inline-code">[ "ens33/192.168.10.10" ]</code></td><td>ใช้เมื่อการ์ดเดียวมีหลาย IP ระบุว่าให้ตอบจาก IP ใด</td></tr>
+                    <tr><td><code class="inline-code">[ "*" ]</code></td><td>ทุกการ์ด รวมการ์ด NAT <strong>ห้ามใช้ในแล็บ</strong></td></tr>
+                    <tr><td><code class="inline-code">[ ]</code></td><td>ไม่รับจากการ์ดใดเลย ตรวจไฟล์ผ่านแต่ไม่แจก IP</td></tr>
+                </table>
+                <p>⚠️ ชื่อการ์ดผิดได้ <code class="inline-code">interface 'ens99' doesn't exist in the system</code> ดูชื่อจริงด้วย <code class="inline-code">ip -br address</code></p>
+                </div>
+                </details>
+                <details class="cfg-param" style="border:1px solid #cbd5e1; border-radius:6px; margin:6px 0; background:#fff; overflow:hidden;"><summary style="cursor:pointer; padding:9px 14px; justify-content:flex-start; gap:10px;"><span style="flex:1; text-align:left; min-width:0; font-weight:400;"><strong style="white-space:normal;"><code class="inline-code">dhcp-socket-type</code></strong> &nbsp;วิธีอ่านแพ็กเก็ตจากการ์ด (ไม่ได้เขียนไว้ จึงใช้ค่าเริ่มต้น)</span></summary>
+                <div style="padding:10px 14px;">
+                <p>ลูกข่ายใหม่ยังไม่มี IP จึงต้องมีวิธีรับส่งพิเศษ</p>
+                <table class="grading-table" style="margin: 15px 0;">
+                    <tr style="background:#f1f5f9;"><th width="38%">ใส่ค่า</th><th>ทำงานอย่างไร</th></tr>
+                    <tr><td><code class="inline-code">raw</code> (ค่าเริ่มต้น)</td><td>อ่านจากการ์ดโดยตรง รับ Broadcast จากลูกข่ายในวงเดียวกันได้ และทำงานก่อนถึง UFW</td></tr>
+                    <tr><td><code class="inline-code">udp</code></td><td>รับผ่านระบบเครือข่ายปกติ ใช้ได้เฉพาะเมื่อคำขอมาทาง DHCP Relay ลูกข่ายในวงเดียวกันจะไม่ได้ IP</td></tr>
+                </table>
+                </div>
+                </details>
+                <details class="cfg-param" style="border:1px solid #cbd5e1; border-radius:6px; margin:6px 0; background:#fff; overflow:hidden;"><summary style="cursor:pointer; padding:9px 14px; justify-content:flex-start; gap:10px;"><span style="flex:1; text-align:left; min-width:0; font-weight:400;"><strong style="white-space:normal;"><code class="inline-code">lease-database</code></strong> &nbsp;สมุดบันทึกว่าแจก IP ใดให้ใคร</span></summary>
+                <div style="padding:10px 14px;">
+                <p>Kea ต้องจำว่าแจกอะไรไปแล้ว จึงจะไม่แจกซ้ำหลังเปิดบริการใหม่ มีค่าย่อยดังนี้</p>
+                <p><strong>ในแล็บใช้:</strong> <code class="inline-code">memfile</code> กับไฟล์ <code class="inline-code">kea-leases4.csv</code></p>
+                <table class="grading-table" style="margin: 15px 0;">
+                    <tr style="background:#f1f5f9;"><th width="38%">ใส่ค่า</th><th>ทำงานอย่างไร</th></tr>
+                    <tr><td><code class="inline-code">"type": "memfile"</code></td><td>เก็บในหน่วยความจำพร้อมเขียนไฟล์ CSV เร็วและไม่ต้องติดตั้งอะไรเพิ่ม</td></tr>
+                    <tr><td><code class="inline-code">"type": "mysql"</code> หรือ <code class="inline-code">"postgresql"</code></td><td>เก็บในฐานข้อมูล ใช้กับหลายแม่ข่ายหรือลูกข่ายจำนวนมาก ต้องติดตั้งและโหลดส่วนเสริมก่อน</td></tr>
+                    <tr><td><code class="inline-code">"name"</code></td><td>ชื่อไฟล์อย่างเดียวไม่ต้องใส่ตำแหน่ง Kea เก็บใน <code class="inline-code">/var/lib/kea</code> ให้</td></tr>
+                    <tr><td><code class="inline-code">"persist": true</code> (ค่าเริ่มต้น)</td><td>เขียนลงไฟล์ ปิดเครื่องแล้วยังจำได้</td></tr>
+                    <tr><td><code class="inline-code">"persist": false</code></td><td>ไม่เขียนไฟล์ เปิดใหม่แล้วลืมทั้งหมด เสี่ยงแจก IP ซ้ำ</td></tr>
+                    <tr><td><code class="inline-code">"lfc-interval": 3600</code></td><td>ทุกกี่วินาทีจึงลบรายการเก่าในไฟล์ ใส่ <code class="inline-code">0</code> คือไม่ลบ ไฟล์จะโตขึ้นเรื่อย ๆ</td></tr>
+                </table>
+                </div>
+                </details>
+                <p><strong>ส่วนที่ 2: กติกาการให้เช่า</strong></p>
+                <details class="cfg-param" style="border:1px solid #cbd5e1; border-radius:6px; margin:6px 0; background:#fff; overflow:hidden;"><summary style="cursor:pointer; padding:9px 14px; justify-content:flex-start; gap:10px;"><span style="flex:1; text-align:left; min-width:0; font-weight:400;"><strong style="white-space:normal;"><code class="inline-code">valid-lifetime</code></strong> &nbsp;อายุการเช่า IP เป็นวินาที</span></summary>
+                <div style="padding:10px 14px;">
+                <p>ลูกข่ายต้องต่ออายุก่อนหมดเวลา ค่านี้จึงกำหนดทั้งความเร็วในการคืน IP และเวลาที่ลูกข่ายจะรู้ค่าใหม่ เช่น DNS ที่เปลี่ยน</p>
+                <p><strong>ในแล็บใช้:</strong> <code class="inline-code">600</code> หรือ 10 นาที เพื่อให้เห็นการต่ออายุในชั่วโมงเรียน</p>
+                <table class="grading-table" style="margin: 15px 0;">
+                    <tr style="background:#f1f5f9;"><th width="38%">ใส่ค่า</th><th>ทำงานอย่างไร</th></tr>
+                    <tr><td>สั้น เช่น <code class="inline-code">600</code>–<code class="inline-code">3600</code></td><td>IP ว่างเร็ว เหมาะกับ Wi-Fi ที่คนเข้าออกตลอด แต่ต่ออายุบ่อย และแม่ข่ายหยุดไม่นานก็กระทบ</td></tr>
+                    <tr><td><code class="inline-code">28800</code> (8 ชั่วโมง)</td><td>พอดีกับหนึ่งวันทำงาน</td></tr>
+                    <tr><td><code class="inline-code">86400</code> (1 วัน) ขึ้นไป</td><td>เหมาะกับสำนักงานที่เครื่องเดิมทุกวัน แต่เครื่องที่ไม่อยู่แล้วจอง IP ไว้นาน</td></tr>
+                    <tr><td><code class="inline-code">4294967295</code></td><td>ไม่มีวันหมดอายุ IP ไม่ถูกคืนเลย ถ้าต้องการ IP คงที่ให้ใช้ Reservation แทน</td></tr>
+                </table>
+                </div>
+                </details>
+                <details class="cfg-param" style="border:1px solid #cbd5e1; border-radius:6px; margin:6px 0; background:#fff; overflow:hidden;"><summary style="cursor:pointer; padding:9px 14px; justify-content:flex-start; gap:10px;"><span style="flex:1; text-align:left; min-width:0; font-weight:400;"><strong style="white-space:normal;"><code class="inline-code">min-valid-lifetime, max-valid-lifetime</code></strong> &nbsp;ช่วงอายุที่ลูกข่ายขอเองได้ (ไม่ได้ใช้ในแล็บ)</span></summary>
+                <div style="padding:10px 14px;">
+                <p>ลูกข่ายบางเครื่องระบุอายุที่ต้องการมาในคำขอ</p>
+                <table class="grading-table" style="margin: 15px 0;">
+                    <tr style="background:#f1f5f9;"><th width="38%">ใส่ค่า</th><th>ทำงานอย่างไร</th></tr>
+                    <tr><td>ไม่ใส่</td><td>ทุกเครื่องได้เท่ากับ <code class="inline-code">valid-lifetime</code></td></tr>
+                    <tr><td><code class="inline-code">300</code> และ <code class="inline-code">3600</code></td><td>ลูกข่ายขอได้ระหว่าง 5 นาทีถึง 1 ชั่วโมง ขอเกินจะได้เท่าขอบเขต</td></tr>
+                </table>
+                <p>⚠️ ต้องเรียงจาก min ไม่เกิน valid ไม่เกิน max มิฉะนั้น Kea ไม่ยอมเริ่ม</p>
+                </div>
+                </details>
+                <details class="cfg-param" style="border:1px solid #cbd5e1; border-radius:6px; margin:6px 0; background:#fff; overflow:hidden;"><summary style="cursor:pointer; padding:9px 14px; justify-content:flex-start; gap:10px;"><span style="flex:1; text-align:left; min-width:0; font-weight:400;"><strong style="white-space:normal;"><code class="inline-code">renew-timer, rebind-timer</code></strong> &nbsp;เวลาที่ลูกข่ายเริ่มขอต่ออายุ คือ T1 และ T2 (ไม่ได้ใช้ในแล็บ)</span></summary>
+                <div style="padding:10px 14px;">
+                <p>T1 คือเริ่มขอต่อกับแม่ข่ายเดิม ส่วน T2 คือขอกับแม่ข่ายใดก็ได้</p>
+                <table class="grading-table" style="margin: 15px 0;">
+                    <tr style="background:#f1f5f9;"><th width="38%">ใส่ค่า</th><th>ทำงานอย่างไร</th></tr>
+                    <tr><td>ไม่ใส่</td><td>Kea ไม่ส่งค่านี้ ลูกข่ายคำนวณเองที่ครึ่งหนึ่งและ 7 ใน 8 ของอายุ</td></tr>
+                    <tr><td><code class="inline-code">300</code> และ <code class="inline-code">525</code></td><td>ส่งไปบอกลูกข่ายตรง ๆ เป็นวินาที</td></tr>
+                </table>
+                <p>⚠️ ต้องเป็น T1 &lt; T2 &lt; อายุ ถ้า T1 มากกว่า T2 Kea จะเตือนและไม่ใช้ค่า T1</p>
+                </div>
+                </details>
+                <details class="cfg-param" style="border:1px solid #cbd5e1; border-radius:6px; margin:6px 0; background:#fff; overflow:hidden;"><summary style="cursor:pointer; padding:9px 14px; justify-content:flex-start; gap:10px;"><span style="flex:1; text-align:left; min-width:0; font-weight:400;"><strong style="white-space:normal;"><code class="inline-code">authoritative</code></strong> &nbsp;แม่ข่ายนี้เป็นผู้มีอำนาจตัดสินของวงหรือไม่</span></summary>
+                <div style="padding:10px 14px;">
+                <p>มีผลเมื่อลูกข่ายย้ายมาจากวงอื่น แล้วขอใช้ IP เดิมที่แม่ข่ายนี้ไม่เคยแจก</p>
+                <p><strong>ในแล็บใช้:</strong> <code class="inline-code">true</code> เพราะเป็น DHCP ตัวเดียวของวง LAB</p>
+                <table class="grading-table" style="margin: 15px 0;">
+                    <tr style="background:#f1f5f9;"><th width="38%">ใส่ค่า</th><th>ทำงานอย่างไร</th></tr>
+                    <tr><td><code class="inline-code">true</code></td><td>ตอบปฏิเสธ (NAK) ทันที ลูกข่ายจึงเริ่มขอใหม่และได้ IP เร็ว</td></tr>
+                    <tr><td><code class="inline-code">false</code> (ค่าเริ่มต้น)</td><td>เงียบเมื่อไม่รู้จักลูกข่าย เพราะอาจเป็นของแม่ข่ายอื่น ลูกข่ายต้องรอจนหมดเวลาเอง</td></tr>
+                </table>
+                <p>⚠️ ใช้ <code class="inline-code">true</code> เฉพาะวงที่เราดูแลจริง มิฉะนั้นจะไปปฏิเสธลูกข่ายของแม่ข่ายอื่น</p>
+                </div>
+                </details>
+                <p><strong>ส่วนที่ 3: วงที่ดูแลและค่าที่แจก (<code class="inline-code">subnet4</code>)</strong> เป็นรายการ หนึ่งวงต่อหนึ่งกลุ่มค่า</p>
+                <details class="cfg-param" style="border:1px solid #cbd5e1; border-radius:6px; margin:6px 0; background:#fff; overflow:hidden;"><summary style="cursor:pointer; padding:9px 14px; justify-content:flex-start; gap:10px;"><span style="flex:1; text-align:left; min-width:0; font-weight:400;"><strong style="white-space:normal;"><code class="inline-code">id</code></strong> &nbsp;หมายเลขประจำวง</span></summary>
+                <div style="padding:10px 14px;">
+                <p>Kea ใช้เลขนี้ผูก Lease ในไฟล์กับวง จึงต้องใส่เสมอ</p>
+                <p><strong>ในแล็บใช้:</strong> <code class="inline-code">1</code></p>
+                <table class="grading-table" style="margin: 15px 0;">
+                    <tr style="background:#f1f5f9;"><th width="38%">ใส่ค่า</th><th>ทำงานอย่างไร</th></tr>
+                    <tr><td><code class="inline-code">1</code> ถึง <code class="inline-code">4294967294</code></td><td>เลขใดก็ได้แต่ห้ามซ้ำกัน นิยมใช้เลข VLAN เช่น <code class="inline-code">10</code></td></tr>
+                    <tr><td><code class="inline-code">0</code></td><td>ใช้ไม่ได้ อยู่นอกช่วง</td></tr>
+                    <tr><td>ไม่ใส่</td><td>ได้ <code class="inline-code">missing parameter 'id'</code></td></tr>
+                </table>
+                <p>⚠️ เมื่อใช้งานแล้วอย่าเปลี่ยนเลข เพราะ Lease เดิมผูกกับเลขเก่า</p>
+                </div>
+                </details>
+                <details class="cfg-param" style="border:1px solid #cbd5e1; border-radius:6px; margin:6px 0; background:#fff; overflow:hidden;"><summary style="cursor:pointer; padding:9px 14px; justify-content:flex-start; gap:10px;"><span style="flex:1; text-align:left; min-width:0; font-weight:400;"><strong style="white-space:normal;"><code class="inline-code">subnet</code></strong> &nbsp;วงเครือข่าย เขียนแบบ CIDR</span></summary>
+                <div style="padding:10px 14px;">
+                <p>ใช้เลือกว่าคำขอจากการ์ดนี้อยู่วงใด และใช้ส่ง Subnet Mask ให้ลูกข่ายโดยไม่ต้องตั้งเอง</p>
+                <p><strong>ในแล็บใช้:</strong> <code class="inline-code">192.168.10.0/24</code></p>
+                <table class="grading-table" style="margin: 15px 0;">
+                    <tr style="background:#f1f5f9;"><th width="38%">ใส่ค่า</th><th>ทำงานอย่างไร</th></tr>
+                    <tr><td><code class="inline-code">192.168.10.0/24</code></td><td>Mask 255.255.255.0 ใช้ได้ .1 ถึง .254</td></tr>
+                    <tr><td><code class="inline-code">192.168.10.0/25</code></td><td>Mask 255.255.255.128 ใช้ได้ .1 ถึง .126</td></tr>
+                    <tr><td><code class="inline-code">192.168.8.0/22</code></td><td>Mask 255.255.252.0 ใช้ได้ 1,022 หมายเลข</td></tr>
+                </table>
+                <p>⚠️ ต้องเป็นวงเดียวกับ IP ของการ์ดใน <code class="inline-code">interfaces</code> มิฉะนั้นจะเห็น Discover แต่ไม่มี Offer</p>
+                </div>
+                </details>
+                <details class="cfg-param" style="border:1px solid #cbd5e1; border-radius:6px; margin:6px 0; background:#fff; overflow:hidden;"><summary style="cursor:pointer; padding:9px 14px; justify-content:flex-start; gap:10px;"><span style="flex:1; text-align:left; min-width:0; font-weight:400;"><strong style="white-space:normal;"><code class="inline-code">pools</code></strong> &nbsp;ช่วง IP ที่แจกอัตโนมัติ</span></summary>
+                <div style="padding:10px 14px;">
+                <p>IP นอก Pool แต่อยู่ในวงจะไม่ถูกแจกเอง จึงเก็บไว้ให้แม่ข่ายและ Reservation</p>
+                <p><strong>ในแล็บใช้:</strong> <code class="inline-code">192.168.10.100 - 192.168.10.199</code> จำนวน 100 หมายเลข</p>
+                <table class="grading-table" style="margin: 15px 0;">
+                    <tr style="background:#f1f5f9;"><th width="38%">ใส่ค่า</th><th>ทำงานอย่างไร</th></tr>
+                    <tr><td><code class="inline-code">"192.168.10.100 - 192.168.10.199"</code></td><td>ระบุตัวแรกถึงตัวสุดท้าย</td></tr>
+                    <tr><td><code class="inline-code">"192.168.10.64/26"</code></td><td>ระบุเป็นวงย่อย คือ .64 ถึง .127</td></tr>
+                    <tr><td>สองรายการใน <code class="inline-code">[ ]</code></td><td>แจกหลายช่วง เว้นช่วงกลางไว้ได้</td></tr>
+                    <tr><td>ไม่ใส่ <code class="inline-code">pools</code></td><td>ไม่แจกเครื่องทั่วไป ให้เฉพาะเครื่องที่อยู่ใน <code class="inline-code">reservations</code></td></tr>
+                </table>
+                <p>⚠️ สองช่วงทับกันได้ <code class="inline-code">overlaps with an existing pool</code> และช่วงอยู่นอกวงได้ <code class="inline-code">does not match the prefix of a subnet</code></p>
+                </div>
+                </details>
+                <details class="cfg-param" style="border:1px solid #cbd5e1; border-radius:6px; margin:6px 0; background:#fff; overflow:hidden;"><summary style="cursor:pointer; padding:9px 14px; justify-content:flex-start; gap:10px;"><span style="flex:1; text-align:left; min-width:0; font-weight:400;"><strong style="white-space:normal;"><code class="inline-code">option-data</code></strong> &nbsp;ค่าที่แจกพร้อม IP</span></summary>
+                <div style="padding:10px 14px;">
+                <p>แต่ละรายการมี <code class="inline-code">name</code> บอกว่าเป็นค่าใด และ <code class="inline-code">data</code> คือค่าที่ส่ง</p>
+                <p><strong>ในแล็บใช้:</strong> <code class="inline-code">routers</code>, <code class="inline-code">domain-name-servers</code> และ <code class="inline-code">domain-name</code></p>
+                <table class="grading-table" style="margin: 15px 0;">
+                    <tr style="background:#f1f5f9;"><th width="38%">name</th><th>ใส่ data เป็นอะไร และมีผลอย่างไร</th></tr>
+                    <tr><td><code class="inline-code">routers</code></td><td>Default Gateway ต้องเป็น IP ในวงเดียวกัน ถ้าไม่ใส่ ลูกข่ายคุยได้เฉพาะในวง</td></tr>
+                    <tr><td><code class="inline-code">domain-name-servers</code></td><td>IP ของ DNS หลายตัวคั่นด้วย <code class="inline-code">,</code> ใส่เป็นชื่อเครื่องไม่ได้</td></tr>
+                    <tr><td><code class="inline-code">domain-name</code></td><td>ชื่อโดเมนของวง มีค่าเดียว</td></tr>
+                    <tr><td><code class="inline-code">domain-search</code></td><td>โดเมนที่ให้ต่อท้ายชื่อสั้น ใส่ได้หลายชื่อ เช่น <code class="inline-code">vecskill.ovec, lab.ovec</code></td></tr>
+                    <tr><td><code class="inline-code">ntp-servers</code></td><td>IP ของเครื่องเทียบเวลา</td></tr>
+                    <tr><td><code class="inline-code">interface-mtu</code></td><td>ขนาดแพ็กเก็ตสูงสุด ปกติ <code class="inline-code">1500</code> เปลี่ยนเมื่อใช้ VPN หรือ Tunnel</td></tr>
+                    <tr><td><code class="inline-code">"code": 42</code> แทน <code class="inline-code">name</code></td><td>ระบุด้วยเลข Option ได้ผลเหมือนกัน (42 คือ ntp-servers)</td></tr>
+                    <tr><td><code class="inline-code">"always-send": true</code></td><td>ส่งแม้ลูกข่ายไม่ได้ขอ ปกติ Option ส่วนใหญ่ส่งเมื่อลูกข่ายขอเท่านั้น</td></tr>
+                </table>
+                <p>⚠️ อย่าใส่ DNS ภายในคู่กับ DNS สาธารณะ เช่น <code class="inline-code">192.168.10.10, 1.1.1.1</code> เพราะลูกข่ายอาจไปถาม 1.1.1.1 ซึ่งไม่รู้จัก <code class="inline-code">vecskill.ovec</code> แล้วตอบว่าไม่มีชื่อนี้</p>
+                </div>
+                </details>
+                <details class="cfg-param" style="border:1px solid #cbd5e1; border-radius:6px; margin:6px 0; background:#fff; overflow:hidden;"><summary style="cursor:pointer; padding:9px 14px; justify-content:flex-start; gap:10px;"><span style="flex:1; text-align:left; min-width:0; font-weight:400;"><strong style="white-space:normal;"><code class="inline-code">reservations</code></strong> &nbsp;จอง IP ให้เครื่องที่รู้จัก</span></summary>
+                <div style="padding:10px 14px;">
+                <p>หนึ่งกลุ่มค่าต่อหนึ่งเครื่อง ใช้กับเครื่องพิมพ์ กล้อง และเครื่องที่ต้องได้ IP เดิมทุกครั้ง</p>
+                <p><strong>ในแล็บใช้:</strong> MAC ของ client01 ได้ <code class="inline-code">192.168.10.50</code> เพิ่มในขั้นตอนที่ 5</p>
+                <table class="grading-table" style="margin: 15px 0;">
+                    <tr style="background:#f1f5f9;"><th width="38%">ค่าย่อย</th><th>ใส่อะไร และมีผลอย่างไร</th></tr>
+                    <tr><td><code class="inline-code">hw-address</code></td><td>MAC ของการ์ด คั่นด้วย <code class="inline-code">:</code> เช่น <code class="inline-code">00:0c:29:aa:bb:50</code> ถ้าคั่นด้วย <code class="inline-code">-</code> แบบ Windows จะได้ <code class="inline-code">invalid host identifier</code></td></tr>
+                    <tr><td><code class="inline-code">client-id</code></td><td>ใช้แทน MAC เมื่อลูกข่ายระบุตัวเองด้วย Client Identifier</td></tr>
+                    <tr><td><code class="inline-code">ip-address</code></td><td>IP ที่จอง ต้องอยู่ในวง แนะนำให้อยู่นอก Pool และห้ามจองซ้ำกัน</td></tr>
+                    <tr><td><code class="inline-code">hostname</code></td><td>ชื่อที่ส่งให้ลูกข่าย ลูกข่ายจะใช้หรือไม่ก็ได้</td></tr>
+                    <tr><td><code class="inline-code">option-data</code></td><td>ค่าเฉพาะเครื่องนี้ มีผลเหนือค่าของวง เช่น Gateway คนละตัว</td></tr>
+                </table>
+                </div>
+                </details>
+                <p><strong>ค่าเดียวกันเขียนได้หลายระดับ:</strong> <code class="inline-code">option-data</code> และ <code class="inline-code">valid-lifetime</code> เขียนระดับบนสุดให้มีผลทุกวง หรือเขียนใน <code class="inline-code">subnet4</code> ให้มีผลเฉพาะวง <strong>ค่าที่แคบกว่าชนะ</strong> คือ ค่าของวงชนะค่าทั่วไป และ <code class="inline-code">option-data</code> ของเครื่องที่จองไว้ชนะค่าของวง</p>
+                <p><strong>ส่วนที่ 4: การจด Log (<code class="inline-code">loggers</code>)</strong></p>
+                <details class="cfg-param" style="border:1px solid #cbd5e1; border-radius:6px; margin:6px 0; background:#fff; overflow:hidden;"><summary style="cursor:pointer; padding:9px 14px; justify-content:flex-start; gap:10px;"><span style="flex:1; text-align:left; min-width:0; font-weight:400;"><strong style="white-space:normal;"><code class="inline-code">name</code></strong> &nbsp;จด Log ของส่วนใด</span></summary>
+                <div style="padding:10px 14px;">
+                <p>ตั้งหลายรายการได้เมื่อต้องการดูบางส่วนละเอียดเป็นพิเศษ</p>
+                <p><strong>ในแล็บใช้:</strong> <code class="inline-code">kea-dhcp4</code></p>
+                <table class="grading-table" style="margin: 15px 0;">
+                    <tr style="background:#f1f5f9;"><th width="38%">ใส่ค่า</th><th>ทำงานอย่างไร</th></tr>
+                    <tr><td><code class="inline-code">kea-dhcp4</code></td><td>ทุกส่วนของบริการ DHCPv4</td></tr>
+                    <tr><td><code class="inline-code">kea-dhcp4.leases</code></td><td>เฉพาะเรื่องการแจกและต่ออายุ</td></tr>
+                </table>
+                </div>
+                </details>
+                <details class="cfg-param" style="border:1px solid #cbd5e1; border-radius:6px; margin:6px 0; background:#fff; overflow:hidden;"><summary style="cursor:pointer; padding:9px 14px; justify-content:flex-start; gap:10px;"><span style="flex:1; text-align:left; min-width:0; font-weight:400;"><strong style="white-space:normal;"><code class="inline-code">severity</code></strong> &nbsp;ละเอียดเพียงใด</span></summary>
+                <div style="padding:10px 14px;">
+                <p>เลือกระดับใดจะได้ระดับนั้นและที่ร้ายแรงกว่าทั้งหมด</p>
+                <p><strong>ในแล็บใช้:</strong> <code class="inline-code">INFO</code></p>
+                <table class="grading-table" style="margin: 15px 0;">
+                    <tr style="background:#f1f5f9;"><th width="38%">ใส่ค่า</th><th>ทำงานอย่างไร</th></tr>
+                    <tr><td><code class="inline-code">FATAL</code></td><td>เฉพาะเหตุที่ทำให้บริการหยุด</td></tr>
+                    <tr><td><code class="inline-code">ERROR</code></td><td>เพิ่มข้อผิดพลาดที่ยังทำงานต่อได้</td></tr>
+                    <tr><td><code class="inline-code">WARN</code></td><td>เพิ่มเรื่องผิดปกติที่ควรดู</td></tr>
+                    <tr><td><code class="inline-code">INFO</code></td><td>เพิ่มการแจก IP แต่ละครั้ง เหมาะกับใช้ประจำ</td></tr>
+                    <tr><td><code class="inline-code">DEBUG</code></td><td>ละเอียดที่สุด ใช้คู่กับ <code class="inline-code">"debuglevel": 0</code> ถึง <code class="inline-code">99</code> เปิดเฉพาะตอนหาสาเหตุ</td></tr>
+                    <tr><td><code class="inline-code">NONE</code></td><td>ไม่จดเลย</td></tr>
+                </table>
+                <p>⚠️ พิมพ์ชื่อระดับผิด การตรวจไฟล์จะไม่เตือน จึงตรวจตัวสะกดเอง</p>
+                </div>
+                </details>
+                <details class="cfg-param" style="border:1px solid #cbd5e1; border-radius:6px; margin:6px 0; background:#fff; overflow:hidden;"><summary style="cursor:pointer; padding:9px 14px; justify-content:flex-start; gap:10px;"><span style="flex:1; text-align:left; min-width:0; font-weight:400;"><strong style="white-space:normal;"><code class="inline-code">output</code></strong> &nbsp;ส่ง Log ไปที่ใด</span></summary>
+                <div style="padding:10px 14px;">
+                <p>อยู่ในรายการ <code class="inline-code">output-options</code> ใส่หลายปลายทางพร้อมกันได้</p>
+                <p><strong>ในแล็บใช้:</strong> <code class="inline-code">stdout</code></p>
+                <table class="grading-table" style="margin: 15px 0;">
+                    <tr style="background:#f1f5f9;"><th width="38%">ใส่ค่า</th><th>ทำงานอย่างไร</th></tr>
+                    <tr><td><code class="inline-code">stdout</code></td><td>ออกทางหน้าจอ systemd เก็บให้ อ่านด้วย <code class="inline-code">journalctl -u kea-dhcp4-server</code></td></tr>
+                    <tr><td><code class="inline-code">stderr</code></td><td>เหมือนกัน แต่เป็นช่องข้อผิดพลาด</td></tr>
+                    <tr><td><code class="inline-code">syslog</code></td><td>ส่งเข้า syslog ของเครื่อง</td></tr>
+                    <tr><td>ชื่อไฟล์ เช่น <code class="inline-code">kea.log</code></td><td>เขียนลง <code class="inline-code">/var/log/kea</code> ซึ่งเป็นที่เดียวที่อนุญาต จำกัดขนาดด้วย <code class="inline-code">maxsize</code> (ไบต์) และจำนวนไฟล์เก่าด้วย <code class="inline-code">maxver</code></td></tr>
+                </table>
+                </div>
+                </details>
+                <details class="cfg-param" style="border:1px solid #cbd5e1; border-radius:6px; margin:6px 0; background:#fff; overflow:hidden;"><summary style="cursor:pointer; padding:9px 14px; justify-content:flex-start; gap:10px;"><span style="flex:1; text-align:left; min-width:0; font-weight:400;"><strong style="white-space:normal;"><code class="inline-code">pattern</code></strong> &nbsp;หน้าตาของแต่ละบรรทัด</span></summary>
+                <div style="padding:10px 14px;">
+                <p>ประกอบจากรหัสที่ขึ้นต้นด้วย <code class="inline-code">%</code> ถ้าไม่ใส่จะได้รูปแบบเต็มซึ่งมีเวลาซ้ำกับ journal</p>
+                <p><strong>ในแล็บใช้:</strong> <code class="inline-code">%-5p %m\n</code> ได้ <code class="inline-code">INFO  DHCP4_LEASE_ALLOC ...</code></p>
+                <table class="grading-table" style="margin: 15px 0;">
+                    <tr style="background:#f1f5f9;"><th width="38%">ใส่ค่า</th><th>ทำงานอย่างไร</th></tr>
+                    <tr><td><code class="inline-code">%p</code></td><td>ระดับความร้ายแรง ส่วน <code class="inline-code">%-5p</code> คือเติมช่องว่างให้กว้าง 5 ตัวอักษร บรรทัดจึงตรงกัน</td></tr>
+                    <tr><td><code class="inline-code">%m</code></td><td>ข้อความ</td></tr>
+                    <tr><td><code class="inline-code">%c</code></td><td>ชื่อส่วนที่จด</td></tr>
+                    <tr><td><code class="inline-code">%D</code></td><td>วันและเวลา ควรใส่เมื่อเขียนลงไฟล์เอง</td></tr>
+                    <tr><td><code class="inline-code">\n</code></td><td>ขึ้นบรรทัดใหม่ ลืมแล้วทุกข้อความต่อกันเป็นบรรทัดเดียว</td></tr>
+                </table>
+                </div>
+                </details>
+                <p>แก้ไฟล์แล้วยังไม่มีผลจนกว่าจะ<strong>ตรวจไฟล์และ <code class="inline-code">restart</code> บริการ</strong> ส่วนลูกข่ายจะได้ค่าใหม่เมื่อต่ออายุหรือขอ IP ใหม่</p>
+                <p class="read-more">📖 อ่านเพิ่ม: <a href="https://kea.readthedocs.io/en/kea-3.0.3/arm/dhcp4-srv.html" target="_blank" rel="noopener">Kea: The DHCPv4 Server</a> (ภาษาอังกฤษ)</p>
             </section>
 
             <hr style="margin: 40px 0; border: 0; border-top: 1px dashed #cbd5e1;">
@@ -243,6 +475,7 @@ sudo nano /etc/kea/kea-dhcp4.conf</pre>
                     <tr><td><code class="inline-code">routers</code>, <code class="inline-code">domain-name-servers</code></td><td>Gateway และ DNS ที่ส่งให้ลูกข่าย (DNS จะติดตั้งในหน่วยที่ 7)</td></tr>
                     <tr><td><code class="inline-code">pattern</code></td><td>รูปแบบ Log แบบสั้น ไม่พิมพ์เวลาซ้ำกับ journal</td></tr>
                 </table>
+                        <p>ตารางนี้สรุปเฉพาะหน้าที่ ค่าอื่นที่ใส่ได้และผลของแต่ละค่าอยู่ใน <a href="#topic-6-7">เรื่องที่ 6.7</a></p>
                         <p>ตรวจไวยากรณ์ก่อนเริ่มบริการ ต้องตรวจ<strong>ในนามของบัญชี <code class="inline-code">_kea</code></strong>:</p>
 <div class="code-window">
     <div class="code-header">
