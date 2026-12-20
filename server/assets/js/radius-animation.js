@@ -10,12 +10,12 @@
   const ASKED = [["somchai", "-รอคำตอบ", "-ยังไม่ตัดสิน", "-รอ"], WHO], PASSED = [["somchai", "Accept", "-ยังไม่ตัดสิน", "-รอ"], OK];
 
   window.FlowPlayer("radius-animation", {
-    title: "Squid ถาม RADIUS", height: 260, short: 195,
-    nodes: { client: ["client01", "#4338ca", "somchai", 14, 30], squid: ["Squid", "#0f766e", "NAS : 3128", 50, 30], web: ["example.com", "#64748b", "อินเทอร์เน็ต", 85, 30], radius: ["FreeRADIUS", "#b45309", "UDP 1812", 50, 80], db: ["MariaDB", "#7c3aed", "ฐาน radius", 85, 80] },
+    title: "Squid ถาม RADIUS", height: 280, short: 220,
+    nodes: { client: ["client01", "#4338ca", "somchai", 14, 34, "192.168.10.50"], squid: ["Squid", "#0f766e", "NAS : 3128", 50, 34, "192.168.10.10"], web: ["example.com", "#64748b", "อินเทอร์เน็ต", 85, 34, "104.20.23.154"], radius: ["FreeRADIUS", "#b45309", "UDP 1812", 50, 80, "127.0.0.1"], db: ["MariaDB", "#7c3aed", "ฐาน radius", 85, 80, "127.0.0.1"] },
     lines: [["client", "web"], ["squid", "radius"], ["radius", "db"]],
     cards: [["Squid (ผู้ถาม หรือ NAS)", "#0f766e", ["ผู้ใช้", "ผล RADIUS", "กฎที่ตรง", "ตอบ client01"]], ["FreeRADIUS (ผู้ตรวจ)", "#b45309", ["ผู้ถาม", "ผู้ใช้", "รหัสผ่าน", "บันทึก Log"]]],
     scenes: [
-      { tab: "เริ่มต้น", color: GRAY, title: "somchai จะเปิด https://example.com ผ่าน Proxy", text: "Squid ไม่มีบัญชีผู้ใช้ของตนเอง มีเพียงกฎว่าใครไปเว็บใดได้ ส่วนการตรวจว่าเป็น somchai จริงเป็นงานของ FreeRADIUS ซึ่งเก็บผู้ใช้ไว้ใน MariaDB",
+      { tab: "เริ่มต้น", color: GRAY, title: "somchai จะเปิด https://example.com ผ่าน Proxy", text: "Squid ไม่มีบัญชีผู้ใช้ของตนเอง มีเพียงกฎว่าใครไปเว็บใดได้ ส่วนการตรวจว่าเป็น somchai จริงเป็นงานของ FreeRADIUS ซึ่งเก็บผู้ใช้ไว้ใน MariaDB ทั้งสามโปรแกรมอยู่บน server01 เครื่องเดียวกัน จึงคุยกันเองด้วย 127.0.0.1",
         state: [["-ยังไม่รู้", "-ยังไม่ได้ถาม", "-ยังไม่ตัดสิน", "-ยังไม่มี"], IDLE], rows: [["#แต่ละส่วนทำหน้าที่ใด"], ["Squid", "192.168.10.10 : 3128", "รับคำขอ บังคับใช้กฎ และเป็น NAS ที่มาถาม RADIUS", 1], ["FreeRADIUS", "192.168.10.10 : 1812/udp", "ตรวจชื่อและรหัสผ่านแทนทุกอุปกรณ์", 1], ["MariaDB", "ฐานข้อมูล radius", "เก็บผู้ใช้ กลุ่ม และประวัติ"], ["ค่าลับร่วม (Shared secret)", "ตรงกันสองฝั่ง", "radius.conf ของ Squid และ clients.conf ของ FreeRADIUS", 1]] },
       { tab: "1 ขอเว็บ", pkt: "CONNECT", hops: [go("client", "squid", "CONNECT", BLUE), go("squid", "client", "407", AMBER)], glow: { client: "" }, color: AMBER, kind: "HTTP ไป-กลับ", title: "1. Squid → client01: “407 ต้องบอกก่อนว่าเป็นใคร”", text: "คำขอแรกไม่มีชื่อผู้ใช้ Squid อ่านกฎ http_access แล้วพบว่าต้องรู้ตัวผู้ใช้จึงจะตัดสินได้ เบราว์เซอร์จะแสดงช่องให้กรอกชื่อและรหัสผ่าน",
         state: [["-ยังไม่รู้", "-ยังไม่ได้ถาม", "-ต้องรู้ผู้ใช้ก่อน", "407"], IDLE], rows: [["#คำขอจาก client01"], ["บรรทัดแรก", "CONNECT example.com:443", "ขอช่องทางไปเว็บ HTTPS", 1], ["#คำตอบจาก Squid"], ["รหัสสถานะ", "407 Proxy Authentication Required", "ต่างจาก 401 ซึ่งเว็บปลายทางเป็นผู้ถาม", 1], ["Proxy-Authenticate", "Basic realm=\"Company Proxy\"", "ให้ส่งชื่อและรหัสแบบ Basic"]] },

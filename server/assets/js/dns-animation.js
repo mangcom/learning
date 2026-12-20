@@ -18,7 +18,7 @@
   window.FlowPlayer("dns-animation", {
     title: "ถามหา learning.pornchai.in.th", height: 300, short: 215,
     name: ["learning", ".pornchai", ".in", ".th", "."],
-    nodes: { client: ["client01", "#4338ca", "192.168.10.50", 14, 50], server: ["server01", "#0f766e", "192.168.10.10", 48, 50], root: ["Root (.)", "#b91c1c", "198.41.0.4", 85, 16], th: [".th", "#b45309", "203.159.64.64", 85, 50], cf: ["Cloudflare", "#7c3aed", "172.64.33.144", 85, 84] },
+    nodes: { client: ["client01", "#4338ca", "192.168.10.50", 14, 50], server: ["server01", "#0f766e", "192.168.10.10", 48, 50, "172.16.3.10"], root: ["Root (.)", "#b91c1c", "198.41.0.4", 85, 16], th: [".th", "#b45309", "203.159.64.64", 85, 50], cf: ["Cloudflare", "#7c3aed", "172.64.33.144", 85, 84] },
     lines: [["client", "server"], ["server", "root"], ["server", "th"], ["server", "cf"]],
     cards: [["client01", "#4338ca", ["ถามหา", "ได้ IP", "สถานะ"]], ["Cache ของ server01 (BIND)", "#0f766e", ["ผู้ดูแล .th", "ผู้ดูแล pornchai.in.th", "IP ของ learning"]]],
     scenes: [
@@ -54,7 +54,7 @@
   window.FlowPlayer("dns-animation-2", {
     title: "ไล่ครบทุกชั้น . → th → in → pornchai", height: 350, short: 260,
     name: ["learning", ".pornchai", ".in", ".th", "."],
-    nodes: { client: ["client01", "#4338ca", "192.168.10.50", 14, 50], server: ["server01", "#0f766e", "192.168.10.10", 48, 50], root: ["Root (.)", "#b91c1c", "198.41.0.4", 85, 12.5], th: [".th", "#b45309", "203.159.64.64", 85, 37.5], inth: [".in.th", "#0369a1", "122.155.23.64", 85, 62.5], own: ["ns1.pornchai", "#7c3aed", NS1, 85, 87.5] },
+    nodes: { client: ["client01", "#4338ca", "192.168.10.50", 14, 50], server: ["server01", "#0f766e", "192.168.10.10", 48, 50, "172.16.3.10"], root: ["Root (.)", "#b91c1c", "198.41.0.4", 85, 12.5], th: [".th", "#b45309", "203.159.64.64", 85, 37.5], inth: [".in.th", "#0369a1", "122.155.23.64", 85, 62.5], own: ["ns1.pornchai", "#7c3aed", NS1, 85, 87.5] },
     lines: [["client", "server"], ["server", "root"], ["server", "th"], ["server", "inth"], ["server", "own"]],
     cards: [["client01", "#4338ca", ["ถามหา", "ได้ IP", "สถานะ"]], ["Cache ของ server01 (BIND)", "#0f766e", ["ผู้ดูแล .th", "ผู้ดูแล .in.th", "ผู้ดูแล pornchai.in.th", "IP ของ learning"]]],
     scenes: [

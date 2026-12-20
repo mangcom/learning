@@ -2,13 +2,14 @@
    FlowPlayer(id, {
      title, height, short, name?,  short = ความสูงเวทีบนจอคอม
                                                 name = ส่วนของชื่อที่เน้นได้ด้วย lit ของแต่ละฉาก
-     nodes: { key: [ชื่อ, สี, คำรอง, x%, y%] }, lines: [[key, key]],
+     nodes: { key: [ชื่อ, สี, คำรอง, x%, y%, IP?] }, lines: [[key, key]],
      cards: [[หัวข้อ, สี, [ชื่อช่อง]]],
      scenes: [{ tab, title, text, color, pkt, hops, kind, glow, subs, lit, state, rows }]
    })
    hops  = ช่วงที่วิ่งต่อกัน แต่ละช่วงมีหลายเส้นพร้อมกันได้ [[ [จาก, ถึง, ป้าย?, สี?], ... ], ...]
    glow  = เครื่องที่เรืองแสงเมื่อข้อความไปถึง ค่าว่างเป็นสีเขียว มีข้อความเป็นสีเทาและแทนคำรอง
    state = ค่าในการ์ดหลังจบฉาก ขึ้นต้นด้วย - แสดงเป็นสีเทา  before = ค่าก่อนข้อความไปถึง (ปกติใช้ของฉากก่อนหน้า)
+   IP    = บรรทัดที่แสดงตลอด ไม่ถูก glow หรือ subs แทน เปลี่ยนเฉพาะฉากได้ด้วย ips: { key: IP }
    rows  = [ช่อง, ค่า, ความหมาย, เน้น] หรือ ["#หัวข้อ"] */
 (function () {
   // จอคอม (1100px ขึ้นไป): ค่าของสองเครื่องและข้อมูลในข้อความเรียงเป็น 4 คอลัมน์ให้เห็นในจอเดียว
@@ -27,10 +28,16 @@
 .flow-row > :nth-child(1) { flex:0 0 165px; color:#334155; }
 .flow-row > :nth-child(2) { flex:1 1 170px; min-width:0; }
 .flow-row > :nth-child(3) { flex:1 1 210px; color:#475569; }
+/* โทรศัพท์: ย่อกล่องเครื่องให้สามกล่องเรียงกันได้โดยไม่ทับกัน */
+@media (max-width:600px) {
+  .flow-node { min-width:56px !important; padding:5px 3px !important; font-size:0.66rem !important; }
+  .flow-node strong { font-size:0.76rem !important; }
+}
 @media (min-width:1100px) {
   .flow-bars { display:flex; flex-wrap:wrap; background:#f1f5f9; border-bottom:1px solid #cbd5e1; }
   .flow-bars > div { border-bottom:0 !important; padding:7px 12px !important; gap:6px !important; }
   .flow-bars button { padding:4px 9px !important; font-size:0.82rem !important; }
+  .flow-node { padding:5px 6px !important; }
   .flow-say { padding:8px 14px; }
   .flow-info { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.15fr); border-top:1px solid #cbd5e1; }
   .flow-cards { flex-wrap:nowrap; padding:8px; gap:8px; border-top:0; }
@@ -81,11 +88,12 @@ window.FlowPlayer = function (id, cfg) {
   stage.setAttribute("aria-hidden", "true");
   const at = (k) => [cfg.nodes[k][3] + "%", cfg.nodes[k][4] + "%"], spot = (k) => [`clamp(48px, ${at(k)[0]}, calc(100% - 48px))`, at(k)[1]], place = (e, k) => { [e.style.left, e.style.top] = spot(k); };
   stage.innerHTML = '<svg width="100%" height="100%" style="position:absolute; inset:0;"><g stroke="#94a3b8" stroke-width="2">' + cfg.lines.map(([a, b]) => `<line x1="${at(a)[0]}" y1="${at(a)[1]}" x2="${at(b)[0]}" y2="${at(b)[1]}"/>`).join("") + "</g></svg>";
-  Object.entries(cfg.nodes).forEach(([k, [name, color]]) => {
-    const d = el("div", `${CENTER} min-width:72px; padding:8px 4px; border:2px solid ${color}; border-radius:8px; background:#fff; font-size:0.78rem; color:#334155; transition:box-shadow .25s;`), sub = el("div", "white-space:nowrap;");
-    d.append(el("strong", `color:${color}; font-size:0.88rem;`, name), sub); place(d, k); stage.append(d); N[k] = { d, sub };
+  Object.entries(cfg.nodes).forEach(([k, [name, color, , , , ip]]) => {
+    const d = el("div", `${CENTER} min-width:72px; padding:8px 4px; border:2px solid ${color}; border-radius:8px; background:#fff; font-size:0.78rem; color:#334155; transition:box-shadow .25s;`), sub = el("div", "white-space:nowrap;"), addr = el("div", "white-space:pre; color:#0f172a; font-weight:700; font-size:0.97em;");
+    d.className = "flow-node"; if (ip) d.style.lineHeight = "1.25";
+    d.append(el("strong", `color:${color}; font-size:0.88rem;`, name), sub, ...(ip ? [addr] : [])); place(d, k); stage.append(d); N[k] = { d, sub, addr };
   });
-  const kind = el("div", "position:absolute; left:10px; top:8px; font-size:0.8rem; font-weight:700;"); stage.append(kind);
+  const kind = el("div", "position:absolute; left:10px; top:2px; font-size:0.8rem; font-weight:700;"); stage.append(kind);
 
   // วางทุกฉากซ้อนในช่องเดียวกัน ความสูงจึงคงที่และหน้าเว็บไม่กระตุกขณะเล่น
   const stack = (make) => { const g = el("div", "display:grid;"), items = S.map((s) => { const d = make(s); d.style.gridArea = "1 / 1"; d.style.minWidth = "0"; g.append(d); return d; }); return { g, show: (n) => items.forEach((d, i) => { d.style.visibility = i === n ? "visible" : "hidden"; }) }; };
@@ -116,7 +124,7 @@ window.FlowPlayer = function (id, cfg) {
   const put = (span, raw) => { const off = raw[0] === "-", v = off ? raw.slice(1) : raw; span.textContent = v; span.style.fontFamily = /[ก-๙]/.test(v) ? "inherit" : MONO; span.style.color = off ? "#64748b" : "#166534"; span.style.fontWeight = off ? "400" : "700"; };
   const state = (n, vals0) => {
     (vals0 || S[n].state).forEach((vals, i) => vals.forEach((v, j) => put(cells[i][j], v)));
-    Object.keys(N).forEach((k) => { N[k].sub.textContent = (S[n].subs || {})[k] || cfg.nodes[k][2]; });
+    Object.keys(N).forEach((k) => { N[k].sub.textContent = (S[n].subs || {})[k] || cfg.nodes[k][2]; N[k].sub.style.cssText = "white-space:nowrap;" + (/^\d+\.\d+\./.test(N[k].sub.textContent) ? " color:#0f172a; font-weight:700; font-size:0.97em;" : ""); N[k].addr.textContent = (S[n].ips || {})[k] || cfg.nodes[k][5] || ""; });
   };
 
   const fly = async (s, [from, to, label, color], ms, mine) => {

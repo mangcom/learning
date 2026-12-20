@@ -15,7 +15,7 @@
   window.FlowPlayer("jump-animation", {
     title: "เข้า client01 ผ่าน Jump Server", height: 360, short: 265,
     name: ["ssh", "-J vendor@172.16.3.10", "vendor@192.168.10.50", "hostname"],
-    nodes: { pc: ["Windows", BLUE, "172.16.3.2", 14, 32], gate: ["server01", AMBER, "ประตู", 46, 78], inner: ["client01", GREEN, "192.168.10.50", 86, 32], other: ["ที่อื่นในวง", GRAY, "DNS, ฐานข้อมูล", 86, 82] },
+    nodes: { pc: ["Windows", BLUE, "เครื่องเรา", 14, 32, "172.16.3.2"], gate: ["server01", AMBER, "ประตู", 46, 76, "172.16.3.10\n192.168.10.10"], inner: ["client01", GREEN, "ปลายทาง", 86, 32, "192.168.10.50"], other: ["ที่อื่นในวง", GRAY, "DNS, ฐานข้อมูล", 86, 80, "192.168.10.x"] },
     lines: [["pc", "gate"], ["gate", "inner"], ["gate", "other"]],
     cards: [["server01 (ประตู)", AMBER, ["ผู้เชื่อมต่อ", "ยืนยันตัวตน", "ส่งต่อไปที่", "มองเห็น"]], ["client01 (ปลายทาง)", GREEN, ["เห็นว่ามาจาก", "UFW", "ยืนยันตัวตน", "ผล"]]],
     scenes: [
