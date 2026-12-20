@@ -68,6 +68,7 @@ $active_nav = "server";
                     <li><a href="#topic-6-5">เรื่องที่ 6.5: Kea DHCP</a></li>
                     <li><a href="#topic-6-6">เรื่องที่ 6.6: แม่ข่าย DHCP แปลกปลอม</a></li>
                     <li><a href="#topic-6-7">เรื่องที่ 6.7: อ่าน Config ของ Kea ทีละพารามิเตอร์</a></li>
+                    <li><a href="#topic-6-8">เรื่องที่ 6.8: ตัวอย่าง: 3 VLAN ผ่าน Trunk สายเดียว</a></li>
                     <li><a href="#workshop">ปฏิบัติการ: แจก IP ให้ทั้งวง LAB (8 ขั้นตอน)</a></li>
                     <li><a href="#review">คำถามทบทวน</a></li>
                 </ul>
@@ -369,6 +370,203 @@ $active_nav = "server";
                 </details>
                 <p>แก้ไฟล์แล้วยังไม่มีผลจนกว่าจะ<strong>ตรวจไฟล์และ <code class="inline-code">restart</code> บริการ</strong> ส่วนลูกข่ายจะได้ค่าใหม่เมื่อต่ออายุหรือขอ IP ใหม่</p>
                 <p class="read-more">📖 อ่านเพิ่ม: <a href="https://kea.readthedocs.io/en/kea-3.0.3/arm/dhcp4-srv.html" target="_blank" rel="noopener">Kea: The DHCPv4 Server</a> (ภาษาอังกฤษ)</p>
+                <h4 class="topic-title" id="topic-6-8">เรื่องที่ 6.8: ตัวอย่าง: 3 VLAN ผ่าน Trunk สายเดียว</h4>
+                <p>วิทยาลัยมีสามวงที่ต้องแยกกัน แต่แม่ข่ายมีพอร์ตว่างเพียงพอร์ตเดียว <strong>VLAN</strong> แบ่ง Switch ตัวเดียวเป็นหลายวง ส่วน <strong>Trunk</strong> คือสายที่ให้หลาย VLAN วิ่งร่วมกัน โดยติด<strong>ป้ายหมายเลข VLAN</strong> (มาตรฐาน 802.1Q) ไว้กับทุกเฟรม:</p>
+<div class="image-container">
+    <div>
+        <figure class="custom-image-box" style="max-width: 860px;">
+            <img src="assets/images/unit6-vlan.svg" alt="server01 มีการ์ดย่อย vlan10 vlan20 vlan30 บน ens33 ต่อ Trunk เส้นเดียวไป Switch ซึ่งแยกเป็นพอร์ต Access ของห้องเรียน ห้องครู และ Wi-Fi ผู้มาติดต่อ" class="responsive-img">
+            <figcaption class="image-caption">
+                <strong>รูปที่ 6.3:</strong> สายจริงมีเส้นเดียว สามสีคือสามป้าย
+                <span class="image-source">🔗 แหล่งอ้างอิงภาพ: ภาพประกอบจัดทำขึ้นสำหรับบทเรียนนี้</span>
+            </figcaption>
+        </figure>
+    </div>
+</div>
+                <p><strong>Kea รู้ได้อย่างไรว่าต้องแจกวงใด</strong> เมื่อเครื่องในห้องครูขอ IP:</p>
+                <table class="grading-table" style="margin: 15px 0;">
+                    <tr style="background:#f1f5f9;"><th width="13%">ขั้น</th><th width="26%">ใคร</th><th>ทำอะไร</th></tr>
+                    <tr><td>1</td><td>เครื่องในห้องครู</td><td>ส่ง Discover แบบธรรมดา ไม่รู้จัก VLAN เลย</td></tr>
+                    <tr><td>2</td><td>Switch</td><td>รับจากพอร์ต Access VLAN 20 จึงติดป้าย <strong>20</strong> แล้วส่งออก Trunk</td></tr>
+                    <tr><td>3</td><td>Linux บน server01</td><td>เห็นป้าย 20 แกะออก แล้วส่งให้การ์ดย่อย <code class="inline-code">vlan20</code></td></tr>
+                    <tr><td>4</td><td>Kea</td><td>คำขอมาจาก <code class="inline-code">vlan20</code> ซึ่งมี IP 192.168.20.10 จึงเลือก Subnet 192.168.20.0/24</td></tr>
+                    <tr><td>5</td><td>ขากลับ</td><td>ออกทาง <code class="inline-code">vlan20</code> ติดป้าย 20 แล้ว Switch แกะป้ายก่อนส่งถึงเครื่อง</td></tr>
+                </table>
+                <p><strong>ส่วนที่ 1: Switch</strong> ตัวอย่างคำสั่งแบบ Cisco ยี่ห้ออื่นใช้คำว่า Tagged แทน Trunk และ Untagged แทน Access:</p>
+<div class="code-window">
+    <div class="code-header">
+        <span class="code-lang">Switch</span>
+        <button class="copy-icon-btn" onclick="copyCode(this)" title="คัดลอกโค้ด"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg></button>
+    </div>
+    <pre>interface GigabitEthernet0/1
+ description server01-ens33
+ switchport mode trunk
+ switchport trunk allowed vlan 10,20,30
+interface range GigabitEthernet0/2 - 8
+ switchport mode access
+ switchport access vlan 10
+interface range GigabitEthernet0/9 - 12
+ switchport mode access
+ switchport access vlan 20
+interface range GigabitEthernet0/13 - 16
+ switchport mode access
+ switchport access vlan 30</pre>
+</div>
+                <p><strong>ส่วนที่ 2: การ์ดย่อยบน server01</strong> ย้าย IP จาก <code class="inline-code">ens33</code> มาไว้ที่ <code class="inline-code">vlan10</code> แก้เฉพาะส่วนของ ens33 และเพิ่ม <code class="inline-code">vlans</code> ส่วน ens32 คงเดิม:</p>
+<div class="code-window">
+    <div class="code-header">
+        <span class="code-lang">/etc/netplan/00-installer-config.yaml (เฉพาะส่วนที่เปลี่ยน)</span>
+        <button class="copy-icon-btn" onclick="copyCode(this)" title="คัดลอกโค้ด"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg></button>
+    </div>
+    <pre>network:
+  version: 2
+  ethernets:
+    ens33:
+      optional: true
+      dhcp4: false
+  vlans:
+    vlan10:
+      id: 10
+      link: ens33
+      addresses: [192.168.10.10/24]
+    vlan20:
+      id: 20
+      link: ens33
+      addresses: [192.168.20.10/24]
+    vlan30:
+      id: 30
+      link: ens33
+      addresses: [192.168.30.10/24]</pre>
+</div>
+                <table class="grading-table" style="margin: 15px 0;">
+                    <tr style="background:#f1f5f9;"><th width="30%">บรรทัด</th><th>ความหมาย</th></tr>
+                    <tr><td><code class="inline-code">vlan10:</code></td><td>ชื่อการ์ดย่อย ตั้งเองได้ นำไปใส่ใน <code class="inline-code">interfaces</code> ของ Kea</td></tr>
+                    <tr><td><code class="inline-code">id: 10</code></td><td>หมายเลขป้าย 1 ถึง 4094 <strong>ต้องตรงกับ Switch</strong> นี่คือค่าที่ทำงานจริง ไม่ใช่ตัวเลขในชื่อ</td></tr>
+                    <tr><td><code class="inline-code">link: ens33</code></td><td>การ์ดจริงที่รับสาย Trunk</td></tr>
+                    <tr><td><code class="inline-code">addresses</code></td><td>IP ของ server01 ในวงนั้น Kea ใช้เลือก Subnet จึงขาดไม่ได้</td></tr>
+                </table>
+<div class="code-window">
+    <div class="code-header">
+        <span class="code-lang">server01</span>
+        <button class="copy-icon-btn" onclick="copyCode(this)" title="คัดลอกโค้ด"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg></button>
+    </div>
+    <pre>sudo netplan apply
+ip -br address | grep -E 'ens33|vlan'</pre>
+</div>
+<div class="code-window">
+    <div class="code-header">
+        <span class="code-lang">ผลที่ได้ (ตัด IPv6)</span>
+        <button class="copy-icon-btn" onclick="copyCode(this)" title="คัดลอกโค้ด"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg></button>
+    </div>
+    <pre>ens33            UP
+vlan10@ens33     UP             192.168.10.10/24
+vlan20@ens33     UP             192.168.20.10/24
+vlan30@ens33     UP             192.168.30.10/24</pre>
+</div>
+                <p><strong>ส่วนที่ 3: Kea</strong> ใส่การ์ดย่อยทั้งสาม และเขียน <code class="inline-code">subnet4</code> หนึ่งกลุ่มค่าต่อหนึ่ง VLAN:</p>
+<div class="code-window">
+    <div class="code-header">
+        <span class="code-lang">/etc/kea/kea-dhcp4.conf</span>
+        <button class="copy-icon-btn" onclick="copyCode(this)" title="คัดลอกโค้ด"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg></button>
+    </div>
+    <pre>{
+  "Dhcp4": {
+    "interfaces-config": { "interfaces": [ "vlan10", "vlan20", "vlan30" ] },
+    "lease-database": { "type": "memfile", "name": "kea-leases4.csv" },
+    "valid-lifetime": 600,
+    "authoritative": true,
+    "option-data": [
+      { "name": "domain-name-servers", "data": "192.168.10.10" },
+      { "name": "domain-name", "data": "vecskill.ovec" }
+    ],
+    "subnet4": [
+      {
+        "id": 10,
+        "subnet": "192.168.10.0/24",
+        "pools": [ { "pool": "192.168.10.100 - 192.168.10.199" } ],
+        "option-data": [ { "name": "routers", "data": "192.168.10.10" } ]
+      },
+      {
+        "id": 20,
+        "subnet": "192.168.20.0/24",
+        "pools": [ { "pool": "192.168.20.100 - 192.168.20.199" } ],
+        "option-data": [ { "name": "routers", "data": "192.168.20.10" } ]
+      },
+      {
+        "id": 30,
+        "subnet": "192.168.30.0/24",
+        "valid-lifetime": 300,
+        "pools": [ { "pool": "192.168.30.100 - 192.168.30.199" } ],
+        "option-data": [
+          { "name": "routers", "data": "192.168.30.10" },
+          { "name": "domain-name-servers", "data": "1.1.1.1" }
+        ]
+      }
+    ],
+    "loggers": [
+      { "name": "kea-dhcp4", "severity": "INFO",
+        "output-options": [ { "output": "stdout", "pattern": "%-5p %m\n" } ] }
+    ]
+  }
+}</pre>
+</div>
+                <ul>
+                    <li>DNS และชื่อโดเมนอยู่<strong>ระดับบนสุด</strong> ทุกวงจึงได้เหมือนกัน ส่วน <code class="inline-code">routers</code> ต่างกันทุกวงจึงอยู่ใน Subnet</li>
+                    <li>VLAN 30 เขียนทับสองค่า คืออายุ 300 วินาทีเพราะผู้มาติดต่อเข้าออกบ่อย และ DNS 1.1.1.1 เพราะไม่ต้องรู้ชื่อเครื่องภายใน</li>
+                    <li><code class="inline-code">id</code> ใช้เลขเดียวกับ VLAN อ่าน Log และไฟล์ Lease แล้วรู้ทันทีว่าวงใด ถ้าเปลี่ยนจาก <code class="inline-code">id</code> เดิม Kea จะเตือน <code class="inline-code">LEASE_SANITY_FAIL</code> สำหรับ Lease เก่า</li>
+                    <li><code class="inline-code">reservations</code> ใส่ใน Subnet ของวงที่เครื่องนั้นอยู่</li>
+                    <li><code class="inline-code">routers</code> ในตัวอย่างคือ server01 ถ้าวิทยาลัยใช้ Router หรือ Switch Layer 3 เป็น Gateway ให้ใส่ IP ของอุปกรณ์นั้นแทน</li>
+                </ul>
+                <p>ผลเมื่อเครื่องในแต่ละ VLAN ขอ IP ดูได้สองจุด คือ Log ของ Kea และป้ายบนสาย:</p>
+<div class="code-window">
+    <div class="code-header">
+        <span class="code-lang">server01</span>
+        <button class="copy-icon-btn" onclick="copyCode(this)" title="คัดลอกโค้ด"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg></button>
+    </div>
+    <pre>sudo -u _kea kea-dhcp4 -t /etc/kea/kea-dhcp4.conf
+sudo systemctl restart kea-dhcp4-server
+sudo journalctl -u kea-dhcp4-server -o cat | grep LEASE_ALLOC
+sudo tcpdump -i ens33 -e -n 'vlan and udp port 67'</pre>
+</div>
+<div class="code-window">
+    <div class="code-header">
+        <span class="code-lang">ผลที่ได้ (ตัดบางส่วน)</span>
+        <button class="copy-icon-btn" onclick="copyCode(this)" title="คัดลอกโค้ด"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg></button>
+    </div>
+    <pre>INFO  DHCP4_LEASE_ALLOC ... lease 192.168.10.100 has been allocated for 600 seconds
+INFO  DHCP4_LEASE_ALLOC ... lease 192.168.20.100 has been allocated for 600 seconds
+INFO  DHCP4_LEASE_ALLOC ... lease 192.168.30.100 has been allocated for 300 seconds
+
+00:0c:29:aa:20:50 &gt; ff:ff:ff:ff:ff:ff, ethertype 802.1Q (0x8100), length 348: vlan 20, p 0, ... 0.0.0.0.68 &gt; 255.255.255.255.67: BOOTP/DHCP, Request</pre>
+</div>
+                <p><code class="inline-code">-e</code> ทำให้ tcpdump แสดงป้าย เห็น <code class="inline-code">vlan 20</code> แปลว่า Trunk ส่งป้ายมาถึงแล้ว</p>
+                <p><strong>เมื่อไม่ได้ผล ให้ดูอาการ:</strong></p>
+                <table class="grading-table" style="margin: 15px 0;">
+                    <tr style="background:#f1f5f9;"><th width="48%">อาการ</th><th>สาเหตุ</th></tr>
+                    <tr><td>VLAN เดียวไม่ได้ IP และ <code class="inline-code">tcpdump</code> ไม่เห็นป้ายนั้น</td><td>Trunk บน Switch ไม่อนุญาต VLAN นั้น ตรวจ <code class="inline-code">allowed vlan</code></td></tr>
+                    <tr><td><code class="inline-code">tcpdump</code> เห็นป้าย แต่ Log ไม่มีอะไรเลย</td><td>ไม่ได้ใส่การ์ดย่อยนั้นใน <code class="inline-code">interfaces</code> หรือ <code class="inline-code">id</code> ใน Netplan ผิด</td></tr>
+                    <tr><td>Log มี <code class="inline-code">received query</code> แต่ไม่มี <code class="inline-code">LEASE_OFFER</code></td><td>ไม่มี <code class="inline-code">subnet4</code> ของวงนั้น หรือ IP ของการ์ดย่อยไม่ตรงกับ Subnet</td></tr>
+                    <tr><td>ได้ IP แต่เป็นของวงอื่น</td><td>พอร์ต Access บน Switch ตั้ง VLAN ผิด Kea ทำงานถูกแล้ว</td></tr>
+                    <tr><td>Log มี <code class="inline-code">ens33 has no usable IPv4 addresses</code> และไม่มีวงใดได้ IP</td><td>ใส่ <code class="inline-code">ens33</code> ใน <code class="inline-code">interfaces</code> แทนการ์ดย่อย สถานะบริการยังเป็น active</td></tr>
+                    <tr><td>บริการไม่เริ่ม และขึ้น <code class="inline-code">interface 'vlan40' doesn't exist</code></td><td>ชื่อใน Kea ไม่ตรงกับ Netplan ผิดชื่อเดียวหยุดแจก<strong>ทุกวง</strong></td></tr>
+                </table>
+                <p><strong>ได้ IP แล้วยังไม่พอ</strong> กฎเดิมของ server01 ผูกกับ <code class="inline-code">ens33</code> และวง 192.168.10.0/24 เมื่อย้ายมาใช้การ์ดย่อยต้องทบทวนทั้งหมด:</p>
+                <ul>
+                    <li><strong>UFW:</strong> เพิ่มกฎของแต่ละการ์ดย่อย เช่น <code class="inline-code">sudo ufw allow in on vlan20 to any port 53</code> มิฉะนั้นถาม DNS ได้ <code class="inline-code">timed out</code></li>
+                    <li><strong>BIND (หน่วยที่ 7):</strong> เพิ่ม <code class="inline-code">192.168.20.0/24</code> ใน <code class="inline-code">acl lab</code> มิฉะนั้นได้ <code class="inline-code">REFUSED</code></li>
+                    <li><strong>ออกอินเทอร์เน็ต:</strong> เพิ่ม <code class="inline-code">ufw route</code> และบรรทัด <code class="inline-code">MASQUERADE</code> ของวงใหม่ แบบเดียวกับที่ทำให้วง LAB</li>
+                    <li><strong>การแยกวง:</strong> server01 ส่งต่อแพ็กเก็ตได้ จึงเป็นทางเชื่อมระหว่าง VLAN จากการทดสอบ UFW กันเว็บข้ามวงให้แล้ว แต่ <code class="inline-code">ping</code> ยังข้ามได้ อย่าเปิด <code class="inline-code">ufw route</code> ระหว่างการ์ดย่อยโดยไม่จำเป็น</li>
+                </ul>
+                <p><strong>อีกวิธีหนึ่งคือ DHCP Relay</strong> ถ้ามี Router หรือ Switch Layer 3 อยู่แล้ว แม่ข่ายอยู่วงเดียวก็แจกได้ทุกวง:</p>
+                <table class="grading-table" style="margin: 15px 0;">
+                    <tr style="background:#f1f5f9;"><th width="24%"></th><th width="38%">Trunk เข้าแม่ข่าย</th><th>DHCP Relay</th></tr>
+                    <tr><td>แม่ข่าย</td><td>มีการ์ดย่อยและ IP ครบทุก VLAN</td><td>อยู่ VLAN เดียว มี IP เดียว</td></tr>
+                    <tr><td>Kea เลือก Subnet จาก</td><td>การ์ดที่คำขอเข้ามา</td><td>IP ของ Relay ที่ใส่มาในคำขอ (giaddr)</td></tr>
+                    <tr><td><code class="inline-code">subnet4</code></td><td>ครบทุกวง</td><td>ครบทุกวง เหมือนกัน</td></tr>
+                    <tr><td>อุปกรณ์เครือข่าย</td><td>Switch ที่รองรับ VLAN</td><td>Router หรือ Switch Layer 3 ตั้ง <code class="inline-code">ip helper-address</code></td></tr>
+                    <tr><td>เหมาะกับ</td><td>วงไม่มาก หรือไม่มี Layer 3</td><td>หลายวง หลายอาคาร และไม่ต้องการให้แม่ข่ายต่อทุกวง</td></tr>
+                </table>
+                <div class="try-hint">🧪 <strong>ลองทำ:</strong> ใช้ Switch ที่ตั้ง VLAN ได้ หรือ Proxmox ที่เปิด <strong>VLAN aware</strong> บน Bridge การ์ดของ server01 เว้นช่อง VLAN Tag ว่างไว้เป็น Trunk ส่วนลูกข่ายใส่ Tag 10, 20 หรือ 30 ทำ Snapshot ก่อน และคืนค่าเดิมก่อนทำปฏิบัติการข้อถัดไป เพราะหน่วยที่ 7–12 ใช้ ens33 แบบไม่มี VLAN</div>
             </section>
 
             <hr style="margin: 40px 0; border: 0; border-top: 1px dashed #cbd5e1;">
