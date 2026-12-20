@@ -9,13 +9,17 @@
   <rect width="860" height="330" rx="12" fill="#ffffff"/>
   <text x="430" y="32" text-anchor="middle" font-size="18" font-weight="bold" fill="#0f172a">ระบบวัดอุณหภูมิห้องเซิร์ฟเวอร์</text>
   <rect x="16" y="70" width="170" height="66" rx="10" fill="#f1f5f9" stroke="#475569" stroke-width="1.5"/>
-  <text x="101" y="98" text-anchor="middle" font-size="14" font-weight="bold" fill="#475569">sensor01</text>
-  <text x="101" y="120" text-anchor="middle" font-size="12" fill="#334155">ส่ง room/server/temp</text>
+  <text x="101" y="90" text-anchor="middle" font-size="14" font-weight="bold" fill="#475569">sensor01</text>
+  <text x="101" y="109" text-anchor="middle" font-size="12" font-weight="bold" font-family="Consolas, 'Courier New', monospace" fill="#0f172a">192.168.10.50</text>
+  <text x="101" y="128" text-anchor="middle" font-size="12" fill="#334155">ส่ง room/server/temp</text>
   <rect x="16" y="210" width="170" height="66" rx="10" fill="#f1f5f9" stroke="#475569" stroke-width="1.5"/>
-  <text x="101" y="238" text-anchor="middle" font-size="14" font-weight="bold" fill="#475569">viewer</text>
-  <text x="101" y="260" text-anchor="middle" font-size="12" fill="#334155">รับ room/#</text>
+  <text x="101" y="230" text-anchor="middle" font-size="14" font-weight="bold" fill="#475569">viewer</text>
+  <text x="101" y="249" text-anchor="middle" font-size="12" font-weight="bold" font-family="Consolas, 'Courier New', monospace" fill="#0f172a">192.168.10.50</text>
+  <text x="101" y="268" text-anchor="middle" font-size="12" fill="#334155">รับ room/#</text>
   <rect x="290" y="56" width="400" height="240" rx="12" fill="#fff" stroke="#0f766e" stroke-width="1.5"/>
   <text x="490" y="80" text-anchor="middle" font-size="13" font-weight="bold" fill="#0f766e">server01: Docker network ของ Compose</text>
+  <text x="385" y="120" text-anchor="middle" font-size="12" font-weight="bold" font-family="Consolas, 'Courier New', monospace" fill="#0f172a">192.168.10.10:1883</text>
+  <text x="595" y="120" text-anchor="middle" font-size="12" font-weight="bold" font-family="Consolas, 'Courier New', monospace" fill="#0f172a">127.0.0.1:1880</text>
   <rect x="310" y="130" width="150" height="84" rx="10" fill="#fef3c7" stroke="#b45309" stroke-width="1.5"/>
   <text x="385" y="162" text-anchor="middle" font-size="15" font-weight="bold" fill="#b45309">mosquitto</text>
   <text x="385" y="186" text-anchor="middle" font-size="12" font-family="Consolas, 'Courier New', monospace" fill="#334155">Broker :1883</text>
@@ -32,7 +36,8 @@
   <text x="595" y="266" text-anchor="middle" font-size="12" font-weight="bold" fill="#475569">Volume</text>
   <line x1="385" y1="214" x2="385" y2="244" stroke="#94a3b8" stroke-dasharray="4 4"/><line x1="595" y1="214" x2="595" y2="244" stroke="#94a3b8" stroke-dasharray="4 4"/>
   <rect x="726" y="134" width="118" height="76" rx="10" fill="#f1f5f9" stroke="#475569" stroke-width="1.5"/>
-  <text x="785" y="166" text-anchor="middle" font-size="14" font-weight="bold" fill="#475569">ผู้ดูแล</text>
-  <text x="785" y="189" text-anchor="middle" font-size="12" fill="#334155">SSH Tunnel</text>
+  <text x="785" y="158" text-anchor="middle" font-size="14" font-weight="bold" fill="#475569">ผู้ดูแล</text>
+  <text x="785" y="178" text-anchor="middle" font-size="12" font-weight="bold" font-family="Consolas, 'Courier New', monospace" fill="#0f172a">172.16.3.2</text>
+  <text x="785" y="198" text-anchor="middle" font-size="12" fill="#334155">SSH Tunnel</text>
   <line x1="722" y1="172" x2="674" y2="172" stroke="#2563eb" stroke-width="2" marker-end="url(#b)"/>
 </svg>

@@ -9,18 +9,20 @@
   <rect width="860" height="330" rx="12" fill="#ffffff"/>
   <text x="430" y="32" text-anchor="middle" font-size="18" font-weight="bold" fill="#0f172a">เครื่องเดียวเป็นได้ทั้งแม่ข่ายและลูกข่าย</text>
   <rect x="20" y="70" width="170" height="66" rx="10" fill="#eef2ff" stroke="#4338ca" stroke-width="1.5"/>
-  <text x="105" y="98" text-anchor="middle" font-size="14" font-weight="bold" fill="#4338ca">คอมพิวเตอร์</text>
-  <text x="105" y="118" text-anchor="middle" font-size="11" fill="#334155">เปิดเว็บของบริษัท</text>
+  <text x="105" y="91" text-anchor="middle" font-size="14" font-weight="bold" fill="#4338ca">คอมพิวเตอร์</text>
+  <text x="105" y="109" text-anchor="middle" font-size="11" fill="#334155">เปิดเว็บของบริษัท</text>
+  <text x="105" y="127" text-anchor="middle" font-size="12" font-weight="bold" font-family="Consolas, 'Courier New', monospace" fill="#0f172a">192.168.10.50</text>
   <rect x="20" y="160" width="170" height="66" rx="10" fill="#eef2ff" stroke="#4338ca" stroke-width="1.5"/>
-  <text x="105" y="188" text-anchor="middle" font-size="14" font-weight="bold" fill="#4338ca">โทรศัพท์</text>
-  <text x="105" y="208" text-anchor="middle" font-size="11" fill="#334155">ขอ IP และชื่อเว็บ</text>
+  <text x="105" y="181" text-anchor="middle" font-size="14" font-weight="bold" fill="#4338ca">โทรศัพท์</text>
+  <text x="105" y="199" text-anchor="middle" font-size="11" fill="#334155">ขอ IP และชื่อเว็บ</text>
+  <text x="105" y="217" text-anchor="middle" font-size="12" font-weight="bold" font-family="Consolas, 'Courier New', monospace" fill="#0f172a">192.168.10.101</text>
   <text x="105" y="252" text-anchor="middle" font-size="13" font-weight="bold" fill="#4338ca">ลูกข่าย (Client)</text>
   <line x1="194" y1="94" x2="326" y2="130" stroke="#2563eb" stroke-width="2" marker-end="url(#b)"/>
   <text x="262" y="96" text-anchor="middle" font-size="12" font-weight="bold" fill="#2563eb">คำขอ</text>
   <line x1="326" y1="164" x2="194" y2="200" stroke="#16a34a" stroke-width="2" marker-end="url(#g)"/>
   <text x="262" y="208" text-anchor="middle" font-size="12" font-weight="bold" fill="#16a34a">คำตอบ</text>
   <rect x="330" y="62" width="240" height="172" rx="10" fill="#f0fdfa" stroke="#0f766e" stroke-width="1.5"/>
-  <text x="450" y="86" text-anchor="middle" font-size="14" font-weight="bold" font-family="Consolas, 'Courier New', monospace" fill="#0f766e">server01</text>
+  <text x="450" y="86" text-anchor="middle" font-size="13" font-weight="bold" font-family="Consolas, 'Courier New', monospace" fill="#0f766e">server01  192.168.10.10</text>
   <rect x="346" y="98" width="208" height="36" rx="6" fill="#fff" stroke="#0f766e" stroke-width="1.5"/>
   <text x="360" y="121" font-size="13" font-weight="bold" fill="#0f172a">Web</text>
   <text x="540" y="121" text-anchor="end" font-size="12" fill="#475569">พอร์ต 443</text>
@@ -34,8 +36,9 @@
   <line x1="574" y1="148" x2="676" y2="148" stroke="#2563eb" stroke-width="2" marker-end="url(#b)"/>
   <text x="625" y="136" text-anchor="middle" font-size="11" font-weight="bold" fill="#2563eb">ขออ่านข้อมูล</text>
   <rect x="680" y="100" width="160" height="96" rx="10" fill="#fef3c7" stroke="#b45309" stroke-width="1.5"/>
-  <text x="760" y="138" text-anchor="middle" font-size="14" font-weight="bold" fill="#b45309">Database</text>
-  <text x="760" y="160" text-anchor="middle" font-size="12" fill="#475569">พอร์ต 3306</text>
+  <text x="760" y="130" text-anchor="middle" font-size="14" font-weight="bold" fill="#b45309">Database</text>
+  <text x="760" y="152" text-anchor="middle" font-size="12" fill="#475569">พอร์ต 3306</text>
+  <text x="760" y="174" text-anchor="middle" font-size="12" font-weight="bold" font-family="Consolas, 'Courier New', monospace" fill="#0f172a">192.168.10.20</text>
   <text x="760" y="252" text-anchor="middle" font-size="13" font-weight="bold" fill="#b45309">แม่ข่ายของ server01</text>
   <text x="430" y="300" text-anchor="middle" font-size="13" font-weight="bold" fill="#0f172a">server01 เป็นแม่ข่ายของคอมพิวเตอร์ และเป็นลูกข่ายของฐานข้อมูลในเวลาเดียวกัน</text>
 </svg>

@@ -9,7 +9,7 @@
   <rect width="860" height="340" rx="12" fill="#ffffff"/>
   <text x="430" y="32" text-anchor="middle" font-size="18" font-weight="bold" fill="#0f172a">เข้าระบบด้วยกุญแจ: กุญแจส่วนตัวไม่เคยออกจากเครื่องเรา</text>
   <rect x="20" y="60" width="240" height="250" rx="12" fill="#fff" stroke="#4338ca" stroke-width="1.5"/>
-  <text x="140" y="88" text-anchor="middle" font-size="15" font-weight="bold" fill="#4338ca">Windows ของเรา</text>
+  <text x="140" y="88" text-anchor="middle" font-size="15" font-weight="bold" fill="#4338ca">Windows (172.16.3.2)</text>
   <rect x="36" y="110" width="208" height="62" rx="8" fill="#fef2f2" stroke="#b91c1c" stroke-width="1.5"/>
   <text x="140" y="136" text-anchor="middle" font-size="14" font-weight="bold" font-family="Consolas, 'Courier New', monospace" fill="#b91c1c">id_ed25519</text>
   <text x="140" y="158" text-anchor="middle" font-size="12" fill="#334155">กุญแจส่วนตัว ห้ามให้ใคร</text>
@@ -17,7 +17,7 @@
   <text x="140" y="216" text-anchor="middle" font-size="14" font-weight="bold" font-family="Consolas, 'Courier New', monospace" fill="#0f766e">id_ed25519.pub</text>
   <text x="140" y="238" text-anchor="middle" font-size="12" fill="#334155">กุญแจสาธารณะ เปิดเผยได้</text>
   <rect x="600" y="60" width="240" height="250" rx="12" fill="#fff" stroke="#4338ca" stroke-width="1.5"/>
-  <text x="720" y="88" text-anchor="middle" font-size="15" font-weight="bold" fill="#4338ca">server01</text>
+  <text x="720" y="88" text-anchor="middle" font-size="15" font-weight="bold" fill="#4338ca">server01 (172.16.3.10)</text>
   <rect x="616" y="190" width="208" height="62" rx="8" fill="#f0fdfa" stroke="#0f766e" stroke-width="1.5"/>
   <text x="720" y="216" text-anchor="middle" font-size="13" font-weight="bold" font-family="Consolas, 'Courier New', monospace" fill="#0f766e">~/.ssh/authorized_keys</text>
   <text x="720" y="238" text-anchor="middle" font-size="12" fill="#334155">รายชื่อกุญแจที่ให้เข้าได้</text>

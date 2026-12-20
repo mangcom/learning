@@ -9,9 +9,11 @@
   <rect width="860" height="360" rx="12" fill="#ffffff"/>
   <text x="430" y="32" text-anchor="middle" font-size="18" font-weight="bold" fill="#0f172a">DORA: สี่ข้อความกว่าจะได้ IP</text>
   <rect x="30" y="60" width="190" height="50" rx="10" fill="#eef2ff" stroke="#4338ca" stroke-width="1.5"/>
-  <text x="125" y="91" text-anchor="middle" font-size="14" font-weight="bold" fill="#4338ca">ลูกข่าย (ยังไม่มี IP)</text>
+  <text x="125" y="81" text-anchor="middle" font-size="14" font-weight="bold" fill="#4338ca">client01</text>
+  <text x="125" y="100" text-anchor="middle" font-size="12" font-weight="bold" fill="#334155">ยังไม่มี IP</text>
   <rect x="640" y="60" width="190" height="50" rx="10" fill="#f0fdfa" stroke="#0f766e" stroke-width="1.5"/>
-  <text x="735" y="91" text-anchor="middle" font-size="14" font-weight="bold" fill="#0f766e">server01 (Kea)</text>
+  <text x="735" y="81" text-anchor="middle" font-size="14" font-weight="bold" fill="#0f766e">server01 (Kea)</text>
+  <text x="735" y="100" text-anchor="middle" font-size="12" font-weight="bold" font-family="Consolas, 'Courier New', monospace" fill="#0f172a">192.168.10.10</text>
   <line x1="125" y1="110" x2="125" y2="335" stroke="#94a3b8" stroke-width="2" stroke-dasharray="5 5"/><line x1="735" y1="110" x2="735" y2="335" stroke="#94a3b8" stroke-width="2" stroke-dasharray="5 5"/>
   <line x1="130" y1="152" x2="730" y2="152" stroke="#2563eb" stroke-width="2" marker-end="url(#b)"/>
   <text x="430" y="143" text-anchor="middle" font-size="14" font-weight="bold" fill="#2563eb">1. Discover: มีใครแจก IP บ้าง (ส่งถึงทุกเครื่อง)</text>

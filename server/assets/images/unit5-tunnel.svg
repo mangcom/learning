@@ -11,11 +11,11 @@
   <rect x="20" y="80" width="200" height="110" rx="10" fill="#eef2ff" stroke="#4338ca" stroke-width="1.5"/>
   <text x="120" y="112" text-anchor="middle" font-size="15" font-weight="bold" fill="#4338ca">เบราว์เซอร์</text>
   <text x="120" y="138" text-anchor="middle" font-size="12" font-family="Consolas, 'Courier New', monospace" fill="#334155">https://localhost:9090</text>
-  <text x="120" y="166" text-anchor="middle" font-size="12" fill="#334155">บน Windows</text>
+  <text x="120" y="166" text-anchor="middle" font-size="12" fill="#334155">บน Windows (172.16.3.2)</text>
   <rect x="640" y="80" width="200" height="110" rx="10" fill="#f0fdfa" stroke="#0f766e" stroke-width="1.5"/>
   <text x="740" y="112" text-anchor="middle" font-size="15" font-weight="bold" fill="#0f766e">Cockpit</text>
   <text x="740" y="138" text-anchor="middle" font-size="12" font-family="Consolas, 'Courier New', monospace" fill="#334155">localhost:9090</text>
-  <text x="740" y="166" text-anchor="middle" font-size="12" fill="#334155">บน server01</text>
+  <text x="740" y="166" text-anchor="middle" font-size="12" fill="#334155">บน server01 (172.16.3.10)</text>
   <rect x="250" y="110" width="360" height="50" rx="24" fill="#fef3c7" stroke="#b45309" stroke-width="1.5"/>
   <text x="430" y="141" text-anchor="middle" font-size="14" font-weight="bold" fill="#b45309">ท่อ SSH ที่เข้ารหัส ผ่านพอร์ต 22</text>
   <line x1="224" y1="135" x2="248" y2="135" stroke="#2563eb" stroke-width="2" marker-end="url(#b)"/>

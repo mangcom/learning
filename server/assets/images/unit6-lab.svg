@@ -9,16 +9,19 @@
   <rect width="860" height="300" rx="12" fill="#ffffff"/>
   <text x="430" y="32" text-anchor="middle" font-size="18" font-weight="bold" fill="#0f172a">วงในการทดลอง: แจก IP เฉพาะทางการ์ด LAB</text>
   <rect x="20" y="110" width="150" height="80" rx="10" fill="#f1f5f9" stroke="#475569" stroke-width="1.5"/>
-  <text x="95" y="144" text-anchor="middle" font-size="15" font-weight="bold" fill="#475569">วง NAT</text>
-  <text x="95" y="168" text-anchor="middle" font-size="12" fill="#334155">VMware แจกอยู่แล้ว</text>
+  <text x="95" y="137" text-anchor="middle" font-size="15" font-weight="bold" fill="#475569">วง NAT</text>
+  <text x="95" y="157" text-anchor="middle" font-size="12" font-weight="bold" font-family="Consolas, 'Courier New', monospace" fill="#0f172a">172.16.3.0/24</text>
+  <text x="95" y="177" text-anchor="middle" font-size="12" fill="#334155">VMware แจกอยู่แล้ว</text>
   <rect x="250" y="60" width="250" height="200" rx="12" fill="#fff" stroke="#4338ca" stroke-width="1.5"/>
   <text x="375" y="90" text-anchor="middle" font-size="16" font-weight="bold" fill="#4338ca">server01</text>
   <rect x="264" y="112" width="100" height="76" rx="8" fill="#f1f5f9" stroke="#475569" stroke-width="1.5"/>
-  <text x="314" y="146" text-anchor="middle" font-size="14" font-weight="bold" font-family="Consolas, 'Courier New', monospace" fill="#475569">ens32</text>
-  <text x="314" y="168" text-anchor="middle" font-size="11" font-weight="bold" fill="#b91c1c">ห้ามแจกทางนี้</text>
+  <text x="314" y="134" text-anchor="middle" font-size="14" font-weight="bold" font-family="Consolas, 'Courier New', monospace" fill="#475569">ens32</text>
+  <text x="314" y="154" text-anchor="middle" font-size="11" font-weight="bold" font-family="Consolas, 'Courier New', monospace" fill="#0f172a">172.16.3.10</text>
+  <text x="314" y="175" text-anchor="middle" font-size="11" font-weight="bold" fill="#b91c1c">ห้ามแจกทางนี้</text>
   <rect x="386" y="112" width="100" height="76" rx="8" fill="#f0fdfa" stroke="#0f766e" stroke-width="1.5"/>
-  <text x="436" y="146" text-anchor="middle" font-size="14" font-weight="bold" font-family="Consolas, 'Courier New', monospace" fill="#0f766e">ens33</text>
-  <text x="436" y="168" text-anchor="middle" font-size="11" fill="#334155">Kea รอรับที่นี่</text>
+  <text x="436" y="134" text-anchor="middle" font-size="14" font-weight="bold" font-family="Consolas, 'Courier New', monospace" fill="#0f766e">ens33</text>
+  <text x="436" y="154" text-anchor="middle" font-size="11" font-weight="bold" font-family="Consolas, 'Courier New', monospace" fill="#0f172a">192.168.10.10</text>
+  <text x="436" y="175" text-anchor="middle" font-size="11" fill="#334155">Kea รอรับที่นี่</text>
   <text x="375" y="228" text-anchor="middle" font-size="13" font-weight="bold" fill="#4338ca">Kea DHCP พอร์ต 67/udp</text>
   <line x1="174" y1="150" x2="260" y2="150" stroke="#475569" stroke-width="2" marker-end="url(#a)"/>
   <line x1="490" y1="150" x2="596" y2="110" stroke="#16a34a" stroke-width="2" marker-end="url(#g)"/>

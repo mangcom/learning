@@ -32,4 +32,5 @@
   <text x="610" y="216" text-anchor="middle" font-size="13" font-weight="bold" fill="#0f766e">Grafana :3000</text>
   <text x="610" y="237" text-anchor="middle" font-size="12" fill="#334155">แผงแสดงผล</text>
   <line x1="536" y1="214" x2="474" y2="178" stroke="#2563eb" stroke-width="2" marker-end="url(#b)"/>
+  <text x="430" y="296" text-anchor="middle" font-size="13" font-weight="bold" fill="#0f172a">ทุกโปรแกรมอยู่บน server01 (192.168.10.10) และรอรับที่ 127.0.0.1 เท่านั้น</text>
 </svg>

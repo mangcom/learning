@@ -9,9 +9,9 @@
   <rect width="860" height="310" rx="12" fill="#ffffff"/>
   <text x="430" y="32" text-anchor="middle" font-size="18" font-weight="bold" fill="#0f172a">NFS เชื่อเลข UID ที่เครื่องลูกส่งมา</text>
   <rect x="20" y="60" width="340" height="210" rx="12" fill="#fff" stroke="#4338ca" stroke-width="1.5"/>
-  <text x="190" y="86" text-anchor="middle" font-size="14" font-weight="bold" fill="#4338ca">client01</text>
+  <text x="190" y="86" text-anchor="middle" font-size="14" font-weight="bold" fill="#4338ca">client01 (192.168.10.50)</text>
   <rect x="500" y="60" width="340" height="210" rx="12" fill="#fff" stroke="#0f766e" stroke-width="1.5"/>
-  <text x="670" y="86" text-anchor="middle" font-size="14" font-weight="bold" fill="#0f766e">server01 เห็นเจ้าของไฟล์เป็น</text>
+  <text x="670" y="86" text-anchor="middle" font-size="14" font-weight="bold" fill="#0f766e">server01 (192.168.10.10) เห็นเจ้าของเป็น</text>
   <rect x="36" y="104" width="308" height="40" rx="8" fill="#f0fdfa" stroke="#0f766e" stroke-width="1.5"/>
   <text x="190" y="129" text-anchor="middle" font-size="13" font-weight="bold" fill="#0f766e">sysadmin (1000)</text>
   <rect x="516" y="104" width="308" height="40" rx="8" fill="#f0fdfa" stroke="#0f766e" stroke-width="1.5"/>

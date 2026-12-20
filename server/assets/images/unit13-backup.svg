@@ -9,7 +9,7 @@
   <rect width="860" height="300" rx="12" fill="#ffffff"/>
   <text x="430" y="32" text-anchor="middle" font-size="18" font-weight="bold" fill="#0f172a">สำรองแบบ 3-2-1</text>
   <rect x="16" y="66" width="420" height="200" rx="12" fill="#fff" stroke="#475569" stroke-width="1.5"/>
-  <text x="226" y="90" text-anchor="middle" font-size="14" font-weight="bold" fill="#475569">server01</text>
+  <text x="226" y="90" text-anchor="middle" font-size="14" font-weight="bold" fill="#475569">server01 (192.168.10.10)</text>
   <rect x="36" y="130" width="150" height="84" rx="10" fill="#eef2ff" stroke="#4338ca" stroke-width="1.5"/>
   <text x="111" y="160" text-anchor="middle" font-size="14" font-weight="bold" fill="#4338ca">ข้อมูลจริง</text>
   <text x="111" y="184" text-anchor="middle" font-size="12" fill="#334155">ฐานข้อมูล, ไฟล์</text>
@@ -21,8 +21,9 @@
   <line x1="190" y1="172" x2="262" y2="172" stroke="#475569" stroke-width="2" marker-end="url(#a)"/>
   <text x="226" y="160" text-anchor="middle" font-size="12" font-weight="bold" fill="#334155">01:30</text>
   <rect x="540" y="130" width="140" height="84" rx="10" fill="#f0fdfa" stroke="#0f766e" stroke-width="1.5"/>
-  <text x="610" y="160" text-anchor="middle" font-size="14" font-weight="bold" fill="#0f766e">client01</text>
-  <text x="610" y="184" text-anchor="middle" font-size="12" fill="#334155">คนละเครื่อง</text>
+  <text x="610" y="153" text-anchor="middle" font-size="14" font-weight="bold" fill="#0f766e">client01</text>
+  <text x="610" y="171" text-anchor="middle" font-size="12" font-weight="bold" font-family="Consolas, 'Courier New', monospace" fill="#0f172a">192.168.10.50</text>
+  <text x="610" y="187" text-anchor="middle" font-size="12" fill="#334155">คนละเครื่อง</text>
   <text x="610" y="202" text-anchor="middle" font-size="12" fill="#334155">สำเนาที่ 3</text>
   <line x1="536" y1="154" x2="420" y2="154" stroke="#2563eb" stroke-width="2" marker-end="url(#b)"/>
   <line x1="420" y1="190" x2="536" y2="190" stroke="#16a34a" stroke-width="2" marker-end="url(#g)"/>
