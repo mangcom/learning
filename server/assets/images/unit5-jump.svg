@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="400" viewBox="0 0 860 400" font-family="Tahoma, 'Leelawadee UI', 'Noto Sans Thai', Sarabun, sans-serif">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker>
+    <marker id="g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#16a34a"/></marker>
+    <marker id="r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#dc2626"/></marker>
+    <marker id="b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#2563eb"/></marker>
+    <marker id="o" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#ea580c"/></marker>
+  </defs>
+  <rect width="860" height="400" rx="12" fill="#ffffff"/>
+  <text x="430" y="32" text-anchor="middle" font-size="18" font-weight="bold" fill="#0f172a">Jump Server: ประตูเดียวสู่เครื่องข้างใน</text>
+  <rect x="16" y="100" width="190" height="150" rx="12" fill="#fff" stroke="#4338ca" stroke-width="1.5"/>
+  <text x="111" y="130" text-anchor="middle" font-size="15" font-weight="bold" fill="#4338ca">Windows ของเรา</text>
+  <text x="111" y="154" text-anchor="middle" font-size="12" font-family="Consolas, 'Courier New', monospace" fill="#334155">172.16.3.2</text>
+  <rect x="34" y="172" width="154" height="56" rx="8" fill="#fef2f2" stroke="#b91c1c" stroke-width="1.5"/>
+  <text x="111" y="196" text-anchor="middle" font-size="13" font-weight="bold" fill="#b91c1c">กุญแจส่วนตัว</text>
+  <text x="111" y="216" text-anchor="middle" font-size="12" fill="#334155">อยู่ที่นี่ที่เดียว</text>
+  <rect x="322" y="100" width="216" height="150" rx="12" fill="#fef3c7" stroke="#b45309" stroke-width="1.5"/>
+  <text x="430" y="130" text-anchor="middle" font-size="15" font-weight="bold" fill="#b45309">server01</text>
+  <text x="430" y="152" text-anchor="middle" font-size="13" font-weight="bold" fill="#b45309">Jump Server</text>
+  <text x="430" y="180" text-anchor="middle" font-size="12" font-family="Consolas, 'Courier New', monospace" fill="#334155">ens32 172.16.3.10</text>
+  <text x="430" y="202" text-anchor="middle" font-size="12" font-family="Consolas, 'Courier New', monospace" fill="#334155">ens33 192.168.10.10</text>
+  <text x="430" y="234" text-anchor="middle" font-size="12" fill="#334155">ส่งต่ออย่างเดียว อ่านไม่ได้</text>
+  <rect x="654" y="100" width="190" height="150" rx="12" fill="#f0fdfa" stroke="#0f766e" stroke-width="1.5"/>
+  <text x="749" y="130" text-anchor="middle" font-size="15" font-weight="bold" fill="#0f766e">client01</text>
+  <text x="749" y="154" text-anchor="middle" font-size="12" font-family="Consolas, 'Courier New', monospace" fill="#334155">192.168.10.50</text>
+  <text x="749" y="190" text-anchor="middle" font-size="12" fill="#334155">UFW รับ SSH จาก</text>
+  <text x="749" y="210" text-anchor="middle" font-size="12" fill="#334155">192.168.10.10 เท่านั้น</text>
+  <line x1="210" y1="130" x2="318" y2="130" stroke="#2563eb" stroke-width="2" marker-end="url(#b)"/>
+  <text x="264" y="118" text-anchor="middle" font-size="13" font-weight="bold" fill="#2563eb">SSH ชั้นที่ 1</text>
+  <line x1="542" y1="130" x2="650" y2="130" stroke="#475569" stroke-width="2" marker-end="url(#a)"/>
+  <text x="596" y="118" text-anchor="middle" font-size="12" fill="#475569">TCP พอร์ต 22</text>
+  <path d="M111 254 V296 H749 V262" fill="none" stroke="#16a34a" stroke-width="3"/><path d="M743 264 L749 253 L755 264 Z" fill="#16a34a"/>
+  <text x="430" y="286" text-anchor="middle" font-size="14" font-weight="bold" fill="#16a34a">SSH ชั้นที่ 2: เข้ารหัสตั้งแต่ Windows ถึง client01</text>
+  <path d="M111 96 V66 H749 V94" fill="none" stroke="#b91c1c" stroke-width="2" stroke-dasharray="6 5"/>
+  <rect x="300" y="50" width="260" height="32" rx="8" fill="#fef2f2" stroke="#b91c1c" stroke-width="1.5"/>
+  <text x="430" y="71" text-anchor="middle" font-size="13" font-weight="bold" fill="#b91c1c">เข้าตรง: Connection timed out</text>
+  <text x="430" y="340" text-anchor="middle" font-size="14" font-weight="bold" fill="#0f172a">ยืนยันตัวตนสองครั้ง: ครั้งแรกกับ server01 ครั้งที่สองกับ client01</text>
+  <text x="430" y="366" text-anchor="middle" font-size="13" fill="#334155">client01 เห็นว่าผู้มาเยือนคือ 192.168.10.10 ไม่ใช่ Windows</text>
+</svg>

@@ -871,6 +871,7 @@ ens32            UP             192.168.10.50/24 fe80::20c:29ff:feaa:bb50/64</pr
     User sysadmin
     ProxyJump server01</pre>
 </div>
+                        <p>ตอนนี้มี client01 แล้ว กลับไปทำ <a href="unit5.php#topic-5-7">เรื่องที่ 5.7 Jump Server</a> ได้ครบทุกส่วน ซึ่งอธิบายทุกคำสั่งและพารามิเตอร์ และให้ client01 รับ SSH จาก server01 เท่านั้น</p>
                         <div class="error-alert-box">
                             <span class="error-title">⚠️ ปัญหาที่พบบ่อยในขั้นตอนนี้</span>
                             <ul style="margin: 10px 0 0 20px;">

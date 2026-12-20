@@ -52,8 +52,8 @@ $active_nav = "server";
                 <h3>🎯 จุดประสงค์การเรียนรู้ (Learning Objectives)</h3>
                 <table class="grading-table" style="margin-top: 15px;">
                     <tr><th width="25%">โดเมนการเรียนรู้</th><th>รายละเอียดจุดประสงค์การเรียนรู้</th></tr>
-                    <tr><td><strong>ด้านความรู้ (Knowledge - K)</strong></td><td>1. อธิบายการยืนยันตัวตนด้วยกุญแจและหน้าที่ของ Fingerprint ได้<br>2. อธิบายค่าตั้งของ SSH ที่ลดความเสี่ยงและลำดับการอ่านไฟล์ได้<br>3. อธิบายพอร์ตและหลักปฏิเสธไว้ก่อนของ Firewall ได้<br>4. อธิบายการทำงานของ Fail2ban ได้<br>5. แยกสาเหตุจากข้อความ timed out, refused และ Permission denied ได้</td></tr>
-                    <tr><td><strong>ด้านทักษะ (Practice - P)</strong></td><td>1. สร้างกุญแจ SSH บน Windows และเข้าเครื่องแม่ข่ายได้<br>2. ปิดการเข้าด้วยรหัสผ่านโดยไม่ทำให้เข้าเครื่องไม่ได้<br>3. ตั้งกฎ UFW ตามตารางพอร์ต และตั้ง Fail2ban ได้<br>4. ส่งไฟล์ด้วย scp, sftp และเปิด SSH Tunnel ได้<br>5. หาสาเหตุและแก้เมื่อเข้า SSH ไม่ได้</td></tr>
+                    <tr><td><strong>ด้านความรู้ (Knowledge - K)</strong></td><td>1. อธิบายการยืนยันตัวตนด้วยกุญแจและหน้าที่ของ Fingerprint ได้<br>2. อธิบายค่าตั้งของ SSH ที่ลดความเสี่ยงและลำดับการอ่านไฟล์ได้<br>3. อธิบายพอร์ตและหลักปฏิเสธไว้ก่อนของ Firewall ได้<br>4. อธิบายการทำงานของ Fail2ban ได้<br>5. อธิบายหน้าที่ของ Jump Server และเหตุผลที่กุญแจส่วนตัวไม่อยู่บนเครื่องประตูได้<br>6. แยกสาเหตุจากข้อความ timed out, refused และ Permission denied ได้</td></tr>
+                    <tr><td><strong>ด้านทักษะ (Practice - P)</strong></td><td>1. สร้างกุญแจ SSH บน Windows และเข้าเครื่องแม่ข่ายได้<br>2. ปิดการเข้าด้วยรหัสผ่านโดยไม่ทำให้เข้าเครื่องไม่ได้<br>3. ตั้งกฎ UFW ตามตารางพอร์ต และตั้ง Fail2ban ได้<br>4. ส่งไฟล์ด้วย scp, sftp และเปิด SSH Tunnel ได้<br>5. ตั้งค่าและใช้ Jump Server ด้วย ssh -J และ ProxyJump ได้<br>6. หาสาเหตุและแก้เมื่อเข้า SSH ไม่ได้</td></tr>
                     <tr><td><strong>ด้านเจตคติ (Attitude - A)</strong></td><td>1. เก็บกุญแจส่วนตัวเป็นความลับและไม่ใช้ร่วมกัน<br>2. ทดสอบการโจมตีเฉพาะเครื่องของตนเอง</td></tr>
                 </table>
             </section>
@@ -67,6 +67,7 @@ $active_nav = "server";
                     <li><a href="#topic-5-4">เรื่องที่ 5.4: พอร์ตและ Firewall</a></li>
                     <li><a href="#topic-5-5">เรื่องที่ 5.5: Fail2ban และการอ่านอาการ</a></li>
                     <li><a href="#topic-5-6">เรื่องที่ 5.6: SSH Tunnel</a></li>
+                    <li><a href="#topic-5-7">เรื่องที่ 5.7: Jump Server: ประตูเดียวสู่เครื่องข้างใน</a></li>
                     <li><a href="#workshop">ปฏิบัติการ: เข้าถึง server01 อย่างปลอดภัย (8 ขั้นตอน)</a></li>
                     <li><a href="#review">คำถามทบทวน</a></li>
                 </ul>
@@ -74,7 +75,7 @@ $active_nav = "server";
 
             <div class="key-concept-box" style="border-left-color:#16a34a;">
                 <strong>▶ วิธีใช้ Try it Yourself</strong>
-                <p>หน่วยนี้มี<strong>แบบฝึก 3 ชุด</strong>ในหน้าเว็บ: กุญแจใดให้ใครได้, ลำดับกฎ UFW และอาการเมื่อเข้าไม่ได้ <strong>ทายก่อน</strong>แล้วค่อยกดดูคำตอบ</p>
+                <p>หน่วยนี้มี<strong>แบบฝึก 3 ชุด</strong>ในหน้าเว็บ: กุญแจใดให้ใครได้, ลำดับกฎ UFW และอาการเมื่อเข้าไม่ได้ <strong>ทายก่อน</strong>แล้วค่อยกดดูคำตอบ เรื่องที่ 5.7 อธิบาย <strong>Jump Server ทีละคำสั่งและพารามิเตอร์</strong> และกลับมาลงมือทำได้เมื่อมี client01 ในหน่วยที่ 6</p>
             </div>
 
             <hr style="margin: 40px 0; border: 0; border-top: 1px dashed #cbd5e1;">
@@ -152,6 +153,508 @@ $active_nav = "server";
     </div>
 </div>
                 <p class="read-more">📖 อ่านเพิ่ม: <a href="https://www.server-world.info/en/note?os=Ubuntu_26.04&amp;p=ssh&amp;f=9" target="_blank" rel="noopener">SSH Port Forwarding จาก server-world.info</a> (ภาษาอังกฤษ)</p>
+                <h4 class="topic-title" id="topic-5-7">เรื่องที่ 5.7: Jump Server: ประตูเดียวสู่เครื่องข้างใน</h4>
+                <p><strong>Jump Server</strong> (หรือ Bastion Host) คือเครื่องเดียวที่เปิด SSH ให้ภายนอก เครื่องอื่นอยู่วงในและรับ SSH จากเครื่องนี้เท่านั้น จึงมีประตูเดียวที่ต้องเฝ้า ปิดสิทธิ์ และดู Log ในบทเรียนนี้ server01 มีการ์ดทั้งสองวง จึงใช้เป็นประตูสู่วง LAB:</p>
+<div class="image-container">
+    <div>
+        <figure class="custom-image-box" style="max-width: 860px;">
+            <img src="assets/images/unit5-jump.svg" alt="Windows เข้า server01 ด้วย SSH ชั้นที่ 1 แล้ว server01 ส่งต่อ TCP ไปพอร์ต 22 ของ client01 โดย SSH ชั้นที่ 2 เข้ารหัสจาก Windows ถึง client01 ส่วนการเข้า client01 ตรงหมดเวลา" class="responsive-img">
+            <figcaption class="image-caption">
+                <strong>รูปที่ 5.4:</strong> Jump Server ส่งต่อข้อมูลที่ตนเองอ่านไม่ได้
+                <span class="image-source">🔗 แหล่งอ้างอิงภาพ: ภาพประกอบจัดทำขึ้นสำหรับบทเรียนนี้</span>
+            </figcaption>
+        </figure>
+    </div>
+</div>
+                <table class="grading-table" style="margin: 15px 0;">
+                    <tr style="background:#f1f5f9;"><th width="34%">วิธี</th><th>กุญแจส่วนตัวอยู่ที่ใด</th><th>สรุป</th></tr>
+                    <tr><td>เข้า server01 แล้วพิมพ์ <code class="inline-code">ssh client01</code> ต่อ</td><td>ต้องวางกุญแจส่วนตัวไว้บน server01 ใครยึดเครื่องนี้ได้จะได้กุญแจไปด้วย</td><td>ไม่ควรใช้</td></tr>
+                    <tr><td><code class="inline-code">ssh -J server01 ...</code></td><td>กุญแจอยู่บน Windows ที่เดียว server01 ส่งต่อข้อมูลที่เข้ารหัสแล้ว</td><td><strong>ใช้วิธีนี้</strong></td></tr>
+                </table>
+                <p><strong>ลองทำจริงหลังหน่วยที่ 6</strong> เพราะต้องมี client01 ที่ <code class="inline-code">192.168.10.50</code> ก่อน สัปดาห์นี้อ่านให้เข้าใจคำสั่งได้เลย ทุกส่วนด้านล่างกดเปิดดูคำอธิบายทีละพารามิเตอร์ได้</p>
+                <h5 style="margin:22px 0 8px; font-size:1.05rem;">ส่วนที่ 1: คำสั่งบนเครื่องของเรา</h5>
+<div class="code-window">
+    <div class="code-header">
+        <span class="code-lang">PowerShell</span>
+        <button class="copy-icon-btn" onclick="copyCode(this)" title="คัดลอกโค้ด"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg></button>
+    </div>
+    <pre>ssh -J sysadmin@172.16.3.10 sysadmin@192.168.10.50</pre>
+</div>
+                <table class="grading-table" style="margin: 15px 0;">
+                    <tr style="background:#f1f5f9;"><th width="36%">ส่วนของคำสั่ง</th><th>ทำหน้าที่</th></tr>
+                    <tr><td><code class="inline-code">ssh</code></td><td>เปิดการเชื่อมต่อ SSH</td></tr>
+                    <tr><td><code class="inline-code">-J sysadmin@172.16.3.10</code></td><td>กระโดดผ่านเครื่องนี้ก่อน ชื่อผู้ใช้ตรงนี้คือบัญชี<strong>บน server01</strong></td></tr>
+                    <tr><td><code class="inline-code">sysadmin@192.168.10.50</code></td><td>ปลายทางจริง ชื่อผู้ใช้ตรงนี้คือบัญชี<strong>บน client01</strong> ใช้ IP ที่ <strong>server01 มองเห็น</strong> ไม่ใช่ที่ Windows มองเห็น</td></tr>
+                </table>
+                <p>ครั้งแรกจะถามยืนยัน Fingerprint สองครั้ง ครั้งละเครื่อง และถาม Passphrase ของกุญแจสองครั้งเพราะยืนยันตัวตนสองเครื่อง คำสั่งและตัวเลือกที่ใช้คู่กัน:</p>
+                <p><button type="button" class="cfg-all" style="padding:6px 14px; border:1px solid #94a3b8; border-radius:6px; background:#f8fafc; cursor:pointer; font:inherit;" onclick="var d=[].slice.call(this.closest('section').querySelectorAll('details.cfg-param')),o=d.some(function(x){return !x.open});d.forEach(function(x){x.open=o});[].forEach.call(this.closest('section').querySelectorAll('.cfg-all'),function(b){b.textContent=o?'ปิดคำอธิบายทั้งหมด':'เปิดคำอธิบายทั้งหมด'})">เปิดคำอธิบายทั้งหมด</button></p>
+                <details class="cfg-param" style="border:1px solid #cbd5e1; border-radius:6px; margin:6px 0; background:#fff; overflow:hidden;"><summary style="cursor:pointer; padding:9px 14px; justify-content:flex-start; gap:10px;"><span style="flex:1; text-align:left; min-width:0; font-weight:400;"><strong style="white-space:normal;"><code class="inline-code">ssh -J</code></strong> &nbsp;ระบุเครื่องที่กระโดดผ่าน</span></summary>
+                <div style="padding:10px 14px;">
+                <p>J ตัวใหญ่ มาจาก Jump ไม่ต้องติดตั้งอะไรเพิ่มบน server01</p>
+                <p><strong>ในแล็บใช้:</strong> <code class="inline-code">-J server01</code></p>
+                <table class="grading-table" style="margin: 15px 0;">
+                    <tr style="background:#f1f5f9;"><th width="38%">ใส่ค่า</th><th>ทำงานอย่างไร</th></tr>
+                    <tr><td><code class="inline-code">-J server01</code></td><td>ใช้ชื่อย่อจากไฟล์ <code class="inline-code">config</code></td></tr>
+                    <tr><td><code class="inline-code">-J user@host</code></td><td>ระบุผู้ใช้ของเครื่องประตู ถ้าไม่ใส่จะใช้ชื่อผู้ใช้ของ Windows</td></tr>
+                    <tr><td><code class="inline-code">-J user@host:2222</code></td><td>เครื่องประตูใช้พอร์ตอื่นที่ไม่ใช่ 22</td></tr>
+                    <tr><td><code class="inline-code">-J gate1,gate2</code></td><td>ผ่านหลายประตูตามลำดับจากซ้ายไปขวา คั่นด้วยจุลภาค ห้ามเว้นวรรค</td></tr>
+                </table>
+                </div>
+                </details>
+                <details class="cfg-param" style="border:1px solid #cbd5e1; border-radius:6px; margin:6px 0; background:#fff; overflow:hidden;"><summary style="cursor:pointer; padding:9px 14px; justify-content:flex-start; gap:10px;"><span style="flex:1; text-align:left; min-width:0; font-weight:400;"><strong style="white-space:normal;"><code class="inline-code">-i, -p, -o</code></strong> &nbsp;ตัวเลือกเหล่านี้ใช้กับปลายทางเท่านั้น</span></summary>
+                <div style="padding:10px 14px;">
+                <p>เป็นจุดที่ผิดบ่อยที่สุด ตัวเลือกที่พิมพ์บนบรรทัดคำสั่งจะไม่ถูกส่งต่อให้เครื่องประตู ถ้าเครื่องประตูต้องใช้กุญแจหรือพอร์ตเฉพาะ ให้เขียนใน <code class="inline-code">config</code></p>
+                <table class="grading-table" style="margin: 15px 0;">
+                    <tr style="background:#f1f5f9;"><th width="38%">ใส่ค่า</th><th>ทำงานอย่างไร</th></tr>
+                    <tr><td><code class="inline-code">-i ไฟล์กุญแจ</code></td><td>เลือกกุญแจส่วนตัวสำหรับ<strong>ปลายทาง</strong></td></tr>
+                    <tr><td><code class="inline-code">-p 2222</code></td><td>พอร์ตของ<strong>ปลายทาง</strong> พอร์ตของประตูให้ใส่หลัง <code class="inline-code">:</code> ใน <code class="inline-code">-J</code></td></tr>
+                    <tr><td><code class="inline-code">-o ชื่อ=ค่า</code></td><td>ใส่ค่าใดก็ได้ที่เขียนใน <code class="inline-code">config</code> ได้ เช่น <code class="inline-code">-o ConnectTimeout=5</code></td></tr>
+                    <tr><td><code class="inline-code">-F ไฟล์</code></td><td>ใช้ไฟล์ <code class="inline-code">config</code> อื่น ตัวนี้ถูกส่งต่อให้เครื่องประตูด้วย</td></tr>
+                </table>
+                </div>
+                </details>
+                <details class="cfg-param" style="border:1px solid #cbd5e1; border-radius:6px; margin:6px 0; background:#fff; overflow:hidden;"><summary style="cursor:pointer; padding:9px 14px; justify-content:flex-start; gap:10px;"><span style="flex:1; text-align:left; min-width:0; font-weight:400;"><strong style="white-space:normal;"><code class="inline-code">scp -J, sftp -J</code></strong> &nbsp;ส่งไฟล์ผ่านประตู</span></summary>
+                <div style="padding:10px 14px;">
+                <p>ไฟล์ไหลผ่าน server01 แต่ไม่ได้ถูกเก็บไว้ที่นั่น</p>
+                <p><strong>ในแล็บใช้:</strong> <code class="inline-code">scp -J server01 report.txt sysadmin@192.168.10.50:</code></p>
+                <table class="grading-table" style="margin: 15px 0;">
+                    <tr style="background:#f1f5f9;"><th width="38%">ใส่ค่า</th><th>ทำงานอย่างไร</th></tr>
+                    <tr><td><code class="inline-code">-J</code></td><td>เหมือนของ <code class="inline-code">ssh</code> ทุกอย่าง</td></tr>
+                    <tr><td><code class="inline-code">-r</code></td><td>ส่งทั้งโฟลเดอร์</td></tr>
+                    <tr><td><code class="inline-code">เครื่อง:</code></td><td>เครื่องหมาย <code class="inline-code">:</code> ท้ายชื่อคือบ้านของผู้ใช้ ถ้าลืมใส่ scp จะคัดลอกเป็นไฟล์ชื่อนั้นบนเครื่องเราแทน</td></tr>
+                    <tr><td><code class="inline-code">-P 2222</code></td><td>พอร์ตของ scp และ sftp ใช้ <strong>P ตัวใหญ่</strong> ต่างจาก ssh</td></tr>
+                </table>
+                </div>
+                </details>
+                <details class="cfg-param" style="border:1px solid #cbd5e1; border-radius:6px; margin:6px 0; background:#fff; overflow:hidden;"><summary style="cursor:pointer; padding:9px 14px; justify-content:flex-start; gap:10px;"><span style="flex:1; text-align:left; min-width:0; font-weight:400;"><strong style="white-space:normal;"><code class="inline-code">-N -L</code></strong> &nbsp;เปิดเว็บของเครื่องข้างในผ่านประตู</span></summary>
+                <div style="padding:10px 14px;">
+                <p>ใช้ร่วมกับ <code class="inline-code">-J</code> ได้ เปิด <code class="inline-code">http://localhost:8000</code> บน Windows จะไปถึงพอร์ต 8000 ของ client01</p>
+                <p><strong>ในแล็บใช้:</strong> <code class="inline-code">ssh -J server01 -N -L 8000:localhost:8000 sysadmin@192.168.10.50</code></p>
+                <table class="grading-table" style="margin: 15px 0;">
+                    <tr style="background:#f1f5f9;"><th width="38%">ใส่ค่า</th><th>ทำงานอย่างไร</th></tr>
+                    <tr><td><code class="inline-code">-N</code></td><td>เปิดท่ออย่างเดียว ไม่เปิด Shell</td></tr>
+                    <tr><td><code class="inline-code">8000</code> ตัวแรก</td><td>พอร์ตบน Windows</td></tr>
+                    <tr><td><code class="inline-code">localhost:8000</code></td><td>ปลายทาง<strong>เมื่อมองจาก client01</strong> localhost จึงหมายถึง client01 เอง</td></tr>
+                </table>
+                </div>
+                </details>
+                <details class="cfg-param" style="border:1px solid #cbd5e1; border-radius:6px; margin:6px 0; background:#fff; overflow:hidden;"><summary style="cursor:pointer; padding:9px 14px; justify-content:flex-start; gap:10px;"><span style="flex:1; text-align:left; min-width:0; font-weight:400;"><strong style="white-space:normal;"><code class="inline-code">-W</code></strong> &nbsp;สิ่งที่ -J ทำให้เบื้องหลัง</span></summary>
+                <div style="padding:10px 14px;">
+                <p><code class="inline-code">-J</code> เป็นรูปสั้น ssh จะเปิดตัวเองอีกตัวไปที่เครื่องประตูด้วย <code class="inline-code">-W</code> เห็นได้เมื่อใส่ <code class="inline-code">-v</code></p>
+                <table class="grading-table" style="margin: 15px 0;">
+                    <tr style="background:#f1f5f9;"><th width="38%">ใส่ค่า</th><th>ทำงานอย่างไร</th></tr>
+                    <tr><td><code class="inline-code">-W 192.168.10.50:22</code></td><td>ให้เครื่องประตูต่อ TCP ไปที่นี่ แล้วส่งข้อมูลผ่านมา</td></tr>
+                    <tr><td><code class="inline-code">-W %h:%p</code></td><td><code class="inline-code">%h</code> คือชื่อปลายทาง <code class="inline-code">%p</code> คือพอร์ต ssh เติมให้เอง</td></tr>
+                </table>
+                </div>
+                </details>
+                <details class="cfg-param" style="border:1px solid #cbd5e1; border-radius:6px; margin:6px 0; background:#fff; overflow:hidden;"><summary style="cursor:pointer; padding:9px 14px; justify-content:flex-start; gap:10px;"><span style="flex:1; text-align:left; min-width:0; font-weight:400;"><strong style="white-space:normal;"><code class="inline-code">-A</code></strong> &nbsp;ส่งต่อ ssh-agent: ไม่ใช้กับ Jump Server</span></summary>
+                <div style="padding:10px 14px;">
+                <p>Agent Forwarding ทำให้เครื่องประตูขอให้เครื่องเราเซ็นชื่อแทนได้ ถ้าเครื่องประตูถูกยึด ผู้บุกรุกจะใช้กุญแจของเราเข้าเครื่องอื่นได้ระหว่างที่เราเชื่อมต่ออยู่ <code class="inline-code">-J</code> ไม่ต้องใช้ตัวนี้</p>
+                <p><strong>ในแล็บใช้:</strong> ไม่ใช้</p>
+                <table class="grading-table" style="margin: 15px 0;">
+                    <tr style="background:#f1f5f9;"><th width="38%">ใส่ค่า</th><th>ทำงานอย่างไร</th></tr>
+                    <tr><td><code class="inline-code">-A</code></td><td>เปิดการส่งต่อ ssh-agent</td></tr>
+                    <tr><td><code class="inline-code">-a</code></td><td>ปิด ซึ่งเป็นค่าตั้งต้นอยู่แล้ว</td></tr>
+                </table>
+                </div>
+                </details>
+                <details class="cfg-param" style="border:1px solid #cbd5e1; border-radius:6px; margin:6px 0; background:#fff; overflow:hidden;"><summary style="cursor:pointer; padding:9px 14px; justify-content:flex-start; gap:10px;"><span style="flex:1; text-align:left; min-width:0; font-weight:400;"><strong style="white-space:normal;"><code class="inline-code">-v, -G</code></strong> &nbsp;ดูว่าติดที่ชั้นใด</span></summary>
+                <div style="padding:10px 14px;">
+                <p>ใช้ก่อนเดาว่าค่าใดผิด</p>
+                <p><strong>ในแล็บใช้:</strong> <code class="inline-code">ssh -v client01</code></p>
+                <table class="grading-table" style="margin: 15px 0;">
+                    <tr style="background:#f1f5f9;"><th width="38%">ใส่ค่า</th><th>ทำงานอย่างไร</th></tr>
+                    <tr><td><code class="inline-code">-v</code></td><td>แสดงทีละขั้น มองหา <code class="inline-code">Authenticated to</code> ต้องมีสองบรรทัด ถ้ามีบรรทัดเดียวคือติดที่ปลายทาง</td></tr>
+                    <tr><td><code class="inline-code">-vv</code>, <code class="inline-code">-vvv</code></td><td>ละเอียดขึ้น</td></tr>
+                    <tr><td><code class="inline-code">-G</code></td><td>แสดงค่าที่จะใช้จริงหลังรวม <code class="inline-code">config</code> แล้ว โดยไม่เชื่อมต่อ</td></tr>
+                </table>
+                </div>
+                </details>
+                <h5 style="margin:22px 0 8px; font-size:1.05rem;">ส่วนที่ 2: เขียนใน config ให้เหลือคำสั่งสั้น</h5>
+<div class="code-window">
+    <div class="code-header">
+        <span class="code-lang">C:\Users\ชื่อ\.ssh\config</span>
+        <button class="copy-icon-btn" onclick="copyCode(this)" title="คัดลอกโค้ด"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg></button>
+    </div>
+    <pre>Host server01
+    HostName 172.16.3.10
+    User sysadmin
+    IdentityFile ~/.ssh/id_ed25519
+
+Host client01
+    HostName 192.168.10.50
+    User sysadmin
+    IdentityFile ~/.ssh/id_ed25519
+    ProxyJump server01</pre>
+</div>
+                <p>หลังจากนี้ใช้ <code class="inline-code">ssh client01</code>, <code class="inline-code">scp ไฟล์ client01:</code> และ <code class="inline-code">sftp client01</code> ได้เหมือนต่อตรง:</p>
+                <details class="cfg-param" style="border:1px solid #cbd5e1; border-radius:6px; margin:6px 0; background:#fff; overflow:hidden;"><summary style="cursor:pointer; padding:9px 14px; justify-content:flex-start; gap:10px;"><span style="flex:1; text-align:left; min-width:0; font-weight:400;"><strong style="white-space:normal;"><code class="inline-code">Host</code></strong> &nbsp;ชื่อย่อที่พิมพ์หลัง ssh</span></summary>
+                <div style="padding:10px 14px;">
+                <p>ค่าที่ย่อหน้าอยู่ใต้ <code class="inline-code">Host</code> ใช้เฉพาะเมื่อพิมพ์ชื่อตรงกัน ssh อ่านจากบนลงล่างและใช้<strong>ค่าแรกที่พบ</strong> จึงวางส่วนเฉพาะไว้บน ส่วนทั่วไปไว้ล่าง</p>
+                <p><strong>ในแล็บใช้:</strong> <code class="inline-code">Host client01</code></p>
+                <table class="grading-table" style="margin: 15px 0;">
+                    <tr style="background:#f1f5f9;"><th width="38%">ใส่ค่า</th><th>ทำงานอย่างไร</th></tr>
+                    <tr><td><code class="inline-code">Host client01</code></td><td>ตรงกับชื่อนี้ชื่อเดียว</td></tr>
+                    <tr><td><code class="inline-code">Host 192.168.10.*</code></td><td>ตรงกับทุก IP ในวง LAB ใส่ <code class="inline-code">ProxyJump server01</code> ครั้งเดียวได้ทั้งวง</td></tr>
+                    <tr><td><code class="inline-code">Host *</code></td><td>ใช้กับทุกเครื่อง ให้อยู่ท้ายไฟล์</td></tr>
+                </table>
+                <p>⚠️ <code class="inline-code">ssh 192.168.10.50</code> ไม่ตรงกับ <code class="inline-code">Host client01</code> เพราะเทียบกับสิ่งที่พิมพ์ ไม่ได้เทียบกับ HostName</p>
+                </div>
+                </details>
+                <details class="cfg-param" style="border:1px solid #cbd5e1; border-radius:6px; margin:6px 0; background:#fff; overflow:hidden;"><summary style="cursor:pointer; padding:9px 14px; justify-content:flex-start; gap:10px;"><span style="flex:1; text-align:left; min-width:0; font-weight:400;"><strong style="white-space:normal;"><code class="inline-code">HostName</code></strong> &nbsp;ที่อยู่จริงของเครื่อง</span></summary>
+                <div style="padding:10px 14px;">
+                <p>เมื่อมี ProxyJump <strong>เครื่องประตูเป็นผู้หาที่อยู่นี้</strong> ไม่ใช่ Windows</p>
+                <p><strong>ในแล็บใช้:</strong> <code class="inline-code">192.168.10.50</code></p>
+                <table class="grading-table" style="margin: 15px 0;">
+                    <tr style="background:#f1f5f9;"><th width="38%">ใส่ค่า</th><th>ทำงานอย่างไร</th></tr>
+                    <tr><td><code class="inline-code">192.168.10.50</code></td><td>IP ในวงที่เครื่องประตูเข้าถึงได้</td></tr>
+                    <tr><td><code class="inline-code">client01.vecskill.ovec</code></td><td>ชื่อจาก DNS ในหน่วยที่ 7 ใช้ได้แม้ Windows จะไม่รู้จักชื่อนี้</td></tr>
+                </table>
+                </div>
+                </details>
+                <details class="cfg-param" style="border:1px solid #cbd5e1; border-radius:6px; margin:6px 0; background:#fff; overflow:hidden;"><summary style="cursor:pointer; padding:9px 14px; justify-content:flex-start; gap:10px;"><span style="flex:1; text-align:left; min-width:0; font-weight:400;"><strong style="white-space:normal;"><code class="inline-code">User</code></strong> &nbsp;บัญชีบนเครื่องนั้น</span></summary>
+                <div style="padding:10px 14px;">
+                <p>แต่ละ <code class="inline-code">Host</code> มีของตนเอง เครื่องประตูและปลายทางใช้คนละบัญชีได้</p>
+                <p><strong>ในแล็บใช้:</strong> <code class="inline-code">sysadmin</code></p>
+                <table class="grading-table" style="margin: 15px 0;">
+                    <tr style="background:#f1f5f9;"><th width="38%">ใส่ค่า</th><th>ทำงานอย่างไร</th></tr>
+                    <tr><td><code class="inline-code">User vendor</code></td><td>เข้าด้วยบัญชี vendor</td></tr>
+                    <tr><td>ไม่ใส่</td><td>ใช้ชื่อผู้ใช้ของ Windows ซึ่งมักไม่มีบน Linux จึงได้ <code class="inline-code">Permission denied</code></td></tr>
+                </table>
+                </div>
+                </details>
+                <details class="cfg-param" style="border:1px solid #cbd5e1; border-radius:6px; margin:6px 0; background:#fff; overflow:hidden;"><summary style="cursor:pointer; padding:9px 14px; justify-content:flex-start; gap:10px;"><span style="flex:1; text-align:left; min-width:0; font-weight:400;"><strong style="white-space:normal;"><code class="inline-code">IdentityFile</code></strong> &nbsp;กุญแจส่วนตัวที่ใช้</span></summary>
+                <div style="padding:10px 14px;">
+                <p><code class="inline-code">~</code> คือ <code class="inline-code">C:\Users\ชื่อ</code> ไฟล์ต้องอยู่บนเครื่องเรา ไม่ใช่บนเครื่องประตู</p>
+                <p><strong>ในแล็บใช้:</strong> <code class="inline-code">~/.ssh/id_ed25519</code></p>
+                <table class="grading-table" style="margin: 15px 0;">
+                    <tr style="background:#f1f5f9;"><th width="38%">ใส่ค่า</th><th>ทำงานอย่างไร</th></tr>
+                    <tr><td><code class="inline-code">~/.ssh/id_ed25519</code></td><td>กุญแจหลักของเรา เป็นชื่อที่ ssh ลองเองอยู่แล้ว</td></tr>
+                    <tr><td><code class="inline-code">~/.ssh/vendor</code></td><td>กุญแจชื่ออื่น ต้องระบุจึงจะถูกใช้</td></tr>
+                </table>
+                </div>
+                </details>
+                <details class="cfg-param" style="border:1px solid #cbd5e1; border-radius:6px; margin:6px 0; background:#fff; overflow:hidden;"><summary style="cursor:pointer; padding:9px 14px; justify-content:flex-start; gap:10px;"><span style="flex:1; text-align:left; min-width:0; font-weight:400;"><strong style="white-space:normal;"><code class="inline-code">IdentitiesOnly</code></strong> &nbsp;ใช้เฉพาะกุญแจที่ระบุ</span></summary>
+                <div style="padding:10px 14px;">
+                <p>ถ้ามีกุญแจหลายดอกใน ssh-agent ssh จะลองทีละดอก server01 ตั้ง <code class="inline-code">MaxAuthTries 3</code> จึงอาจถูกตัดก่อนถึงดอกที่ถูก</p>
+                <p><strong>ในแล็บใช้:</strong> ไม่ใช้ใน sysadmin แต่ใช้ในส่วนที่ 5</p>
+                <table class="grading-table" style="margin: 15px 0;">
+                    <tr style="background:#f1f5f9;"><th width="38%">ใส่ค่า</th><th>ทำงานอย่างไร</th></tr>
+                    <tr><td><code class="inline-code">yes</code></td><td>ลองเฉพาะดอกใน <code class="inline-code">IdentityFile</code></td></tr>
+                    <tr><td><code class="inline-code">no</code></td><td>ค่าตั้งต้น ลองกุญแจใน ssh-agent ด้วย</td></tr>
+                </table>
+                </div>
+                </details>
+                <details class="cfg-param" style="border:1px solid #cbd5e1; border-radius:6px; margin:6px 0; background:#fff; overflow:hidden;"><summary style="cursor:pointer; padding:9px 14px; justify-content:flex-start; gap:10px;"><span style="flex:1; text-align:left; min-width:0; font-weight:400;"><strong style="white-space:normal;"><code class="inline-code">ProxyJump</code></strong> &nbsp;เหมือน -J แต่เขียนถาวร</span></summary>
+                <div style="padding:10px 14px;">
+                <p>ชื่อนี้ต้องเป็น <code class="inline-code">Host</code> อีกส่วนในไฟล์เดียวกัน ค่า User และกุญแจของเครื่องประตูจึงมาจากส่วนนั้น</p>
+                <p><strong>ในแล็บใช้:</strong> <code class="inline-code">server01</code></p>
+                <table class="grading-table" style="margin: 15px 0;">
+                    <tr style="background:#f1f5f9;"><th width="38%">ใส่ค่า</th><th>ทำงานอย่างไร</th></tr>
+                    <tr><td><code class="inline-code">server01</code></td><td>ผ่านเครื่องเดียว</td></tr>
+                    <tr><td><code class="inline-code">gate1,gate2</code></td><td>ผ่านหลายเครื่องตามลำดับ</td></tr>
+                    <tr><td><code class="inline-code">none</code></td><td>ต่อตรง ใช้ยกเลิกค่าที่ได้จาก <code class="inline-code">Host *</code> หรือทดสอบว่าเข้าตรงได้หรือไม่ เช่น <code class="inline-code">ssh -o ProxyJump=none client01</code></td></tr>
+                </table>
+                </div>
+                </details>
+                <details class="cfg-param" style="border:1px solid #cbd5e1; border-radius:6px; margin:6px 0; background:#fff; overflow:hidden;"><summary style="cursor:pointer; padding:9px 14px; justify-content:flex-start; gap:10px;"><span style="flex:1; text-align:left; min-width:0; font-weight:400;"><strong style="white-space:normal;"><code class="inline-code">ProxyCommand</code></strong> &nbsp;วิธีเก่าที่ยังพบในคู่มือ</span></summary>
+                <div style="padding:10px 14px;">
+                <p>ให้ผลเหมือน ProxyJump แต่ต้องเขียนคำสั่งเอง ถ้ามีทั้งสองตัว ตัวที่อ่านพบก่อนมีผล</p>
+                <p><strong>ในแล็บใช้:</strong> ไม่ใช้</p>
+                <table class="grading-table" style="margin: 15px 0;">
+                    <tr style="background:#f1f5f9;"><th width="38%">ใส่ค่า</th><th>ทำงานอย่างไร</th></tr>
+                    <tr><td><code class="inline-code">ssh -W %h:%p server01</code></td><td>เท่ากับ <code class="inline-code">ProxyJump server01</code></td></tr>
+                </table>
+                </div>
+                </details>
+                <details class="cfg-param" style="border:1px solid #cbd5e1; border-radius:6px; margin:6px 0; background:#fff; overflow:hidden;"><summary style="cursor:pointer; padding:9px 14px; justify-content:flex-start; gap:10px;"><span style="flex:1; text-align:left; min-width:0; font-weight:400;"><strong style="white-space:normal;"><code class="inline-code">ServerAliveInterval</code></strong> &nbsp;กันหลุดเมื่อไม่ได้พิมพ์นาน</span></summary>
+                <div style="padding:10px 14px;">
+                <p>ส่งสัญญาณถามเครื่องปลายทางเป็นระยะ เพื่อไม่ให้อุปกรณ์กลางทางตัดการเชื่อมต่อที่เงียบ</p>
+                <p><strong>ในแล็บใช้:</strong> ไม่ใส่ก็ได้</p>
+                <table class="grading-table" style="margin: 15px 0;">
+                    <tr style="background:#f1f5f9;"><th width="38%">ใส่ค่า</th><th>ทำงานอย่างไร</th></tr>
+                    <tr><td><code class="inline-code">0</code></td><td>ค่าตั้งต้น ไม่ส่ง</td></tr>
+                    <tr><td><code class="inline-code">60</code></td><td>เงียบครบ 60 วินาทีแล้วส่งหนึ่งครั้ง ถ้าไม่ตอบครบ <code class="inline-code">ServerAliveCountMax</code> ครั้ง (ค่าตั้งต้น 3) จะตัด</td></tr>
+                </table>
+                </div>
+                </details>
+                <h5 style="margin:22px 0 8px; font-size:1.05rem;">ส่วนที่ 3: เปิดบัญชีที่ผ่านประตูได้อย่างเดียว</h5>
+                <p>sysadmin ใช้งาน server01 ได้เต็มที่อยู่แล้ว ส่วนคนอื่น เช่น <strong>ผู้รับจ้างที่ต้องดูแล client01</strong> ควรผ่านประตูได้แต่สั่งงาน server01 ไม่ได้ ผู้รับจ้างสร้างกุญแจเองแล้วส่งมาเฉพาะไฟล์ <code class="inline-code">.pub</code> ในที่นี้สมมติเป็นเครื่องเดียวกัน:</p>
+<div class="code-window">
+    <div class="code-header">
+        <span class="code-lang">PowerShell</span>
+        <button class="copy-icon-btn" onclick="copyCode(this)" title="คัดลอกโค้ด"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg></button>
+    </div>
+    <pre>ssh-keygen -t ed25519 -C "vendor-pc" -f $env:USERPROFILE\.ssh\vendor
+scp $env:USERPROFILE\.ssh\vendor.pub server01:
+scp $env:USERPROFILE\.ssh\vendor.pub client01:</pre>
+</div>
+                <table class="grading-table" style="margin: 15px 0;">
+                    <tr style="background:#f1f5f9;"><th width="36%">ส่วนของคำสั่ง</th><th>ทำหน้าที่</th></tr>
+                    <tr><td><code class="inline-code">-t ed25519</code></td><td>ชนิดของกุญแจ</td></tr>
+                    <tr><td><code class="inline-code">-C "vendor-pc"</code></td><td>หมายเหตุท้ายไฟล์ <code class="inline-code">.pub</code> บอกว่ากุญแจของใคร ไม่มีผลต่อการเข้า</td></tr>
+                    <tr><td><code class="inline-code">-f ...\vendor</code></td><td>ชื่อไฟล์ ได้ <code class="inline-code">vendor</code> (ส่วนตัว) และ <code class="inline-code">vendor.pub</code> (สาธารณะ) ไม่ทับกุญแจเดิมของเรา</td></tr>
+                </table>
+<div class="code-window">
+    <div class="code-header">
+        <span class="code-lang">server01</span>
+        <button class="copy-icon-btn" onclick="copyCode(this)" title="คัดลอกโค้ด"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg></button>
+    </div>
+    <pre>sudo groupadd jumpusers
+sudo adduser --disabled-password --gecos "Vendor" vendor
+sudo usermod -aG jumpusers vendor
+sudo install -d -m 700 -o vendor -g vendor /home/vendor/.ssh
+sudo install -m 600 -o vendor -g vendor ~/vendor.pub /home/vendor/.ssh/authorized_keys</pre>
+</div>
+                <table class="grading-table" style="margin: 15px 0;">
+                    <tr style="background:#f1f5f9;"><th width="36%">ส่วนของคำสั่ง</th><th>ทำหน้าที่</th></tr>
+                    <tr><td><code class="inline-code">groupadd jumpusers</code></td><td>สร้างกลุ่มของผู้ที่ผ่านประตูได้อย่างเดียว เพิ่มคนทีหลังไม่ต้องแก้ SSH อีก</td></tr>
+                    <tr><td><code class="inline-code">adduser --disabled-password</code></td><td>สร้างบัญชีที่ไม่มีรหัสผ่าน เข้าได้ด้วยกุญแจเท่านั้น</td></tr>
+                    <tr><td><code class="inline-code">--gecos "Vendor"</code></td><td>ใส่ชื่อเต็มไว้เลย จะได้ไม่ถามทีละข้อ</td></tr>
+                    <tr><td><code class="inline-code">usermod -aG jumpusers</code></td><td><code class="inline-code">-G</code> กำหนดกลุ่มเสริม <code class="inline-code">-a</code> เพิ่มโดยไม่ลบกลุ่มเดิม ต้องใช้คู่กันเสมอ</td></tr>
+                    <tr><td><code class="inline-code">install -d -m 700</code></td><td><code class="inline-code">-d</code> สร้างโฟลเดอร์ <code class="inline-code">-m</code> กำหนดสิทธิ์ในคำสั่งเดียว</td></tr>
+                    <tr><td><code class="inline-code">-o vendor -g vendor</code></td><td>เจ้าของและกลุ่มของไฟล์ ถ้าเป็นของ root ผู้ใช้จะเข้าด้วยกุญแจไม่ได้</td></tr>
+                    <tr><td><code class="inline-code">install -m 600 ต้นทาง ปลายทาง</code></td><td>ไม่มี <code class="inline-code">-d</code> คือคัดลอกไฟล์ ถ้ามีปลายทางอยู่แล้วจะ<strong>เขียนทับ</strong></td></tr>
+                </table>
+<div class="code-window">
+    <div class="code-header">
+        <span class="code-lang">/etc/ssh/sshd_config.d/20-jump.conf</span>
+        <button class="copy-icon-btn" onclick="copyCode(this)" title="คัดลอกโค้ด"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg></button>
+    </div>
+    <pre>AllowGroups jumpusers
+
+Match Group jumpusers
+    AllowTcpForwarding local
+    PermitOpen 192.168.10.50:22
+    ForceCommand /usr/sbin/nologin
+    PermitTTY no
+    AllowAgentForwarding no
+    AllowStreamLocalForwarding no
+    X11Forwarding no</pre>
+</div>
+                <details class="cfg-param" style="border:1px solid #cbd5e1; border-radius:6px; margin:6px 0; background:#fff; overflow:hidden;"><summary style="cursor:pointer; padding:9px 14px; justify-content:flex-start; gap:10px;"><span style="flex:1; text-align:left; min-width:0; font-weight:400;"><strong style="white-space:normal;"><code class="inline-code">AllowGroups</code></strong> &nbsp;กลุ่มที่เข้า SSH ได้</span></summary>
+                <div style="padding:10px 14px;">
+                <p>เขียนหลายบรรทัดหรือหลายไฟล์ได้ ระบบรวมกันทั้งหมด จึงไม่ต้องแก้ <code class="inline-code">sudo it</code> ใน <code class="inline-code">10-hardening.conf</code></p>
+                <p><strong>ในแล็บใช้:</strong> <code class="inline-code">jumpusers</code></p>
+                <table class="grading-table" style="margin: 15px 0;">
+                    <tr style="background:#f1f5f9;"><th width="38%">ใส่ค่า</th><th>ทำงานอย่างไร</th></tr>
+                    <tr><td><code class="inline-code">AllowGroups jumpusers</code></td><td>เพิ่มกลุ่มนี้เข้าไปในรายชื่อ</td></tr>
+                    <tr><td>ไม่เขียนเลยทุกไฟล์</td><td>ทุกบัญชีเข้าได้</td></tr>
+                </table>
+                <p>⚠️ ต้องอยู่<strong>ก่อน</strong> <code class="inline-code">Match</code> เพื่อให้มีผลกับทุกคน</p>
+                </div>
+                </details>
+                <details class="cfg-param" style="border:1px solid #cbd5e1; border-radius:6px; margin:6px 0; background:#fff; overflow:hidden;"><summary style="cursor:pointer; padding:9px 14px; justify-content:flex-start; gap:10px;"><span style="flex:1; text-align:left; min-width:0; font-weight:400;"><strong style="white-space:normal;"><code class="inline-code">Match</code></strong> &nbsp;ค่าต่อจากนี้ใช้เฉพาะผู้ที่ตรงเงื่อนไข</span></summary>
+                <div style="padding:10px 14px;">
+                <p>มีผลไปจนถึง <code class="inline-code">Match</code> ถัดไปหรือจบไฟล์ sysadmin จึงไม่ถูกจำกัด การย่อหน้าช่วยให้อ่านง่ายเท่านั้น</p>
+                <p><strong>ในแล็บใช้:</strong> <code class="inline-code">Match Group jumpusers</code></p>
+                <table class="grading-table" style="margin: 15px 0;">
+                    <tr style="background:#f1f5f9;"><th width="38%">ใส่ค่า</th><th>ทำงานอย่างไร</th></tr>
+                    <tr><td><code class="inline-code">Match Group jumpusers</code></td><td>ตามกลุ่ม</td></tr>
+                    <tr><td><code class="inline-code">Match User vendor</code></td><td>ตามบัญชี</td></tr>
+                    <tr><td><code class="inline-code">Match Address 172.16.3.0/24</code></td><td>ตาม IP ต้นทาง</td></tr>
+                    <tr><td><code class="inline-code">Match Group a Address b</code></td><td>ต้องตรงทุกเงื่อนไข</td></tr>
+                </table>
+                </div>
+                </details>
+                <details class="cfg-param" style="border:1px solid #cbd5e1; border-radius:6px; margin:6px 0; background:#fff; overflow:hidden;"><summary style="cursor:pointer; padding:9px 14px; justify-content:flex-start; gap:10px;"><span style="flex:1; text-align:left; min-width:0; font-weight:400;"><strong style="white-space:normal;"><code class="inline-code">AllowTcpForwarding</code></strong> &nbsp;ให้ส่งต่อ TCP หรือไม่</span></summary>
+                <div style="padding:10px 14px;">
+                <p><code class="inline-code">-J</code> ใช้ความสามารถนี้ ถ้าปิดเครื่องนี้จะเป็น Jump Server ไม่ได้</p>
+                <p><strong>ในแล็บใช้:</strong> <code class="inline-code">local</code></p>
+                <table class="grading-table" style="margin: 15px 0;">
+                    <tr style="background:#f1f5f9;"><th width="38%">ใส่ค่า</th><th>ทำงานอย่างไร</th></tr>
+                    <tr><td><code class="inline-code">yes</code></td><td>ค่าตั้งต้น ได้ทุกแบบ</td></tr>
+                    <tr><td><code class="inline-code">local</code></td><td>ได้เฉพาะ <code class="inline-code">-J</code>, <code class="inline-code">-W</code>, <code class="inline-code">-L</code>, <code class="inline-code">-D</code> คือจากเราเข้าไปข้างใน</td></tr>
+                    <tr><td><code class="inline-code">remote</code></td><td>ได้เฉพาะ <code class="inline-code">-R</code> คือเปิดพอร์ตบนเครื่องประตูย้อนกลับมา</td></tr>
+                    <tr><td><code class="inline-code">no</code></td><td>ไม่ได้เลย <code class="inline-code">-J</code> ใช้ไม่ได้</td></tr>
+                </table>
+                </div>
+                </details>
+                <details class="cfg-param" style="border:1px solid #cbd5e1; border-radius:6px; margin:6px 0; background:#fff; overflow:hidden;"><summary style="cursor:pointer; padding:9px 14px; justify-content:flex-start; gap:10px;"><span style="flex:1; text-align:left; min-width:0; font-weight:400;"><strong style="white-space:normal;"><code class="inline-code">PermitOpen</code></strong> &nbsp;ส่งต่อไปที่ใดได้บ้าง</span></summary>
+                <div style="padding:10px 14px;">
+                <p>เป็นค่าที่สำคัญที่สุดในไฟล์นี้ ถ้าไม่ใส่ ผู้รับจ้างจะไปได้ทุกเครื่องและทุกพอร์ตที่ server01 เข้าถึงได้ รวมฐานข้อมูลด้วย</p>
+                <p><strong>ในแล็บใช้:</strong> <code class="inline-code">192.168.10.50:22</code></p>
+                <table class="grading-table" style="margin: 15px 0;">
+                    <tr style="background:#f1f5f9;"><th width="38%">ใส่ค่า</th><th>ทำงานอย่างไร</th></tr>
+                    <tr><td><code class="inline-code">192.168.10.50:22</code></td><td>ไปได้ที่เดียว</td></tr>
+                    <tr><td><code class="inline-code">192.168.10.50:22 192.168.10.51:22</code></td><td>หลายที่ คั่นด้วยเว้นวรรค</td></tr>
+                    <tr><td><code class="inline-code">192.168.10.50:*</code></td><td>ทุกพอร์ตของเครื่องนี้</td></tr>
+                    <tr><td><code class="inline-code">any</code></td><td>ค่าตั้งต้น ไปได้ทุกที่</td></tr>
+                    <tr><td><code class="inline-code">none</code></td><td>ไปไหนไม่ได้</td></tr>
+                </table>
+                <p>⚠️ เทียบเป็น<strong>ข้อความตรงตัว</strong> ถ้าผู้ใช้เขียน HostName เป็นชื่อ <code class="inline-code">client01.vecskill.ovec</code> จะถูกปฏิเสธ แม้เป็นเครื่องเดียวกัน และเขียนเป็นวง <code class="inline-code">192.168.10.0/24</code> ไม่ได้</p>
+                </div>
+                </details>
+                <details class="cfg-param" style="border:1px solid #cbd5e1; border-radius:6px; margin:6px 0; background:#fff; overflow:hidden;"><summary style="cursor:pointer; padding:9px 14px; justify-content:flex-start; gap:10px;"><span style="flex:1; text-align:left; min-width:0; font-weight:400;"><strong style="white-space:normal;"><code class="inline-code">ForceCommand</code></strong> &nbsp;รันคำสั่งนี้แทนสิ่งที่ผู้ใช้ขอ</span></summary>
+                <div style="padding:10px 14px;">
+                <p>ผู้ใช้จะได้เพียงข้อความว่าใช้บัญชีนี้ไม่ได้ ส่วน <code class="inline-code">-J</code> ยังทำงานเพราะไม่ได้ขอรันคำสั่ง</p>
+                <p><strong>ในแล็บใช้:</strong> <code class="inline-code">/usr/sbin/nologin</code></p>
+                <table class="grading-table" style="margin: 15px 0;">
+                    <tr style="background:#f1f5f9;"><th width="38%">ใส่ค่า</th><th>ทำงานอย่างไร</th></tr>
+                    <tr><td><code class="inline-code">/usr/sbin/nologin</code></td><td>ปิดทั้ง Shell, คำสั่ง และการส่งไฟล์มาที่ประตู</td></tr>
+                    <tr><td><code class="inline-code">internal-sftp</code></td><td>ให้ส่งไฟล์ได้อย่างเดียว</td></tr>
+                    <tr><td><code class="inline-code">none</code></td><td>ค่าตั้งต้น ใช้ได้ตามปกติ</td></tr>
+                </table>
+                </div>
+                </details>
+                <details class="cfg-param" style="border:1px solid #cbd5e1; border-radius:6px; margin:6px 0; background:#fff; overflow:hidden;"><summary style="cursor:pointer; padding:9px 14px; justify-content:flex-start; gap:10px;"><span style="flex:1; text-align:left; min-width:0; font-weight:400;"><strong style="white-space:normal;"><code class="inline-code">PermitTTY</code></strong> &nbsp;ให้หน้าจอโต้ตอบหรือไม่</span></summary>
+                <div style="padding:10px 14px;">
+                <p>ปิดเพิ่มอีกชั้น เพราะบัญชีนี้ไม่มีอะไรให้พิมพ์โต้ตอบบนประตู</p>
+                <p><strong>ในแล็บใช้:</strong> <code class="inline-code">no</code></p>
+                <table class="grading-table" style="margin: 15px 0;">
+                    <tr style="background:#f1f5f9;"><th width="38%">ใส่ค่า</th><th>ทำงานอย่างไร</th></tr>
+                    <tr><td><code class="inline-code">yes</code></td><td>ค่าตั้งต้น</td></tr>
+                    <tr><td><code class="inline-code">no</code></td><td>ได้ข้อความ <code class="inline-code">PTY allocation request failed</code></td></tr>
+                </table>
+                </div>
+                </details>
+                <details class="cfg-param" style="border:1px solid #cbd5e1; border-radius:6px; margin:6px 0; background:#fff; overflow:hidden;"><summary style="cursor:pointer; padding:9px 14px; justify-content:flex-start; gap:10px;"><span style="flex:1; text-align:left; min-width:0; font-weight:400;"><strong style="white-space:normal;"><code class="inline-code">AllowAgentForwarding</code></strong> &nbsp;รับ -A หรือไม่</span></summary>
+                <div style="padding:10px 14px;">
+                <p>ไม่ให้ทิ้งช่องทางใช้กุญแจไว้บนเครื่องประตู</p>
+                <p><strong>ในแล็บใช้:</strong> <code class="inline-code">no</code></p>
+                <table class="grading-table" style="margin: 15px 0;">
+                    <tr style="background:#f1f5f9;"><th width="38%">ใส่ค่า</th><th>ทำงานอย่างไร</th></tr>
+                    <tr><td><code class="inline-code">yes</code></td><td>ค่าตั้งต้น</td></tr>
+                    <tr><td><code class="inline-code">no</code></td><td>ไม่รับ แม้ผู้ใช้จะใส่ <code class="inline-code">-A</code></td></tr>
+                </table>
+                </div>
+                </details>
+                <details class="cfg-param" style="border:1px solid #cbd5e1; border-radius:6px; margin:6px 0; background:#fff; overflow:hidden;"><summary style="cursor:pointer; padding:9px 14px; justify-content:flex-start; gap:10px;"><span style="flex:1; text-align:left; min-width:0; font-weight:400;"><strong style="white-space:normal;"><code class="inline-code">AllowStreamLocalForwarding</code></strong> &nbsp;ให้ส่งต่อ Unix socket หรือไม่</span></summary>
+                <div style="padding:10px 14px;">
+                <p>โปรแกรมหลายตัวรอรับผ่านไฟล์ socket แทนพอร์ต เช่น Docker ส่วน PermitOpen คุมเฉพาะ TCP จึงต้องปิดช่องนี้แยกต่างหาก</p>
+                <p><strong>ในแล็บใช้:</strong> <code class="inline-code">no</code></p>
+                <table class="grading-table" style="margin: 15px 0;">
+                    <tr style="background:#f1f5f9;"><th width="38%">ใส่ค่า</th><th>ทำงานอย่างไร</th></tr>
+                    <tr><td><code class="inline-code">yes</code></td><td>ค่าตั้งต้น</td></tr>
+                    <tr><td><code class="inline-code">no</code></td><td>ปิด</td></tr>
+                </table>
+                </div>
+                </details>
+                <details class="cfg-param" style="border:1px solid #cbd5e1; border-radius:6px; margin:6px 0; background:#fff; overflow:hidden;"><summary style="cursor:pointer; padding:9px 14px; justify-content:flex-start; gap:10px;"><span style="flex:1; text-align:left; min-width:0; font-weight:400;"><strong style="white-space:normal;"><code class="inline-code">X11Forwarding</code></strong> &nbsp;ให้ส่งต่อหน้าจอกราฟิกหรือไม่</span></summary>
+                <div style="padding:10px 14px;">
+                <p>เครื่องแม่ข่ายไม่มีโปรแกรมแบบหน้าต่าง ปิดไว้</p>
+                <p><strong>ในแล็บใช้:</strong> <code class="inline-code">no</code></p>
+                <table class="grading-table" style="margin: 15px 0;">
+                    <tr style="background:#f1f5f9;"><th width="38%">ใส่ค่า</th><th>ทำงานอย่างไร</th></tr>
+                    <tr><td><code class="inline-code">yes</code></td><td>ให้ใช้ <code class="inline-code">ssh -X</code> ได้</td></tr>
+                    <tr><td><code class="inline-code">no</code></td><td>ปิด</td></tr>
+                </table>
+                </div>
+                </details>
+<div class="code-window">
+    <div class="code-header">
+        <span class="code-lang">server01</span>
+        <button class="copy-icon-btn" onclick="copyCode(this)" title="คัดลอกโค้ด"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg></button>
+    </div>
+    <pre>sudo sshd -t &amp;&amp; sudo systemctl restart ssh
+sudo sshd -T -C user=vendor | grep -E '^(allowtcp|permitopen|forcecommand|permittty)'
+sudo sshd -T -C user=sysadmin | grep -E '^(allowtcp|permitopen|forcecommand|permittty)'</pre>
+</div>
+<div class="code-window">
+    <div class="code-header">
+        <span class="code-lang">ผลที่ได้ (vendor แล้วตามด้วย sysadmin)</span>
+        <button class="copy-icon-btn" onclick="copyCode(this)" title="คัดลอกโค้ด"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg></button>
+    </div>
+    <pre>permittty no
+allowtcpforwarding local
+forcecommand /usr/sbin/nologin
+permitopen 192.168.10.50:22
+
+permittty yes
+allowtcpforwarding yes
+forcecommand none
+permitopen any</pre>
+</div>
+                <table class="grading-table" style="margin: 15px 0;">
+                    <tr style="background:#f1f5f9;"><th width="36%">ส่วนของคำสั่ง</th><th>ทำหน้าที่</th></tr>
+                    <tr><td><code class="inline-code">sshd -t</code></td><td>t ตัวเล็ก: ตรวจไวยากรณ์อย่างเดียว ไม่มีข้อความคือผ่าน</td></tr>
+                    <tr><td><code class="inline-code">sshd -T</code></td><td>T ตัวใหญ่: แสดงค่าที่มีผลจริงหลังรวมทุกไฟล์</td></tr>
+                    <tr><td><code class="inline-code">-C user=vendor</code></td><td>คำนวณ <code class="inline-code">Match</code> เหมือนกำลังเข้าด้วยบัญชีนี้ ถ้าไม่ใส่จะไม่เห็นผลของ Match</td></tr>
+                </table>
+                <h5 style="margin:22px 0 8px; font-size:1.05rem;">ส่วนที่ 4: เครื่องข้างในรับเฉพาะจากประตู</h5>
+                <p>ถ้า client01 ยังรับ SSH จากทุกเครื่องในวง ประตูก็ถูกเดินอ้อมได้ สร้างบัญชี vendor บน client01 ด้วยชุดคำสั่งเดียวกับส่วนที่ 3 แต่<strong>ไม่ต้องมี</strong>กลุ่ม jumpusers แล้วตั้ง UFW จากหน้าจอ VMware ของ client01:</p>
+<div class="code-window">
+    <div class="code-header">
+        <span class="code-lang">client01 (หน้าจอ VMware)</span>
+        <button class="copy-icon-btn" onclick="copyCode(this)" title="คัดลอกโค้ด"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg></button>
+    </div>
+    <pre>sudo adduser --disabled-password --gecos "Vendor" vendor
+sudo install -d -m 700 -o vendor -g vendor /home/vendor/.ssh
+sudo install -m 600 -o vendor -g vendor ~/vendor.pub /home/vendor/.ssh/authorized_keys
+sudo ufw allow from 192.168.10.10 to any port 22 proto tcp comment 'ssh from jump'
+sudo ufw enable
+sudo ufw status numbered</pre>
+</div>
+                <table class="grading-table" style="margin: 15px 0;">
+                    <tr style="background:#f1f5f9;"><th width="36%">ส่วนของคำสั่ง</th><th>ทำหน้าที่</th></tr>
+                    <tr><td><code class="inline-code">allow</code></td><td>ให้ผ่าน (มี <code class="inline-code">deny</code> ทิ้งเงียบ และ <code class="inline-code">reject</code> ตอบปฏิเสธ)</td></tr>
+                    <tr><td><code class="inline-code">from 192.168.10.10</code></td><td>เฉพาะต้นทางนี้ คือ IP <strong>ฝั่ง LAB</strong> ของ server01 ไม่ใช่ 172.16.3.10</td></tr>
+                    <tr><td><code class="inline-code">to any</code></td><td>ทุก IP ของ client01</td></tr>
+                    <tr><td><code class="inline-code">port 22 proto tcp</code></td><td>เฉพาะ SSH</td></tr>
+                    <tr><td><code class="inline-code">comment '...'</code></td><td>หมายเหตุให้ผู้ดูแลคนถัดไป</td></tr>
+                </table>
+                <p><strong>ห้ามใช้ <code class="inline-code">ufw allow OpenSSH</code> บน client01</strong> เพราะเปิดให้ทุกเครื่อง ถ้าเคยเปิดไว้ให้ลบด้วย <code class="inline-code">sudo ufw delete allow OpenSSH</code> หลังทดสอบว่าเข้าผ่านประตูได้แล้ว</p>
+                <h5 style="margin:22px 0 8px; font-size:1.05rem;">ส่วนที่ 5: ทดสอบว่าเข้าได้ และกันได้จริง</h5>
+<div class="code-window">
+    <div class="code-header">
+        <span class="code-lang">เพิ่มท้าย C:\Users\ชื่อ\.ssh\config</span>
+        <button class="copy-icon-btn" onclick="copyCode(this)" title="คัดลอกโค้ด"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg></button>
+    </div>
+    <pre>Host gate
+    HostName 172.16.3.10
+    User vendor
+    IdentityFile ~/.ssh/vendor
+    IdentitiesOnly yes
+
+Host client01-vendor
+    HostName 192.168.10.50
+    User vendor
+    IdentityFile ~/.ssh/vendor
+    IdentitiesOnly yes
+    ProxyJump gate</pre>
+</div>
+                <table class="grading-table" style="margin: 15px 0;">
+                    <tr style="background:#f1f5f9;"><th width="40%">คำสั่งใน PowerShell</th><th width="32%">ต้องได้</th><th>พิสูจน์ว่า</th></tr>
+                    <tr><td><code class="inline-code">ssh client01-vendor hostname</code></td><td><code class="inline-code">client01</code></td><td>ผ่านประตูได้</td></tr>
+                    <tr><td><code class="inline-code">ssh gate</code></td><td><code class="inline-code">This account is currently not available.</code></td><td>สั่งงาน server01 ไม่ได้ (ForceCommand)</td></tr>
+                    <tr><td><code class="inline-code">ssh -W 192.168.10.10:53 gate</code></td><td><code class="inline-code">administratively prohibited</code></td><td>ไปที่อื่นไม่ได้ (PermitOpen)</td></tr>
+                    <tr><td><code class="inline-code">ssh -N -R 18005:localhost:22 gate</code></td><td><code class="inline-code">remote port forwarding failed</code></td><td>เปิดพอร์ตย้อนกลับไม่ได้ (local) กด <code class="inline-code">Ctrl+C</code></td></tr>
+                    <tr><td><code class="inline-code">ssh -o ProxyJump=none -o ConnectTimeout=5 client01</code></td><td><code class="inline-code">Connection timed out</code></td><td>เข้าตรงไม่ได้</td></tr>
+                </table>
+                <p>ดูหลักฐานทั้งสองเครื่อง:</p>
+<div class="code-window">
+    <div class="code-header">
+        <span class="code-lang">server01 และ client01</span>
+        <button class="copy-icon-btn" onclick="copyCode(this)" title="คัดลอกโค้ด"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg></button>
+    </div>
+    <pre>sudo journalctl -t sshd-session --since -10min -o cat --no-pager | grep -E 'Accepted|denied'</pre>
+</div>
+<div class="code-window">
+    <div class="code-header">
+        <span class="code-lang">ผลที่ได้ (server01 แล้วตามด้วย client01)</span>
+        <button class="copy-icon-btn" onclick="copyCode(this)" title="คัดลอกโค้ด"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg></button>
+    </div>
+    <pre>Accepted publickey for vendor from 172.16.3.2 port 3517 ssh2: ED25519 SHA256:lasK12QF...
+Received request from 172.16.3.2 port 3517 to connect to host 192.168.10.10 port 53, but the request was denied.
+
+Accepted publickey for vendor from 192.168.10.10 port 37066 ssh2: ED25519 SHA256:lasK12QF...</pre>
+</div>
+                <p>client01 เห็นต้นทางเป็น server01 เสมอ และ server01 <strong>บันทึกเฉพาะคำขอที่ถูกปฏิเสธ</strong> ไม่บันทึกว่าผู้ที่ผ่านไปเข้าเครื่องใด การสืบย้อนจึงเทียบ<strong>เวลา</strong>และค่า <strong><code class="inline-code">SHA256:</code></strong> ของกุญแจจาก Log ทั้งสองเครื่อง นี่คือเหตุผลที่ทุกคนต้องมีกุญแจของตนเอง</p>
+                <h5 style="margin:22px 0 8px; font-size:1.05rem;">อ่านอาการเมื่อเข้าไม่ได้</h5>
+                <table class="grading-table" style="margin: 15px 0;">
+                    <tr style="background:#f1f5f9;"><th width="38%">ข้อความ</th><th width="26%">ติดที่ใด</th><th>ตรวจ</th></tr>
+                    <tr><td><code class="inline-code">Permission denied</code> ขึ้นชื่อ <code class="inline-code">@172.16.3.10</code></td><td>ติดที่<strong>ประตู</strong></td><td>ลอง <code class="inline-code">ssh server01</code> ให้ได้ก่อน</td></tr>
+                    <tr><td><code class="inline-code">Permission denied</code> ขึ้นชื่อ <code class="inline-code">@192.168.10.50</code></td><td>ผ่านประตูแล้ว ติดที่<strong>ปลายทาง</strong></td><td>กุญแจ <code class="inline-code">.pub</code> ยังไม่อยู่ใน client01 หรือ User ผิด</td></tr>
+                    <tr><td><code class="inline-code">open failed: administratively prohibited</code></td><td>ประตูไม่ยอมส่งต่อ</td><td><code class="inline-code">PermitOpen</code> หรือ <code class="inline-code">AllowTcpForwarding</code> และดูว่า HostName เขียนตรงกันทุกตัวอักษร</td></tr>
+                    <tr><td><code class="inline-code">open failed: connect failed: No route to host</code></td><td>ประตูหาปลายทางไม่พบ</td><td>client01 ปิดอยู่ หรือ IP ผิด</td></tr>
+                    <tr><td><code class="inline-code">open failed: connect failed: Connection refused</code></td><td>ถึงเครื่องแล้ว ไม่มีโปรแกรมรอรับ</td><td>SSH ของ client01 ไม่ทำงาน หรือพอร์ตผิด</td></tr>
+                    <tr><td><code class="inline-code">open failed: connect failed: Connection timed out</code></td><td>ถูกทิ้งเงียบ รอนานราว 2 นาทีจึงขึ้น</td><td>UFW ของ client01 ไม่มี <code class="inline-code">192.168.10.10</code></td></tr>
+                    <tr><td><code class="inline-code">REMOTE HOST IDENTIFICATION HAS CHANGED</code></td><td>กุญแจของเครื่องไม่ตรงกับที่จำไว้</td><td>ดูท้ายข้อความว่าเครื่องใด ถ้าเพิ่งติดตั้งใหม่จริงให้ลบด้วย <code class="inline-code">ssh-keygen -R 192.168.10.50</code></td></tr>
+                </table>
+                <p>ข้อความ <code class="inline-code">Connection closed by UNKNOWN port 65535</code> ที่ตามมาเป็นเพียงผลต่อเนื่อง ให้อ่าน<strong>บรรทัดแรก</strong></p>
+                <p><strong>Jump Server ล่มคือเข้าไม่ได้ทั้งวง</strong> ต้องมีทางสำรองเสมอ เช่น หน้าจอ VMware หรือ Proxmox และต้องอัปเดตเครื่องนี้ก่อนเครื่องอื่น เพราะเป็นเครื่องเดียวที่ภายนอกมองเห็น</p>
+                <p class="read-more">📖 อ่านเพิ่ม: <a href="https://man.openbsd.org/ssh_config#ProxyJump" target="_blank" rel="noopener">ProxyJump ใน ssh_config(5)</a> และ <a href="https://man.openbsd.org/sshd_config#PermitOpen" target="_blank" rel="noopener">PermitOpen ใน sshd_config(5)</a> (ภาษาอังกฤษ)</p>
             </section>
 
             <hr style="margin: 40px 0; border: 0; border-top: 1px dashed #cbd5e1;">
@@ -632,6 +1135,7 @@ sudo bash break-remote.sh random</pre>
                 <details style="border:1px solid #cbd5e1; border-radius:6px; padding:10px 14px; margin:8px 0; background:#fff;"><summary style="cursor:pointer; font-weight:600;">ทำไมต้อง allow OpenSSH ก่อน ufw enable</summary><p style="margin:8px 0 0;">ค่าตั้งต้นคือปฏิเสธขาเข้าทั้งหมด ถ้าเปิดก่อนจะเข้าเครื่องทาง SSH ไม่ได้อีก</p></details>
                 <details style="border:1px solid #cbd5e1; border-radius:6px; padding:10px 14px; margin:8px 0; background:#fff;"><summary style="cursor:pointer; font-weight:600;">กุญแจส่วนตัวหลุดไปหนึ่งเครื่อง ต้องทำอะไร</summary><p style="margin:8px 0 0;">ลบบรรทัดของกุญแจนั้นออกจาก authorized_keys ทุกเครื่องแม่ข่าย แล้วสร้างคู่ใหม่ Passphrase ช่วยถ่วงเวลาเท่านั้น</p></details>
                 <details style="border:1px solid #cbd5e1; border-radius:6px; padding:10px 14px; margin:8px 0; background:#fff;"><summary style="cursor:pointer; font-weight:600;">ปิดรหัสผ่านแล้ว ยังต้องมี Fail2ban หรือไม่</summary><p style="margin:8px 0 0;">ไม่จำเป็นเท่าเดิมเพราะเดารหัสไม่ได้ แต่ยังช่วยลดภาระและ Log จากการลองซ้ำ และใช้กับบริการอื่นได้</p></details>
+                <details style="border:1px solid #cbd5e1; border-radius:6px; padding:10px 14px; margin:8px 0; background:#fff;"><summary style="cursor:pointer; font-weight:600;">ทำไมใช้ ssh -J แทนการเข้า server01 แล้วพิมพ์ ssh ต่อ</summary><p style="margin:8px 0 0;">กุญแจส่วนตัวอยู่บนเครื่องเราที่เดียว และการเข้ารหัสยาวถึงปลายทาง ถ้า server01 ถูกยึด ผู้บุกรุกจะไม่ได้กุญแจและอ่านข้อมูลไม่ได้</p></details>
                 <details style="border:1px solid #cbd5e1; border-radius:6px; padding:10px 14px; margin:8px 0; background:#fff;"><summary style="cursor:pointer; font-weight:600;">ทำไมใช้ Tunnel กับ Cockpit แทนการเปิดพอร์ต 9090</summary><p style="margin:8px 0 0;">ผู้ที่ไม่มีกุญแจ SSH มองไม่เห็นหน้าเข้าระบบเลย จึงลองรหัสผ่านหรือใช้ช่องโหว่ของหน้าเว็บไม่ได้</p></details>
             </section>
 
