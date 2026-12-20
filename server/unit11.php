@@ -74,7 +74,7 @@ $active_nav = "server";
 
             <div class="key-concept-box" style="border-left-color:#16a34a;">
                 <strong>▶ วิธีใช้ Try it Yourself</strong>
-                <p>หน่วยนี้มี<strong>แบบฝึก 3 ชุด</strong>ในหน้าเว็บ: ลำดับกฎของ Squid, AAA และการอ่านอาการ <strong>ทายก่อน</strong>แล้วค่อยกดดูคำตอบ</p>
+                <p>หน่วยนี้มี<strong>แบบฝึก 3 ชุด</strong>ในหน้าเว็บ: ลำดับกฎของ Squid, AAA และการอ่านอาการ และมี<strong>ภาพเคลื่อนไหว RADIUS</strong> ในเรื่องที่ 11.5 ให้กดดูทีละขั้น <strong>ทายก่อน</strong>แล้วค่อยกดดูคำตอบ</p>
             </div>
 
             <hr style="margin: 40px 0; border: 0; border-top: 1px dashed #cbd5e1;">
@@ -120,6 +120,9 @@ $active_nav = "server";
         </figure>
     </div>
 </div>
+                <p>ภาพต่อไปนี้ตาม somchai ตั้งแต่ขอเปิดเว็บจนได้หน้าเว็บ แล้วปิดท้ายด้วยสามกรณีที่ไม่สำเร็จ สังเกตว่า <strong>RADIUS ตอบว่าเป็นใคร ส่วน Squid ตัดสินว่าไปเว็บใดได้</strong>:</p>
+                <div id="radius-animation"><p>ภาพเคลื่อนไหวนี้ต้องเปิด JavaScript</p></div>
+                <p>ภาพนี้ไม่มี Accounting เพราะ Squid ไม่ส่งข้อมูลการใช้งานให้ RADIUS อุปกรณ์อื่น เช่น Wi-Fi และ VPN ส่ง <code class="inline-code">Accounting-Request</code> ชนิด Start และ Stop มาที่พอร์ต 1813 ซึ่งจะจำลองด้วย <code class="inline-code">radclient</code> ในปฏิบัติการ</p>
                 <p>RADIUS ผ่าน UDP ซ่อนเฉพาะรหัสผ่านด้วย MD5 ซึ่งอ่อนแอ ปี 2024 พบช่องโหว่ <strong>BlastRADIUS</strong> ที่ปลอมคำตอบ Accept ได้ จึงต้องใช้ค่าลับยาวแบบสุ่ม ใช้ <code class="inline-code">Message-Authenticator</code> และอยู่ในวงที่ควบคุมได้ ข้ามเครือข่ายให้ใช้ RADIUS over TLS หรือ VPN</p>
                 <h4 class="topic-title" id="topic-11-6">เรื่องที่ 11.6: ประวัติการใช้งานกับกฎหมาย</h4>
                 <p>พ.ร.บ.คอมพิวเตอร์ให้ผู้ให้บริการเก็บข้อมูลจราจรอย่างน้อย 90 วัน ขณะเดียวกันประวัติการเข้าเว็บเป็น<strong>ข้อมูลส่วนบุคคล</strong>ตาม PDPA องค์กรจึงต้องแจ้งผู้ใช้ จำกัดผู้ที่ดูได้ และลบเมื่อพ้นกำหนด</p>
@@ -744,6 +747,8 @@ curl -sL -o /dev/null -w '%{http_code}\n' http://127.0.0.1:8083/</pre>
     <script src="../assets/js/script.js?v=<?php echo filemtime(__DIR__ . "/../assets/js/script.js"); ?>"></script>
     <script src="../assets/js/lightbox.js?v=<?php echo filemtime(__DIR__ . "/../assets/js/lightbox.js"); ?>"></script>
     <script src="assets/js/practice-kit.js?v=<?php echo filemtime(__DIR__ . "/assets/js/practice-kit.js"); ?>"></script>
+    <script src="assets/js/flow-player.js?v=<?php echo filemtime(__DIR__ . "/assets/js/flow-player.js"); ?>"></script>
+    <script src="assets/js/radius-animation.js?v=<?php echo filemtime(__DIR__ . "/assets/js/radius-animation.js"); ?>"></script>
     <script src="assets/js/proxy-practice.js?v=<?php echo filemtime(__DIR__ . "/assets/js/proxy-practice.js"); ?>"></script>
 </body>
 
