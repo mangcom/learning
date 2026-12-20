@@ -53,114 +53,174 @@ $active_nav = "devops"; // เปิดสถานะเมนูที่ว�
 
             <div class="units-column">
                 <h3 class="section-title" style="border-bottom: 2px solid #cbd5e1; padding-bottom: 10px; margin-bottom: 20px; color: #0f172a;">📂 แผนการจัดการเรียนรู้ 12 หน่วย (สัปดาห์ที่ 1–15 และสอบสัปดาห์ที่ 16)</h3>
-                <div class="unit-grid-layout">
+                <div class="units-area">
 
-                    <div class="unit-card-horizontal" style="background:#fff; border:1px solid #e2e8f0; padding:20px; border-radius:10px; display:flex; justify-content:space-between; align-items:center;">
-                        <div>
-                            <span class="unit-badge" style="background:#f3e8ff; color: #6b21a8; padding:3px 10px; border-radius:15px; font-size:0.8rem; font-weight:700;">สัปดาห์ที่ 1</span>
-                            <h4 style="margin:8px 0 5px 0; color:#0f172a;">หน่วยที่ 1: แนวคิด DevOps และสายธารคุณค่า</h4>
-                            <p style="font-size:0.85rem; color:#475569; margin:0;"><strong>ทฤษฎี:</strong> เป้าหมายร่วมของ Dev กับ Ops, สามแนวทาง, ชุดงานเล็ก, สายธารคุณค่า, DORA 5 ตัว<br><strong>ปฏิบัติ:</strong> ส่งมอบระบบด้วยมือและจับเวลา, วาดสายธารคุณค่า, ตั้งทีมและบอร์ดบน GitLab</p>
+                    <div class="unit-card">
+                        <span class="unit-badge">สัปดาห์ที่ 1</span>
+                        <h4>หน่วยที่ 1: แนวคิด DevOps และสายธารคุณค่า</h4>
+                        <p><strong>สมรรถนะ:</strong> วิเคราะห์คอขวดของการส่งมอบงานด้วยข้อมูลจริงได้</p>
+                        <div class="unit-topics">
+                            <span class="content-tag tag-theory">ทฤษฎี</span> <span>เป้าหมายร่วมของ Dev กับ Ops, สามแนวทาง, ชุดงานเล็ก, สายธารคุณค่า, DORA 5 ตัว</span><br>
+                            <span class="content-tag tag-practice">ปฏิบัติ</span> <span>ส่งมอบระบบด้วยมือและจับเวลา, วาดสายธารคุณค่า, ตั้งทีมและบอร์ดบน GitLab</span>
                         </div>
-                        <a href="unit01.php" class="btn-enter-unit" style="width:auto; white-space:nowrap; margin-left:20px; background: #7c3aed; color: #fff; padding: 8px 16px; border-radius: 6px; text-decoration: none; font-size: 0.9rem; font-weight: 600;">ดูบทเรียน ➔</a>
+                        <div class="unit-output"><span class="content-tag tag-output">สิ่งส่งมอบ</span> <strong>รายงานค่าเริ่มต้น และ Project ของทีมบน GitLab</strong></div>
+                        <div class="unit-enter">
+                            <a href="unit01.php" class="btn-study">เข้าสู่เนื้อหาหน่วยที่ 1 ➔</a>
+                        </div>
                     </div>
 
-                    <div class="unit-card-horizontal" style="background:#fff; border:1px solid #e2e8f0; padding:20px; border-radius:10px; display:flex; justify-content:space-between; align-items:center;">
-                        <div>
-                            <span class="unit-badge" style="background:#f3e8ff; color: #6b21a8; padding:3px 10px; border-radius:15px; font-size:0.8rem; font-weight:700;">สัปดาห์ที่ 2</span>
-                            <h4 style="margin:8px 0 5px 0; color:#0f172a;">หน่วยที่ 2: สภาพแวดล้อม Production</h4>
-                            <p style="font-size:0.85rem; color:#475569; margin:0;"><strong>ทฤษฎี:</strong> แยก Dev/Staging/Production, เครือข่าย Public/Private, DNS, TLS, สิทธิ์ขั้นต่ำ<br><strong>ปฏิบัติ:</strong> เตรียม VM บน VMware และ Proxmox, SSH Key, Firewall, Reverse Proxy</p>
+                    <div class="unit-card">
+                        <span class="unit-badge">สัปดาห์ที่ 2</span>
+                        <h4>หน่วยที่ 2: สภาพแวดล้อม Production</h4>
+                        <p><strong>สมรรถนะ:</strong> เตรียมเครื่องและเครือข่ายที่เปิดเท่าที่จำเป็นได้</p>
+                        <div class="unit-topics">
+                            <span class="content-tag tag-theory">ทฤษฎี</span> <span>แยก Dev/Staging/Production, เครือข่าย Public/Private, DNS, TLS, สิทธิ์ขั้นต่ำ</span><br>
+                            <span class="content-tag tag-practice">ปฏิบัติ</span> <span>เตรียม VM บน VMware และ Proxmox, SSH Key, Firewall, Reverse Proxy</span>
                         </div>
-                        <a href="unit02.php" class="btn-enter-unit" style="width:auto; white-space:nowrap; margin-left:20px; background: #7c3aed; color: #fff; padding: 8px 16px; border-radius: 6px; text-decoration: none; font-size: 0.9rem; font-weight: 600;">ดูบทเรียน ➔</a>
+                        <div class="unit-output"><span class="content-tag tag-output">สิ่งส่งมอบ</span> <strong>ระบบ 3 เครื่องของทีมพร้อมผังเครือข่าย</strong></div>
+                        <div class="unit-enter">
+                            <a href="unit02.php" class="btn-study">เข้าสู่เนื้อหาหน่วยที่ 2 ➔</a>
+                        </div>
                     </div>
 
-                    <div class="unit-card-horizontal" style="background:#fff; border:1px solid #e2e8f0; padding:20px; border-radius:10px; display:flex; justify-content:space-between; align-items:center;">
-                        <div>
-                            <span class="unit-badge" style="background:#f3e8ff; color: #6b21a8; padding:3px 10px; border-radius:15px; font-size:0.8rem; font-weight:700;">สัปดาห์ที่ 3</span>
-                            <h4 style="margin:8px 0 5px 0; color:#0f172a;">หน่วยที่ 3: Source Control และสิทธิ์การเข้าถึง</h4>
-                            <p style="font-size:0.85rem; color:#475569; margin:0;"><strong>ทฤษฎี:</strong> Trunk-based, Merge Request, Protected branch, Deploy key และ Token<br><strong>ปฏิบัติ:</strong> ติดตั้ง GitLab ของทีม, ตั้งกติกา Project ส่วนตัว แล้วเทียบกับ GitHub</p>
+                    <div class="unit-card">
+                        <span class="unit-badge">สัปดาห์ที่ 3</span>
+                        <h4>หน่วยที่ 3: Source Control และสิทธิ์การเข้าถึง</h4>
+                        <p><strong>สมรรถนะ:</strong> ดูแล GitLab และกำหนดสิทธิ์การเปลี่ยนแปลงโค้ดได้</p>
+                        <div class="unit-topics">
+                            <span class="content-tag tag-theory">ทฤษฎี</span> <span>Trunk-based, Merge Request, Protected branch, Deploy key และ Token</span><br>
+                            <span class="content-tag tag-practice">ปฏิบัติ</span> <span>ติดตั้ง GitLab ของทีม, ตั้งกติกา Project ส่วนตัว แล้วเทียบกับ GitHub</span>
                         </div>
-                        <a href="unit03.php" class="btn-enter-unit" style="width:auto; white-space:nowrap; margin-left:20px; background: #7c3aed; color: #fff; padding: 8px 16px; border-radius: 6px; text-decoration: none; font-size: 0.9rem; font-weight: 600;">ดูบทเรียน ➔</a>
+                        <div class="unit-output"><span class="content-tag tag-output">สิ่งส่งมอบ</span> <strong>กติกาการทำงานและสิทธิ์ของทีม</strong></div>
+                        <div class="unit-enter">
+                            <a href="unit03.php" class="btn-study">เข้าสู่เนื้อหาหน่วยที่ 3 ➔</a>
+                        </div>
                     </div>
 
-                    <div class="unit-card-horizontal" style="background:#fff; border:1px solid #e2e8f0; padding:20px; border-radius:10px; display:flex; justify-content:space-between; align-items:center;">
-                        <div>
-                            <span class="unit-badge" style="background:#f3e8ff; color: #6b21a8; padding:3px 10px; border-radius:15px; font-size:0.8rem; font-weight:700;">สัปดาห์ที่ 4</span>
-                            <h4 style="margin:8px 0 5px 0; color:#0f172a;">หน่วยที่ 4: Container และ Registry</h4>
-                            <p style="font-size:0.85rem; color:#475569; margin:0;"><strong>ทฤษฎี:</strong> Image ที่ไม่แก้หลังสร้าง, Tag กับ Digest, Registry ภายในและภายนอก, ระบบออฟไลน์<br><strong>ปฏิบัติ:</strong> สร้าง Image ของระบบ, ส่งเข้า Registry ภายใน, เปิดทั้งระบบด้วย Compose</p>
+                    <div class="unit-card">
+                        <span class="unit-badge">สัปดาห์ที่ 4</span>
+                        <h4>หน่วยที่ 4: Container และ Registry</h4>
+                        <p><strong>สมรรถนะ:</strong> สร้าง จัดเก็บ และติดตั้งระบบด้วย Image ได้</p>
+                        <div class="unit-topics">
+                            <span class="content-tag tag-theory">ทฤษฎี</span> <span>Image ที่ไม่แก้หลังสร้าง, Tag กับ Digest, Registry ภายในและภายนอก, ระบบออฟไลน์</span><br>
+                            <span class="content-tag tag-practice">ปฏิบัติ</span> <span>สร้าง Image ของระบบ, ส่งเข้า Registry ภายใน, เปิดทั้งระบบด้วย Compose</span>
                         </div>
-                        <a href="unit04.php" class="btn-enter-unit" style="width:auto; white-space:nowrap; margin-left:20px; background: #7c3aed; color: #fff; padding: 8px 16px; border-radius: 6px; text-decoration: none; font-size: 0.9rem; font-weight: 600;">ดูบทเรียน ➔</a>
+                        <div class="unit-output"><span class="content-tag tag-output">สิ่งส่งมอบ</span> <strong>ระบบที่ส่งมอบด้วย Image ชุดเดียว</strong></div>
+                        <div class="unit-enter">
+                            <a href="unit04.php" class="btn-study">เข้าสู่เนื้อหาหน่วยที่ 4 ➔</a>
+                        </div>
                     </div>
 
-                    <div class="unit-card-horizontal" style="background:#fff; border:1px solid #e2e8f0; padding:20px; border-radius:10px; display:flex; justify-content:space-between; align-items:center;">
-                        <div>
-                            <span class="unit-badge" style="background:#f3e8ff; color: #6b21a8; padding:3px 10px; border-radius:15px; font-size:0.8rem; font-weight:700;">สัปดาห์ที่ 5–6</span>
-                            <h4 style="margin:8px 0 5px 0; color:#0f172a;">หน่วยที่ 5: Continuous Integration</h4>
-                            <p style="font-size:0.85rem; color:#475569; margin:0;"><strong>ทฤษฎี:</strong> หลัก CI, ส่วนประกอบของ Pipeline, ชนิดและความปลอดภัยของ Runner, วิธีเลือกแพลตฟอร์ม<br><strong>ปฏิบัติ:</strong> สร้าง Pipeline ใน GitLab CI, ทำงานเดียวกันใน Jenkins, เทียบกับ GitHub Actions</p>
+                    <div class="unit-card">
+                        <span class="unit-badge">สัปดาห์ที่ 5–6</span>
+                        <h4>หน่วยที่ 5: Continuous Integration</h4>
+                        <p><strong>สมรรถนะ:</strong> สร้าง Pipeline ที่ทดสอบและสร้าง Image อัตโนมัติได้</p>
+                        <div class="unit-topics">
+                            <span class="content-tag tag-theory">ทฤษฎี</span> <span>หลัก CI, ส่วนประกอบของ Pipeline, ชนิดและความปลอดภัยของ Runner, วิธีเลือกแพลตฟอร์ม</span><br>
+                            <span class="content-tag tag-practice">ปฏิบัติ</span> <span>สร้าง Pipeline ใน GitLab CI, ทำงานเดียวกันใน Jenkins, เทียบกับ GitHub Actions</span>
                         </div>
-                        <a href="unit05.php" class="btn-enter-unit" style="width:auto; white-space:nowrap; margin-left:20px; background: #7c3aed; color: #fff; padding: 8px 16px; border-radius: 6px; text-decoration: none; font-size: 0.9rem; font-weight: 600;">ดูบทเรียน ➔</a>
+                        <div class="unit-output"><span class="content-tag tag-output">สิ่งส่งมอบ</span> <strong>Pipeline ที่ทีมเชื่อถือได้</strong></div>
+                        <div class="unit-enter">
+                            <a href="unit05.php" class="btn-study">เข้าสู่เนื้อหาหน่วยที่ 5 ➔</a>
+                        </div>
                     </div>
 
-                    <div class="unit-card-horizontal" style="background:#fff; border:1px solid #e2e8f0; padding:20px; border-radius:10px; display:flex; justify-content:space-between; align-items:center;">
-                        <div>
-                            <span class="unit-badge" style="background:#f3e8ff; color: #6b21a8; padding:3px 10px; border-radius:15px; font-size:0.8rem; font-weight:700;">สัปดาห์ที่ 7</span>
-                            <h4 style="margin:8px 0 5px 0; color:#0f172a;">หน่วยที่ 6: ประกันคุณภาพใน Pipeline</h4>
-                            <p style="font-size:0.85rem; color:#475569; margin:0;"><strong>ทฤษฎี:</strong> Test Pyramid, Quality Gate, หนี้ทางเทคนิค, การทดสอบที่เชื่อถือได้<br><strong>ปฏิบัติ:</strong> วางด่านคุณภาพ, อ่านผล SonarQube, ทำให้ Pipeline หยุดเมื่อไม่ผ่าน</p>
+                    <div class="unit-card">
+                        <span class="unit-badge">สัปดาห์ที่ 7</span>
+                        <h4>หน่วยที่ 6: ประกันคุณภาพใน Pipeline</h4>
+                        <p><strong>สมรรถนะ:</strong> กำหนดด่านที่หยุดงานไม่ผ่านคุณภาพได้</p>
+                        <div class="unit-topics">
+                            <span class="content-tag tag-theory">ทฤษฎี</span> <span>Test Pyramid, Quality Gate, หนี้ทางเทคนิค, การทดสอบที่เชื่อถือได้</span><br>
+                            <span class="content-tag tag-practice">ปฏิบัติ</span> <span>วางด่านคุณภาพ, อ่านผล SonarQube, ทำให้ Pipeline หยุดเมื่อไม่ผ่าน</span>
                         </div>
-                        <a href="unit06.php" class="btn-enter-unit" style="width:auto; white-space:nowrap; margin-left:20px; background: #7c3aed; color: #fff; padding: 8px 16px; border-radius: 6px; text-decoration: none; font-size: 0.9rem; font-weight: 600;">ดูบทเรียน ➔</a>
+                        <div class="unit-output"><span class="content-tag tag-output">สิ่งส่งมอบ</span> <strong>ด่านคุณภาพของทีม</strong></div>
+                        <div class="unit-enter">
+                            <a href="unit06.php" class="btn-study">เข้าสู่เนื้อหาหน่วยที่ 6 ➔</a>
+                        </div>
                     </div>
 
-                    <div class="unit-card-horizontal" style="background:#fff; border:1px solid #e2e8f0; padding:20px; border-radius:10px; display:flex; justify-content:space-between; align-items:center;">
-                        <div>
-                            <span class="unit-badge" style="background:#f3e8ff; color: #6b21a8; padding:3px 10px; border-radius:15px; font-size:0.8rem; font-weight:700;">สัปดาห์ที่ 8–9</span>
-                            <h4 style="margin:8px 0 5px 0; color:#0f172a;">หน่วยที่ 7: Continuous Delivery</h4>
-                            <p style="font-size:0.85rem; color:#475569; margin:0;"><strong>ทฤษฎี:</strong> Delivery กับ Deployment, Rolling, Blue-Green, Canary, Rollback, การเปลี่ยนฐานข้อมูล<br><strong>ปฏิบัติ:</strong> ส่งขึ้น Staging และ Production บน VM, ทำให้ล้มเหลวแล้วย้อนกลับ, เทียบเวลากับหน่วยที่ 1</p>
+                    <div class="unit-card">
+                        <span class="unit-badge">สัปดาห์ที่ 8–9</span>
+                        <h4>หน่วยที่ 7: Continuous Delivery</h4>
+                        <p><strong>สมรรถนะ:</strong> ปล่อยรุ่นใหม่และย้อนกลับโดยกระทบผู้ใช้น้อยที่สุดได้</p>
+                        <div class="unit-topics">
+                            <span class="content-tag tag-theory">ทฤษฎี</span> <span>Delivery กับ Deployment, Rolling, Blue-Green, Canary, Rollback, การเปลี่ยนฐานข้อมูล</span><br>
+                            <span class="content-tag tag-practice">ปฏิบัติ</span> <span>ส่งขึ้น Staging และ Production บน VM, ทำให้ล้มเหลวแล้วย้อนกลับ, เทียบเวลากับหน่วยที่ 1</span>
                         </div>
-                        <a href="unit07.php" class="btn-enter-unit" style="width:auto; white-space:nowrap; margin-left:20px; background: #7c3aed; color: #fff; padding: 8px 16px; border-radius: 6px; text-decoration: none; font-size: 0.9rem; font-weight: 600;">ดูบทเรียน ➔</a>
+                        <div class="unit-output"><span class="content-tag tag-output">สิ่งส่งมอบ</span> <strong>ระบบปล่อยรุ่นอัตโนมัติพร้อมหลักฐานการย้อนรุ่น</strong></div>
+                        <div class="unit-enter">
+                            <a href="unit07.php" class="btn-study">เข้าสู่เนื้อหาหน่วยที่ 7 ➔</a>
+                        </div>
                     </div>
 
-                    <div class="unit-card-horizontal" style="background:#fff; border:1px solid #e2e8f0; padding:20px; border-radius:10px; display:flex; justify-content:space-between; align-items:center;">
-                        <div>
-                            <span class="unit-badge" style="background:#f3e8ff; color: #6b21a8; padding:3px 10px; border-radius:15px; font-size:0.8rem; font-weight:700;">สัปดาห์ที่ 10</span>
-                            <h4 style="margin:8px 0 5px 0; color:#0f172a;">หน่วยที่ 8: Infrastructure as Code</h4>
-                            <p style="font-size:0.85rem; color:#475569; margin:0;"><strong>ทฤษฎี:</strong> Desired state, Idempotent, Drift, State และความลับ<br><strong>ปฏิบัติ:</strong> สร้าง VM ด้วย OpenTofu, ตั้งค่าเครื่องด้วย Ansible, ตรวจหา Drift</p>
+                    <div class="unit-card">
+                        <span class="unit-badge">สัปดาห์ที่ 10</span>
+                        <h4>หน่วยที่ 8: Infrastructure as Code</h4>
+                        <p><strong>สมรรถนะ:</strong> สร้างและตั้งค่าเครื่องจากโค้ดได้</p>
+                        <div class="unit-topics">
+                            <span class="content-tag tag-theory">ทฤษฎี</span> <span>Desired state, Idempotent, Drift, State และความลับ</span><br>
+                            <span class="content-tag tag-practice">ปฏิบัติ</span> <span>สร้าง VM ด้วย OpenTofu, ตั้งค่าเครื่องด้วย Ansible, ตรวจหา Drift</span>
                         </div>
-                        <a href="unit08.php" class="btn-enter-unit" style="width:auto; white-space:nowrap; margin-left:20px; background: #7c3aed; color: #fff; padding: 8px 16px; border-radius: 6px; text-decoration: none; font-size: 0.9rem; font-weight: 600;">ดูบทเรียน ➔</a>
+                        <div class="unit-output"><span class="content-tag tag-output">สิ่งส่งมอบ</span> <strong>Project infra ที่รันซ้ำได้ผลเดิม</strong></div>
+                        <div class="unit-enter">
+                            <a href="unit08.php" class="btn-study">เข้าสู่เนื้อหาหน่วยที่ 8 ➔</a>
+                        </div>
                     </div>
 
-                    <div class="unit-card-horizontal" style="background:#fff; border:1px solid #e2e8f0; padding:20px; border-radius:10px; display:flex; justify-content:space-between; align-items:center;">
-                        <div>
-                            <span class="unit-badge" style="background:#f3e8ff; color: #6b21a8; padding:3px 10px; border-radius:15px; font-size:0.8rem; font-weight:700;">สัปดาห์ที่ 11</span>
-                            <h4 style="margin:8px 0 5px 0; color:#0f172a;">หน่วยที่ 9: DevSecOps และ Supply Chain</h4>
-                            <p style="font-size:0.85rem; color:#475569; margin:0;"><strong>ทฤษฎี:</strong> Shift left, Threat model, SBOM, การตรวจที่มาของ Image, จัดการความลับ<br><strong>ปฏิบัติ:</strong> สแกนด้วย Trivy และ OWASP ZAP, สร้าง SBOM, ตัดสินใจว่าช่องโหว่ใดแก้ก่อน</p>
+                    <div class="unit-card">
+                        <span class="unit-badge">สัปดาห์ที่ 11</span>
+                        <h4>หน่วยที่ 9: DevSecOps และ Supply Chain</h4>
+                        <p><strong>สมรรถนะ:</strong> ตรวจช่องโหว่และยืนยันที่มาของ Image ได้</p>
+                        <div class="unit-topics">
+                            <span class="content-tag tag-theory">ทฤษฎี</span> <span>Shift left, Threat model, SBOM, การตรวจที่มาของ Image, จัดการความลับ</span><br>
+                            <span class="content-tag tag-practice">ปฏิบัติ</span> <span>สแกนด้วย Trivy และ OWASP ZAP, สร้าง SBOM, ตัดสินใจว่าช่องโหว่ใดแก้ก่อน</span>
                         </div>
-                        <a href="unit09.php" class="btn-enter-unit" style="width:auto; white-space:nowrap; margin-left:20px; background: #7c3aed; color: #fff; padding: 8px 16px; border-radius: 6px; text-decoration: none; font-size: 0.9rem; font-weight: 600;">ดูบทเรียน ➔</a>
+                        <div class="unit-output"><span class="content-tag tag-output">สิ่งส่งมอบ</span> <strong>ด่านความปลอดภัยและ Threat model ของทีม</strong></div>
+                        <div class="unit-enter">
+                            <a href="unit09.php" class="btn-study">เข้าสู่เนื้อหาหน่วยที่ 9 ➔</a>
+                        </div>
                     </div>
 
-                    <div class="unit-card-horizontal" style="background:#fff; border:1px solid #e2e8f0; padding:20px; border-radius:10px; display:flex; justify-content:space-between; align-items:center;">
-                        <div>
-                            <span class="unit-badge" style="background:#f3e8ff; color: #6b21a8; padding:3px 10px; border-radius:15px; font-size:0.8rem; font-weight:700;">สัปดาห์ที่ 12–13</span>
-                            <h4 style="margin:8px 0 5px 0; color:#0f172a;">หน่วยที่ 10: Orchestration ด้วย Kubernetes</h4>
-                            <p style="font-size:0.85rem; color:#475569; margin:0;"><strong>ทฤษฎี:</strong> Desired state, Scheduling, Self-healing, Gateway API, GitOps, เทียบกับ Docker Swarm<br><strong>ปฏิบัติ:</strong> ขึ้นระบบบน Kubernetes, ปิดเครื่องแล้วดูการฟื้นตัว, ปรับรุ่นผ่าน Git</p>
+                    <div class="unit-card">
+                        <span class="unit-badge">สัปดาห์ที่ 12–13</span>
+                        <h4>หน่วยที่ 10: Orchestration ด้วย Kubernetes</h4>
+                        <p><strong>สมรรถนะ:</strong> ติดตั้งระบบบน Kubernetes และปรับรุ่นผ่าน Git ได้</p>
+                        <div class="unit-topics">
+                            <span class="content-tag tag-theory">ทฤษฎี</span> <span>Desired state, Scheduling, Self-healing, Gateway API, GitOps, เทียบกับ Docker Swarm</span><br>
+                            <span class="content-tag tag-practice">ปฏิบัติ</span> <span>ขึ้นระบบบน Kubernetes, ปิดเครื่องแล้วดูการฟื้นตัว, ปรับรุ่นผ่าน Git</span>
                         </div>
-                        <a href="unit10.php" class="btn-enter-unit" style="width:auto; white-space:nowrap; margin-left:20px; background: #7c3aed; color: #fff; padding: 8px 16px; border-radius: 6px; text-decoration: none; font-size: 0.9rem; font-weight: 600;">ดูบทเรียน ➔</a>
+                        <div class="unit-output"><span class="content-tag tag-output">สิ่งส่งมอบ</span> <strong>ระบบคะแนนบน Kubernetes แบบ GitOps</strong></div>
+                        <div class="unit-enter">
+                            <a href="unit10.php" class="btn-study">เข้าสู่เนื้อหาหน่วยที่ 10 ➔</a>
+                        </div>
                     </div>
 
-                    <div class="unit-card-horizontal" style="background:#fff; border:1px solid #e2e8f0; padding:20px; border-radius:10px; display:flex; justify-content:space-between; align-items:center;">
-                        <div>
-                            <span class="unit-badge" style="background:#f3e8ff; color: #6b21a8; padding:3px 10px; border-radius:15px; font-size:0.8rem; font-weight:700;">สัปดาห์ที่ 14</span>
-                            <h4 style="margin:8px 0 5px 0; color:#0f172a;">หน่วยที่ 11: Observability และ SRE</h4>
-                            <p style="font-size:0.85rem; color:#475569; margin:0;"><strong>ทฤษฎี:</strong> Metrics, Logs, Traces, SLI/SLO, Error budget, ประชุมหลังเหตุการณ์<br><strong>ปฏิบัติ:</strong> ติดตั้งระบบเฝ้าดูด้วย OpenTelemetry และ Grafana, ซ้อมรับเหตุระบบล่ม</p>
+                    <div class="unit-card">
+                        <span class="unit-badge">สัปดาห์ที่ 14</span>
+                        <h4>หน่วยที่ 11: Observability และ SRE</h4>
+                        <p><strong>สมรรถนะ:</strong> เฝ้าดูระบบและรับมือเหตุขัดข้องได้</p>
+                        <div class="unit-topics">
+                            <span class="content-tag tag-theory">ทฤษฎี</span> <span>Metrics, Logs, Traces, SLI/SLO, Error budget, ประชุมหลังเหตุการณ์</span><br>
+                            <span class="content-tag tag-practice">ปฏิบัติ</span> <span>ติดตั้งระบบเฝ้าดูด้วย OpenTelemetry และ Grafana, ซ้อมรับเหตุระบบล่ม</span>
                         </div>
-                        <a href="unit11.php" class="btn-enter-unit" style="width:auto; white-space:nowrap; margin-left:20px; background: #7c3aed; color: #fff; padding: 8px 16px; border-radius: 6px; text-decoration: none; font-size: 0.9rem; font-weight: 600;">ดูบทเรียน ➔</a>
+                        <div class="unit-output"><span class="content-tag tag-output">สิ่งส่งมอบ</span> <strong>SLO แผงเฝ้าดู และบันทึกหลังเหตุการณ์</strong></div>
+                        <div class="unit-enter">
+                            <a href="unit11.php" class="btn-study">เข้าสู่เนื้อหาหน่วยที่ 11 ➔</a>
+                        </div>
                     </div>
 
-                    <div class="unit-card-horizontal" style="background:#fff; border:1px solid #e2e8f0; padding:20px; border-radius:10px; display:flex; justify-content:space-between; align-items:center;">
-                        <div>
-                            <span class="unit-badge" style="background:#f3e8ff; color: #6b21a8; padding:3px 10px; border-radius:15px; font-size:0.8rem; font-weight:700;">สัปดาห์ที่ 15</span>
-                            <h4 style="margin:8px 0 5px 0; color:#0f172a;">หน่วยที่ 12: AI, Platform Engineering และนำเสนอโครงงาน</h4>
-                            <p style="font-size:0.85rem; color:#475569; margin:0;"><strong>ทฤษฎี:</strong> ใช้ AI กับงานระบบอย่างปลอดภัย, แพลตฟอร์มกลางขององค์กร, แนวโน้มในอนาคต<br><strong>ปฏิบัติ:</strong> นำเสนอระบบ สาธิตการย้อนกลับ และเทียบผล DORA กับค่าเริ่มต้น</p>
+                    <div class="unit-card">
+                        <span class="unit-badge">สัปดาห์ที่ 15</span>
+                        <h4>หน่วยที่ 12: AI, Platform Engineering และนำเสนอโครงงาน</h4>
+                        <p><strong>สมรรถนะ:</strong> วัดผลการส่งมอบและนำเสนอระบบด้วยหลักฐานได้</p>
+                        <div class="unit-topics">
+                            <span class="content-tag tag-theory">ทฤษฎี</span> <span>ใช้ AI กับงานระบบอย่างปลอดภัย, แพลตฟอร์มกลางขององค์กร, แนวโน้มในอนาคต</span><br>
+                            <span class="content-tag tag-practice">ปฏิบัติ</span> <span>นำเสนอระบบ สาธิตการย้อนกลับ และเทียบผล DORA กับค่าเริ่มต้น</span>
                         </div>
-                        <a href="unit12.php" class="btn-enter-unit" style="width:auto; white-space:nowrap; margin-left:20px; background: #7c3aed; color: #fff; padding: 8px 16px; border-radius: 6px; text-decoration: none; font-size: 0.9rem; font-weight: 600;">ดูบทเรียน ➔</a>
+                        <div class="unit-output"><span class="content-tag tag-output">สิ่งส่งมอบ</span> <strong>ผล DORA ก่อนและหลัง พร้อมการนำเสนอ</strong></div>
+                        <div class="unit-enter">
+                            <a href="unit12.php" class="btn-study">เข้าสู่เนื้อหาหน่วยที่ 12 ➔</a>
+                        </div>
                     </div>
 
                 </div>

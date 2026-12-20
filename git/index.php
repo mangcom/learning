@@ -117,81 +117,6 @@ $active_nav = "git"; // เปิดสถานะเมนูที่วิ�
             padding-left: 20px;
         }
 
-        /* สไตล์ของชุดการแสดงผลการเรียนรู้รายสัปดาห์ (ตัวเดิม) */
-        .unit-card {
-            background: #ffffff;
-            border: 1px solid #e2e8f0;
-            border-radius: 12px;
-            padding: 24px;
-            margin-bottom: 20px;
-            transition: all 0.3s ease;
-            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
-            position: relative;
-        }
-
-        .unit-card:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 10px 15px -3px rgba(79, 70, 229, 0.1);
-            border-color: var(--git-primary);
-        }
-
-        .unit-badge {
-            background: var(--git-light);
-            color: var(--git-primary);
-            padding: 4px 12px;
-            border-radius: 6px;
-            font-weight: 600;
-            font-size: 0.85rem;
-            display: inline-block;
-            margin-bottom: 12px;
-        }
-
-        .content-tag {
-            display: inline-block;
-            font-size: 0.8rem;
-            padding: 2px 8px;
-            border-radius: 4px;
-            margin-right: 5px;
-            margin-bottom: 5px;
-            font-weight: 600;
-        }
-
-        .tag-theory {
-            background: #eff6ff;
-            color: #2563eb;
-            border: 1px solid #bfdbfe;
-        }
-
-        .tag-practice {
-            background: #f0fdf4;
-            color: #16a34a;
-            border: 1px solid #bbf7d0;
-        }
-
-        .tag-output {
-            background: #ffffec;
-            color: #b45309;
-            border: 1px solid #fef08a;
-        }
-
-        .btn-study {
-            display: inline-block;
-            background: var(--git-primary);
-            color: #ffffff !important;
-            text-decoration: none;
-            padding: 8px 18px;
-            border-radius: 6px;
-            font-weight: 600;
-            font-size: 0.85rem;
-            transition: all 0.2s ease;
-            border: none;
-        }
-
-        .btn-study:hover {
-            background: var(--git-secondary);
-            box-shadow: 0 4px 12px rgba(79, 70, 229, 0.2);
-        }
-
         .career-item {
             background: #fafafa;
             border-left: 4px solid var(--git-accent);
@@ -245,175 +170,175 @@ $active_nav = "git"; // เปิดสถานะเมนูที่วิ�
 
                 <div class="unit-card">
                     <span class="unit-badge">สัปดาห์ที่ 1</span>
-                    <h4 style="margin: 0 0 10px 0; color: var(--git-dark); font-weight: 700;">หน่วยที่ 1: DevOps และการทำงานเป็นทีม</h4>
-                    <p style="font-size: 0.95rem; color: #475569; margin-bottom: 15px;"><strong>สมรรถนะ:</strong> อธิบายวงจร DevOps และวางแผนงานของทีมได้</p>
-                    <div style="margin-bottom: 12px;">
-                        <span class="content-tag tag-theory">ทฤษฎี</span> <span style="font-size: 0.9rem; color: #334155;">ปัญหาของการส่งไฟล์ไปมา, ความหมายของ DevOps, วงจร 8 ขั้น, หน้าที่ของ Git, GitHub และ Docker</span><br>
-                        <span class="content-tag tag-practice">ปฏิบัติ</span> <span style="font-size: 0.9rem; color: #334155;">ลองรวมไฟล์แบบเดิม, ใช้ Git ใน Terminal จำลอง, แบ่งบทบาทและเขียนข้อตกลง</span>
+                    <h4>หน่วยที่ 1: DevOps และการทำงานเป็นทีม</h4>
+                    <p><strong>สมรรถนะ:</strong> อธิบายวงจร DevOps และวางแผนงานของทีมได้</p>
+                    <div class="unit-topics">
+                        <span class="content-tag tag-theory">ทฤษฎี</span> <span>ปัญหาของการส่งไฟล์ไปมา, ความหมายของ DevOps, วงจร 8 ขั้น, หน้าที่ของ Git, GitHub และ Docker</span><br>
+                        <span class="content-tag tag-practice">ปฏิบัติ</span> <span>ลองรวมไฟล์แบบเดิม, ใช้ Git ใน Terminal จำลอง, แบ่งบทบาทและเขียนข้อตกลง</span>
                     </div>
-                    <div style="margin-bottom: 15px;"><span class="content-tag tag-output">สิ่งส่งมอบ</span> <strong style="font-size: 0.9rem; color: #b45309;">แผนงานของทีม</strong></div>
-                    <div style="text-align: right;">
+                    <div class="unit-output"><span class="content-tag tag-output">สิ่งส่งมอบ</span> <strong>แผนงานของทีม</strong></div>
+                    <div class="unit-enter">
                         <a href="unit01.php" class="btn-study">เข้าสู่เนื้อหาหน่วยที่ 1 ➔</a>
                     </div>
                 </div>
 
                 <div class="unit-card">
                     <span class="unit-badge">สัปดาห์ที่ 2–3</span>
-                    <h4 style="margin: 0 0 10px 0; color: var(--git-dark); font-weight: 700;">หน่วยที่ 2: เริ่มต้นใช้ Git</h4>
-                    <p style="font-size: 0.95rem; color: #475569; margin-bottom: 15px;"><strong>สมรรถนะ:</strong> สร้าง Repository และบันทึกงานด้วย Git ได้</p>
-                    <div style="margin-bottom: 12px;">
-                        <span class="content-tag tag-theory">ทฤษฎี</span> <span style="font-size: 0.9rem; color: #334155;">Repository, พื้นที่ทำงาน 3 ส่วน, การเขียนข้อความ commit, ไฟล์ที่ไม่ควรเก็บ</span><br>
-                        <span class="content-tag tag-practice">ปฏิบัติ</span> <span style="font-size: 0.9rem; color: #334155;">ติดตั้งและตั้งค่า Git, <code>git init</code>, <code>git add</code>, <code>git commit</code>, <code>.gitignore</code></span>
+                    <h4>หน่วยที่ 2: เริ่มต้นใช้ Git</h4>
+                    <p><strong>สมรรถนะ:</strong> สร้าง Repository และบันทึกงานด้วย Git ได้</p>
+                    <div class="unit-topics">
+                        <span class="content-tag tag-theory">ทฤษฎี</span> <span>Repository, พื้นที่ทำงาน 3 ส่วน, การเขียนข้อความ commit, ไฟล์ที่ไม่ควรเก็บ</span><br>
+                        <span class="content-tag tag-practice">ปฏิบัติ</span> <span>ติดตั้งและตั้งค่า Git, <code>git init</code>, <code>git add</code>, <code>git commit</code>, <code>.gitignore</code></span>
                     </div>
-                    <div style="margin-bottom: 15px;"><span class="content-tag tag-output">สิ่งส่งมอบ</span> <strong style="font-size: 0.9rem; color: #b45309;">Repository เว็บแนะนำแผนกที่มีหน้าแรก</strong></div>
-                    <div style="text-align: right;">
+                    <div class="unit-output"><span class="content-tag tag-output">สิ่งส่งมอบ</span> <strong>Repository เว็บแนะนำแผนกที่มีหน้าแรก</strong></div>
+                    <div class="unit-enter">
                         <a href="unit02.php" class="btn-study">เข้าสู่เนื้อหาหน่วยที่ 2 ➔</a>
                     </div>
                 </div>
 
                 <div class="unit-card">
                     <span class="unit-badge">สัปดาห์ที่ 4–5</span>
-                    <h4 style="margin: 0 0 10px 0; color: var(--git-dark); font-weight: 700;">หน่วยที่ 3: ประวัติและการย้อนกลับ</h4>
-                    <p style="font-size: 0.95rem; color: #475569; margin-bottom: 15px;"><strong>สมรรถนะ:</strong> เรียกดูประวัติของแฟ้มข้อมูลและกู้คืนงานได้</p>
-                    <div style="margin-bottom: 12px;">
-                        <span class="content-tag tag-theory">ทฤษฎี</span> <span style="font-size: 0.9rem; color: #334155;">การอ่านประวัติและส่วนต่าง, วิธีย้อนกลับที่ปลอดภัยในแต่ละกรณี</span><br>
-                        <span class="content-tag tag-practice">ปฏิบัติ</span> <span style="font-size: 0.9rem; color: #334155;"><code>git log</code>, <code>git diff</code>, <code>git blame</code>, <code>git restore</code>, <code>git revert</code></span>
+                    <h4>หน่วยที่ 3: ประวัติและการย้อนกลับ</h4>
+                    <p><strong>สมรรถนะ:</strong> เรียกดูประวัติของแฟ้มข้อมูลและกู้คืนงานได้</p>
+                    <div class="unit-topics">
+                        <span class="content-tag tag-theory">ทฤษฎี</span> <span>การอ่านประวัติและส่วนต่าง, วิธีย้อนกลับที่ปลอดภัยในแต่ละกรณี</span><br>
+                        <span class="content-tag tag-practice">ปฏิบัติ</span> <span><code>git log</code>, <code>git diff</code>, <code>git blame</code>, <code>git restore</code>, <code>git revert</code></span>
                     </div>
-                    <div style="margin-bottom: 15px;"><span class="content-tag tag-output">สิ่งส่งมอบ</span> <strong style="font-size: 0.9rem; color: #b45309;">บันทึกการสืบหาที่มาและกู้คืนไฟล์</strong></div>
-                    <div style="text-align: right;">
+                    <div class="unit-output"><span class="content-tag tag-output">สิ่งส่งมอบ</span> <strong>บันทึกการสืบหาที่มาและกู้คืนไฟล์</strong></div>
+                    <div class="unit-enter">
                         <a href="unit03.php" class="btn-study">เข้าสู่เนื้อหาหน่วยที่ 3 ➔</a>
                     </div>
                 </div>
 
                 <div class="unit-card">
                     <span class="unit-badge">สัปดาห์ที่ 6</span>
-                    <h4 style="margin: 0 0 10px 0; color: var(--git-dark); font-weight: 700;">หน่วยที่ 4: Branch และ Merge</h4>
-                    <p style="font-size: 0.95rem; color: #475569; margin-bottom: 15px;"><strong>สมรรถนะ:</strong> แยกสาขาและรวมสาขาได้</p>
-                    <div style="margin-bottom: 12px;">
-                        <span class="content-tag tag-theory">ทฤษฎี</span> <span style="font-size: 0.9rem; color: #334155;">Branch คืออะไร, การรวมแบบ Fast-forward และแบบ 3 ทาง</span><br>
-                        <span class="content-tag tag-practice">ปฏิบัติ</span> <span style="font-size: 0.9rem; color: #334155;"><code>git switch</code>, <code>git merge</code>, อ่านกราฟประวัติ</span>
+                    <h4>หน่วยที่ 4: Branch และ Merge</h4>
+                    <p><strong>สมรรถนะ:</strong> แยกสาขาและรวมสาขาได้</p>
+                    <div class="unit-topics">
+                        <span class="content-tag tag-theory">ทฤษฎี</span> <span>Branch คืออะไร, การรวมแบบ Fast-forward และแบบ 3 ทาง</span><br>
+                        <span class="content-tag tag-practice">ปฏิบัติ</span> <span><code>git switch</code>, <code>git merge</code>, อ่านกราฟประวัติ</span>
                     </div>
-                    <div style="margin-bottom: 15px;"><span class="content-tag tag-output">สิ่งส่งมอบ</span> <strong style="font-size: 0.9rem; color: #b45309;">หน้าเว็บใหม่ที่ทำในกิ่งแยกและรวมแล้ว</strong></div>
-                    <div style="text-align: right;">
+                    <div class="unit-output"><span class="content-tag tag-output">สิ่งส่งมอบ</span> <strong>หน้าเว็บใหม่ที่ทำในกิ่งแยกและรวมแล้ว</strong></div>
+                    <div class="unit-enter">
                         <a href="unit04.php" class="btn-study">เข้าสู่เนื้อหาหน่วยที่ 4 ➔</a>
                     </div>
                 </div>
 
                 <div class="unit-card">
                     <span class="unit-badge">สัปดาห์ที่ 7</span>
-                    <h4 style="margin: 0 0 10px 0; color: var(--git-dark); font-weight: 700;">หน่วยที่ 5: แก้ Merge Conflict</h4>
-                    <p style="font-size: 0.95rem; color: #475569; margin-bottom: 15px;"><strong>สมรรถนะ:</strong> อ่านและแก้จุดที่งานชนกันได้อย่างรอบคอบ</p>
-                    <div style="margin-bottom: 12px;">
-                        <span class="content-tag tag-theory">ทฤษฎี</span> <span style="font-size: 0.9rem; color: #334155;">สาเหตุของ Conflict, เครื่องหมายในไฟล์, วิธีลดการชนกัน</span><br>
-                        <span class="content-tag tag-practice">ปฏิบัติ</span> <span style="font-size: 0.9rem; color: #334155;">จำลองการชนกัน แก้ ตรวจ และบันทึกผล</span>
+                    <h4>หน่วยที่ 5: แก้ Merge Conflict</h4>
+                    <p><strong>สมรรถนะ:</strong> อ่านและแก้จุดที่งานชนกันได้อย่างรอบคอบ</p>
+                    <div class="unit-topics">
+                        <span class="content-tag tag-theory">ทฤษฎี</span> <span>สาเหตุของ Conflict, เครื่องหมายในไฟล์, วิธีลดการชนกัน</span><br>
+                        <span class="content-tag tag-practice">ปฏิบัติ</span> <span>จำลองการชนกัน แก้ ตรวจ และบันทึกผล</span>
                     </div>
-                    <div style="margin-bottom: 15px;"><span class="content-tag tag-output">สิ่งส่งมอบ</span> <strong style="font-size: 0.9rem; color: #b45309;">ประวัติการแก้ Conflict ของทีม</strong></div>
-                    <div style="text-align: right;">
+                    <div class="unit-output"><span class="content-tag tag-output">สิ่งส่งมอบ</span> <strong>ประวัติการแก้ Conflict ของทีม</strong></div>
+                    <div class="unit-enter">
                         <a href="unit05.php" class="btn-study">เข้าสู่เนื้อหาหน่วยที่ 5 ➔</a>
                     </div>
                 </div>
 
                 <div class="unit-card">
                     <span class="unit-badge">สัปดาห์ที่ 8</span>
-                    <h4 style="margin: 0 0 10px 0; color: var(--git-dark); font-weight: 700;">หน่วยที่ 6: ทำงานร่วมกันผ่าน GitHub</h4>
-                    <p style="font-size: 0.95rem; color: #475569; margin-bottom: 15px;"><strong>สมรรถนะ:</strong> เก็บงานบน GitHub และซิงก์กับเพื่อนได้</p>
-                    <div style="margin-bottom: 12px;">
-                        <span class="content-tag tag-theory">ทฤษฎี</span> <span style="font-size: 0.9rem; color: #334155;">Remote Repository, การลงชื่อเข้าใช้อย่างปลอดภัย</span><br>
-                        <span class="content-tag tag-practice">ปฏิบัติ</span> <span style="font-size: 0.9rem; color: #334155;"><code>git clone</code>, <code>git push</code>, <code>git pull</code>, ออกจากบัญชีเมื่อใช้เครื่องร่วมกัน</span>
+                    <h4>หน่วยที่ 6: ทำงานร่วมกันผ่าน GitHub</h4>
+                    <p><strong>สมรรถนะ:</strong> เก็บงานบน GitHub และซิงก์กับเพื่อนได้</p>
+                    <div class="unit-topics">
+                        <span class="content-tag tag-theory">ทฤษฎี</span> <span>Remote Repository, การลงชื่อเข้าใช้อย่างปลอดภัย</span><br>
+                        <span class="content-tag tag-practice">ปฏิบัติ</span> <span><code>git clone</code>, <code>git push</code>, <code>git pull</code>, ออกจากบัญชีเมื่อใช้เครื่องร่วมกัน</span>
                     </div>
-                    <div style="margin-bottom: 15px;"><span class="content-tag tag-output">สิ่งส่งมอบ</span> <strong style="font-size: 0.9rem; color: #b45309;">Repository ของทีมบน GitHub</strong></div>
-                    <div style="text-align: right;">
+                    <div class="unit-output"><span class="content-tag tag-output">สิ่งส่งมอบ</span> <strong>Repository ของทีมบน GitHub</strong></div>
+                    <div class="unit-enter">
                         <a href="unit06.php" class="btn-study">เข้าสู่เนื้อหาหน่วยที่ 6 ➔</a>
                     </div>
                 </div>
 
                 <div class="unit-card">
                     <span class="unit-badge">สัปดาห์ที่ 9–10</span>
-                    <h4 style="margin: 0 0 10px 0; color: var(--git-dark); font-weight: 700;">หน่วยที่ 7: Pull Request และ Code Review</h4>
-                    <p style="font-size: 0.95rem; color: #475569; margin-bottom: 15px;"><strong>สมรรถนะ:</strong> ส่งงานให้เพื่อนตรวจและให้ความเห็นอย่างสุภาพได้</p>
-                    <div style="margin-bottom: 12px;">
-                        <span class="content-tag tag-theory">ทฤษฎี</span> <span style="font-size: 0.9rem; color: #334155;">ขั้นตอนของ Pull Request, สิ่งที่ควรตรวจ, มารยาทในการให้ความเห็น</span><br>
-                        <span class="content-tag tag-practice">ปฏิบัติ</span> <span style="font-size: 0.9rem; color: #334155;">เปิด Pull Request, ตรวจงานเพื่อน, แก้ตามความเห็น, รวมงาน</span>
+                    <h4>หน่วยที่ 7: Pull Request และ Code Review</h4>
+                    <p><strong>สมรรถนะ:</strong> ส่งงานให้เพื่อนตรวจและให้ความเห็นอย่างสุภาพได้</p>
+                    <div class="unit-topics">
+                        <span class="content-tag tag-theory">ทฤษฎี</span> <span>ขั้นตอนของ Pull Request, สิ่งที่ควรตรวจ, มารยาทในการให้ความเห็น</span><br>
+                        <span class="content-tag tag-practice">ปฏิบัติ</span> <span>เปิด Pull Request, ตรวจงานเพื่อน, แก้ตามความเห็น, รวมงาน</span>
                     </div>
-                    <div style="margin-bottom: 15px;"><span class="content-tag tag-output">สิ่งส่งมอบ</span> <strong style="font-size: 0.9rem; color: #b45309;">Pull Request ที่ผ่านการตรวจของทุกคน</strong></div>
-                    <div style="text-align: right;">
+                    <div class="unit-output"><span class="content-tag tag-output">สิ่งส่งมอบ</span> <strong>Pull Request ที่ผ่านการตรวจของทุกคน</strong></div>
+                    <div class="unit-enter">
                         <a href="unit07.php" class="btn-study">เข้าสู่เนื้อหาหน่วยที่ 7 ➔</a>
                     </div>
                 </div>
 
                 <div class="unit-card">
                     <span class="unit-badge">สัปดาห์ที่ 11</span>
-                    <h4 style="margin: 0 0 10px 0; color: var(--git-dark); font-weight: 700;">หน่วยที่ 8: วางแผนงานทีม</h4>
-                    <p style="font-size: 0.95rem; color: #475569; margin-bottom: 15px;"><strong>สมรรถนะ:</strong> ติดตามงานด้วย Issue และบอร์ดงานได้</p>
-                    <div style="margin-bottom: 12px;">
-                        <span class="content-tag tag-theory">ทฤษฎี</span> <span style="font-size: 0.9rem; color: #334155;">การแบ่งงานเป็นชิ้นเล็ก, Kanban, ข้อตกลงการใช้ Branch ของทีม</span><br>
-                        <span class="content-tag tag-practice">ปฏิบัติ</span> <span style="font-size: 0.9rem; color: #334155;">สร้าง Issue, GitHub Projects, เชื่อม Issue กับ Pull Request</span>
+                    <h4>หน่วยที่ 8: วางแผนงานทีม</h4>
+                    <p><strong>สมรรถนะ:</strong> ติดตามงานด้วย Issue และบอร์ดงานได้</p>
+                    <div class="unit-topics">
+                        <span class="content-tag tag-theory">ทฤษฎี</span> <span>การแบ่งงานเป็นชิ้นเล็ก, Kanban, ข้อตกลงการใช้ Branch ของทีม</span><br>
+                        <span class="content-tag tag-practice">ปฏิบัติ</span> <span>สร้าง Issue, GitHub Projects, เชื่อม Issue กับ Pull Request</span>
                     </div>
-                    <div style="margin-bottom: 15px;"><span class="content-tag tag-output">สิ่งส่งมอบ</span> <strong style="font-size: 0.9rem; color: #b45309;">บอร์ดงานและข้อตกลงของทีม</strong></div>
-                    <div style="text-align: right;">
+                    <div class="unit-output"><span class="content-tag tag-output">สิ่งส่งมอบ</span> <strong>บอร์ดงานและข้อตกลงของทีม</strong></div>
+                    <div class="unit-enter">
                         <a href="unit08.php" class="btn-study">เข้าสู่เนื้อหาหน่วยที่ 8 ➔</a>
                     </div>
                 </div>
 
                 <div class="unit-card">
                     <span class="unit-badge">สัปดาห์ที่ 12–13</span>
-                    <h4 style="margin: 0 0 10px 0; color: var(--git-dark); font-weight: 700;">หน่วยที่ 9: Container ด้วย Docker</h4>
-                    <p style="font-size: 0.95rem; color: #475569; margin-bottom: 15px;"><strong>สมรรถนะ:</strong> เปิดใช้และสร้าง Container ของเว็บได้</p>
-                    <div style="margin-bottom: 12px;">
-                        <span class="content-tag tag-theory">ทฤษฎี</span> <span style="font-size: 0.9rem; color: #334155;">Image และ Container, Port, Volume, Dockerfile</span><br>
-                        <span class="content-tag tag-practice">ปฏิบัติ</span> <span style="font-size: 0.9rem; color: #334155;">เปิดเว็บด้วย nginx, เขียน Dockerfile, สร้าง Image ของทีม</span>
+                    <h4>หน่วยที่ 9: Container ด้วย Docker</h4>
+                    <p><strong>สมรรถนะ:</strong> เปิดใช้และสร้าง Container ของเว็บได้</p>
+                    <div class="unit-topics">
+                        <span class="content-tag tag-theory">ทฤษฎี</span> <span>Image และ Container, Port, Volume, Dockerfile</span><br>
+                        <span class="content-tag tag-practice">ปฏิบัติ</span> <span>เปิดเว็บด้วย nginx, เขียน Dockerfile, สร้าง Image ของทีม</span>
                     </div>
-                    <div style="margin-bottom: 15px;"><span class="content-tag tag-output">สิ่งส่งมอบ</span> <strong style="font-size: 0.9rem; color: #b45309;">Docker Image ของเว็บ</strong></div>
-                    <div style="text-align: right;">
+                    <div class="unit-output"><span class="content-tag tag-output">สิ่งส่งมอบ</span> <strong>Docker Image ของเว็บ</strong></div>
+                    <div class="unit-enter">
                         <a href="unit09.php" class="btn-study">เข้าสู่เนื้อหาหน่วยที่ 9 ➔</a>
                     </div>
                 </div>
 
                 <div class="unit-card">
                     <span class="unit-badge">สัปดาห์ที่ 14</span>
-                    <h4 style="margin: 0 0 10px 0; color: var(--git-dark); font-weight: 700;">หน่วยที่ 10: จัดการสภาพแวดล้อมในการทำงาน</h4>
-                    <p style="font-size: 0.95rem; color: #475569; margin-bottom: 15px;"><strong>สมรรถนะ:</strong> ทำให้ทุกเครื่องในทีมได้ระบบเหมือนกัน</p>
-                    <div style="margin-bottom: 12px;">
-                        <span class="content-tag tag-theory">ทฤษฎี</span> <span style="font-size: 0.9rem; color: #334155;">Docker Compose, ค่าที่ต่างกันในแต่ละเครื่อง, ไม่เก็บรหัสผ่านใน Git</span><br>
-                        <span class="content-tag tag-practice">ปฏิบัติ</span> <span style="font-size: 0.9rem; color: #334155;">เขียน <code>compose.yaml</code> และ <code>.env.example</code> แล้วให้เพื่อนเปิดตาม</span>
+                    <h4>หน่วยที่ 10: จัดการสภาพแวดล้อมในการทำงาน</h4>
+                    <p><strong>สมรรถนะ:</strong> ทำให้ทุกเครื่องในทีมได้ระบบเหมือนกัน</p>
+                    <div class="unit-topics">
+                        <span class="content-tag tag-theory">ทฤษฎี</span> <span>Docker Compose, ค่าที่ต่างกันในแต่ละเครื่อง, ไม่เก็บรหัสผ่านใน Git</span><br>
+                        <span class="content-tag tag-practice">ปฏิบัติ</span> <span>เขียน <code>compose.yaml</code> และ <code>.env.example</code> แล้วให้เพื่อนเปิดตาม</span>
                     </div>
-                    <div style="margin-bottom: 15px;"><span class="content-tag tag-output">สิ่งส่งมอบ</span> <strong style="font-size: 0.9rem; color: #b45309;">ระบบที่เพื่อนเปิดได้ด้วยคำสั่งเดียว</strong></div>
-                    <div style="text-align: right;">
+                    <div class="unit-output"><span class="content-tag tag-output">สิ่งส่งมอบ</span> <strong>ระบบที่เพื่อนเปิดได้ด้วยคำสั่งเดียว</strong></div>
+                    <div class="unit-enter">
                         <a href="unit10.php" class="btn-study">เข้าสู่เนื้อหาหน่วยที่ 10 ➔</a>
                     </div>
                 </div>
 
                 <div class="unit-card">
                     <span class="unit-badge">สัปดาห์ที่ 15</span>
-                    <h4 style="margin: 0 0 10px 0; color: var(--git-dark); font-weight: 700;">หน่วยที่ 11: ตรวจและเผยแพร่อัตโนมัติ</h4>
-                    <p style="font-size: 0.95rem; color: #475569; margin-bottom: 15px;"><strong>สมรรถนะ:</strong> ให้ระบบตรวจงานและนำเว็บขึ้นอินเทอร์เน็ตได้</p>
-                    <div style="margin-bottom: 12px;">
-                        <span class="content-tag tag-theory">ทฤษฎี</span> <span style="font-size: 0.9rem; color: #334155;">แนวคิด CI/CD, GitHub Actions, GitHub Pages</span><br>
-                        <span class="content-tag tag-practice">ปฏิบัติ</span> <span style="font-size: 0.9rem; color: #334155;">ตรวจลิงก์อัตโนมัติ แก้เมื่อไม่ผ่าน และเผยแพร่เว็บ</span>
+                    <h4>หน่วยที่ 11: ตรวจและเผยแพร่อัตโนมัติ</h4>
+                    <p><strong>สมรรถนะ:</strong> ให้ระบบตรวจงานและนำเว็บขึ้นอินเทอร์เน็ตได้</p>
+                    <div class="unit-topics">
+                        <span class="content-tag tag-theory">ทฤษฎี</span> <span>แนวคิด CI/CD, GitHub Actions, GitHub Pages</span><br>
+                        <span class="content-tag tag-practice">ปฏิบัติ</span> <span>ตรวจลิงก์อัตโนมัติ แก้เมื่อไม่ผ่าน และเผยแพร่เว็บ</span>
                     </div>
-                    <div style="margin-bottom: 15px;"><span class="content-tag tag-output">สิ่งส่งมอบ</span> <strong style="font-size: 0.9rem; color: #b45309;">เว็บของทีมที่เปิดได้จากอินเทอร์เน็ต</strong></div>
-                    <div style="text-align: right;">
+                    <div class="unit-output"><span class="content-tag tag-output">สิ่งส่งมอบ</span> <strong>เว็บของทีมที่เปิดได้จากอินเทอร์เน็ต</strong></div>
+                    <div class="unit-enter">
                         <a href="unit11.php" class="btn-study">เข้าสู่เนื้อหาหน่วยที่ 11 ➔</a>
                     </div>
                 </div>
 
                 <div class="unit-card">
                     <span class="unit-badge">สัปดาห์ที่ 16–17</span>
-                    <h4 style="margin: 0 0 10px 0; color: var(--git-dark); font-weight: 700;">หน่วยที่ 12: โครงงานทีมและนำเสนอ</h4>
-                    <p style="font-size: 0.95rem; color: #475569; margin-bottom: 15px;"><strong>สมรรถนะ:</strong> ใช้ทุกทักษะทำงานเป็นทีมจนส่งมอบได้</p>
-                    <div style="margin-bottom: 12px;">
-                        <span class="content-tag tag-theory">ทฤษฎี</span> <span style="font-size: 0.9rem; color: #334155;">ทบทวนวงจร DevOps, การออกรุ่น, การเขียน README</span><br>
-                        <span class="content-tag tag-practice">ปฏิบัติ</span> <span style="font-size: 0.9rem; color: #334155;">ทำส่วนที่เหลือ ออกรุ่น v1.0.0 สาธิตและสะท้อนผลการทำงาน</span>
+                    <h4>หน่วยที่ 12: โครงงานทีมและนำเสนอ</h4>
+                    <p><strong>สมรรถนะ:</strong> ใช้ทุกทักษะทำงานเป็นทีมจนส่งมอบได้</p>
+                    <div class="unit-topics">
+                        <span class="content-tag tag-theory">ทฤษฎี</span> <span>ทบทวนวงจร DevOps, การออกรุ่น, การเขียน README</span><br>
+                        <span class="content-tag tag-practice">ปฏิบัติ</span> <span>ทำส่วนที่เหลือ ออกรุ่น v1.0.0 สาธิตและสะท้อนผลการทำงาน</span>
                     </div>
-                    <div style="margin-bottom: 15px;"><span class="content-tag tag-output">สิ่งส่งมอบ</span> <strong style="font-size: 0.9rem; color: #b45309;">เว็บแนะนำแผนกรุ่น 1.0.0 และการนำเสนอ</strong></div>
-                    <div style="text-align: right;">
+                    <div class="unit-output"><span class="content-tag tag-output">สิ่งส่งมอบ</span> <strong>เว็บแนะนำแผนกรุ่น 1.0.0 และการนำเสนอ</strong></div>
+                    <div class="unit-enter">
                         <a href="unit12.php" class="btn-study">เข้าสู่เนื้อหาหน่วยที่ 12 ➔</a>
                     </div>
                 </div>
 
                 <div class="unit-card">
                     <span class="unit-badge">สัปดาห์ที่ 18</span>
-                    <h4 style="margin: 0; color: var(--git-dark); font-weight: 700;">สอบปลายภาค</h4>
+                    <h4>สอบปลายภาค</h4>
                 </div>
 
             </div>

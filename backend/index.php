@@ -53,106 +53,146 @@ $active_nav = "backend"; // เปิดสถานะเมนูที่ว�
 
             <div class="units-column">
                 <h3 class="section-title">📂 รายชื่อหน่วยการเรียนรู้ (สัปดาห์ที่ 1 - 15)</h3>
-                <div class="unit-grid-layout">
+                <div class="units-area">
 
-                    <div class="unit-card-horizontal" style="background:#fff; border:1px solid #e2e8f0; padding:20px; border-radius:10px; display:flex; justify-content:space-between; align-items:center;">
-                        <div>
-                            <span class="unit-badge" style="background:#f1f5f9; padding:3px 10px; border-radius:15px; font-size:0.8rem; font-weight:700;">หน่วยที่ 1</span>
-                            <span style="font-size:0.8rem; color:#64748b; margin-left:10px; font-weight:600;">สัปดาห์ที่ 1 (5 ชม.)</span>
-                            <h4 style="margin:8px 0 5px 0; color:#0f172a;">Introduction to Back-End Development</h4>
-                            <p style="font-size:0.85rem; color:#475569; margin:0;">Client-Server และ HTTP, API และ JSON, เซิร์ฟเวอร์ Express ตัวแรกบน Docker, ทดสอบด้วย Postman และเริ่มโปรเจกต์ Score API ด้วย Git พร้อม Try it Yourself ในหน้าเว็บ</p>
+                    <div class="unit-card">
+                        <span class="unit-badge">สัปดาห์ที่ 1</span>
+                        <h4>หน่วยที่ 1: Introduction to Back-End Development</h4>
+                        <p><strong>สมรรถนะ:</strong> สร้างและทดสอบเซิร์ฟเวอร์ Express ตัวแรกได้</p>
+                        <div class="unit-topics">
+                            <span class="content-tag tag-theory">ทฤษฎี</span> <span>Client-Server, HTTP, API และ JSON</span><br>
+                            <span class="content-tag tag-practice">ปฏิบัติ</span> <span>รัน Express บน Docker, ทดสอบด้วย Postman, เริ่มโปรเจกต์ Score API ด้วย Git</span>
                         </div>
-                        <a href="unit1.php" class="btn-enter-unit" style="width:auto; white-space:nowrap; margin-left:20px;">ดูเนื้อหา ➔</a>
+                        <div class="unit-output"><span class="content-tag tag-output">สิ่งส่งมอบ</span> <strong>เส้นทางของตนเองใน Score API</strong></div>
+                        <div class="unit-enter">
+                            <a href="unit1.php" class="btn-study">เข้าสู่เนื้อหาหน่วยที่ 1 ➔</a>
+                        </div>
                     </div>
 
-                    <div class="unit-card-horizontal" style="background:#fff; border:1px solid #e2e8f0; padding:20px; border-radius:10px; display:flex; justify-content:space-between; align-items:center;">
-                        <div>
-                            <span class="unit-badge" style="background:#f1f5f9; padding:3px 10px; border-radius:15px; font-size:0.8rem; font-weight:700;">หน่วยที่ 2</span>
-                            <span style="font-size:0.8rem; color:#64748b; margin-left:10px; font-weight:600;">สัปดาห์ที่ 2 (5 ชม.)</span>
-                            <h4 style="margin:8px 0 5px 0; color:#0f172a;">Advanced JavaScript ES6+ for Back-End</h4>
-                            <p style="font-size:0.85rem; color:#475569; margin:0;">JavaScript สมัยใหม่กับข้อมูลคะแนน: Destructuring, Array Methods, Error, Module และ async/await แล้วสร้างรายงานคะแนนใน Score API พร้อม Try it Yourself ในหน้าเว็บ</p>
+                    <div class="unit-card">
+                        <span class="unit-badge">สัปดาห์ที่ 2</span>
+                        <h4>หน่วยที่ 2: Advanced JavaScript ES6+ for Back-End</h4>
+                        <p><strong>สมรรถนะ:</strong> ประมวลผลข้อมูลด้วย JavaScript สมัยใหม่ได้</p>
+                        <div class="unit-topics">
+                            <span class="content-tag tag-theory">ทฤษฎี</span> <span>Destructuring, Array Methods, Error, Module, async/await</span><br>
+                            <span class="content-tag tag-practice">ปฏิบัติ</span> <span>สร้างรายงานคะแนนใน Score API</span>
                         </div>
-                        <a href="unit2.php" class="btn-enter-unit" style="width:auto; white-space:nowrap; margin-left:20px;">ดูเนื้อหา ➔</a>
+                        <div class="unit-output"><span class="content-tag tag-output">สิ่งส่งมอบ</span> <strong>API ค้นหาและจัดอันดับนักศึกษา</strong></div>
+                        <div class="unit-enter">
+                            <a href="unit2.php" class="btn-study">เข้าสู่เนื้อหาหน่วยที่ 2 ➔</a>
+                        </div>
                     </div>
 
-                    <div class="unit-card-horizontal" style="background:#fff; border:1px solid #e2e8f0; padding:20px; border-radius:10px; display:flex; justify-content:space-between; align-items:center;">
-                        <div>
-                            <span class="unit-badge" style="background:#f1f5f9; padding:3px 10px; border-radius:15px; font-size:0.8rem; font-weight:700;">หน่วยที่ 3</span>
-                            <span style="font-size:0.8rem; color:#64748b; margin-left:10px; font-weight:600;">สัปดาห์ที่ 3 (5 ชม.)</span>
-                            <h4 style="margin:8px 0 5px 0; color:#0f172a;">Node.js Fundamentals & Core Modules</h4>
-                            <p style="font-size:0.85rem; color:#475569; margin:0;">Event Loop, อ่านเขียนไฟล์ด้วย fs/promises, npm และค่าตั้งค่าใน .env พร้อมทำให้ Score API เก็บข้อมูลลงไฟล์</p>
+                    <div class="unit-card">
+                        <span class="unit-badge">สัปดาห์ที่ 3</span>
+                        <h4>หน่วยที่ 3: Node.js Fundamentals &amp; Core Modules</h4>
+                        <p><strong>สมรรถนะ:</strong> อ่านเขียนไฟล์และเขียนสคริปต์ด้วย Node.js ได้</p>
+                        <div class="unit-topics">
+                            <span class="content-tag tag-theory">ทฤษฎี</span> <span>Event Loop, fs/promises, npm, ค่าตั้งค่าใน .env</span><br>
+                            <span class="content-tag tag-practice">ปฏิบัติ</span> <span>ทำให้ Score API เก็บข้อมูลลงไฟล์</span>
                         </div>
-                        <a href="unit3.php" class="btn-enter-unit" style="width:auto; white-space:nowrap; margin-left:20px;">ดูเนื้อหา ➔</a>
+                        <div class="unit-output"><span class="content-tag tag-output">สิ่งส่งมอบ</span> <strong>สคริปต์นำเข้านักศึกษาจากไฟล์ CSV</strong></div>
+                        <div class="unit-enter">
+                            <a href="unit3.php" class="btn-study">เข้าสู่เนื้อหาหน่วยที่ 3 ➔</a>
+                        </div>
                     </div>
 
-                    <div class="unit-card-horizontal" style="background:#fff; border:1px solid #e2e8f0; padding:20px; border-radius:10px; display:flex; justify-content:space-between; align-items:center;">
-                        <div>
-                            <span class="unit-badge" style="background:#f1f5f9; padding:3px 10px; border-radius:15px; font-size:0.8rem; font-weight:700;">หน่วยที่ 4</span>
-                            <span style="font-size:0.8rem; color:#64748b; margin-left:10px; font-weight:600;">สัปดาห์ที่ 4-5 (10 ชม.)</span>
-                            <h4 style="margin:8px 0 5px 0; color:#0f172a;">Express.js Architecture & Routing</h4>
-                            <p style="font-size:0.85rem; color:#475569; margin:0;">Express 5, การออกแบบเส้นทาง, รับค่าจาก params, query และ body พร้อมแยก Router และสร้าง /api/students ครบทุก Method</p>
+                    <div class="unit-card">
+                        <span class="unit-badge">สัปดาห์ที่ 4–5</span>
+                        <h4>หน่วยที่ 4: Express.js Architecture &amp; Routing</h4>
+                        <p><strong>สมรรถนะ:</strong> ออกแบบและสร้างเส้นทาง CRUD ครบทุก Method ได้</p>
+                        <div class="unit-topics">
+                            <span class="content-tag tag-theory">ทฤษฎี</span> <span>Express 5, การออกแบบเส้นทาง, params, query และ body</span><br>
+                            <span class="content-tag tag-practice">ปฏิบัติ</span> <span>แยก Router และสร้าง /api/students ครบทุก Method</span>
                         </div>
-                        <a href="unit4.php" class="btn-enter-unit" style="width:auto; white-space:nowrap; margin-left:20px;">ดูเนื้อหา ➔</a>
+                        <div class="unit-output"><span class="content-tag tag-output">สิ่งส่งมอบ</span> <strong>เส้นทางรายวิชาและการเรียงลำดับ</strong></div>
+                        <div class="unit-enter">
+                            <a href="unit4.php" class="btn-study">เข้าสู่เนื้อหาหน่วยที่ 4 ➔</a>
+                        </div>
                     </div>
 
-                    <div class="unit-card-horizontal" style="background:#fff; border:1px solid #e2e8f0; padding:20px; border-radius:10px; display:flex; justify-content:space-between; align-items:center;">
-                        <div>
-                            <span class="unit-badge" style="background:#f1f5f9; padding:3px 10px; border-radius:15px; font-size:0.8rem; font-weight:700;">หน่วยที่ 5</span>
-                            <span style="font-size:0.8rem; color:#64748b; margin-left:10px; font-weight:600;">สัปดาห์ที่ 6-7 (10 ชม.)</span>
-                            <h4 style="margin:8px 0 5px 0; color:#0f172a;">Middleware & Request Data Parsing</h4>
-                            <p style="font-size:0.85rem; color:#475569; margin:0;">สร้าง Middleware ใช้เอง, แปลงและตรวจข้อมูลใน Body, จัดการ Error ที่เดียว และตั้งค่า CORS ให้หน้าเว็บเรียก API ได้</p>
+                    <div class="unit-card">
+                        <span class="unit-badge">สัปดาห์ที่ 6–7</span>
+                        <h4>หน่วยที่ 5: Middleware &amp; Request Data Parsing</h4>
+                        <p><strong>สมรรถนะ:</strong> ตรวจข้อมูลและจัดการ Error ไว้ที่เดียวได้</p>
+                        <div class="unit-topics">
+                            <span class="content-tag tag-theory">ทฤษฎี</span> <span>หลักของ Middleware, การตรวจข้อมูลใน Body, CORS</span><br>
+                            <span class="content-tag tag-practice">ปฏิบัติ</span> <span>เขียน Middleware ใช้เอง, ตอบ Error รายช่อง, ตั้งค่า CORS</span>
                         </div>
-                        <a href="unit5.php" class="btn-enter-unit" style="width:auto; white-space:nowrap; margin-left:20px;">ดูเนื้อหา ➔</a>
+                        <div class="unit-output"><span class="content-tag tag-output">สิ่งส่งมอบ</span> <strong>การตรวจข้อมูลรายวิชาและจำกัดจำนวนคำขอ</strong></div>
+                        <div class="unit-enter">
+                            <a href="unit5.php" class="btn-study">เข้าสู่เนื้อหาหน่วยที่ 5 ➔</a>
+                        </div>
                     </div>
 
-                    <div class="unit-card-horizontal" style="background:#fff; border:1px solid #e2e8f0; padding:20px; border-radius:10px; display:flex; justify-content:space-between; align-items:center;">
-                        <div>
-                            <span class="unit-badge" style="background:#f1f5f9; padding:3px 10px; border-radius:15px; font-size:0.8rem; font-weight:700;">หน่วยที่ 6</span>
-                            <span style="font-size:0.8rem; color:#64748b; margin-left:10px; font-weight:600;">สัปดาห์ที่ 8 (5 ชม.)</span>
-                            <h4 style="margin:8px 0 5px 0; color:#0f172a;">RESTful API Design Best Practices</h4>
-                            <p style="font-size:0.85rem; color:#475569; margin:0;">ออกแบบ API จากความต้องการ, แบ่งหน้าข้อมูล, เขียนสัญญาด้วย OpenAPI เปิดหน้าเอกสาร Swagger UI และทำชุดทดสอบใน Postman</p>
+                    <div class="unit-card">
+                        <span class="unit-badge">สัปดาห์ที่ 8</span>
+                        <h4>หน่วยที่ 6: RESTful API Design Best Practices</h4>
+                        <p><strong>สมรรถนะ:</strong> ออกแบบ API จากความต้องการและเขียนเอกสารได้</p>
+                        <div class="unit-topics">
+                            <span class="content-tag tag-theory">ทฤษฎี</span> <span>หลักออกแบบ REST, การแบ่งหน้าข้อมูล, สัญญา OpenAPI</span><br>
+                            <span class="content-tag tag-practice">ปฏิบัติ</span> <span>เปิดหน้าเอกสาร Swagger UI และทำชุดทดสอบใน Postman</span>
                         </div>
-                        <a href="unit6.php" class="btn-enter-unit" style="width:auto; white-space:nowrap; margin-left:20px;">ดูเนื้อหา ➔</a>
+                        <div class="unit-output"><span class="content-tag tag-output">สิ่งส่งมอบ</span> <strong>แบบ API การเข้าเรียนพร้อม OpenAPI</strong></div>
+                        <div class="unit-enter">
+                            <a href="unit6.php" class="btn-study">เข้าสู่เนื้อหาหน่วยที่ 6 ➔</a>
+                        </div>
                     </div>
 
-                    <div class="unit-card-horizontal" style="background:#fff; border:1px solid #e2e8f0; padding:20px; border-radius:10px; display:flex; justify-content:space-between; align-items:center;">
-                        <div>
-                            <span class="unit-badge" style="background:#f1f5f9; padding:3px 10px; border-radius:15px; font-size:0.8rem; font-weight:700;">หน่วยที่ 7</span>
-                            <span style="font-size:0.8rem; color:#64748b; margin-left:10px; font-weight:600;">สัปดาห์ที่ 9-10 (10 ชม.)</span>
-                            <h4 style="margin:8px 0 5px 0; color:#0f172a;">Database Integration (SQL & NoSQL)</h4>
-                            <p style="font-size:0.85rem; color:#475569; margin:0;">ย้ายข้อมูลไป PostgreSQL ด้วย Pool และพารามิเตอร์, ป้องกัน SQL Injection, ใช้ Transaction และเปรียบเทียบกับ MongoDB</p>
+                    <div class="unit-card">
+                        <span class="unit-badge">สัปดาห์ที่ 9–10</span>
+                        <h4>หน่วยที่ 7: Database Integration (SQL &amp; NoSQL)</h4>
+                        <p><strong>สมรรถนะ:</strong> เชื่อม API กับฐานข้อมูลอย่างปลอดภัยได้</p>
+                        <div class="unit-topics">
+                            <span class="content-tag tag-theory">ทฤษฎี</span> <span>Pool, พารามิเตอร์, SQL Injection, Transaction, เทียบกับ MongoDB</span><br>
+                            <span class="content-tag tag-practice">ปฏิบัติ</span> <span>ย้ายข้อมูลของ Score API ไป PostgreSQL</span>
                         </div>
-                        <a href="unit7.php" class="btn-enter-unit" style="width:auto; white-space:nowrap; margin-left:20px;">ดูเนื้อหา ➔</a>
+                        <div class="unit-output"><span class="content-tag tag-output">สิ่งส่งมอบ</span> <strong>ระบบการเข้าเรียนบน PostgreSQL</strong></div>
+                        <div class="unit-enter">
+                            <a href="unit7.php" class="btn-study">เข้าสู่เนื้อหาหน่วยที่ 7 ➔</a>
+                        </div>
                     </div>
 
-                    <div class="unit-card-horizontal" style="background:#fff; border:1px solid #e2e8f0; padding:20px; border-radius:10px; display:flex; justify-content:space-between; align-items:center;">
-                        <div>
-                            <span class="unit-badge" style="background:#f1f5f9; padding:3px 10px; border-radius:15px; font-size:0.8rem; font-weight:700;">หน่วยที่ 8</span>
-                            <span style="font-size:0.8rem; color:#64748b; margin-left:10px; font-weight:600;">สัปดาห์ที่ 11-12 (10 ชม.)</span>
-                            <h4 style="margin:8px 0 5px 0; color:#0f172a;">User Authentication & Security (JWT)</h4>
-                            <p style="font-size:0.85rem; color:#475569; margin:0;">ระบบสมัครสมาชิกและเข้าสู่ระบบด้วย bcrypt และ JWT, กำหนดสิทธิ์ครูและนักศึกษา, จำกัดการลองรหัสผ่าน และทดสอบกรณีไม่มีสิทธิ์</p>
+                    <div class="unit-card">
+                        <span class="unit-badge">สัปดาห์ที่ 11–12</span>
+                        <h4>หน่วยที่ 8: User Authentication &amp; Security (JWT)</h4>
+                        <p><strong>สมรรถนะ:</strong> สร้างระบบเข้าสู่ระบบและกำหนดสิทธิ์ผู้ใช้ได้</p>
+                        <div class="unit-topics">
+                            <span class="content-tag tag-theory">ทฤษฎี</span> <span>bcrypt, JWT, สิทธิ์ครูและนักศึกษา</span><br>
+                            <span class="content-tag tag-practice">ปฏิบัติ</span> <span>สมัครและเข้าสู่ระบบ, จำกัดการลองรหัสผ่าน, ทดสอบกรณีไม่มีสิทธิ์</span>
                         </div>
-                        <a href="unit8.php" class="btn-enter-unit" style="width:auto; white-space:nowrap; margin-left:20px;">ดูเนื้อหา ➔</a>
+                        <div class="unit-output"><span class="content-tag tag-output">สิ่งส่งมอบ</span> <strong>สิทธิ์ตามความเป็นเจ้าของข้อมูล</strong></div>
+                        <div class="unit-enter">
+                            <a href="unit8.php" class="btn-study">เข้าสู่เนื้อหาหน่วยที่ 8 ➔</a>
+                        </div>
                     </div>
 
-                    <div class="unit-card-horizontal" style="background:#fff; border:1px solid #e2e8f0; padding:20px; border-radius:10px; display:flex; justify-content:space-between; align-items:center;">
-                        <div>
-                            <span class="unit-badge" style="background:#f1f5f9; padding:3px 10px; border-radius:15px; font-size:0.8rem; font-weight:700;">หน่วยที่ 9</span>
-                            <span style="font-size:0.8rem; color:#64748b; margin-left:10px; font-weight:600;">สัปดาห์ที่ 13-14 (10 ชม.)</span>
-                            <h4 style="margin:8px 0 5px 0; color:#0f172a;">Integration Testing & Error Logging</h4>
-                            <p style="font-size:0.85rem; color:#475569; margin:0;">เขียนชุดทดสอบอัตโนมัติด้วย Vitest และ Supertest กับ PostgreSQL จริง, บันทึก Log พร้อม Request ID, วัด Coverage และตรวจช่องโหว่ด้วย Trivy</p>
+                    <div class="unit-card">
+                        <span class="unit-badge">สัปดาห์ที่ 13–14</span>
+                        <h4>หน่วยที่ 9: Integration Testing &amp; Error Logging</h4>
+                        <p><strong>สมรรถนะ:</strong> ทดสอบ API อัตโนมัติและหาสาเหตุจาก Log ได้</p>
+                        <div class="unit-topics">
+                            <span class="content-tag tag-theory">ทฤษฎี</span> <span>Unit และ Integration Test, Coverage, Log พร้อม Request ID</span><br>
+                            <span class="content-tag tag-practice">ปฏิบัติ</span> <span>Vitest และ Supertest กับ PostgreSQL จริง, ตรวจช่องโหว่ด้วย Trivy</span>
                         </div>
-                        <a href="unit9.php" class="btn-enter-unit" style="width:auto; white-space:nowrap; margin-left:20px;">ดูเนื้อหา ➔</a>
+                        <div class="unit-output"><span class="content-tag tag-output">สิ่งส่งมอบ</span> <strong>ชุดทดสอบของระบบการเข้าเรียน</strong></div>
+                        <div class="unit-enter">
+                            <a href="unit9.php" class="btn-study">เข้าสู่เนื้อหาหน่วยที่ 9 ➔</a>
+                        </div>
                     </div>
 
-                    <div class="unit-card-horizontal" style="background:#fff; border:1px solid #e2e8f0; padding:20px; border-radius:10px; display:flex; justify-content:space-between; align-items:center;">
-                        <div>
-                            <span class="unit-badge" style="background:#f1f5f9; padding:3px 10px; border-radius:15px; font-size:0.8rem; font-weight:700;">หน่วยที่ 10</span>
-                            <span style="font-size:0.8rem; color:#64748b; margin-left:10px; font-weight:600;">สัปดาห์ที่ 15 (5 ชม.)</span>
-                            <h4 style="margin:8px 0 5px 0; color:#0f172a;">Project Documentation & Deployment</h4>
-                            <p style="font-size:0.85rem; color:#475569; margin:0;">สร้าง Docker Image, ติดตั้งระบบจริงด้วย Compose, สำรองและกู้ข้อมูล, ให้ GitHub Actions รันเทสต์อัตโนมัติ และเขียนเอกสารส่งมอบรุ่น 1.0.0</p>
+                    <div class="unit-card">
+                        <span class="unit-badge">สัปดาห์ที่ 15</span>
+                        <h4>หน่วยที่ 10: Project Documentation &amp; Deployment</h4>
+                        <p><strong>สมรรถนะ:</strong> ติดตั้งและส่งมอบระบบที่ใช้งานจริงได้</p>
+                        <div class="unit-topics">
+                            <span class="content-tag tag-theory">ทฤษฎี</span> <span>Docker Image ที่ปลอดภัย, Health Check, การสำรองและกู้ข้อมูล</span><br>
+                            <span class="content-tag tag-practice">ปฏิบัติ</span> <span>ติดตั้งด้วย Compose, รันเทสต์ด้วย GitHub Actions, เขียนเอกสารส่งมอบ</span>
                         </div>
-                        <a href="unit10.php" class="btn-enter-unit" style="width:auto; white-space:nowrap; margin-left:20px;">ดูเนื้อหา ➔</a>
+                        <div class="unit-output"><span class="content-tag tag-output">สิ่งส่งมอบ</span> <strong>Score API รุ่น 1.0.0</strong></div>
+                        <div class="unit-enter">
+                            <a href="unit10.php" class="btn-study">เข้าสู่เนื้อหาหน่วยที่ 10 ➔</a>
+                        </div>
                     </div>
 
                 </div>

@@ -54,150 +54,215 @@ $active_nav = "server"; // เปิดสถานะเมนูที่ว�
 
             <div class="units-column">
                 <h3 class="section-title">📂 แผนการจัดการเรียนรู้รายสัปดาห์ (สัปดาห์ที่ 1 - 15)</h3>
-                <div class="unit-grid-layout">
-                    <p style="font-size:0.9rem; color:#1e3a8a; background:#eff6ff; border-left:4px solid #2563eb; padding:10px 14px; border-radius:6px; margin:0;">กำลังปรับเนื้อหาเป็น Ubuntu Server 26.04 LTS ทีละหน่วย ปุ่ม “บทเรียนเดิม” เปิดเนื้อหารุ่นก่อน ซึ่งเลขหน่วยในหน้านั้นยังเป็นแผนเดิม แล็บอ้างอิงจาก <a href="https://www.server-world.info/en/note?os=Ubuntu_26.04&amp;p=download" target="_blank" rel="noopener">server-world.info</a></p>
+                <div class="units-area">
 
-                    <div class="unit-card-horizontal" style="background:#fff; border:1px solid #e2e8f0; padding:20px; border-radius:10px; display:flex; justify-content:space-between; align-items:center;">
-                        <div>
-                            <span class="unit-badge" style="background:#f1f5f9; padding:3px 10px; border-radius:15px; font-size:0.8rem; font-weight:700;">สัปดาห์ที่ 1</span>
-                            <h4 style="margin:8px 0 5px 0; color:#0f172a;">หน่วยที่ 1: ระบบปฏิบัติการเครื่องแม่ข่ายและการติดตั้ง</h4>
-                            <p style="font-size:0.85rem; color:#475569; margin:0;"><strong>ทฤษฎี:</strong> บทบาทเครื่องแม่ข่าย, NOS, รุ่น LTS, Hypervisor, เครือข่ายของ VM<br><strong>ปฏิบัติ:</strong> ติดตั้ง Ubuntu Server 26.04 LTS บน VMware, ขยายดิสก์, เข้าด้วย SSH, Snapshot</p>
+                    <div class="unit-card">
+                        <span class="unit-badge">หน่วยเสริม | ใช้ได้ทุกสัปดาห์</span>
+                        <h4>ชุดคำสั่งที่ต้องใช้</h4>
+                        <p><strong>สมรรถนะ:</strong> เลือกคำสั่งให้ตรงกับงาน และใช้แบบขั้นสูงได้</p>
+                        <div class="unit-topics">
+                            <span class="content-tag tag-theory">ทฤษฎี</span> <span>คลังคำสั่ง 14 หมวด: ไฟล์, ข้อความ, Process, tar, ดิสก์, สิทธิ์, แพ็กเกจ, บริการ, เครือข่าย</span><br>
+                            <span class="content-tag tag-practice">ปฏิบัติ</span> <span>nano, vim, sed, awk, kill, tmux และไล่ปัญหาเครือข่าย</span>
                         </div>
-                        <a href="unit1.php" class="btn-enter-unit" style="width:auto; white-space:nowrap; margin-left:20px;">ดูบทเรียน ➔</a>
-                    </div>
-
-                    <div class="unit-card-horizontal" style="background:#fff; border:1px solid #e2e8f0; padding:20px; border-radius:10px; display:flex; justify-content:space-between; align-items:center;">
-                        <div>
-                            <span class="unit-badge" style="background:#f1f5f9; padding:3px 10px; border-radius:15px; font-size:0.8rem; font-weight:700;">สัปดาห์ที่ 2</span>
-                            <h4 style="margin:8px 0 5px 0; color:#0f172a;">หน่วยที่ 2: คำสั่งพื้นฐานและระบบไฟล์</h4>
-                            <p style="font-size:0.85rem; color:#475569; margin:0;"><strong>ทฤษฎี:</strong> Shell, โครงสร้างระบบไฟล์ (FHS), stdin/stdout/stderr<br><strong>ปฏิบัติ:</strong> จัดการไฟล์, nano, วิเคราะห์ Log ด้วย Pipe, tar, เพิ่มดิสก์และกู้เครื่องที่ fstab ผิด</p>
-                        </div>
-                        <a href="unit2.php" class="btn-enter-unit" style="width:auto; white-space:nowrap; margin-left:20px;">ดูบทเรียน ➔</a>
-                    </div>
-
-                    <div class="unit-card-horizontal" style="background:#fff; border:1px solid #e2e8f0; padding:20px; border-radius:10px; display:flex; justify-content:space-between; align-items:center;">
-                        <div>
-                            <span class="unit-badge" style="background:#f1f5f9; padding:3px 10px; border-radius:15px; font-size:0.8rem; font-weight:700;">สัปดาห์ที่ 3</span>
-                            <h4 style="margin:8px 0 5px 0; color:#0f172a;">หน่วยที่ 3: ผู้ใช้ กลุ่ม และสิทธิ์</h4>
-                            <p style="font-size:0.85rem; color:#475569; margin:0;"><strong>ทฤษฎี:</strong> UID/GID, สิทธิ์ rwx, หลักสิทธิ์เท่าที่จำเป็น<br><strong>ปฏิบัติ:</strong> สร้างผู้ใช้ตามแผนก, โฟลเดอร์กลุ่มด้วย SGID, ACL, sudo</p>
-                        </div>
-                        <a href="unit3.php" class="btn-enter-unit" style="width:auto; white-space:nowrap; margin-left:20px;">ดูบทเรียน ➔</a>
-                    </div>
-
-                    <div class="unit-card-horizontal" style="background:#fff; border:1px solid #e2e8f0; padding:20px; border-radius:10px; display:flex; justify-content:space-between; align-items:center;">
-                        <div>
-                            <span class="unit-badge" style="background:#f1f5f9; padding:3px 10px; border-radius:15px; font-size:0.8rem; font-weight:700;">สัปดาห์ที่ 4</span>
-                            <h4 style="margin:8px 0 5px 0; color:#0f172a;">หน่วยที่ 4: การตั้งค่าพื้นฐาน แพ็กเกจ และบริการ</h4>
-                            <p style="font-size:0.85rem; color:#475569; margin:0;"><strong>ทฤษฎี:</strong> IP/Subnet/Gateway, Repository, Dependency, systemd<br><strong>ปฏิบัติ:</strong> Netplan, hostname, เวลา, apt, systemctl, journalctl | เสริม: Cockpit</p>
-                        </div>
-                        <a href="unit4.php" class="btn-enter-unit" style="width:auto; white-space:nowrap; margin-left:20px;">ดูบทเรียน ➔</a>
-                    </div>
-
-                    <div class="unit-card-horizontal" style="background:#fff; border:1px solid #e2e8f0; padding:20px; border-radius:10px; display:flex; justify-content:space-between; align-items:center;">
-                        <div>
-                            <span class="unit-badge" style="background:#f1f5f9; padding:3px 10px; border-radius:15px; font-size:0.8rem; font-weight:700;">สัปดาห์ที่ 5</span>
-                            <h4 style="margin:8px 0 5px 0; color:#0f172a;">หน่วยที่ 5: การควบคุมระยะไกลและ Firewall</h4>
-                            <p style="font-size:0.85rem; color:#475569; margin:0;"><strong>ทฤษฎี:</strong> กุญแจสาธารณะและส่วนตัว, พอร์ต, กฎแบบปฏิเสธไว้ก่อน<br><strong>ปฏิบัติ:</strong> OpenSSH, กุญแจ SSH, SFTP, UFW, Fail2ban | เสริม: WinSCP</p>
-                        </div>
-                        <a href="unit5.php" class="btn-enter-unit" style="width:auto; white-space:nowrap; margin-left:20px;">ดูบทเรียน ➔</a>
-                    </div>
-
-                    <div class="unit-card-horizontal" style="background:#fff; border:1px solid #e2e8f0; padding:20px; border-radius:10px; display:flex; justify-content:space-between; align-items:center;">
-                        <div>
-                            <span class="unit-badge" style="background:#f1f5f9; padding:3px 10px; border-radius:15px; font-size:0.8rem; font-weight:700;">สัปดาห์ที่ 6</span>
-                            <h4 style="margin:8px 0 5px 0; color:#0f172a;">หน่วยที่ 6: DHCP Server</h4>
-                            <p style="font-size:0.85rem; color:#475569; margin:0;"><strong>ทฤษฎี:</strong> กระบวนการ DORA, Scope, Lease<br><strong>ปฏิบัติ:</strong> Kea, จอง IP, ทดสอบจากเครื่องลูกข่าย, ดูแพ็กเก็ตด้วย tcpdump, NAT</p>
-                        </div>
-                        <a href="unit6.php" class="btn-enter-unit" style="width:auto; white-space:nowrap; margin-left:20px;">ดูบทเรียน ➔</a>
-                    </div>
-
-                    <div class="unit-card-horizontal" style="background:#fff; border:1px solid #e2e8f0; padding:20px; border-radius:10px; display:flex; justify-content:space-between; align-items:center;">
-                        <div>
-                            <span class="unit-badge" style="background:#f1f5f9; padding:3px 10px; border-radius:15px; font-size:0.8rem; font-weight:700;">สัปดาห์ที่ 7</span>
-                            <h4 style="margin:8px 0 5px 0; color:#0f172a;">หน่วยที่ 7: DNS Server</h4>
-                            <p style="font-size:0.85rem; color:#475569; margin:0;"><strong>ทฤษฎี:</strong> ลำดับชั้น DNS, Zone, ชนิดของ Record, Cache<br><strong>ปฏิบัติ:</strong> BIND 9, Forward และ Reverse Zone, Forwarder, dig | เสริม: Webmin, Technitium DNS</p>
-                        </div>
-                        <a href="unit7.php" class="btn-enter-unit" style="width:auto; white-space:nowrap; margin-left:20px;">ดูบทเรียน ➔</a>
-                    </div>
-
-                    <div class="unit-card-horizontal" style="background:#fef3c7; border:1px solid #e2e8f0; padding:20px; border-radius:10px; display:flex; justify-content:space-between; align-items:center;">
-                        <div>
-                            <span class="unit-badge" style="background:#f1f5f9; padding:3px 10px; border-radius:15px; font-size:0.8rem; font-weight:700;">สัปดาห์ที่ 8</span>
-                            <h4 style="margin:8px 0 5px 0; color:#0f172a;">สอบปฏิบัติกลางภาค (หน่วยที่ 1–7)</h4>
-                            <p style="font-size:0.85rem; color:#475569; margin:0;"><strong>ปฏิบัติ:</strong> ตั้งเครื่องแม่ข่ายตามโจทย์ และแก้ระบบที่เสีย</p>
+                        <div class="unit-output"><span class="content-tag tag-output">สิ่งส่งมอบ</span> <strong>ไม่มีใบงาน ใช้ฝึกและเปิดค้น</strong></div>
+                        <div class="unit-enter">
+                            <a href="commands.php" class="btn-study">เข้าสู่เนื้อหาหน่วยเสริม ➔</a>
                         </div>
                     </div>
 
-                    <div class="unit-card-horizontal" style="background:#fff; border:1px solid #e2e8f0; padding:20px; border-radius:10px; display:flex; justify-content:space-between; align-items:center;">
-                        <div>
-                            <span class="unit-badge" style="background:#f1f5f9; padding:3px 10px; border-radius:15px; font-size:0.8rem; font-weight:700;">สัปดาห์ที่ 9</span>
-                            <h4 style="margin:8px 0 5px 0; color:#0f172a;">หน่วยที่ 8: Web Server และ SSL Certificate</h4>
-                            <p style="font-size:0.85rem; color:#475569; margin:0;"><strong>ทฤษฎี:</strong> HTTP/HTTPS, Virtual Host, ใบรับรองและ CA<br><strong>ปฏิบัติ:</strong> Virtual Host ด้วย Nginx และ Apache, Reverse Proxy, HTTPS, Caddy, Nginx Proxy Manager, อ่าน Log</p>
+                    <div class="unit-card">
+                        <span class="unit-badge">สัปดาห์ที่ 1</span>
+                        <h4>หน่วยที่ 1: ระบบปฏิบัติการเครื่องแม่ข่ายและการติดตั้ง</h4>
+                        <p><strong>สมรรถนะ:</strong> ติดตั้ง Ubuntu Server และเข้าใช้ผ่าน SSH ได้</p>
+                        <div class="unit-topics">
+                            <span class="content-tag tag-theory">ทฤษฎี</span> <span>บทบาทเครื่องแม่ข่าย, NOS, รุ่น LTS, Hypervisor, เครือข่ายของ VM</span><br>
+                            <span class="content-tag tag-practice">ปฏิบัติ</span> <span>ติดตั้ง Ubuntu Server 26.04 LTS บน VMware, ขยายดิสก์, เข้าด้วย SSH, Snapshot</span>
                         </div>
-                        <a href="unit8.php" class="btn-enter-unit" style="width:auto; white-space:nowrap; margin-left:20px;">ดูบทเรียน ➔</a>
+                        <div class="unit-output"><span class="content-tag tag-output">สิ่งส่งมอบ</span> <strong>เครื่องแม่ข่ายพร้อมใช้และบันทึกประจำเครื่อง</strong></div>
+                        <div class="unit-enter">
+                            <a href="unit1.php" class="btn-study">เข้าสู่เนื้อหาหน่วยที่ 1 ➔</a>
+                        </div>
                     </div>
 
-                    <div class="unit-card-horizontal" style="background:#fff; border:1px solid #e2e8f0; padding:20px; border-radius:10px; display:flex; justify-content:space-between; align-items:center;">
-                        <div>
-                            <span class="unit-badge" style="background:#f1f5f9; padding:3px 10px; border-radius:15px; font-size:0.8rem; font-weight:700;">สัปดาห์ที่ 10</span>
-                            <h4 style="margin:8px 0 5px 0; color:#0f172a;">หน่วยที่ 9: Database Server</h4>
-                            <p style="font-size:0.85rem; color:#475569; margin:0;"><strong>ทฤษฎี:</strong> RDBMS, ผู้ใช้และสิทธิ์ในฐานข้อมูล, การสำรอง<br><strong>ปฏิบัติ:</strong> MariaDB, PostgreSQL, สำรองและกู้คืน | หน้าเว็บ: phpMyAdmin, pgAdmin</p>
+                    <div class="unit-card">
+                        <span class="unit-badge">สัปดาห์ที่ 2</span>
+                        <h4>หน่วยที่ 2: คำสั่งพื้นฐานและระบบไฟล์</h4>
+                        <p><strong>สมรรถนะ:</strong> จัดการไฟล์และวิเคราะห์ Log ด้วยคำสั่งได้</p>
+                        <div class="unit-topics">
+                            <span class="content-tag tag-theory">ทฤษฎี</span> <span>Shell, โครงสร้างระบบไฟล์ (FHS), stdin/stdout/stderr</span><br>
+                            <span class="content-tag tag-practice">ปฏิบัติ</span> <span>จัดการไฟล์, nano, วิเคราะห์ Log ด้วย Pipe, tar, เพิ่มดิสก์และกู้เครื่องที่ fstab ผิด</span>
                         </div>
-                        <a href="unit9.php" class="btn-enter-unit" style="width:auto; white-space:nowrap; margin-left:20px;">ดูบทเรียน ➔</a>
+                        <div class="unit-output"><span class="content-tag tag-output">สิ่งส่งมอบ</span> <strong>รายงานวิเคราะห์ Log และดิสก์ข้อมูล</strong></div>
+                        <div class="unit-enter">
+                            <a href="unit2.php" class="btn-study">เข้าสู่เนื้อหาหน่วยที่ 2 ➔</a>
+                        </div>
                     </div>
 
-                    <div class="unit-card-horizontal" style="background:#fff; border:1px solid #e2e8f0; padding:20px; border-radius:10px; display:flex; justify-content:space-between; align-items:center;">
-                        <div>
-                            <span class="unit-badge" style="background:#f1f5f9; padding:3px 10px; border-radius:15px; font-size:0.8rem; font-weight:700;">สัปดาห์ที่ 11</span>
-                            <h4 style="margin:8px 0 5px 0; color:#0f172a;">หน่วยที่ 10: File and Resource Sharing Server</h4>
-                            <p style="font-size:0.85rem; color:#475569; margin:0;"><strong>ทฤษฎี:</strong> SMB เทียบ NFS, สิทธิ์ของแชร์และไฟล์<br><strong>ปฏิบัติ:</strong> Samba แยกแผนก, ต่อไดรฟ์จาก Windows, NFS | เสริม: Webmin</p>
+                    <div class="unit-card">
+                        <span class="unit-badge">สัปดาห์ที่ 3</span>
+                        <h4>หน่วยที่ 3: ผู้ใช้ กลุ่ม และสิทธิ์</h4>
+                        <p><strong>สมรรถนะ:</strong> กำหนดผู้ใช้ กลุ่ม และสิทธิ์ตามหน้าที่ได้</p>
+                        <div class="unit-topics">
+                            <span class="content-tag tag-theory">ทฤษฎี</span> <span>UID/GID, สิทธิ์ rwx, หลักสิทธิ์เท่าที่จำเป็น</span><br>
+                            <span class="content-tag tag-practice">ปฏิบัติ</span> <span>สร้างผู้ใช้ตามแผนก, โฟลเดอร์กลุ่มด้วย SGID, ACL, sudo</span>
                         </div>
-                        <a href="unit10.php" class="btn-enter-unit" style="width:auto; white-space:nowrap; margin-left:20px;">ดูบทเรียน ➔</a>
+                        <div class="unit-output"><span class="content-tag tag-output">สิ่งส่งมอบ</span> <strong>ระบบสิทธิ์ของบริษัทที่ตรวจสอบได้</strong></div>
+                        <div class="unit-enter">
+                            <a href="unit3.php" class="btn-study">เข้าสู่เนื้อหาหน่วยที่ 3 ➔</a>
+                        </div>
                     </div>
 
-                    <div class="unit-card-horizontal" style="background:#fff; border:1px solid #e2e8f0; padding:20px; border-radius:10px; display:flex; justify-content:space-between; align-items:center;">
-                        <div>
-                            <span class="unit-badge" style="background:#f1f5f9; padding:3px 10px; border-radius:15px; font-size:0.8rem; font-weight:700;">สัปดาห์ที่ 12</span>
-                            <h4 style="margin:8px 0 5px 0; color:#0f172a;">หน่วยที่ 11: Proxy และ AAA Server</h4>
-                            <p style="font-size:0.85rem; color:#475569; margin:0;"><strong>ทฤษฎี:</strong> Forward และ Reverse Proxy, AAA, RADIUS<br><strong>ปฏิบัติ:</strong> Squid จำกัดเว็บและเวลา, FreeRADIUS | เสริม: SARG, daloRADIUS</p>
+                    <div class="unit-card">
+                        <span class="unit-badge">สัปดาห์ที่ 4</span>
+                        <h4>หน่วยที่ 4: การตั้งค่าพื้นฐาน แพ็กเกจ และบริการ</h4>
+                        <p><strong>สมรรถนะ:</strong> ตั้งค่าเครือข่าย แพ็กเกจ และบริการของเครื่องได้</p>
+                        <div class="unit-topics">
+                            <span class="content-tag tag-theory">ทฤษฎี</span> <span>IP/Subnet/Gateway, Repository, Dependency, systemd</span><br>
+                            <span class="content-tag tag-practice">ปฏิบัติ</span> <span>Netplan, hostname, เวลา, apt, systemctl, journalctl | เสริม: Cockpit</span>
                         </div>
-                        <a href="unit11.php" class="btn-enter-unit" style="width:auto; white-space:nowrap; margin-left:20px;">ดูบทเรียน ➔</a>
+                        <div class="unit-output"><span class="content-tag tag-output">สิ่งส่งมอบ</span> <strong>บริการที่เปิดเองหลังเปิดเครื่องและตรวจสอบได้</strong></div>
+                        <div class="unit-enter">
+                            <a href="unit4.php" class="btn-study">เข้าสู่เนื้อหาหน่วยที่ 4 ➔</a>
+                        </div>
                     </div>
 
-                    <div class="unit-card-horizontal" style="background:#fff; border:1px solid #e2e8f0; padding:20px; border-radius:10px; display:flex; justify-content:space-between; align-items:center;">
-                        <div>
-                            <span class="unit-badge" style="background:#f1f5f9; padding:3px 10px; border-radius:15px; font-size:0.8rem; font-weight:700;">สัปดาห์ที่ 13</span>
-                            <h4 style="margin:8px 0 5px 0; color:#0f172a;">หน่วยที่ 12: Container และ IoT Platform</h4>
-                            <p style="font-size:0.85rem; color:#475569; margin:0;"><strong>ทฤษฎี:</strong> VM เทียบ Container, Image, Volume, MQTT<br><strong>ปฏิบัติ:</strong> Docker, Compose, Mosquitto, Node-RED | เสริม: EMQX, Portainer</p>
+                    <div class="unit-card">
+                        <span class="unit-badge">สัปดาห์ที่ 5</span>
+                        <h4>หน่วยที่ 5: การควบคุมระยะไกลและ Firewall</h4>
+                        <p><strong>สมรรถนะ:</strong> เข้าเครื่องจากระยะไกลและจำกัดการเข้าถึงอย่างปลอดภัยได้</p>
+                        <div class="unit-topics">
+                            <span class="content-tag tag-theory">ทฤษฎี</span> <span>กุญแจสาธารณะและส่วนตัว, พอร์ต, กฎแบบปฏิเสธไว้ก่อน</span><br>
+                            <span class="content-tag tag-practice">ปฏิบัติ</span> <span>OpenSSH, กุญแจ SSH, SFTP, UFW, Fail2ban | เสริม: WinSCP</span>
                         </div>
-                        <a href="unit12.php" class="btn-enter-unit" style="width:auto; white-space:nowrap; margin-left:20px;">ดูบทเรียน ➔</a>
+                        <div class="unit-output"><span class="content-tag tag-output">สิ่งส่งมอบ</span> <strong>นโยบายการเข้าถึงเครื่องแม่ข่าย</strong></div>
+                        <div class="unit-enter">
+                            <a href="unit5.php" class="btn-study">เข้าสู่เนื้อหาหน่วยที่ 5 ➔</a>
+                        </div>
                     </div>
 
-                    <div class="unit-card-horizontal" style="background:#fff; border:1px solid #e2e8f0; padding:20px; border-radius:10px; display:flex; justify-content:space-between; align-items:center;">
-                        <div>
-                            <span class="unit-badge" style="background:#f1f5f9; padding:3px 10px; border-radius:15px; font-size:0.8rem; font-weight:700;">สัปดาห์ที่ 14</span>
-                            <h4 style="margin:8px 0 5px 0; color:#0f172a;">หน่วยที่ 13: สคริปต์และการดูแลระบบ</h4>
-                            <p style="font-size:0.85rem; color:#475569; margin:0;"><strong>ทฤษฎี:</strong> Bash, Exit code, หลักสำรอง 3-2-1<br><strong>ปฏิบัติ:</strong> สคริปต์สำรองข้อมูล, cron, systemd timer, rsync, Prometheus, ซ้อมกู้คืน | เสริม: Grafana</p>
+                    <div class="unit-card">
+                        <span class="unit-badge">สัปดาห์ที่ 6</span>
+                        <h4>หน่วยที่ 6: DHCP Server</h4>
+                        <p><strong>สมรรถนะ:</strong> แจก IP ในวงที่กำหนดและหาสาเหตุที่ลูกข่ายไม่ได้ IP ได้</p>
+                        <div class="unit-topics">
+                            <span class="content-tag tag-theory">ทฤษฎี</span> <span>กระบวนการ DORA, Scope, Lease</span><br>
+                            <span class="content-tag tag-practice">ปฏิบัติ</span> <span>Kea, จอง IP, ทดสอบจากเครื่องลูกข่าย, ดูแพ็กเก็ตด้วย tcpdump, NAT</span>
                         </div>
-                        <a href="unit13.php" class="btn-enter-unit" style="width:auto; white-space:nowrap; margin-left:20px;">ดูบทเรียน ➔</a>
+                        <div class="unit-output"><span class="content-tag tag-output">สิ่งส่งมอบ</span> <strong>แผนแจก IP ของบริษัท</strong></div>
+                        <div class="unit-enter">
+                            <a href="unit6.php" class="btn-study">เข้าสู่เนื้อหาหน่วยที่ 6 ➔</a>
+                        </div>
                     </div>
 
-                    <div class="unit-card-horizontal" style="background:#f0fdf4; border:1px solid #86efac; padding:20px; border-radius:10px; display:flex; justify-content:space-between; align-items:center;">
-                        <div>
-                            <span class="unit-badge" style="background:#dcfce7; color:#166534; padding:3px 10px; border-radius:15px; font-size:0.8rem; font-weight:700;">หน่วยเสริม | ใช้ได้ทุกสัปดาห์</span>
-                            <h4 style="margin:8px 0 5px 0; color:#0f172a;">ชุดคำสั่งที่ต้องใช้: คลังคำสั่ง 14 หมวด พร้อมวิธีใช้ขั้นสูง</h4>
-                            <p style="font-size:0.85rem; color:#475569; margin:0;"><strong>เนื้อหา:</strong> ไฟล์, ข้อความ, Process, tar, ดิสก์, สิทธิ์, แพ็กเกจ, บริการ, เครือข่าย และงานระยะไกล<br><strong>ฝึก:</strong> nano, vim, sed, awk, kill, tmux และไล่ปัญหาเครือข่าย</p>
+                    <div class="unit-card">
+                        <span class="unit-badge">สัปดาห์ที่ 7</span>
+                        <h4>หน่วยที่ 7: DNS Server</h4>
+                        <p><strong>สมรรถนะ:</strong> สร้าง Zone และตรวจการแปลงชื่อได้</p>
+                        <div class="unit-topics">
+                            <span class="content-tag tag-theory">ทฤษฎี</span> <span>ลำดับชั้น DNS, Zone, ชนิดของ Record, Cache</span><br>
+                            <span class="content-tag tag-practice">ปฏิบัติ</span> <span>BIND 9, Forward และ Reverse Zone, Forwarder, dig | เสริม: Webmin, Technitium DNS</span>
                         </div>
-                        <a href="commands.php" class="btn-enter-unit" style="width:auto; white-space:nowrap; margin-left:20px;">ดูบทเรียน ➔</a>
+                        <div class="unit-output"><span class="content-tag tag-output">สิ่งส่งมอบ</span> <strong>DNS ภายในของบริษัท</strong></div>
+                        <div class="unit-enter">
+                            <a href="unit7.php" class="btn-study">เข้าสู่เนื้อหาหน่วยที่ 7 ➔</a>
+                        </div>
                     </div>
 
-                    <div class="unit-card-horizontal" style="background:#fff; border:1px solid #e2e8f0; padding:20px; border-radius:10px; display:flex; justify-content:space-between; align-items:center;">
-                        <div>
-                            <span class="unit-badge" style="background:#f1f5f9; padding:3px 10px; border-radius:15px; font-size:0.8rem; font-weight:700;">สัปดาห์ที่ 15</span>
-                            <h4 style="margin:8px 0 5px 0; color:#0f172a;">โครงงานและนำเสนอ</h4>
-                            <p style="font-size:0.85rem; color:#475569; margin:0;"><strong>ปฏิบัติ:</strong> ระบบเครื่องแม่ข่ายขององค์กรขนาดเล็ก ทำเป็นทีม มีผังเครือข่าย คู่มือ และแก้เหตุเสียต่อหน้ากรรมการ</p>
+                    <div class="unit-card">
+                        <span class="unit-badge">สัปดาห์ที่ 9</span>
+                        <h4>หน่วยที่ 8: Web Server และ SSL Certificate</h4>
+                        <p><strong>สมรรถนะ:</strong> ให้บริการหลายเว็บในเครื่องเดียวผ่าน HTTPS ได้</p>
+                        <div class="unit-topics">
+                            <span class="content-tag tag-theory">ทฤษฎี</span> <span>HTTP/HTTPS, Virtual Host, ใบรับรองและ CA</span><br>
+                            <span class="content-tag tag-practice">ปฏิบัติ</span> <span>Virtual Host ด้วย Nginx และ Apache, Reverse Proxy, HTTPS, Caddy, Nginx Proxy Manager, อ่าน Log</span>
                         </div>
-                        <a href="final-project.php" class="btn-enter-unit" style="width:auto; white-space:nowrap; margin-left:20px;">รายละเอียด ➔</a>
+                        <div class="unit-output"><span class="content-tag tag-output">สิ่งส่งมอบ</span> <strong>เว็บของบริษัทพร้อม HTTPS</strong></div>
+                        <div class="unit-enter">
+                            <a href="unit8.php" class="btn-study">เข้าสู่เนื้อหาหน่วยที่ 8 ➔</a>
+                        </div>
+                    </div>
+
+                    <div class="unit-card">
+                        <span class="unit-badge">สัปดาห์ที่ 10</span>
+                        <h4>หน่วยที่ 9: Database Server</h4>
+                        <p><strong>สมรรถนะ:</strong> ติดตั้งฐานข้อมูล กำหนดสิทธิ์ สำรอง และกู้คืนได้</p>
+                        <div class="unit-topics">
+                            <span class="content-tag tag-theory">ทฤษฎี</span> <span>RDBMS, ผู้ใช้และสิทธิ์ในฐานข้อมูล, การสำรอง</span><br>
+                            <span class="content-tag tag-practice">ปฏิบัติ</span> <span>MariaDB, PostgreSQL, สำรองและกู้คืน | หน้าเว็บ: phpMyAdmin, pgAdmin</span>
+                        </div>
+                        <div class="unit-output"><span class="content-tag tag-output">สิ่งส่งมอบ</span> <strong>ฐานข้อมูลที่จำกัดสิทธิ์และกู้คืนได้</strong></div>
+                        <div class="unit-enter">
+                            <a href="unit9.php" class="btn-study">เข้าสู่เนื้อหาหน่วยที่ 9 ➔</a>
+                        </div>
+                    </div>
+
+                    <div class="unit-card">
+                        <span class="unit-badge">สัปดาห์ที่ 11</span>
+                        <h4>หน่วยที่ 10: File and Resource Sharing Server</h4>
+                        <p><strong>สมรรถนะ:</strong> แชร์ไฟล์ตามแผนกให้ Windows และ Linux ใช้ร่วมกันได้</p>
+                        <div class="unit-topics">
+                            <span class="content-tag tag-theory">ทฤษฎี</span> <span>SMB เทียบ NFS, สิทธิ์ของแชร์และไฟล์</span><br>
+                            <span class="content-tag tag-practice">ปฏิบัติ</span> <span>Samba แยกแผนก, ต่อไดรฟ์จาก Windows, NFS | เสริม: Webmin</span>
+                        </div>
+                        <div class="unit-output"><span class="content-tag tag-output">สิ่งส่งมอบ</span> <strong>แม่ข่ายไฟล์ของบริษัท</strong></div>
+                        <div class="unit-enter">
+                            <a href="unit10.php" class="btn-study">เข้าสู่เนื้อหาหน่วยที่ 10 ➔</a>
+                        </div>
+                    </div>
+
+                    <div class="unit-card">
+                        <span class="unit-badge">สัปดาห์ที่ 12</span>
+                        <h4>หน่วยที่ 11: Proxy และ AAA Server</h4>
+                        <p><strong>สมรรถนะ:</strong> ควบคุมการใช้เว็บและยืนยันตัวตนผู้ใช้จากส่วนกลางได้</p>
+                        <div class="unit-topics">
+                            <span class="content-tag tag-theory">ทฤษฎี</span> <span>Forward และ Reverse Proxy, AAA, RADIUS</span><br>
+                            <span class="content-tag tag-practice">ปฏิบัติ</span> <span>Squid จำกัดเว็บและเวลา, FreeRADIUS | เสริม: SARG, daloRADIUS</span>
+                        </div>
+                        <div class="unit-output"><span class="content-tag tag-output">สิ่งส่งมอบ</span> <strong>Proxy ขององค์กรพร้อมรายงานการใช้งาน</strong></div>
+                        <div class="unit-enter">
+                            <a href="unit11.php" class="btn-study">เข้าสู่เนื้อหาหน่วยที่ 11 ➔</a>
+                        </div>
+                    </div>
+
+                    <div class="unit-card">
+                        <span class="unit-badge">สัปดาห์ที่ 13</span>
+                        <h4>หน่วยที่ 12: Container และ IoT Platform</h4>
+                        <p><strong>สมรรถนะ:</strong> ให้บริการด้วย Container และรับส่งข้อมูล IoT ได้</p>
+                        <div class="unit-topics">
+                            <span class="content-tag tag-theory">ทฤษฎี</span> <span>VM เทียบ Container, Image, Volume, MQTT</span><br>
+                            <span class="content-tag tag-practice">ปฏิบัติ</span> <span>Docker, Compose, Mosquitto, Node-RED | เสริม: EMQX, Portainer</span>
+                        </div>
+                        <div class="unit-output"><span class="content-tag tag-output">สิ่งส่งมอบ</span> <strong>ระบบ IoT สองห้อง</strong></div>
+                        <div class="unit-enter">
+                            <a href="unit12.php" class="btn-study">เข้าสู่เนื้อหาหน่วยที่ 12 ➔</a>
+                        </div>
+                    </div>
+
+                    <div class="unit-card">
+                        <span class="unit-badge">สัปดาห์ที่ 14</span>
+                        <h4>หน่วยที่ 13: สคริปต์และการดูแลระบบ</h4>
+                        <p><strong>สมรรถนะ:</strong> สำรอง กู้คืน และเฝ้าดูระบบโดยอัตโนมัติได้</p>
+                        <div class="unit-topics">
+                            <span class="content-tag tag-theory">ทฤษฎี</span> <span>Bash, Exit code, หลักสำรอง 3-2-1</span><br>
+                            <span class="content-tag tag-practice">ปฏิบัติ</span> <span>สคริปต์สำรองข้อมูล, cron, systemd timer, rsync, Prometheus, ซ้อมกู้คืน | เสริม: Grafana</span>
+                        </div>
+                        <div class="unit-output"><span class="content-tag tag-output">สิ่งส่งมอบ</span> <strong>คู่มือกู้คืน server01</strong></div>
+                        <div class="unit-enter">
+                            <a href="unit13.php" class="btn-study">เข้าสู่เนื้อหาหน่วยที่ 13 ➔</a>
+                        </div>
+                    </div>
+
+                    <div class="unit-card">
+                        <span class="unit-badge">สัปดาห์ที่ 15</span>
+                        <h4>โครงงานและนำเสนอ</h4>
+                        <p><strong>สมรรถนะ:</strong> ใช้ทุกบริการร่วมกันเป็นระบบเดียวและแก้เหตุเสียได้</p>
+                        <div class="unit-topics">
+                            <span class="content-tag tag-practice">ปฏิบัติ</span> <span>ระบบเครื่องแม่ข่ายขององค์กรขนาดเล็ก ทำเป็นทีม และแก้เหตุเสียต่อหน้ากรรมการ</span>
+                        </div>
+                        <div class="unit-output"><span class="content-tag tag-output">สิ่งส่งมอบ</span> <strong>ระบบที่ใช้งานได้ ผังเครือข่าย และคู่มือ</strong></div>
+                        <div class="unit-enter">
+                            <a href="final-project.php" class="btn-study">ดูรายละเอียดโครงงาน ➔</a>
+                        </div>
                     </div>
 
                 </div>

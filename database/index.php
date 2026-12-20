@@ -53,86 +53,118 @@ $active_nav = "database"; // เปิดสถานะเมนูที่ว
 
             <div class="units-column">
                 <h3 class="section-title">📂 รายชื่อหน่วยการเรียนรู้ (สัปดาห์ที่ 1 - 15)</h3>
-                <div class="unit-grid-layout">
+                <div class="units-area">
 
-                    <div class="unit-card-horizontal" style="background:#fff; border:1px solid #e2e8f0; padding:20px; border-radius:10px; display:flex; justify-content:space-between; align-items:center;">
-                        <div>
-                            <span class="unit-badge" style="background:#f1f5f9; padding:3px 10px; border-radius:15px; font-size:0.8rem; font-weight:700;">หน่วยที่ 1</span>
-                            <span style="font-size:0.8rem; color:#64748b; margin-left:10px; font-weight:600;">สัปดาห์ที่ 1-2 (10 ชม.)</span>
-                            <h4 style="margin:8px 0 5px 0; color:#0f172a;">ความรู้เบื้องต้นและรูปแบบการจัดเก็บข้อมูลในระบบฐานข้อมูล</h4>
-                            <p style="font-size:0.85rem; color:#475569; margin:0;">สถาปัตยกรรมฐานข้อมูล การจำแนก Relational เทียบกับ Non-Relational และโมเดลการเก็บข้อมูลแบบ Key-value และ Document เบื้องต้น</p>
+                    <div class="unit-card">
+                        <span class="unit-badge">สัปดาห์ที่ 1–2</span>
+                        <h4>หน่วยที่ 1: ความรู้เบื้องต้นและรูปแบบการจัดเก็บข้อมูลในระบบฐานข้อมูล</h4>
+                        <p><strong>สมรรถนะ:</strong> เลือกรูปแบบการจัดเก็บข้อมูลให้เหมาะกับงานได้</p>
+                        <div class="unit-topics">
+                            <span class="content-tag tag-theory">ทฤษฎี</span> <span>สถาปัตยกรรมฐานข้อมูล, Relational เทียบกับ Non-Relational, Key-value และ Document</span><br>
+                            <span class="content-tag tag-practice">ปฏิบัติ</span> <span>ติดตั้งและทดลองใช้ MySQL กับ MongoDB</span>
                         </div>
-                        <a href="unit1.php" class="btn-enter-unit" style="width:auto; white-space:nowrap; margin-left:20px;">ดูเนื้อหา ➔</a>
+                        <div class="unit-output"><span class="content-tag tag-output">สิ่งส่งมอบ</span> <strong>ผลวิเคราะห์และเลือกรูปแบบการจัดเก็บข้อมูล</strong></div>
+                        <div class="unit-enter">
+                            <a href="unit1.php" class="btn-study">เข้าสู่เนื้อหาหน่วยที่ 1 ➔</a>
+                        </div>
                     </div>
 
-                    <div class="unit-card-horizontal" style="background:#fff; border:1px solid #e2e8f0; padding:20px; border-radius:10px; display:flex; justify-content:space-between; align-items:center;">
-                        <div>
-                            <span class="unit-badge" style="background:#f1f5f9; padding:3px 10px; border-radius:15px; font-size:0.8rem; font-weight:700;">หน่วยที่ 2</span>
-                            <span style="font-size:0.8rem; color:#64748b; margin-left:10px; font-weight:600;">สัปดาห์ที่ 3 (5 ชม.)</span>
-                            <h4 style="margin:8px 0 5px 0; color:#0f172a;">กลไกการจัดเก็บข้อมูลและสถาปัตยกรรม Storage Engine</h4>
-                            <p style="font-size:0.85rem; color:#475569; margin:0;">สถาปัตยกรรมและโครงสร้าง B+Tree, LSM-Tree, Columnar, In-Memory พร้อม WAL/MVCC เปรียบเทียบ Storage Engine ของ MySQL, MariaDB, PostgreSQL, SQL Server, MongoDB, Redis, Firebase จากอดีตถึงอนาคต และ Lab ทดลองจริง 7 ฐานข้อมูลด้วย Docker</p>
+                    <div class="unit-card">
+                        <span class="unit-badge">สัปดาห์ที่ 3</span>
+                        <h4>หน่วยที่ 2: กลไกการจัดเก็บข้อมูลและสถาปัตยกรรม Storage Engine</h4>
+                        <p><strong>สมรรถนะ:</strong> เลือก Storage Engine จากผลการทดลองได้</p>
+                        <div class="unit-topics">
+                            <span class="content-tag tag-theory">ทฤษฎี</span> <span>B+Tree, LSM-Tree, Columnar, In-Memory, WAL/MVCC</span><br>
+                            <span class="content-tag tag-practice">ปฏิบัติ</span> <span>ทดลองจริง 7 ฐานข้อมูลด้วย Docker และเปรียบเทียบผล</span>
                         </div>
-                        <a href="unit2.php" class="btn-enter-unit" style="width:auto; white-space:nowrap; margin-left:20px;">ดูเนื้อหา ➔</a>
+                        <div class="unit-output"><span class="content-tag tag-output">สิ่งส่งมอบ</span> <strong>รายงานเปรียบเทียบ Storage Engine</strong></div>
+                        <div class="unit-enter">
+                            <a href="unit2.php" class="btn-study">เข้าสู่เนื้อหาหน่วยที่ 2 ➔</a>
+                        </div>
                     </div>
 
-                    <div class="unit-card-horizontal" style="background:#fff; border:1px solid #e2e8f0; padding:20px; border-radius:10px; display:flex; justify-content:space-between; align-items:center;">
-                        <div>
-                            <span class="unit-badge" style="background:#f1f5f9; padding:3px 10px; border-radius:15px; font-size:0.8rem; font-weight:700;">หน่วยที่ 3</span>
-                            <span style="font-size:0.8rem; color:#64748b; margin-left:10px; font-weight:600;">สัปดาห์ที่ 4 (5 ชม.)</span>
-                            <h4 style="margin:8px 0 5px 0; color:#0f172a;">การจัดการมุมมองข้อมูลด้วย View</h4>
-                            <p style="font-size:0.85rem; color:#475569; margin:0;">ความหมาย ไวยากรณ์ การสร้าง แก้ไข ลบ Updatable View, WITH CHECK OPTION, Materialized View และการใช้ View กับ GRANT เพื่อความมั่นคงปลอดภัย พร้อม Run SQL ในหน้าเรียน 20 ตัวอย่าง เปรียบเทียบ 9 ระบบฐานข้อมูล และ Lab ผู้ใช้จริงด้วย Docker</p>
+                    <div class="unit-card">
+                        <span class="unit-badge">สัปดาห์ที่ 4</span>
+                        <h4>หน่วยที่ 3: การจัดการมุมมองข้อมูลด้วย View</h4>
+                        <p><strong>สมรรถนะ:</strong> ใช้ View จำกัดข้อมูลที่ผู้ใช้แต่ละกลุ่มเห็นได้</p>
+                        <div class="unit-topics">
+                            <span class="content-tag tag-theory">ทฤษฎี</span> <span>Updatable View, WITH CHECK OPTION, Materialized View, GRANT</span><br>
+                            <span class="content-tag tag-practice">ปฏิบัติ</span> <span>Run SQL ในหน้าเรียน 20 ตัวอย่าง และทดสอบผู้ใช้จริงด้วย Docker</span>
                         </div>
-                        <a href="unit3.php" class="btn-enter-unit" style="width:auto; white-space:nowrap; margin-left:20px;">ดูเนื้อหา ➔</a>
+                        <div class="unit-output"><span class="content-tag tag-output">สิ่งส่งมอบ</span> <strong>View ของระบบทะเบียนสำหรับผู้ใช้ 3 กลุ่ม</strong></div>
+                        <div class="unit-enter">
+                            <a href="unit3.php" class="btn-study">เข้าสู่เนื้อหาหน่วยที่ 3 ➔</a>
+                        </div>
                     </div>
 
-                    <div class="unit-card-horizontal" style="background:#fff; border:1px solid #e2e8f0; padding:20px; border-radius:10px; display:flex; justify-content:space-between; align-items:center;">
-                        <div>
-                            <span class="unit-badge" style="background:#f1f5f9; padding:3px 10px; border-radius:15px; font-size:0.8rem; font-weight:700;">หน่วยที่ 4</span>
-                            <span style="font-size:0.8rem; color:#64748b; margin-left:10px; font-weight:600;">สัปดาห์ที่ 5-6 (10 ชม.)</span>
-                            <h4 style="margin:8px 0 5px 0; color:#0f172a;">การโปรแกรมฐานข้อมูลด้วย Stored Procedure และ Function</h4>
-                            <p style="font-size:0.85rem; color:#475569; margin:0;">ประโยชน์ของ Stored Routine การสร้าง Function และ Stored Procedure พารามิเตอร์ IN/OUT/INOUT การจัดการข้อผิดพลาด และ GRANT EXECUTE พร้อม Run SQL ในหน้าเว็บ และ Routine Lab (MySQL, PostgreSQL, SQL Server, PHP) ด้วย Docker</p>
+                    <div class="unit-card">
+                        <span class="unit-badge">สัปดาห์ที่ 5–6</span>
+                        <h4>หน่วยที่ 4: การโปรแกรมฐานข้อมูลด้วย Stored Procedure และ Function</h4>
+                        <p><strong>สมรรถนะ:</strong> เขียนและควบคุมสิทธิ์ Routine ในฐานข้อมูลได้</p>
+                        <div class="unit-topics">
+                            <span class="content-tag tag-theory">ทฤษฎี</span> <span>Function, Stored Procedure, พารามิเตอร์ IN/OUT/INOUT, การจัดการข้อผิดพลาด</span><br>
+                            <span class="content-tag tag-practice">ปฏิบัติ</span> <span>Run SQL และ Routine Lab ใน MySQL, PostgreSQL, SQL Server และ PHP</span>
                         </div>
-                        <a href="unit4.php" class="btn-enter-unit" style="width:auto; white-space:nowrap; margin-left:20px;">ดูเนื้อหา ➔</a>
+                        <div class="unit-output"><span class="content-tag tag-output">สิ่งส่งมอบ</span> <strong>Function และ Procedure ของระบบทะเบียน</strong></div>
+                        <div class="unit-enter">
+                            <a href="unit4.php" class="btn-study">เข้าสู่เนื้อหาหน่วยที่ 4 ➔</a>
+                        </div>
                     </div>
 
-                    <div class="unit-card-horizontal" style="background:#fff; border:1px solid #e2e8f0; padding:20px; border-radius:10px; display:flex; justify-content:space-between; align-items:center;">
-                        <div>
-                            <span class="unit-badge" style="background:#f1f5f9; padding:3px 10px; border-radius:15px; font-size:0.8rem; font-weight:700;">หน่วยที่ 5</span>
-                            <span style="font-size:0.8rem; color:#64748b; margin-left:10px; font-weight:600;">สัปดาห์ที่ 7-8 (10 ชม.)</span>
-                            <h4 style="margin:8px 0 5px 0; color:#0f172a;">การควบคุมการทำงานอัตโนมัติด้วย Trigger และ Event</h4>
-                            <p style="font-size:0.85rem; color:#475569; margin:0;">สร้าง Trigger บันทึกประวัติ ตรวจกฎ และปรับยอดสรุปอัตโนมัติ (BEFORE / AFTER, OLD / NEW) ทดลองได้ในหน้าเว็บด้วย Run SQL พร้อมตัวจำลอง Event Scheduler และ Lab Docker: Trigger ใน MySQL, PostgreSQL, SQL Server, CREATE EVENT และ pg_cron</p>
+                    <div class="unit-card">
+                        <span class="unit-badge">สัปดาห์ที่ 7–8</span>
+                        <h4>หน่วยที่ 5: การควบคุมการทำงานอัตโนมัติด้วย Trigger และ Event</h4>
+                        <p><strong>สมรรถนะ:</strong> ให้ฐานข้อมูลตรวจกฎและบันทึกประวัติเองได้</p>
+                        <div class="unit-topics">
+                            <span class="content-tag tag-theory">ทฤษฎี</span> <span>BEFORE/AFTER, OLD/NEW, Event Scheduler</span><br>
+                            <span class="content-tag tag-practice">ปฏิบัติ</span> <span>สร้าง Trigger ใน 3 ระบบ, CREATE EVENT และ pg_cron</span>
                         </div>
-                        <a href="unit5.php" class="btn-enter-unit" style="width:auto; white-space:nowrap; margin-left:20px;">ดูเนื้อหา ➔</a>
+                        <div class="unit-output"><span class="content-tag tag-output">สิ่งส่งมอบ</span> <strong>Trigger และ Event ของระบบทะเบียน</strong></div>
+                        <div class="unit-enter">
+                            <a href="unit5.php" class="btn-study">เข้าสู่เนื้อหาหน่วยที่ 5 ➔</a>
+                        </div>
                     </div>
 
-                    <div class="unit-card-horizontal" style="background:#fff; border:1px solid #e2e8f0; padding:20px; border-radius:10px; display:flex; justify-content:space-between; align-items:center;">
-                        <div>
-                            <span class="unit-badge" style="background:#f1f5f9; padding:3px 10px; border-radius:15px; font-size:0.8rem; font-weight:700;">หน่วยที่ 6</span>
-                            <span style="font-size:0.8rem; color:#64748b; margin-left:10px; font-weight:600;">สัปดาห์ที่ 9-10 (10 ชม.)</span>
-                            <h4 style="margin:8px 0 5px 0; color:#0f172a;">การจัดการทรานแซกชันและการควบคุมความถูกต้องของข้อมูล</h4>
-                            <p style="font-size:0.85rem; color:#475569; margin:0;">ACID, BEGIN / COMMIT / ROLLBACK / SAVEPOINT ทดลองได้ในหน้าเว็บด้วย Run SQL พร้อมตัวจำลอง Dirty Read, Lost Update และ Deadlock ทีละขั้น และ Lab Docker: ผู้ใช้ 2 คนพร้อมกันใน MySQL, PostgreSQL, SQL Server พร้อมโปรแกรมโอนเงิน PHP</p>
+                    <div class="unit-card">
+                        <span class="unit-badge">สัปดาห์ที่ 9–10</span>
+                        <h4>หน่วยที่ 6: การจัดการทรานแซกชันและการควบคุมความถูกต้องของข้อมูล</h4>
+                        <p><strong>สมรรถนะ:</strong> ป้องกันข้อมูลผิดเมื่อมีผู้ใช้พร้อมกันได้</p>
+                        <div class="unit-topics">
+                            <span class="content-tag tag-theory">ทฤษฎี</span> <span>ACID, SAVEPOINT, Isolation Level, Dirty Read, Lost Update, Deadlock</span><br>
+                            <span class="content-tag tag-practice">ปฏิบัติ</span> <span>จำลองผู้ใช้ 2 คนพร้อมกัน และเขียนโปรแกรมโอนเงินด้วย PHP</span>
                         </div>
-                        <a href="unit6.php" class="btn-enter-unit" style="width:auto; white-space:nowrap; margin-left:20px;">ดูเนื้อหา ➔</a>
+                        <div class="unit-output"><span class="content-tag tag-output">สิ่งส่งมอบ</span> <strong>Transaction ของระบบสหกรณ์วิทยาลัย</strong></div>
+                        <div class="unit-enter">
+                            <a href="unit6.php" class="btn-study">เข้าสู่เนื้อหาหน่วยที่ 6 ➔</a>
+                        </div>
                     </div>
 
-                    <div class="unit-card-horizontal" style="background:#fff; border:1px solid #e2e8f0; padding:20px; border-radius:10px; display:flex; justify-content:space-between; align-items:center;">
-                        <div>
-                            <span class="unit-badge" style="background:#f1f5f9; padding:3px 10px; border-radius:15px; font-size:0.8rem; font-weight:700;">หน่วยที่ 7</span>
-                            <span style="font-size:0.8rem; color:#64748b; margin-left:10px; font-weight:600;">สัปดาห์ที่ 11-12 (10 ชม.)</span>
-                            <h4 style="margin:8px 0 5px 0; color:#0f172a;">การทำสำเนาข้อมูลและการบำรุงรักษาซ่อมแซมฐานข้อมูล</h4>
-                            <p style="font-size:0.85rem; color:#475569; margin:0;">RPO / RTO, Full / Incremental / Differential, สำรองและกู้คืน, VACUUM และซ่อมข้อมูลที่ผิดกฎ ทดลองได้ในหน้าเว็บด้วย Run SQL พร้อมตัวจำลองแผนสำรองข้อมูลและ Replication และ Lab Docker 4 เครื่อง: mysqldump / pg_dump, Point-in-Time Recovery, Replication และ Failover ใน MySQL และ PostgreSQL, ซ่อมไฟล์ที่เสียหาย และสคริปต์สำรองอัตโนมัติ</p>
+                    <div class="unit-card">
+                        <span class="unit-badge">สัปดาห์ที่ 11–12</span>
+                        <h4>หน่วยที่ 7: การทำสำเนาข้อมูลและการบำรุงรักษาซ่อมแซมฐานข้อมูล</h4>
+                        <p><strong>สมรรถนะ:</strong> สำรอง กู้คืน และทำสำเนาฐานข้อมูลได้</p>
+                        <div class="unit-topics">
+                            <span class="content-tag tag-theory">ทฤษฎี</span> <span>RPO/RTO, Full, Incremental, Differential, Replication, VACUUM</span><br>
+                            <span class="content-tag tag-practice">ปฏิบัติ</span> <span>mysqldump, pg_dump, Point-in-Time Recovery, Failover, ซ่อมไฟล์ที่เสียหาย</span>
                         </div>
-                        <a href="unit7.php" class="btn-enter-unit" style="width:auto; white-space:nowrap; margin-left:20px;">ดูเนื้อหา ➔</a>
+                        <div class="unit-output"><span class="content-tag tag-output">สิ่งส่งมอบ</span> <strong>แผนสำรองข้อมูลพร้อมหลักฐานการกู้คืน</strong></div>
+                        <div class="unit-enter">
+                            <a href="unit7.php" class="btn-study">เข้าสู่เนื้อหาหน่วยที่ 7 ➔</a>
+                        </div>
                     </div>
 
-                    <div class="unit-card-horizontal" style="background:#fff; border:1px solid #e2e8f0; padding:20px; border-radius:10px; display:flex; justify-content:space-between; align-items:center;">
-                        <div>
-                            <span class="unit-badge" style="background:#f1f5f9; padding:3px 10px; border-radius:15px; font-size:0.8rem; font-weight:700;">หน่วยที่ 8</span>
-                            <span style="font-size:0.8rem; color:#64748b; margin-left:10px; font-weight:600;">สัปดาห์ที่ 13-15 (15 ชม.)</span>
-                            <h4 style="margin:8px 0 5px 0; color:#0f172a;">เทคโนโลยีฐานข้อมูลสมัยใหม่และการจัดเก็บข้อมูลแบบผสมผสาน</h4>
-                            <p style="font-size:0.85rem; color:#475569; margin:0;">Polyglot Persistence, Redis Cache, MongoDB / JSONB, Vector Database + Hybrid Search + RAG, Kafka + CDC, OLTP / OLAP / Lakehouse / HTAP, NewSQL และเกณฑ์เลือกฐานข้อมูลพร้อมต้นทุน ทดลองได้ในหน้าเว็บด้วย Run SQL + pgvector และ Embedding จริง พร้อมตัวจำลอง Cache, Kafka และตัวช่วยตัดสินใจ และ Lab Docker 7 เครื่อง: Redis, MongoDB, pgvector, Kafka, Debezium, Object Storage (S3) และ DuckDB / DuckLake</p>
+                    <div class="unit-card">
+                        <span class="unit-badge">สัปดาห์ที่ 13–15</span>
+                        <h4>หน่วยที่ 8: เทคโนโลยีฐานข้อมูลสมัยใหม่และการจัดเก็บข้อมูลแบบผสมผสาน</h4>
+                        <p><strong>สมรรถนะ:</strong> ออกแบบระบบที่ใช้ฐานข้อมูลหลายชนิดร่วมกันได้</p>
+                        <div class="unit-topics">
+                            <span class="content-tag tag-theory">ทฤษฎี</span> <span>Polyglot Persistence, Vector Database และ RAG, CDC, OLTP/OLAP, Lakehouse, NewSQL</span><br>
+                            <span class="content-tag tag-practice">ปฏิบัติ</span> <span>Redis, MongoDB, pgvector, Kafka, Debezium, Object Storage และ DuckDB</span>
                         </div>
-                        <a href="unit8.php" class="btn-enter-unit" style="width:auto; white-space:nowrap; margin-left:20px;">ดูเนื้อหา ➔</a>
+                        <div class="unit-output"><span class="content-tag tag-output">สิ่งส่งมอบ</span> <strong>ระบบฐานข้อมูลแบบผสมผสานพร้อมวิเคราะห์ต้นทุน</strong></div>
+                        <div class="unit-enter">
+                            <a href="unit8.php" class="btn-study">เข้าสู่เนื้อหาหน่วยที่ 8 ➔</a>
+                        </div>
                     </div>
 
                 </div>

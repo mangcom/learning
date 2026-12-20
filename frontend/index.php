@@ -53,103 +53,138 @@ $active_nav = "frontend"; // เปิดสถานะเมนูที่ว
 
             <div class="units-column">
                 <h3 class="section-title">📂 รายชื่อหน่วยการเรียนรู้ (สัปดาห์ที่ 1 - 15)</h3>
-                <div class="unit-grid-layout">
+                <div class="units-area">
 
-                    <div class="unit-card-horizontal" style="background:#fff; border:1px solid #e2e8f0; padding:20px; border-radius:10px; display:flex; justify-content:space-between; align-items:center;">
-                        <div>
-                            <span class="unit-badge" style="background:#f1f5f9; padding:3px 10px; border-radius:15px; font-size:0.8rem; font-weight:700;">หน่วยที่ 1</span>
-                            <span style="font-size:0.8rem; color:#64748b; margin-left:10px; font-weight:600;">สัปดาห์ที่ 1 (5 ชม.)</span>
-                            <h4 style="margin:8px 0 5px 0; color:#0f172a;">สถาปัตยกรรม Front-End ยุคใหม่ด้วย Next.js และการควบคุมเวอร์ชันด้วย Git</h4>
-                            <p style="font-size:0.85rem; color:#475569; margin:0;">ประวัติและจุดเด่นของ React, Next.js และ Git เทคโนโลยี Front-End ที่เกี่ยวข้อง สร้างโปรเจกต์ Next.js (Frontend + Backend) ที่รันใน Docker และฝึก Git ตั้งแต่ Commit, Branch, Merge จนถึงการแก้ Conflict</p>
+                    <div class="unit-card">
+                        <span class="unit-badge">สัปดาห์ที่ 1</span>
+                        <h4>หน่วยที่ 1: สถาปัตยกรรม Front-End ยุคใหม่ด้วย Next.js และ Git</h4>
+                        <p><strong>สมรรถนะ:</strong> สร้างโปรเจกต์ Next.js บน Docker และใช้ Git ได้</p>
+                        <div class="unit-topics">
+                            <span class="content-tag tag-theory">ทฤษฎี</span> <span>ประวัติและจุดเด่นของ React, Next.js และ Git, เทคโนโลยี Front-End ที่เกี่ยวข้อง</span><br>
+                            <span class="content-tag tag-practice">ปฏิบัติ</span> <span>รัน Next.js ใน Docker, Commit, Branch, Merge และแก้ Conflict</span>
                         </div>
-                        <a href="unit1.php" class="btn-enter-unit" style="width:auto; white-space:nowrap; margin-left:20px;">ดูเนื้อหา ➔</a>
-                    </div>
-
-                    <div class="unit-card-horizontal" style="background:#fff; border:1px solid #e2e8f0; padding:20px; border-radius:10px; display:flex; justify-content:space-between; align-items:center;">
-                        <div>
-                            <span class="unit-badge" style="background:#f1f5f9; padding:3px 10px; border-radius:15px; font-size:0.8rem; font-weight:700;">หน่วยที่ 2</span>
-                            <span style="font-size:0.8rem; color:#64748b; margin-left:10px; font-weight:600;">สัปดาห์ที่ 2 (5 ชม.)</span>
-                            <h4 style="margin:8px 0 5px 0; color:#0f172a;">การออกแบบและตกแต่งเว็บด้วย Modern HTML5, CSS3 และ UI Framework</h4>
-                            <p style="font-size:0.85rem; color:#475569; margin:0;">Semantic HTML5 ใน App Router, Global CSS / CSS Modules / Tailwind CSS, Responsive Web Design แบบ Mobile-First พร้อมสร้าง Navbar (Dropdown + Sidebar) และ Hero Section ผ่าน Docker และ Git</p>
-                        </div>
-                        <a href="unit2.php" class="btn-enter-unit" style="width:auto; white-space:nowrap; margin-left:20px;">ดูเนื้อหา ➔</a>
-                    </div>
-
-                    <div class="unit-card-horizontal" style="background:#fff; border:1px solid #e2e8f0; padding:20px; border-radius:10px; display:flex; justify-content:space-between; align-items:center;">
-                        <div>
-                            <span class="unit-badge" style="background:#f1f5f9; padding:3px 10px; border-radius:15px; font-size:0.8rem; font-weight:700;">หน่วยที่ 3</span>
-                            <span style="font-size:0.8rem; color:#64748b; margin-left:10px; font-weight:600;">สัปดาห์ที่ 3 (5 ชม.)</span>
-                            <h4 style="margin:8px 0 5px 0; color:#0f172a;">การพัฒนาเว็บแอปพลิเคชันเชิงโต้ตอบด้วย Modern JavaScript (ES6+)</h4>
-                            <p style="font-size:0.85rem; color:#475569; margin:0;">ตัวแปร เงื่อนไข Arrow Function, Destructuring/Spread, Array Methods (map/filter/reduce), Modules, DOM/Event และ Asynchronous (Promise/async-await/fetch) พร้อมโค้ดที่กดรันได้ในหน้าเรียน และสร้างระบบคะแนนนักศึกษาเชิงโต้ตอบ</p>
-                        </div>
-                        <a href="unit3.php" class="btn-enter-unit" style="width:auto; white-space:nowrap; margin-left:20px;">ดูเนื้อหา ➔</a>
-                    </div>
-
-                    <div class="unit-card-horizontal" style="background:#fff; border:1px solid #e2e8f0; padding:20px; border-radius:10px; display:flex; justify-content:space-between; align-items:center;">
-                        <div>
-                            <span class="unit-badge" style="background:#f1f5f9; padding:3px 10px; border-radius:15px; font-size:0.8rem; font-weight:700;">หน่วยที่ 4</span>
-                            <span style="font-size:0.8rem; color:#64748b; margin-left:10px; font-weight:600;">สัปดาห์ที่ 4 (5 ชม.)</span>
-                            <h4 style="margin:8px 0 5px 0; color:#0f172a;">การพัฒนาโปรแกรมแบบพิมพ์ปลอดภัยด้วย TypeScript</h4>
-                            <p style="font-size:0.85rem; color:#475569; margin:0;">ไวยากรณ์ TypeScript ครบทุกหัวข้อหลัก (Types, Interface, Union, Generics, Utility Types) พร้อมกล่องโค้ดที่ตรวจ Type และรันได้ในหน้าเรียน เปรียบเทียบ tsc/tsx/ts-node/node แปลงโปรเจกต์ Next.js ทั้งโปรเจกต์เป็น TypeScript และสร้างหน้าแสดงความก้าวหน้าการเรียนตั้งแต่หน่วยที่ 1</p>
-                        </div>
-                        <a href="unit4.php" class="btn-enter-unit" style="width:auto; white-space:nowrap; margin-left:20px;">ดูเนื้อหา ➔</a>
-                    </div>
-
-                    <div class="unit-card-horizontal" style="background:#fff; border:1px solid #e2e8f0; padding:20px; border-radius:10px; display:flex; justify-content:space-between; align-items:center;">
-                        <div>
-                            <span class="unit-badge" style="background:#f1f5f9; padding:3px 10px; border-radius:15px; font-size:0.8rem; font-weight:700;">หน่วยที่ 5</span>
-                            <span style="font-size:0.8rem; color:#64748b; margin-left:10px; font-weight:600;">สัปดาห์ที่ 5-6 (10 ชม.)</span>
-                            <h4 style="margin:8px 0 5px 0; color:#0f172a;">สถาปัตยกรรมคอมโพเนนต์และการจัดการสถานะด้วย React</h4>
-                            <p style="font-size:0.85rem; color:#475569; margin:0;">ออกแบบคอมโพเนนต์ Props, useState, useReducer, useEffect, Context และ Custom Hook พร้อมตัวอย่าง React ที่ตรวจ Type และรันในหน้าเว็บได้ทันที ปฏิบัติการแยกระบบคะแนนนักศึกษาเป็นคอมโพเนนต์ และแยก Server/Client Component</p>
-                        </div>
-                        <a href="unit5.php" class="btn-enter-unit" style="width:auto; white-space:nowrap; margin-left:20px;">ดูเนื้อหา ➔</a>
-                    </div>
-
-                    <div class="unit-card-horizontal" style="background:#fff; border:1px solid #e2e8f0; padding:20px; border-radius:10px; display:flex; justify-content:space-between; align-items:center;">
-                        <div>
-                            <span class="unit-badge" style="background:#f1f5f9; padding:3px 10px; border-radius:15px; font-size:0.8rem; font-weight:700;">หน่วยที่ 6</span>
-                            <span style="font-size:0.8rem; color:#64748b; margin-left:10px; font-weight:600;">สัปดาห์ที่ 7-8 (10 ชม.)</span>
-                            <h4 style="margin:8px 0 5px 0; color:#0f172a;">การเชื่อมต่อ RESTful API, การยืนยันตัวตน (Authentication) และฐานข้อมูล</h4>
-                            <p style="font-size:0.85rem; color:#475569; margin:0;">HTTP/REST, fetch และ res.ok, ฟังก์ชันเรียก API ด้วย Generics, CORS และ Environment Variable, JWT (401 vs 403), AuthContext และ Server Component + Suspense พร้อมตัวอย่างเรียก API จำลองในหน้าเว็บ และปฏิบัติการสร้าง Score API (Express + PostgreSQL 18 ใน Docker) เชื่อมหน้า /students พร้อมระบบ Login</p>
-                        </div>
-                        <a href="unit6.php" class="btn-enter-unit" style="width:auto; white-space:nowrap; margin-left:20px;">ดูเนื้อหา ➔</a>
-                    </div>
-
-                    <div style="background:#fef3c7; border-left:4px solid #d97706; padding:15px 20px; border-radius:8px; font-size:0.9rem; color:#78350f; display:flex; justify-content:space-between; align-items:center;">
-                        <div>
-                            <strong>📝 สัปดาห์ที่ 9: การวัดและประเมินผลกลางภาคเรียน (Midterm Evaluation)</strong>
-                            <p style="margin:5px 0 0 0;">ทดสอบความรู้และปฏิบัติ หน่วยที่ 1-6 (ทฤษฎี 1 ชม. ปฏิบัติ 4 ชม.)</p>
+                        <div class="unit-output"><span class="content-tag tag-output">สิ่งส่งมอบ</span> <strong>เว็บ Next.js ส่วนตัวพร้อมประวัติ Git</strong></div>
+                        <div class="unit-enter">
+                            <a href="unit1.php" class="btn-study">เข้าสู่เนื้อหาหน่วยที่ 1 ➔</a>
                         </div>
                     </div>
 
-                    <div class="unit-card-horizontal" style="background:#fff; border:1px solid #e2e8f0; padding:20px; border-radius:10px; display:flex; justify-content:space-between; align-items:center;">
-                        <div>
-                            <span class="unit-badge" style="background:#f1f5f9; padding:3px 10px; border-radius:15px; font-size:0.8rem; font-weight:700;">หน่วยที่ 7</span>
-                            <span style="font-size:0.8rem; color:#64748b; margin-left:10px; font-weight:600;">สัปดาห์ที่ 10-11 (10 ชม.)</span>
-                            <h4 style="margin:8px 0 5px 0; color:#0f172a;">การพัฒนาเว็บแอปพลิเคชันแบบฟูลสแตกด้วย Next.js</h4>
-                            <p style="font-size:0.85rem; color:#475569; margin:0;">CSR/SSR/SSG/ISR และ Partial Prerendering, Dynamic Routing, Route Handlers, Cache ฝั่งเซิร์ฟเวอร์, Server Actions และ Cookie Session แบบ httpOnly (ปฏิบัติการหน้ารายละเอียดและหน้าแก้ไขคะแนน พร้อมโค้ดที่กดรันได้)</p>
+                    <div class="unit-card">
+                        <span class="unit-badge">สัปดาห์ที่ 2</span>
+                        <h4>หน่วยที่ 2: ออกแบบและตกแต่งเว็บด้วย HTML5, CSS3 และ UI Framework</h4>
+                        <p><strong>สมรรถนะ:</strong> สร้างหน้าเว็บที่เหมาะกับทั้งมือถือและคอมพิวเตอร์ได้</p>
+                        <div class="unit-topics">
+                            <span class="content-tag tag-theory">ทฤษฎี</span> <span>Semantic HTML5, Global CSS, CSS Modules, Tailwind CSS, Mobile-First</span><br>
+                            <span class="content-tag tag-practice">ปฏิบัติ</span> <span>สร้าง Navbar (Dropdown และ Sidebar) และ Hero Section</span>
                         </div>
-                        <a href="unit7.php" class="btn-enter-unit" style="width:auto; white-space:nowrap; margin-left:20px;">ดูเนื้อหา ➔</a>
+                        <div class="unit-output"><span class="content-tag tag-output">สิ่งส่งมอบ</span> <strong>เว็บ Portfolio ส่วนตัวแบบ Responsive</strong></div>
+                        <div class="unit-enter">
+                            <a href="unit2.php" class="btn-study">เข้าสู่เนื้อหาหน่วยที่ 2 ➔</a>
+                        </div>
                     </div>
 
-                    <div class="unit-card-horizontal" style="background:#fff; border:1px solid #e2e8f0; padding:20px; border-radius:10px; display:flex; justify-content:space-between; align-items:center;">
-                        <div>
-                            <span class="unit-badge" style="background:#f1f5f9; padding:3px 10px; border-radius:15px; font-size:0.8rem; font-weight:700;">หน่วยที่ 8</span>
-                            <span style="font-size:0.8rem; color:#64748b; margin-left:10px; font-weight:600;">สัปดาห์ที่ 12-13 (10 ชม.)</span>
-                            <h4 style="margin:8px 0 5px 0; color:#0f172a;">การทดสอบระบบ การแก้จุดบกพร่อง การวัดประสิทธิภาพ และการตรวจสอบความปลอดภัยซอฟต์แวร์</h4>
-                            <p style="font-size:0.85rem; color:#475569; margin:0;">Unit/Component Test ด้วย Vitest และ Testing Library, ดีบักและวัด Core Web Vitals ด้วย Lighthouse, Security Headers/CSP และตรวจสอบความปลอดภัยด้วย OWASP ZAP, Trivy และ SonarQube</p>
+                    <div class="unit-card">
+                        <span class="unit-badge">สัปดาห์ที่ 3</span>
+                        <h4>หน่วยที่ 3: เว็บเชิงโต้ตอบด้วย Modern JavaScript (ES6+)</h4>
+                        <p><strong>สมรรถนะ:</strong> แปลงและแสดงข้อมูลแบบโต้ตอบด้วย JavaScript ได้</p>
+                        <div class="unit-topics">
+                            <span class="content-tag tag-theory">ทฤษฎี</span> <span>Arrow Function, Destructuring, Array Methods, Modules, DOM/Event, async/await</span><br>
+                            <span class="content-tag tag-practice">ปฏิบัติ</span> <span>รันโค้ดในหน้าเรียน และสร้างระบบคะแนนนักศึกษาเชิงโต้ตอบ</span>
                         </div>
-                        <a href="unit8.php" class="btn-enter-unit" style="width:auto; white-space:nowrap; margin-left:20px;">ดูเนื้อหา ➔</a>
+                        <div class="unit-output"><span class="content-tag tag-output">สิ่งส่งมอบ</span> <strong>ระบบคะแนนที่กรองและสรุปผลได้</strong></div>
+                        <div class="unit-enter">
+                            <a href="unit3.php" class="btn-study">เข้าสู่เนื้อหาหน่วยที่ 3 ➔</a>
+                        </div>
                     </div>
 
-                    <div class="unit-card-horizontal" style="background:#fff; border:1px solid #e2e8f0; padding:20px; border-radius:10px; display:flex; justify-content:space-between; align-items:center;">
-                        <div>
-                            <span class="unit-badge" style="background:#f1f5f9; padding:3px 10px; border-radius:15px; font-size:0.8rem; font-weight:700;">หน่วยที่ 9</span>
-                            <span style="font-size:0.8rem; color:#64748b; margin-left:10px; font-weight:600;">สัปดาห์ที่ 14-15 (10 ชม.)</span>
-                            <h4 style="margin:8px 0 5px 0; color:#0f172a;">การจัดทำเอกสารคู่มือ การส่งมอบงาน และการประยุกต์ใช้ในงานอาชีพ</h4>
-                            <p style="font-size:0.85rem; color:#475569; margin:0;">README คู่มือผู้ใช้และ CHANGELOG ด้วย Markdown, ค่าตั้งค่าและความลับ, Production Build แบบ standalone, Docker Multi-stage และ Compose พร้อม Health Check, CI ด้วย GitHub Actions, Semantic Versioning และการส่งมอบและนำเสนอโครงงานฟูลสแตก</p>
+                    <div class="unit-card">
+                        <span class="unit-badge">สัปดาห์ที่ 4</span>
+                        <h4>หน่วยที่ 4: การพัฒนาโปรแกรมแบบพิมพ์ปลอดภัยด้วย TypeScript</h4>
+                        <p><strong>สมรรถนะ:</strong> กำหนดชนิดข้อมูลและแก้ Type Error ได้</p>
+                        <div class="unit-topics">
+                            <span class="content-tag tag-theory">ทฤษฎี</span> <span>Types, Interface, Union, Generics, Utility Types, เทียบ tsc/tsx/ts-node/node</span><br>
+                            <span class="content-tag tag-practice">ปฏิบัติ</span> <span>แปลงโปรเจกต์เป็น TypeScript และสร้างหน้าความก้าวหน้าการเรียน</span>
                         </div>
-                        <a href="unit9.php" class="btn-enter-unit" style="width:auto; white-space:nowrap; margin-left:20px;">ดูเนื้อหา ➔</a>
+                        <div class="unit-output"><span class="content-tag tag-output">สิ่งส่งมอบ</span> <strong>หน้าความก้าวหน้าการเรียนของตนเอง</strong></div>
+                        <div class="unit-enter">
+                            <a href="unit4.php" class="btn-study">เข้าสู่เนื้อหาหน่วยที่ 4 ➔</a>
+                        </div>
+                    </div>
+
+                    <div class="unit-card">
+                        <span class="unit-badge">สัปดาห์ที่ 5–6</span>
+                        <h4>หน่วยที่ 5: สถาปัตยกรรมคอมโพเนนต์และการจัดการสถานะด้วย React</h4>
+                        <p><strong>สมรรถนะ:</strong> แยกคอมโพเนนต์และจัดการ State ได้</p>
+                        <div class="unit-topics">
+                            <span class="content-tag tag-theory">ทฤษฎี</span> <span>Props, useState, useReducer, useEffect, Context, Custom Hook</span><br>
+                            <span class="content-tag tag-practice">ปฏิบัติ</span> <span>แยกระบบคะแนนเป็นคอมโพเนนต์ และแยก Server/Client Component</span>
+                        </div>
+                        <div class="unit-output"><span class="content-tag tag-output">สิ่งส่งมอบ</span> <strong>คอมโพเนนต์และความสามารถใหม่ของระบบคะแนน</strong></div>
+                        <div class="unit-enter">
+                            <a href="unit5.php" class="btn-study">เข้าสู่เนื้อหาหน่วยที่ 5 ➔</a>
+                        </div>
+                    </div>
+
+                    <div class="unit-card">
+                        <span class="unit-badge">สัปดาห์ที่ 7–8</span>
+                        <h4>หน่วยที่ 6: เชื่อมต่อ RESTful API, การยืนยันตัวตน และฐานข้อมูล</h4>
+                        <p><strong>สมรรถนะ:</strong> เชื่อมหน้าเว็บกับ API พร้อมระบบเข้าสู่ระบบได้</p>
+                        <div class="unit-topics">
+                            <span class="content-tag tag-theory">ทฤษฎี</span> <span>HTTP/REST, fetch, CORS, Environment Variable, JWT (401 กับ 403), AuthContext, Suspense</span><br>
+                            <span class="content-tag tag-practice">ปฏิบัติ</span> <span>สร้าง Score API (Express และ PostgreSQL) แล้วเชื่อมหน้า /students พร้อม Login</span>
+                        </div>
+                        <div class="unit-output"><span class="content-tag tag-output">สิ่งส่งมอบ</span> <strong>หน้าสมัครสมาชิก แก้ไขคะแนน และโปรไฟล์</strong></div>
+                        <div class="unit-enter">
+                            <a href="unit6.php" class="btn-study">เข้าสู่เนื้อหาหน่วยที่ 6 ➔</a>
+                        </div>
+                    </div>
+
+                    <div class="unit-card">
+                        <span class="unit-badge">สัปดาห์ที่ 9</span>
+                        <h4>การวัดและประเมินผลกลางภาคเรียน</h4>
+                        <p>ทดสอบความรู้และปฏิบัติ หน่วยที่ 1–6 (ทฤษฎี 1 ชม. ปฏิบัติ 4 ชม.)</p>
+                    </div>
+
+                    <div class="unit-card">
+                        <span class="unit-badge">สัปดาห์ที่ 10–11</span>
+                        <h4>หน่วยที่ 7: เว็บแอปพลิเคชันแบบฟูลสแตกด้วย Next.js</h4>
+                        <p><strong>สมรรถนะ:</strong> พัฒนาหน้าเว็บและส่วนเซิร์ฟเวอร์ใน Next.js ได้</p>
+                        <div class="unit-topics">
+                            <span class="content-tag tag-theory">ทฤษฎี</span> <span>CSR/SSR/SSG/ISR, Partial Prerendering, Dynamic Routing, Route Handlers, Cache</span><br>
+                            <span class="content-tag tag-practice">ปฏิบัติ</span> <span>Server Actions, Cookie Session แบบ httpOnly, หน้ารายละเอียดและแก้ไขคะแนน</span>
+                        </div>
+                        <div class="unit-output"><span class="content-tag tag-output">สิ่งส่งมอบ</span> <strong>หน้าเพิ่มและลบนักศึกษา และ API สถิติ</strong></div>
+                        <div class="unit-enter">
+                            <a href="unit7.php" class="btn-study">เข้าสู่เนื้อหาหน่วยที่ 7 ➔</a>
+                        </div>
+                    </div>
+
+                    <div class="unit-card">
+                        <span class="unit-badge">สัปดาห์ที่ 12–13</span>
+                        <h4>หน่วยที่ 8: ทดสอบระบบ แก้จุดบกพร่อง วัดประสิทธิภาพ และตรวจความปลอดภัย</h4>
+                        <p><strong>สมรรถนะ:</strong> ทดสอบ วัดผล และแก้ช่องโหว่ของเว็บได้</p>
+                        <div class="unit-topics">
+                            <span class="content-tag tag-theory">ทฤษฎี</span> <span>Unit/Component Test, Core Web Vitals, Security Headers, CSP</span><br>
+                            <span class="content-tag tag-practice">ปฏิบัติ</span> <span>Vitest, Testing Library, Lighthouse, OWASP ZAP, Trivy, SonarQube</span>
+                        </div>
+                        <div class="unit-output"><span class="content-tag tag-output">สิ่งส่งมอบ</span> <strong>ชุดทดสอบและรายงานคุณภาพกับความปลอดภัย</strong></div>
+                        <div class="unit-enter">
+                            <a href="unit8.php" class="btn-study">เข้าสู่เนื้อหาหน่วยที่ 8 ➔</a>
+                        </div>
+                    </div>
+
+                    <div class="unit-card">
+                        <span class="unit-badge">สัปดาห์ที่ 14–15</span>
+                        <h4>หน่วยที่ 9: จัดทำเอกสารคู่มือ ส่งมอบงาน และประยุกต์ใช้ในงานอาชีพ</h4>
+                        <p><strong>สมรรถนะ:</strong> จัดทำเอกสารและส่งมอบระบบที่ติดตั้งได้จริง</p>
+                        <div class="unit-topics">
+                            <span class="content-tag tag-theory">ทฤษฎี</span> <span>README, คู่มือผู้ใช้, CHANGELOG, ค่าตั้งค่าและความลับ, Semantic Versioning</span><br>
+                            <span class="content-tag tag-practice">ปฏิบัติ</span> <span>Docker Multi-stage, Compose พร้อม Health Check, GitHub Actions, นำเสนอโครงงาน</span>
+                        </div>
+                        <div class="unit-output"><span class="content-tag tag-output">สิ่งส่งมอบ</span> <strong>โครงงานฟูลสแตกเวอร์ชัน 1.1.0</strong></div>
+                        <div class="unit-enter">
+                            <a href="unit9.php" class="btn-study">เข้าสู่เนื้อหาหน่วยที่ 9 ➔</a>
+                        </div>
                     </div>
 
                 </div>
