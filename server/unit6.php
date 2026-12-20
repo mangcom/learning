@@ -74,7 +74,7 @@ $active_nav = "server";
 
             <div class="key-concept-box" style="border-left-color:#16a34a;">
                 <strong>▶ วิธีใช้ Try it Yourself</strong>
-                <p>หน่วยนี้มี<strong>แบบฝึก 3 ชุด</strong>ในหน้าเว็บ: เรียงขั้นตอน DORA, วางแผนช่วง IP และอ่านหลักฐาน <strong>ทายก่อน</strong>แล้วค่อยกดดูคำตอบ</p>
+                <p>หน่วยนี้มี<strong>แบบฝึก 3 ชุด</strong>ในหน้าเว็บ: เรียงขั้นตอน DORA, วางแผนช่วง IP และอ่านหลักฐาน และมี<strong>ภาพเคลื่อนไหว DORA</strong> ในเรื่องที่ 6.2 ให้กดดูทีละขั้น <strong>ทายก่อน</strong>แล้วค่อยกดดูคำตอบ</p>
             </div>
 
             <hr style="margin: 40px 0; border: 0; border-top: 1px dashed #cbd5e1;">
@@ -97,6 +97,9 @@ $active_nav = "server";
         </figure>
     </div>
 </div>
+                <p>ภาพเคลื่อนไหวต่อไปนี้แสดงว่าแต่ละข้อความมีข้อมูลอะไร และแต่ละฝ่ายรู้อะไรเพิ่ม ค่า MAC และ IP เป็นตัวอย่างจากวง LAB ที่จะทำในปฏิบัติการ:</p>
+                <div id="dora-animation"><p>ภาพเคลื่อนไหวนี้ต้องเปิด JavaScript</p></div>
+                <p><strong>Offer และ ACK ไม่จำเป็นต้องเป็น Unicast เสมอ</strong> ลูกข่ายบางระบบขอให้ตอบแบบ Broadcast ด้วย Broadcast Flag เมื่อดูใน tcpdump จะเห็นปลายทางเป็น <code class="inline-code">255.255.255.255</code> แทน จากนั้นลองเรียงลำดับเอง:</p>
                 <div id="dora-practice"><p>แบบฝึกนี้ต้องเปิด JavaScript</p></div>
                 <p>Broadcast ไม่ข้าม Router ดังนั้นแต่ละวงต้องมีแม่ข่าย DHCP ของตนเอง หรือให้ Router ส่งต่อด้วยความสามารถที่เรียกว่า <strong>DHCP Relay</strong></p>
                 <h4 class="topic-title" id="topic-6-3">เรื่องที่ 6.3: Subnet, Pool, Option และ Reservation</h4>
@@ -373,7 +376,7 @@ sudo ip link set ens32 up</pre>
     Lease-Time (51), length 4: 600</pre>
 </div>
                         <p>คำสั่งบน client01 ต้องพิมพ์ที่หน้าจอ VMware เพราะ SSH จะหลุด ถ้าเห็นเพียง Request กับ ACK แปลว่าลูกข่ายจำหมายเลขเดิมได้จึงข้ามสองขั้นแรก ให้ปิดและเปิด client01 ใหม่ หรือทำต่อในขั้นตอนที่ 5 ซึ่งจะเห็นครบ</p>
-                        <p>ตอบจากผลของตนเอง: ใครส่งแต่ละข้อความ, MAC Address ของลูกข่าย, อายุ Lease และหมายเลขใดยืนยันว่าแม่ข่ายคือ server01</p>
+                        <p>ตอบจากผลของตนเอง: ใครส่งแต่ละข้อความ, MAC Address ของลูกข่าย, อายุ Lease และหมายเลขใดยืนยันว่าแม่ข่ายคือ server01 เทียบกับ<a href="#dora-animation">ภาพเคลื่อนไหวในเรื่องที่ 6.2</a></p>
                 <div class="try-hint">🧪 <strong>ลองทำ:</strong> บันทึกเป็นไฟล์ด้วย <code class="inline-code">sudo tcpdump -i ens33 -n -w dhcp.pcap 'port 67 or port 68'</code> คัดลอกมา Windows ด้วย <code class="inline-code">scp</code> แล้วเปิดด้วย Wireshark กรองด้วยคำว่า <code class="inline-code">dhcp</code></div>
                         <div class="error-alert-box">
                             <span class="error-title">⚠️ ปัญหาที่พบบ่อยในขั้นตอนนี้</span>
@@ -626,6 +629,7 @@ sysctl net.ipv4.ip_forward</pre>
     <script src="../assets/js/script.js?v=<?php echo filemtime(__DIR__ . "/../assets/js/script.js"); ?>"></script>
     <script src="../assets/js/lightbox.js?v=<?php echo filemtime(__DIR__ . "/../assets/js/lightbox.js"); ?>"></script>
     <script src="assets/js/practice-kit.js?v=<?php echo filemtime(__DIR__ . "/assets/js/practice-kit.js"); ?>"></script>
+    <script src="assets/js/dora-animation.js?v=<?php echo filemtime(__DIR__ . "/assets/js/dora-animation.js"); ?>"></script>
     <script src="assets/js/dhcp-practice.js?v=<?php echo filemtime(__DIR__ . "/assets/js/dhcp-practice.js"); ?>"></script>
 </body>
 
