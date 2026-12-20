@@ -434,6 +434,49 @@ pre[data-code] .hljs-selector-class,
 pre[data-code] .hljs-bullet {
   color: #5eead4;
 }
+pre[data-code] .hljs-subst,
+pre[data-code] .hljs-params {
+  color: #f8fafc;
+}
+pre[data-code] .hljs-addition {
+  color: #86efac;
+}
+pre[data-code] .hljs-deletion {
+  color: #fca5a5;
+}
+pre[data-code] .hljs-selector-tag,
+pre[data-code] .hljs-selector-id,
+pre[data-code] .hljs-selector-pseudo {
+  color: #5eead4;
+}
+/* กล่องที่พิมพ์แก้และรันได้ ใช้สีชุดเดียวกัน */
+::highlight(cc-cmd) {
+  color: #fde047;
+}
+::highlight(cc-opt) {
+  color: #7dd3fc;
+}
+::highlight(cc-str) {
+  color: #fdba74;
+}
+::highlight(cc-com) {
+  color: #94a3b8;
+}
+::highlight(cc-var) {
+  color: #c4b5fd;
+}
+::highlight(cc-key) {
+  color: #f0abfc;
+}
+::highlight(cc-num) {
+  color: #bef264;
+}
+::highlight(cc-type) {
+  color: #5eead4;
+}
+::highlight(cc-doc) {
+  color: #fed7aa;
+}
 @media (max-width: 768px) {
   /* จอเล็ก ย่อ prompt ให้เหลือที่แสดงคำสั่ง */
   .cc-ps::before {

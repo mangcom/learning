@@ -19,7 +19,7 @@ $nav_courses = [
 $nav_current = $nav_courses[$active_nav] ?? null;
 ?>
 <link rel="stylesheet" href="<?php echo $base_dir; ?>assets/css/layout.css?v=<?php echo filemtime(__DIR__ . '/../assets/css/layout.css'); ?>">
-<?php if (in_array($active_nav, ["server"])): // วิชาที่เปิดใช้สีของโค้ดแล้ว ?>
+<?php if ($nav_current): // สีของโค้ดในหน้าบทเรียน ?>
 <script defer src="<?php echo $base_dir; ?>assets/vendor/highlight/highlight.min.js?v=11.13.0"></script>
 <script defer src="<?php echo $base_dir; ?>assets/js/code-color.js?v=<?php echo filemtime(__DIR__ . '/../assets/js/code-color.js'); ?>"></script>
 <?php endif; ?>

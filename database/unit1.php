@@ -802,7 +802,7 @@ async function main() {
     await client.connect();
 
     const db = client.db("school_db");
-    const students = db.collection<Student>("students");
+    const students = db.collection&lt;Student&gt;("students");
 
     const allStudents = await students.find().toArray();
 
