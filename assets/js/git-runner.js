@@ -1487,7 +1487,9 @@
       refresh();
     }
     runBtn.onclick = start;
-    resetBtn.onclick = () => { pre.textContent = original; term.hidden = panels.hidden = true; };
+    const restore = () => { pre.textContent = original; term.hidden = panels.hidden = true; };
+    // คำสั่งที่พิมพ์ต่อใน Terminal ก็หายไปด้วย จึงนับเป็นสิ่งที่แก้ไว้
+    resetBtn.onclick = () => { const changed = pre.innerText.trim() !== original.trim() || (!term.hidden && history.length > 0); if (window.Notify) Notify.reset(changed, restore); else restore(); };
     form.onsubmit = (e) => {
       e.preventDefault();
       const l = input.value.trim();

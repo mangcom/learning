@@ -17,7 +17,7 @@
       const parts = [bar(`ข้อ ${n + 1} จาก ${cases.length}`), el("div", "padding:14px 12px 4px; font-weight:700; line-height:1.6;", item), opts];
       if (picked !== null) {
         const next = el("div", "padding:10px 12px; text-align:right;");
-        next.append(button(last ? "↺ ทำใหม่" : "ข้อต่อไป →", () => { if (last) { n = 0; score = 0; } else n++; picked = null; draw(); }));
+        next.append(button(last ? "🏁 ดูผลคะแนน" : "ข้อต่อไป →", () => { const go = () => { if (last) { n = 0; score = 0; } else n++; picked = null; draw(); }; if (last && window.Notify) Notify.score(score, cases.length, go); else go(); }));
         parts.push(say((picked === ans ? "✓ ถูกต้อง " : `✗ คำตอบคือ “${choices[ans]}” `) + why + (last ? ` — ได้ ${score}/${cases.length} ข้อ` : ""), picked === ans ? "ok" : "bad"), next);
       }
       box.replaceChildren(...parts);

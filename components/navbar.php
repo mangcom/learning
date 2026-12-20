@@ -22,6 +22,8 @@ $nav_current = $nav_courses[$active_nav] ?? null;
 <?php if ($nav_current): // สีของโค้ดในหน้าบทเรียน ?>
 <script defer src="<?php echo $base_dir; ?>assets/vendor/highlight/highlight.min.js?v=11.13.0"></script>
 <script defer src="<?php echo $base_dir; ?>assets/js/code-color.js?v=<?php echo filemtime(__DIR__ . '/../assets/js/code-color.js'); ?>"></script>
+<script defer src="<?php echo $base_dir; ?>assets/vendor/sweetalert2/sweetalert2.all.min.js?v=11.26.28"></script>
+<script defer src="<?php echo $base_dir; ?>assets/js/notify.js?v=<?php echo filemtime(__DIR__ . '/../assets/js/notify.js'); ?>"></script>
 <?php endif; ?>
 
 <nav class="main-navbar" aria-label="เมนูหลัก">

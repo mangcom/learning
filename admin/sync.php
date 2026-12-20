@@ -177,17 +177,17 @@ $logLines = array_reverse(sync_log_tail(20));
         <div style="background:#fff; border:1px solid #e2e8f0; border-radius:12px; padding:25px; margin-bottom:25px;">
             <h3 style="margin-top:0; color:#0f172a;">🛠️ การดำเนินการ</h3>
             <div style="display:flex; gap:15px; flex-wrap:wrap;">
-                <form method="post">
+                <form method="post" data-sync="check">
                     <input type="hidden" name="csrf" value="<?php echo htmlspecialchars(csrf_token(), ENT_QUOTES, 'UTF-8'); ?>">
                     <input type="hidden" name="action" value="check">
                     <button type="submit" class="btn-enter-unit" style="border:none; cursor:pointer; background-color:#2563eb;">🔍 ตรวจสอบอัปเดต (Check)</button>
                 </form>
-                <form method="post" onsubmit="return confirm('ยืนยันดึงโค้ดล่าสุดจาก GitHub? การเปลี่ยนแปลงในเครื่องนี้ที่ยังไม่ได้ push จะถูกเขียนทับ');">
+                <form method="post" data-sync="pull">
                     <input type="hidden" name="csrf" value="<?php echo htmlspecialchars(csrf_token(), ENT_QUOTES, 'UTF-8'); ?>">
                     <input type="hidden" name="action" value="pull">
                     <button type="submit" class="btn-enter-unit" style="border:none; cursor:pointer; background-color:#16a34a;">⬇️ ดึงโค้ดล่าสุด (Pull)</button>
                 </form>
-                <form method="post">
+                <form method="post" data-sync="build">
                     <input type="hidden" name="csrf" value="<?php echo htmlspecialchars(csrf_token(), ENT_QUOTES, 'UTF-8'); ?>">
                     <input type="hidden" name="action" value="build">
                     <button type="submit" class="btn-enter-unit" style="border:none; cursor:pointer; background-color:#7c3aed;">⚙️ ล้างแคช / Build</button>
@@ -211,6 +211,18 @@ $logLines = array_reverse(sync_log_tail(20));
         </div>
 
     </div>
+
+    <div id="sync-state" hidden
+        data-message="<?php echo htmlspecialchars((string) $message, ENT_QUOTES, 'UTF-8'); ?>"
+        data-type="<?php echo $messageType; ?>"
+        data-action="<?php echo htmlspecialchars((string) ($action ?? ''), ENT_QUOTES, 'UTF-8'); ?>"
+        data-local="<?php echo htmlspecialchars($localInfo, ENT_QUOTES, 'UTF-8'); ?>"
+        data-remote="<?php echo htmlspecialchars($remoteInfo, ENT_QUOTES, 'UTF-8'); ?>"
+        data-behind="<?php echo (int) $behind; ?>"
+        data-ahead="<?php echo (int) $ahead; ?>"></div>
+    <script src="../assets/vendor/sweetalert2/sweetalert2.all.min.js?v=11.26.28"></script>
+    <script src="../assets/js/notify.js?v=<?php echo filemtime(__DIR__ . '/../assets/js/notify.js'); ?>"></script>
+    <script src="../assets/js/admin-sync.js?v=<?php echo filemtime(__DIR__ . '/../assets/js/admin-sync.js'); ?>"></script>
 </body>
 
 </html>

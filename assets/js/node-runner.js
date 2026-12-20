@@ -1824,11 +1824,15 @@
         }
       }, 100);
     });
-    resetBtn.addEventListener("click", () => {
+    const restore = () => {
       stop();
       pre.textContent = original;
       out.hidden = true;
       out.textContent = "";
+    };
+    resetBtn.addEventListener("click", () => {
+      const changed = pre.innerText.trim() !== original.trim();
+      if (window.Notify) Notify.reset(changed, restore); else restore();
     });
   });
 })();

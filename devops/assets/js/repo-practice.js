@@ -82,7 +82,7 @@
       const parts = [top, el("div", "padding:14px 12px 4px; font-size:1rem; font-weight:700;", task), opts];
       if (picked !== null) {
         const next = el("div", "padding:10px 12px; text-align:right;");
-        next.append(button(last ? "↺ ทำใหม่" : "ข้อต่อไป →", () => { if (last) { n = 0; score = 0; } else n++; picked = null; draw(); }));
+        next.append(button(last ? "🏁 ดูผลคะแนน" : "ข้อต่อไป →", () => { const go = () => { if (last) { n = 0; score = 0; } else n++; picked = null; draw(); }; if (last && window.Notify) Notify.score(score, CASES.length, go); else go(); }));
         parts.push(say((picked === ans ? "✓ ถูกต้อง " : `✗ ควรใช้ “${KIND[ans]}” `) + why + (last ? ` — ได้ ${score}/${CASES.length} ข้อ` : ""), picked === ans), next);
       }
       cred.replaceChildren(...parts);

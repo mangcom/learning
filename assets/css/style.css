@@ -805,32 +805,6 @@ pre {
   font-size: 0.9rem;
 }
 
-.copy-toast {
-  color: #10b981;
-  font-size: 0.8rem;
-  font-weight: 600;
-  margin-right: 10px;
-  display: inline-block;
-  animation: fadeOutToast 1s ease-in-out forwards;
-}
-
-@keyframes fadeOutToast {
-  0% {
-    opacity: 0;
-    transform: scale(0.9) translateX(5px);
-  }
-  15% {
-    opacity: 1;
-    transform: scale(1) translateX(0);
-  }
-  75% {
-    opacity: 1;
-  }
-  100% {
-    opacity: 0;
-    transform: scale(0.95) translateX(-5px);
-  }
-}
 
 /* ─── 11. RESPONSIVE IMAGES & ALERTS (รูปภาพยืดหยุ่นและระบบการแก้ไข) ─── */
 .img-wrapper,

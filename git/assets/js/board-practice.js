@@ -39,7 +39,7 @@
       say(true, `${c.by} Approve แล้ว รวมงานและ #${c.id} ปิดเอง`);
     }
     c.col++; moves++;
-    if (cards.every((x) => x.col === 3)) say(true, `🎉 เสร็จครบทุกใบ! เลื่อนการ์ดทั้งหมด ${moves} ครั้ง โดยไม่มีใครทำงานซ้อนกัน`);
+    if (cards.every((x) => x.col === 3)) { if (window.Notify) Notify.tell("เสร็จครบทุกใบ", `เลื่อนการ์ดทั้งหมด ${moves} ครั้ง โดยไม่มีใครทำงานซ้อนกัน`); say(true, `🎉 เสร็จครบทุกใบ! เลื่อนการ์ดทั้งหมด ${moves} ครั้ง โดยไม่มีใครทำงานซ้อนกัน`); }
   }
   function pick(c, key, label) {
     const wrap = el("label", "display:block; font-size:0.78rem; color:#334155; margin-top:6px;", label + " "), s = el("select", "font-family:inherit; font-size:0.8rem; padding:2px 4px; max-width:100%;");

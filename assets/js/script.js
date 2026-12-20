@@ -11,35 +11,21 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 });
 
-// ฟังก์ชันสำหรับปุ่ม Copy Code (เวอร์ชันไอคอน)
-function copyCode(button) {
-  // 1. หากล่อง <pre> ที่อยู่ใน .code-window เดียวกันกับปุ่มที่กด
-  const codeWindow = button.closest(".code-window");
-  const preElement = codeWindow.querySelector("pre");
-  const codeText = preElement.innerText;
-
-  // 2. คัดลอกข้อความลงคลิปบอร์ด
-  navigator.clipboard
-    .writeText(codeText)
-    .then(() => {
-      // เช็กก่อนว่ามีข้อความเก่าค้างอยู่ไหม ถ้ามีให้ลบออกก่อนเพื่อเริ่มเล่นแอนิเมชันใหม่
-      const oldToast = codeWindow.querySelector(".copy-toast");
-      if (oldToast) oldToast.remove();
-
-      // 3. สร้างข้อความ "คัดลอกสำเร็จแล้ว" ขึ้นมาแบบ Dynamic
-      const toast = document.createElement("span");
-      toast.className = "copy-toast";
-      toast.innerText = "คัดลอกสำเร็จแล้ว ✨";
-
-      // 4. แทรกข้อความเข้าไปในแถบหัวเรื่อง (วางไว้ข้างหน้าปุ่ม Copy)
-      button.parentNode.insertBefore(toast, button);
-
-      // 5. ตั้งเวลาให้ลบข้อความนี้ทิ้งหลังจากผ่านไป 1 วินาที (1000ms) พอดีกับแอนิเมชันจางหาย
-      setTimeout(() => {
-        toast.remove();
-      }, 1000);
-    })
-    .catch((err) => {
-      console.error("เกิดข้อผิดพลาดในการคัดลอก: ", err);
-    });
+// ปุ่มคัดลอกบนกล่องโค้ด แจ้งผลด้วย Notify (assets/js/notify.js)
+async function copyCode(button) {
+  const text = button.closest(".code-window").querySelector("pre").innerText;
+  let ok = true;
+  try {
+    await navigator.clipboard.writeText(text);
+  } catch {
+    // หน้าเว็บที่เปิดผ่าน http:// ไม่มี navigator.clipboard จึงคัดลอกด้วยวิธีเดิมของเบราว์เซอร์
+    const area = document.createElement("textarea");
+    area.value = text;
+    area.style.cssText = "position:fixed; top:0; opacity:0;";
+    document.body.append(area);
+    area.select();
+    ok = document.execCommand("copy");
+    area.remove();
+  }
+  if (window.Notify) Notify.toast(ok ? "คัดลอกแล้ว" : "คัดลอกไม่สำเร็จ ลองลากเลือกข้อความแล้วกด Ctrl+C", ok ? "success" : "error");
 }

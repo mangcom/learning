@@ -50,6 +50,7 @@
           note.append(el("strong", "", (mine ? "✓ " : "ยังไม่พบ: ") + why), el("div", "color:#334155;", "ตัวอย่างความเห็น: " + say));
         } else { note.style.background = "#f8fafc"; note.style.color = "#475569"; note.textContent = "บรรทัดนี้ใช้ได้แล้ว ลองดูบรรทัดอื่น"; }
         show();
+        if (mine && why && found === total && window.Notify) Notify.tell(`พบครบ ${total} จุด`, "พร้อม Submit review แล้ว ลองอ่านตัวอย่างความเห็นของแต่ละจุดอีกครั้ง");
       };
       row.onclick = () => reveal(true);
       if (why) open.push(() => reveal(false));

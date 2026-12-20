@@ -128,7 +128,7 @@
       const parts = [top, el("pre", "margin:0; padding:12px; background:#1e293b; color:#e2e8f0; overflow-x:auto; font-size:0.84rem; line-height:1.6;", out), opts];
       if (picked !== null) {
         const next = el("div", "padding:10px 12px; text-align:right;");
-        next.append(button(last ? "↺ ทำใหม่" : "ข้อต่อไป →", () => { if (last) { n = 0; score = 0; } else n++; picked = null; draw(); }));
+        next.append(button(last ? "🏁 ดูผลคะแนน" : "ข้อต่อไป →", () => { const go = () => { if (last) { n = 0; score = 0; } else n++; picked = null; draw(); }; if (last && window.Notify) Notify.score(score, CASES.length, go); else go(); }));
         parts.push(say((picked === ans ? "✓ ถูกต้อง " : `✗ คำตอบคือ “${LAYER[ans]}” `) + why + (last ? ` — ได้ ${score}/${CASES.length} ข้อ` : ""), picked === ans), next);
       }
       dbg.replaceChildren(...parts);

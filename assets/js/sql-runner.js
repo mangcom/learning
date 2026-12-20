@@ -397,10 +397,14 @@
       }
     });
 
-    resetBtn.addEventListener("click", () => {
+    const restore = () => {
       pre.textContent = original;
       output.hidden = true;
       output.textContent = "";
+    };
+    resetBtn.addEventListener("click", () => {
+      const changed = pre.innerText.trim() !== original.trim();
+      if (window.Notify) Notify.reset(changed, restore); else restore();
     });
   });
 
@@ -423,6 +427,7 @@
     }
     if (resetDb) {
       resetDb.addEventListener("click", async () => {
+        if (dbPromise && window.Notify && !(await Notify.ask({ title: "สร้างฐานข้อมูลตัวอย่างใหม่หรือไม่", text: "ตาราง View และข้อมูลที่สร้างหรือแก้ไว้ในหน้านี้จะหายทั้งหมด", ok: "สร้างใหม่" }))) return;
         setStatus("⏳ กำลังสร้างฐานข้อมูลตัวอย่างใหม่...");
         try {
           if (dbPromise) {

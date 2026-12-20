@@ -647,11 +647,15 @@
 
     runBtn.addEventListener("click", () => run(true));
     fastBtn.addEventListener("click", () => run(false));
-    resetBtn.addEventListener("click", () => {
+    const restore = () => {
       unmount();
       pre.textContent = original;
       output.hidden = true;
       output.textContent = "";
+    };
+    resetBtn.addEventListener("click", () => {
+      const changed = pre.innerText.trim() !== original.trim();
+      if (window.Notify) Notify.reset(changed, restore); else restore();
     });
   });
 })();
